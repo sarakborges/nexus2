@@ -355,12 +355,12 @@ test('component imports respect Atomic Design layer boundaries', () => {
 
     const content = readFileSync(file, 'utf8')
     const imports = [...content.matchAll(
-      /\\b(?:from\\s*|import\\s*(?:\\(\\s*)?)['"]([^'"]+)['"]/g
+      /\b(?:from\s*|import\s*(?:\(\s*)?)['"]([^'"]+)['"]/g
     )].map(match => match[1])
 
     for (const importPath of imports) {
       const match = importPath.match(
-        /^@\\/Components(?:\\/(Atoms|Molecules|Organisms|Templates))?(?:\\/(.*))?$/
+        /^@\/Components(?:\/(Atoms|Molecules|Organisms|Templates))?(?:\/(.*))?$/
       )
       if (!match) continue
 
