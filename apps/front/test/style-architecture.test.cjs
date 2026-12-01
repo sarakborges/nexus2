@@ -350,6 +350,9 @@ test('component imports respect Atomic Design layer boundaries', () => {
     const sourceLayer = componentsIndex >= 0
       ? segments[componentsIndex + 1]
       : null
+    const sourceComponent = componentsIndex >= 0
+      ? segments[componentsIndex + 2]
+      : null
 
     if (!isDesignSystemFile && !layerOrder.includes(sourceLayer)) continue
 
@@ -359,10 +362,28 @@ test('component imports respect Atomic Design layer boundaries', () => {
     )].map(match => match[1])
 
     for (const importPath of imports) {
-      const match = importPath.match(
-        /^@\/Components(?:\/(Atoms|Molecules|Organisms|Templates))?(?:\/(.*))?$/
-      )
-      if (!match) continue
+      const resolvedImport = importPath === '@/Components'
+        ? path.join(sourceRoot, 'Components')
+        : importPath.startsWith('@/Components/')
+          ? path.resolve(sourceRoot, importPath.slice(2))
+          : importPath.startsWith('.')
+            ? path.resolve(path.dirname(file), importPath)
+            : null
+
+      if (!resolvedImport) continue
+
+      const relativeImport = path.relative(sourceRoot, resolvedImport)
+      if (
+        relativeImport === '..' ||
+        relativeImport.startsWith('..' + path.sep) ||
+        path.isAbsolute(relativeImport)
+      ) continue
+
+      const targetSegments = relativeImport.split(path.sep)
+      if (targetSegments[0] !== 'Components') continue
+
+      const targetLayer = targetSegments[1]
+      const targetComponent = targetSegments[2]
 
       if (isDesignSystemFile) {
         violations.push({
@@ -373,7 +394,10 @@ test('component imports respect Atomic Design layer boundaries', () => {
         continue
       }
 
-      if (!match[1] || !match[2]) {
+      if (
+        !layerOrder.includes(targetLayer) ||
+        !targetComponent
+      ) {
         violations.push({
           file: path.relative(sourceRoot, file),
           importPath,
@@ -382,8 +406,12 @@ test('component imports respect Atomic Design layer boundaries', () => {
         continue
       }
 
+      if (sourceLayer === targetLayer && sourceComponent === targetComponent) {
+        continue
+      }
+
       const sourceIndex = layerOrder.indexOf(sourceLayer)
-      const targetIndex = layerOrder.indexOf(match[1])
+      const targetIndex = layerOrder.indexOf(targetLayer)
       const invalidDependency = sourceLayer === 'Atoms'
         ? true
         : targetIndex > sourceIndex
@@ -392,7 +420,7 @@ test('component imports respect Atomic Design layer boundaries', () => {
         violations.push({
           file: path.relative(sourceRoot, file),
           importPath,
-          reason: sourceLayer + ' cannot depend on ' + match[1]
+          reason: sourceLayer + ' cannot depend on ' + targetLayer
         })
       }
     }
