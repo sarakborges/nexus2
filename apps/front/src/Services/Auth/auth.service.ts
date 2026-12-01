@@ -37,19 +37,37 @@ const AUTH_CODES = [
   'CRYPTO_UNAVAILABLE',
   'NETWORK_ERROR'
 ] as const
+
 function toAuthError(error: unknown, fallback: AuthErrorCode): AuthError {
-  if (
-    axios.isAxiosError(error) &&
-    (!error.response || error.response.status >= 500)
-  ) {
+  if (axios.isAxiosError(error)) {
+    const status = error.response?.status
+
+    if (status === undefined || status >= 500) {
+      return new AuthError('NETWORK_ERROR')
+    }
+
+    const code = getApiErrorCode(error, '')
+    if (AUTH_CODES.includes(code as (typeof AUTH_CODES)[number])) {
+      return new AuthError(code as AuthErrorCode)
+    }
+
+    // INVALID_CREDENTIALS is valid only for an explicit authentication
+    // rejection. Other 4xx responses (for example CSRF or DTO validation
+    // failures) must not be presented as a wrong email/password.
+    if (status === 401 && fallback === 'INVALID_CREDENTIALS') {
+      return new AuthError('INVALID_CREDENTIALS')
+    }
+
     return new AuthError('NETWORK_ERROR')
   }
 
-  const code = getApiErrorCode(error, fallback)
+  const code = getApiErrorCode(error, '')
   return new AuthError(
     AUTH_CODES.includes(code as (typeof AUTH_CODES)[number])
       ? (code as AuthErrorCode)
-      : fallback
+      : fallback === 'INVALID_CREDENTIALS'
+        ? 'NETWORK_ERROR'
+        : fallback
   )
 }
 const PROFILE_ACTIVITY_TYPES = new Set([
@@ -115,7 +133,10 @@ export async function signInUser(
   credentials: SignInCredentials
 ): Promise<AuthenticatedUser> {
   try {
-    const { data } = await api.post<AuthResponse>('/auth/sign-in', credentials)
+    const { data } = await api.post<AuthResponse>('/auth/sign-in', {
+      ...credentials,
+      email: credentials.email.trim()
+    })
     return data.user
   } catch (error) {
     throw toAuthError(error, 'INVALID_CREDENTIALS')
@@ -125,7 +146,10 @@ export async function signUpUser(
   credentials: SignUpCredentials
 ): Promise<AuthenticatedUser> {
   try {
-    const { data } = await api.post<AuthResponse>('/auth/sign-up', credentials)
+    const { data } = await api.post<AuthResponse>('/auth/sign-up', {
+      ...credentials,
+      email: credentials.email.trim()
+    })
     return data.user
   } catch (error) {
     throw toAuthError(error, 'NETWORK_ERROR')
