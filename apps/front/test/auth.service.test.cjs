@@ -30,13 +30,18 @@ function loadAuthService(api) {
       return {
         api,
         getApiErrorCode(error, fallback) {
-          const message = error?.response?.data?.message
-          if (typeof message === 'string' && message.trim()) return message
-          if (Array.isArray(message)) {
-            const first = message.find(item => typeof item === 'string' && item.trim())
+          const response = error?.response?.data
+          if (typeof response?.code === 'string' && response.code.trim())
+            return response.code
+          if (typeof response?.message === 'string' && response.message.trim())
+            return response.message
+          if (Array.isArray(response?.message)) {
+            const first = response.message.find(
+              item => typeof item === 'string' && item.trim()
+            )
             if (typeof first === 'string') return first
           }
-          return fallback
+          return error instanceof Error ? error.message : fallback
         }
       }
     }
@@ -88,4 +93,48 @@ test('sign-in preserves explicit invalid-credentials and rate-limit responses', 
     isAxiosError: true,
     response: { status: 429, data: { message: 'AUTH_RATE_LIMIT_EXCEEDED' } }
   }), 'AUTH_RATE_LIMIT_EXCEEDED')
+})
+
+test('sign-in does not misreport CSRF or other forbidden responses as incorrect credentials', async () => {
+  await assertSignInError(Object.assign(new Error('Forbidden'), {
+    isAxiosError: true,
+    response: { status: 403, data: { message: 'CSRF_ORIGIN_INVALID' } }
+  }), 'NETWORK_ERROR')
+})
+
+test('sign-in does not misreport DTO validation errors as incorrect credentials', async () => {
+  await assertSignInError(Object.assign(new Error('Bad Request'), {
+    isAxiosError: true,
+    response: { status: 400, data: { message: ['email must be an email'] } }
+  }), 'NETWORK_ERROR')
+})
+
+test('sign-in treats an unclassified 401 as invalid credentials', async () => {
+  await assertSignInError(Object.assign(new Error('Unauthorized'), {
+    isAxiosError: true,
+    response: { status: 401, data: { message: 'Unauthorized' } }
+  }), 'INVALID_CREDENTIALS')
+})
+
+test('sign-in and sign-up trim whitespace around the submitted email', async () => {
+  const requests = []
+  const user = { id: 'account-1', email: 'person@example.com', profiles: [], currentProfile: null }
+  const auth = loadAuthService({
+    async post(path, body) {
+      requests.push({ path, body })
+      return { data: { user, authenticated: true } }
+    }
+  })
+
+  await auth.signInUser({ email: '  person@example.com  ', password: 'secure-password' })
+  await auth.signUpUser({ email: '  person@example.com  ', password: 'secure-password' })
+
+  assert.deepEqual(requests.map(request => request.body.email), [
+    'person@example.com',
+    'person@example.com'
+  ])
+  assert.deepEqual(requests.map(request => request.path), [
+    '/auth/sign-in',
+    '/auth/sign-up'
+  ])
 })
