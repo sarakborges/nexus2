@@ -114,10 +114,10 @@ export function AppRoutes() {
           />
           <Route element={<ProfileRequiredRoute />}>
             <Route path={ROUTES.home} element={<HomePage />} />
+            <Route path={ROUTES.communities} element={<CommunitiesPage />} />
           </Route>
         </Route>
         <Route path={ROUTES.search} element={<SearchPage />} />
-        <Route path={ROUTES.communities} element={<CommunitiesPage />} />
         <Route
           path={`${ROUTES.community}/:url/forum/new`}
           element={<CreateCommunityForumTopicPage />}
