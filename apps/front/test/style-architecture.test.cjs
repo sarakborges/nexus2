@@ -322,10 +322,14 @@ test('component directories contain one implementation and no nested components'
       const implementations = walk(directory).filter(file =>
         file.endsWith('.component.tsx')
       )
+      const expectedImplementation = path.join(
+        directory,
+        path.basename(directory) + '.component.tsx'
+      )
 
       if (
         implementations.length !== 1 ||
-        path.dirname(implementations[0] ?? '') !== directory
+        implementations[0] !== expectedImplementation
       ) {
         violations.push({
           directory: path.relative(sourceRoot, directory),
