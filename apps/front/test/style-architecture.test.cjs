@@ -297,3 +297,106 @@ test('image sizing has one low-specificity global definition', () => {
   assert.ok(mainStyles.includes(':where(img, video, canvas) {'))
   assert.ok(mainStyles.includes('max-width: 100%'))
 })
+
+
+test('component directories contain one implementation and no nested components', () => {
+  const componentLayerRoots = [
+    'Components/Atoms',
+    'Components/Molecules',
+    'Components/Organisms',
+    'Components/Templates',
+    'DesignSystem/Atoms',
+    'DesignSystem/Molecules',
+    'DesignSystem/Organisms'
+  ]
+
+  const violations = []
+
+  for (const relativeRoot of componentLayerRoots) {
+    const layerRoot = path.join(sourceRoot, relativeRoot)
+    const componentDirectories = readdirSync(layerRoot, { withFileTypes: true })
+      .filter(entry => entry.isDirectory())
+      .map(entry => path.join(layerRoot, entry.name))
+
+    for (const directory of componentDirectories) {
+      const implementations = walk(directory).filter(file =>
+        file.endsWith('.component.tsx')
+      )
+
+      if (
+        implementations.length !== 1 ||
+        path.dirname(implementations[0] ?? '') !== directory
+      ) {
+        violations.push({
+          directory: path.relative(sourceRoot, directory),
+          implementations: implementations.map(file => path.relative(sourceRoot, file))
+        })
+      }
+    }
+  }
+
+  assert.deepEqual(violations, [])
+})
+
+test('component imports respect Atomic Design layer boundaries', () => {
+  const layerOrder = ['Atoms', 'Molecules', 'Organisms', 'Templates']
+  const violations = []
+
+  for (const file of codeFiles) {
+    const segments = file.split(path.sep)
+    const componentsIndex = segments.lastIndexOf('Components')
+    const designSystemIndex = segments.lastIndexOf('DesignSystem')
+    const isDesignSystemFile = designSystemIndex >= 0
+    const sourceLayer = componentsIndex >= 0
+      ? segments[componentsIndex + 1]
+      : null
+
+    if (!isDesignSystemFile && !layerOrder.includes(sourceLayer)) continue
+
+    const content = readFileSync(file, 'utf8')
+    const imports = [...content.matchAll(
+      /\\b(?:from\\s*|import\\s*(?:\\(\\s*)?)['"]([^'"]+)['"]/g
+    )].map(match => match[1])
+
+    for (const importPath of imports) {
+      const match = importPath.match(
+        /^@\\/Components(?:\\/(Atoms|Molecules|Organisms|Templates))?(?:\\/(.*))?$/
+      )
+      if (!match) continue
+
+      if (isDesignSystemFile) {
+        violations.push({
+          file: path.relative(sourceRoot, file),
+          importPath,
+          reason: 'DesignSystem cannot depend on application Components'
+        })
+        continue
+      }
+
+      if (!match[1] || !match[2]) {
+        violations.push({
+          file: path.relative(sourceRoot, file),
+          importPath,
+          reason: 'Component imports must target an explicit component, not an aggregate barrel'
+        })
+        continue
+      }
+
+      const sourceIndex = layerOrder.indexOf(sourceLayer)
+      const targetIndex = layerOrder.indexOf(match[1])
+      const invalidDependency = sourceLayer === 'Atoms'
+        ? true
+        : targetIndex > sourceIndex
+
+      if (invalidDependency) {
+        violations.push({
+          file: path.relative(sourceRoot, file),
+          importPath,
+          reason: sourceLayer + ' cannot depend on ' + match[1]
+        })
+      }
+    }
+  }
+
+  assert.deepEqual(violations, [])
+})
