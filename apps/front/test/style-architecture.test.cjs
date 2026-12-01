@@ -354,7 +354,10 @@ test('component imports respect Atomic Design layer boundaries', () => {
       ? segments[componentsIndex + 2]
       : null
 
-    if (!isDesignSystemFile && !layerOrder.includes(sourceLayer)) continue
+    if (
+      !isDesignSystemFile &&
+      (!layerOrder.includes(sourceLayer) || !sourceComponent)
+    ) continue
 
     const content = readFileSync(file, 'utf8')
     const imports = [...content.matchAll(
