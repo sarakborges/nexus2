@@ -350,7 +350,8 @@ test('component imports respect Atomic Design layer boundaries', () => {
     const sourceLayer = componentsIndex >= 0
       ? segments[componentsIndex + 1]
       : null
-    const sourceComponent = componentsIndex >= 0
+    const sourceComponent = componentsIndex >= 0 &&
+      segments.length > componentsIndex + 3
       ? segments[componentsIndex + 2]
       : null
 
