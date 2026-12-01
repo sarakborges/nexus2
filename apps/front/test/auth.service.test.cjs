@@ -30,8 +30,7 @@ function loadAuthService(api) {
       return {
         api,
         getApiErrorCode(error, fallback) {
-          const response = error?.response?.data as
-            { message?: unknown; code?: unknown } | undefined
+          const response = error?.response?.data
           if (typeof response?.code === 'string' && response.code.trim())
             return response.code
           if (typeof response?.message === 'string' && response.message.trim())
