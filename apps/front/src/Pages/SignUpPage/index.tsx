@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
 
+import { AuthCredentialsFields } from '@/Components/Organisms/AuthCredentialsFields'
 import { AuthFormPanel } from '@/Components/Organisms/AuthFormPanel'
 import { AuthPageLayout } from '@/Components/Templates/AuthPageLayout'
 import { ROUTES } from '@/Constants/routes'
-import { FormField } from '@/DesignSystem/Molecules/FormField'
 import { useTranslations } from '@/Hooks/Language'
 import { useSignUpPage } from './useSignUpPage'
 
@@ -39,34 +39,17 @@ export function SignUpPage() {
           </>
         }
       >
-        <FormField
-          id="email"
-          label={t('AUTH_EMAIL_LABEL')}
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-        <FormField
-          id="password"
-          label={t('AUTH_PASSWORD_LABEL')}
-          type="password"
-          autoComplete="new-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          minLength={8}
-          required
-        />
-        <FormField
-          id="password-confirmation"
-          label={t('AUTH_CONFIRM_PASSWORD_LABEL')}
-          type="password"
-          autoComplete="new-password"
-          value={passwordConfirmation}
-          onChange={(event) => setPasswordConfirmation(event.target.value)}
-          minLength={8}
-          required
+        <AuthCredentialsFields
+          email={email}
+          password={password}
+          onEmailChange={setEmail}
+          onPasswordChange={setPassword}
+          passwordAutoComplete="new-password"
+          passwordMinLength={8}
+          passwordConfirmation={{
+            value: passwordConfirmation,
+            onChange: setPasswordConfirmation
+          }}
         />
       </AuthFormPanel>
     </AuthPageLayout>

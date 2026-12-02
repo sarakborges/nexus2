@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
 
+import { AuthCredentialsFields } from '@/Components/Organisms/AuthCredentialsFields'
 import { AuthFormPanel } from '@/Components/Organisms/AuthFormPanel'
 import { AuthPageLayout } from '@/Components/Templates/AuthPageLayout'
 import { ROUTES } from '@/Constants/routes'
-import { FormField } from '@/DesignSystem/Molecules/FormField'
 import { useTranslations } from '@/Hooks/Language'
 import { useSignInPage } from './useSignInPage'
 
@@ -37,23 +37,12 @@ export function SignInPage() {
           </>
         }
       >
-        <FormField
-          id="email"
-          label={t('AUTH_EMAIL_LABEL')}
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-        <FormField
-          id="password"
-          label={t('AUTH_PASSWORD_LABEL')}
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          required
+        <AuthCredentialsFields
+          email={email}
+          password={password}
+          onEmailChange={setEmail}
+          onPasswordChange={setPassword}
+          passwordAutoComplete="current-password"
         />
       </AuthFormPanel>
     </AuthPageLayout>

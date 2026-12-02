@@ -287,6 +287,29 @@ test('rich-text post composers share one form and action structure', () => {
   assert.match(sharedForm, /<Button type="submit"/)
 })
 
+test('sign-in and sign-up share the email and password field structure', () => {
+  const pagePaths = [
+    'Pages/SignInPage/index.tsx',
+    'Pages/SignUpPage/index.tsx'
+  ]
+  const credentialsFields = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/AuthCredentialsFields/AuthCredentialsFields.component.tsx'),
+    'utf8'
+  )
+
+  for (const relativePath of pagePaths) {
+    const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    assert.match(page, /<AuthCredentialsFields\\b/, relativePath)
+    assert.doesNotMatch(page, /<FormField\\b/, relativePath)
+  }
+
+  assert.equal((credentialsFields.match(/<FormField/g) ?? []).length, 3)
+  assert.match(credentialsFields, /passwordConfirmation &&/)
+  assert.match(credentialsFields, /AUTH_EMAIL_LABEL/)
+  assert.match(credentialsFields, /AUTH_PASSWORD_LABEL/)
+  assert.match(credentialsFields, /AUTH_CONFIRM_PASSWORD_LABEL/)
+})
+
 test('modal close control has a single component-scoped size definition', () => {
   const modal = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Organisms/Modal/Modal.style.scss'),

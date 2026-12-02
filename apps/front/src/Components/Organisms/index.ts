@@ -1,3 +1,4 @@
+export { AuthCredentialsFields } from './AuthCredentialsFields'
 export { AuthFormPanel } from './AuthFormPanel'
 export { EntityEditorForm } from './EntityEditorForm'
 export { CommunityForumTopicList } from './CommunityForumTopicList'
