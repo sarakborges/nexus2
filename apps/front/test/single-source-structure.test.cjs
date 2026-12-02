@@ -334,5 +334,5 @@ test('modal close action uses the Design System Button', () => {
 
   assert.equal(count(component, /<Button\b/g), 1)
   assert.equal(count(component, /<button\b/g), 0)
-  assert.match(styles, /&__close\\.button/)
+  assert.ok(styles.includes('&__close.button'))
 })
