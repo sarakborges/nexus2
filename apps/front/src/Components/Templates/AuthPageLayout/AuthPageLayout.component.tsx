@@ -4,6 +4,24 @@ import type { AuthPageLayoutProps } from './AuthPageLayout.types'
 
 import './AuthPageLayout.style.scss'
 
+const AUTH_STORY_FEATURES = [
+  {
+    number: '01',
+    title: 'AUTH_STORY_PROFILES_TITLE',
+    description: 'AUTH_STORY_PROFILES_DESCRIPTION'
+  },
+  {
+    number: '02',
+    title: 'AUTH_STORY_COMMUNITIES_TITLE',
+    description: 'AUTH_STORY_COMMUNITIES_DESCRIPTION'
+  },
+  {
+    number: '03',
+    title: 'AUTH_STORY_CONNECTIONS_TITLE',
+    description: 'AUTH_STORY_CONNECTIONS_DESCRIPTION'
+  }
+] as const
+
 export function AuthPageLayout({ children }: AuthPageLayoutProps) {
   const { t } = useTranslations()
 
@@ -22,27 +40,15 @@ export function AuthPageLayout({ children }: AuthPageLayoutProps) {
         </div>
 
         <div className="auth-split-page__features">
-          <article className="auth-split-page__feature">
-            <span aria-hidden="true">01</span>
-            <div>
-              <h2>{t('AUTH_STORY_PROFILES_TITLE')}</h2>
-              <p>{t('AUTH_STORY_PROFILES_DESCRIPTION')}</p>
-            </div>
-          </article>
-          <article className="auth-split-page__feature">
-            <span aria-hidden="true">02</span>
-            <div>
-              <h2>{t('AUTH_STORY_COMMUNITIES_TITLE')}</h2>
-              <p>{t('AUTH_STORY_COMMUNITIES_DESCRIPTION')}</p>
-            </div>
-          </article>
-          <article className="auth-split-page__feature">
-            <span aria-hidden="true">03</span>
-            <div>
-              <h2>{t('AUTH_STORY_CONNECTIONS_TITLE')}</h2>
-              <p>{t('AUTH_STORY_CONNECTIONS_DESCRIPTION')}</p>
-            </div>
-          </article>
+          {AUTH_STORY_FEATURES.map(({ number, title, description }) => (
+            <article key={number} className="auth-split-page__feature">
+              <span aria-hidden="true">{number}</span>
+              <div>
+                <h2>{t(title)}</h2>
+                <p>{t(description)}</p>
+              </div>
+            </article>
+          ))}
         </div>
 
         <p className="auth-split-page__footer">{t('AUTH_STORY_FOOTER')}</p>
