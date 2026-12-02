@@ -174,7 +174,8 @@ COMMON_VIEW_ALL: 'View all',
   AUTH_ERROR_EMAIL_EXISTS:
     'An account with this email already exists. Sign in or use a different email address.',
   AUTH_ERROR_INVALID_CREDENTIALS: 'The email or password is incorrect.',
-  AUTH_ERROR_RATE_LIMIT: 'The attempt limit has been reached. Wait 15 minutes before trying again.',
+  AUTH_ERROR_SIGN_IN_RATE_LIMIT: 'The sign-in attempt limit has been reached. Wait 15 minutes before trying again.',
+  AUTH_ERROR_SIGN_UP_RATE_LIMIT: 'The account creation attempt limit has been reached. Wait 1 hour before trying again.',
   AUTH_ERROR_STORAGE:
     'Browser storage is unavailable. Check your browser settings and try again.',
   AUTH_ERROR_CRYPTO:

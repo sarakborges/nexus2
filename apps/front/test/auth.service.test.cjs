@@ -94,7 +94,11 @@ test('preserves explicit business errors from the backend', async () => {
   await assertAuthError('sign-in', axiosError({
     status: 429,
     message: 'AUTH_RATE_LIMIT_EXCEEDED'
-  }), 'AUTH_RATE_LIMIT_EXCEEDED')
+  }), 'AUTH_SIGN_IN_RATE_LIMIT')
+  await assertAuthError('sign-up', axiosError({
+    status: 429,
+    message: 'AUTH_RATE_LIMIT_EXCEEDED'
+  }), 'AUTH_SIGN_UP_RATE_LIMIT')
   await assertAuthError('sign-in', axiosError({
     status: 403,
     message: 'CSRF_ORIGIN_INVALID'
@@ -169,7 +173,7 @@ test('maps HTTP failures to distinct outcomes instead of one generic message', a
     [413, 'Payload Too Large', 'AUTH_REQUEST_TOO_LARGE'],
     [415, 'Unsupported Media Type', 'AUTH_UNSUPPORTED_CONTENT_TYPE'],
     [422, 'Unprocessable Entity', 'AUTH_VALIDATION_FAILED'],
-    [429, 'Too Many Requests', 'AUTH_RATE_LIMIT_EXCEEDED'],
+    [429, 'Too Many Requests', 'AUTH_SIGN_IN_RATE_LIMIT'],
     [500, 'Internal Server Error', 'AUTH_SERVER_FAILURE'],
     [502, 'Bad Gateway', 'AUTH_BACKEND_UNAVAILABLE'],
     [503, 'Service Unavailable', 'AUTH_SERVICE_UNAVAILABLE'],

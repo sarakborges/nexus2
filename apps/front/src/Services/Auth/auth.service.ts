@@ -36,6 +36,7 @@ type ApiErrorPayload = {
   code?: unknown
   message?: unknown
 }
+type AuthAction = 'sign-in' | 'sign-up' | 'refresh' | 'current-profile'
 const toSession = (response: AuthMeResponse): AuthSession => ({
   ...response,
   authenticatedAt: Date.now()
@@ -59,9 +60,15 @@ const SERVER_AUTH_ERROR_CODES: Record<string, AuthErrorCode> = {
   BACKEND_UNAVAILABLE: 'AUTH_BACKEND_UNAVAILABLE'
 }
 
-function normalizeServerCode(value: unknown): AuthErrorCode | null {
+function normalizeServerCode(
+  value: unknown,
+  action: AuthAction
+): AuthErrorCode | null {
   if (typeof value !== 'string') return null
   const normalized = value.trim()
+  if (normalized === 'AUTH_RATE_LIMIT_EXCEEDED') {
+    return action === 'sign-up' ? 'AUTH_SIGN_UP_RATE_LIMIT' : 'AUTH_SIGN_IN_RATE_LIMIT'
+  }
   return SERVER_AUTH_ERROR_CODES[normalized] ?? null
 }
 
@@ -101,9 +108,13 @@ function createAuthError(
   return new AuthError(code, { status, codes })
 }
 
-function toHttpAuthError(status: number, payload?: ApiErrorPayload): AuthError {
-  const serverCode = normalizeServerCode(payload?.code) ??
-    normalizeServerCode(payload?.message)
+function toHttpAuthError(
+  status: number,
+  payload: ApiErrorPayload | undefined,
+  action: AuthAction
+): AuthError {
+  const serverCode = normalizeServerCode(payload?.code, action) ??
+    normalizeServerCode(payload?.message, action)
 
   if (serverCode) return createAuthError(serverCode, status)
 
@@ -148,7 +159,10 @@ function toHttpAuthError(status: number, payload?: ApiErrorPayload): AuthError {
     case 422:
       return createAuthError('AUTH_VALIDATION_FAILED', status)
     case 429:
-      return createAuthError('AUTH_RATE_LIMIT_EXCEEDED', status)
+      return createAuthError(
+        action === 'sign-up' ? 'AUTH_SIGN_UP_RATE_LIMIT' : 'AUTH_SIGN_IN_RATE_LIMIT',
+        status
+      )
     case 502:
       return createAuthError('AUTH_BACKEND_UNAVAILABLE', status)
     case 503:
@@ -177,7 +191,7 @@ function toTransportAuthError(error: unknown): AuthError {
   return createAuthError('AUTH_CLIENT_FAILURE')
 }
 
-function toAuthError(error: unknown): AuthError {
+function toAuthError(error: unknown, action: AuthAction): AuthError {
   if (error instanceof AuthError) return error
 
   if (axios.isAxiosError(error)) {
@@ -185,7 +199,8 @@ function toAuthError(error: unknown): AuthError {
     if (typeof status === 'number') {
       return toHttpAuthError(
         status,
-        error.response?.data as ApiErrorPayload | undefined
+        error.response?.data as ApiErrorPayload | undefined,
+        action
       )
     }
     return toTransportAuthError(error)
@@ -267,7 +282,7 @@ export async function signInUser(
     })
     return data.user
   } catch (error) {
-    throw toAuthError(error)
+    throw toAuthError(error, 'sign-in')
   }
 }
 
@@ -281,7 +296,7 @@ export async function signUpUser(
     })
     return data.user
   } catch (error) {
-    throw toAuthError(error)
+    throw toAuthError(error, 'sign-up')
   }
 }
 
@@ -304,7 +319,7 @@ export async function refreshAuthSession(): Promise<AuthenticatedUser> {
     const { data } = await api.post<AuthResponse>('/auth/refresh')
     return data.user
   } catch (error) {
-    throw toAuthError(error)
+    throw toAuthError(error, 'refresh')
   }
 }
 
@@ -318,7 +333,7 @@ export async function setCurrentProfile(
     )
     return data.user
   } catch (error) {
-    throw toAuthError(error)
+    throw toAuthError(error, 'current-profile')
   }
 }
 

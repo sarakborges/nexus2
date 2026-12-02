@@ -176,7 +176,8 @@ COMMON_VIEW_ALL: 'Ver todos',
   AUTH_ERROR_EMAIL_EXISTS:
     'Já existe uma conta com este e-mail. Entre na sua conta ou use outro endereço.',
   AUTH_ERROR_INVALID_CREDENTIALS: 'O e-mail ou a senha estão incorretos.',
-  AUTH_ERROR_RATE_LIMIT: 'O limite de tentativas foi atingido. Aguarde 15 minutos antes de tentar novamente.',
+  AUTH_ERROR_SIGN_IN_RATE_LIMIT: 'O limite de tentativas de login foi atingido. Aguarde 15 minutos antes de tentar novamente.',
+  AUTH_ERROR_SIGN_UP_RATE_LIMIT: 'O limite de tentativas de criação de conta foi atingido. Aguarde 1 hora antes de tentar novamente.',
   AUTH_ERROR_STORAGE:
     'O armazenamento do navegador está indisponível. Verifique as configurações e tente novamente.',
   AUTH_ERROR_CRYPTO:
