@@ -146,9 +146,6 @@
   background: var(--color-surface);
 }
 
-
-
-
 @media (max-width: 920px) {
   .auth-split-page {
     grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
@@ -217,9 +214,3 @@
     grid-template-columns: 28px minmax(0, 1fr);
   }
 }
-
-
-
-
-
-
