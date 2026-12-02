@@ -2,7 +2,7 @@ import type { InsertImageButtonProps } from './InsertImageButton.types'
 import { useInsertImageButton } from './useInsertImageButton'
 import { FiImage } from 'react-icons/fi'
 
-import { Button, Input } from '@/DesignSystem'
+import { Input, ToolbarButton } from '@/DesignSystem'
 
 export function InsertImageButton({
   label,
@@ -24,17 +24,14 @@ export function InsertImageButton({
 
   return (
     <>
-      <Button
-        variation="transparent"
+      <ToolbarButton
         className="rsw-btn rich-text-editor__toolbar-button"
-        type="button"
-        title={label}
-        aria-label={label}
+        label={label}
         disabled={isDisabled}
         onMouseDown={handleMouseDown}
       >
         <FiImage aria-hidden="true" />
-      </Button>
+      </ToolbarButton>
       <Input
         ref={inputRef}
         className="rich-text-editor__file-input"

@@ -1,12 +1,9 @@
-import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
-import { EntityDetailsFields } from '@/Components/Organisms/EntityDetailsFields'
 import { CommunityPrivacySelector } from '@/Components/Organisms/CommunityPrivacySelector'
+import { EntityEditorForm } from '@/Components/Organisms/EntityEditorForm'
 import { EntityEditPageLayout } from '@/Components/Templates/EntityEditPageLayout'
-import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { useEditCommunityPage } from './useEditCommunityPage'
-
 
 export function EditCommunityPage() {
   const { t } = useTranslations()
@@ -43,39 +40,30 @@ export function EditCommunityPage() {
       notFound={<NotFoundState />}
     >
       {form && community && ownerProfileId && (
-        <form className="entity-form-page__form" onSubmit={handleSubmit}>
-          <EntityDetailsFields
-            entity="community"
-            name={form.name}
-            url={form.url}
-            picture={community.picture}
-            about={form.about}
-            onNameChange={(name) => updateForm({ name })}
-            onUrlChange={(url) => updateForm({ url })}
-            onPictureChange={updateCommunityPicture}
-            onAboutChange={(about) => updateForm({ about })}
-            targetId={community.id}
-            actorProfileId={ownerProfileId}
-            onUploadImage={uploadEditorImage}
-          />
-          {errorMessage && (
-            <FormErrorMessage>{errorMessage}</FormErrorMessage>
-          )}
+        <EntityEditorForm
+          entity="community"
+          name={form.name}
+          url={form.url}
+          picture={community.picture}
+          about={form.about}
+          targetId={community.id}
+          actorProfileId={ownerProfileId}
+          onNameChange={(name) => updateForm({ name })}
+          onUrlChange={(url) => updateForm({ url })}
+          onPictureChange={updateCommunityPicture}
+          onAboutChange={(about) => updateForm({ about })}
+          onUploadImage={uploadEditorImage}
+          errorMessage={errorMessage}
+          isSubmitting={isSubmitting}
+          onSubmit={handleSubmit}
+          onCancel={cancelEdit}
+          submitLabel={t('COMMUNITY_UPDATE_ACTION')}
+        >
           <CommunityPrivacySelector
             value={form.privacy}
             onChange={(privacy) => updateForm({ privacy })}
           />
-          <div className="entity-form-page__actions">
-            <Button type="button" variation="secondary" onClick={cancelEdit}>
-              {t('ACTION_CANCEL')}
-            </Button>
-            <Button type="submit" disabled={isSubmitting || form.about.length > 8000}>
-              {isSubmitting
-                ? t('AUTH_SUBMITTING')
-                : t('COMMUNITY_UPDATE_ACTION')}
-            </Button>
-          </div>
-        </form>
+        </EntityEditorForm>
       )}
     </EntityEditPageLayout>
   )

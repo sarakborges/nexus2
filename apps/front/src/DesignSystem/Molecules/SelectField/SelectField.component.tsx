@@ -1,5 +1,5 @@
 import { Select } from '@/DesignSystem/Atoms/Select'
-import { Label } from '@/DesignSystem/Atoms/Label'
+import { FieldLayout } from '../FieldLayout'
 
 import type { SelectFieldProps } from './SelectField.types'
 
@@ -16,9 +16,8 @@ export function SelectField({
     .join(' ')
 
   return (
-    <div className={classNames}>
-      <Label htmlFor={id}>{label}</Label>
+    <FieldLayout id={id} label={label} className={classNames}>
       <Select id={id} {...selectProps} />
-    </div>
+    </FieldLayout>
   )
 }

@@ -1,18 +1,14 @@
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
-import { Pagination } from '@/Components/Molecules/Pagination'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
-import { RequestState } from '@/Components/Molecules/RequestState'
 import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
-import { Link } from 'react-router'
-import { PaginatedListControls } from '@/Components/Molecules/PaginatedListControls'
+import { EntityDirectoryListing } from '@/Components/Organisms/EntityDirectoryListing'
 import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
-import { EntityDirectoryGrid } from '@/Components/Organisms/EntityDirectoryGrid'
+import { Link } from 'react-router'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
 import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { useProfileFriendsPage } from './useProfileFriendsPage'
-
 
 export function ProfileFriendsPage() {
   const { t } = useTranslations()
@@ -52,64 +48,61 @@ export function ProfileFriendsPage() {
 
   return (
     <SocialPageLayout
-      sidebar={<ProfileSidebar profile={profile} active="friends" relationship={viewerRelationship} />}
+      sidebar={
+        <ProfileSidebar
+          profile={profile}
+          active="friends"
+          relationship={viewerRelationship}
+        />
+      }
     >
-      <div className="social-page__content-stack">
-        <header className="account-card__header">
-          <h1 className="account-card__title">{t('PROFILE_FRIENDS_TITLE')}</h1>
-        </header>
-        {(totalItems > 0 && (
-          <PaginatedListControls
-            key={query}
-            query={query}
-            sort={sort}
-            onQueryChange={setQuery}
-            onSortChange={setSort}
-          />))}
-        
-        <ProfileTypeNotice
-        isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
-        message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
+      <EntityDirectoryListing
+        header={
+          <header className="account-card__header">
+            <h1 className="account-card__title">
+              {t('PROFILE_FRIENDS_TITLE')}
+            </h1>
+          </header>
+        }
+        query={query}
+        sort={sort}
+        onQueryChange={setQuery}
+        onSortChange={setSort}
+        notice={
+          <ProfileTypeNotice
+            isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+            message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
+          />
+        }
+        totalItems={totalItems}
+        page={page}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        isLoading={profileDirectoryQuery.isLoading}
+        isFetching={profileDirectoryQuery.isFetching}
+        isError={profileDirectoryQuery.isError}
+        isSuccess={profileDirectoryQuery.isSuccess}
+        emptyMessage={t('RELATIONSHIP_FRIENDS_EMPTY')}
+        emptyAction={
+          <Link to={`${ROUTES.search}?scope=profiles`}>
+            {t('RELATIONSHIP_FRIENDS_EMPTY_SEARCH')}
+          </Link>
+        }
+        onRetry={() => void profileDirectoryQuery.refetch()}
+        entries={friends.map((friend) => ({
+          id: friend.id,
+          name: friend.name,
+          picture: friend.picture,
+          href: `${ROUTES.profile}/${friend.url}`,
+          secondaryText: `@${friend.url}`,
+          actions: canInteract ? (
+            <RelationshipActions
+              targetId={friend.id}
+              relationship={friendRelationshipsByProfileId.get(friend.id) ?? null}
+            />
+          ) : undefined
+        }))}
       />
-        
-        <RequestState
-          isLoading={profileDirectoryQuery.isLoading}
-          isFetching={profileDirectoryQuery.isFetching}
-          isError={profileDirectoryQuery.isError}
-          isEmpty={profileDirectoryQuery.isSuccess && totalItems === 0}
-          emptyMessage={t('RELATIONSHIP_FRIENDS_EMPTY')}
-          emptyAction={
-            <Link to={`${ROUTES.search}?scope=profiles`}>
-              {t('RELATIONSHIP_FRIENDS_EMPTY_SEARCH')}
-            </Link>
-          }
-          onRetry={() => void profileDirectoryQuery.refetch()}
-        >
-          <EntityDirectoryGrid
-            entries={friends.map((friend) => ({
-              id: friend.id,
-              name: friend.name,
-              picture: friend.picture,
-              href: `${ROUTES.profile}/${friend.url}`,
-              secondaryText: `@${friend.url}`,
-              actions: canInteract ? (
-                <RelationshipActions
-                  targetId={friend.id}
-                  relationship={friendRelationshipsByProfileId.get(friend.id) ?? null}
-                />
-              ) : undefined
-            }))}
-          />
-        </RequestState>
-        {totalItems > 0 && (
-          <Pagination
-            page={page}
-            pageSize={pageSize}
-            totalItems={totalItems}
-            onPageChange={setPage}
-          />
-        )}
-      </div>
     </SocialPageLayout>
   )
 }

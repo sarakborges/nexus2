@@ -15,6 +15,40 @@ export function HomePageActivityEntry({
   const { t } = useTranslations()
   const profileHref = `${ROUTES.profile}/${activity.profile.url}`
 
+  const description = (() => {
+    switch (activity.type) {
+      case 'friend_connected':
+        return {
+          prefix: t('HOME_ACTIVITY_FRIEND_CONNECTOR'),
+          href: `${ROUTES.profile}/${activity.friend.url}`,
+          label: activity.friend.name,
+          suffix: ''
+        }
+      case 'community_created':
+        return {
+          prefix: t('HOME_ACTIVITY_CREATED_COMMUNITY'),
+          href: `${ROUTES.community}/${activity.community.url}`,
+          label: activity.community.name,
+          suffix: '.'
+        }
+      case 'community_membership':
+        return {
+          prefix: t(
+            activity.role === 'owner'
+              ? 'HOME_ACTIVITY_COMMUNITY_OWNER'
+              : activity.role === 'moderator'
+                ? 'HOME_ACTIVITY_COMMUNITY_MODERATOR'
+                : 'HOME_ACTIVITY_COMMUNITY_MEMBER'
+          ),
+          href: `${ROUTES.community}/${activity.community.url}`,
+          label: activity.community.name,
+          suffix: ''
+        }
+      default:
+        return null
+    }
+  })()
+
   return (
     <article className="home-page__activity-item">
       <header>
@@ -41,34 +75,11 @@ export function HomePageActivityEntry({
           className="home-page__activity-post"
           html={activity.content}
         />
-      ) : activity.type === 'friend_connected' ? (
+      ) : description && (
         <p className="home-page__activity-description">
-          <span>{t('HOME_ACTIVITY_FRIEND_CONNECTOR')} </span>
-          <Link to={`${ROUTES.profile}/${activity.friend.url}`}>
-            {activity.friend.name}
-          </Link>
-        </p>
-      ) : activity.type === 'community_created' ? (
-        <p className="home-page__activity-description">
-          <span>{t('HOME_ACTIVITY_CREATED_COMMUNITY')} </span>
-          <Link to={`${ROUTES.community}/${activity.community.url}`}>
-            {activity.community.name}
-          </Link>.
-        </p>
-      ) : (
-        <p className="home-page__activity-description">
-          <span>
-            {t(
-              activity.role === 'owner'
-                ? 'HOME_ACTIVITY_COMMUNITY_OWNER'
-                : activity.role === 'moderator'
-                  ? 'HOME_ACTIVITY_COMMUNITY_MODERATOR'
-                  : 'HOME_ACTIVITY_COMMUNITY_MEMBER'
-            )}{' '}
-          </span>
-          <Link to={`${ROUTES.community}/${activity.community.url}`}>
-            {activity.community.name}
-          </Link>
+          <span>{description.prefix} </span>
+          <Link to={description.href}>{description.label}</Link>
+          {description.suffix}
         </p>
       )}
     </article>

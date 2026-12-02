@@ -7,6 +7,13 @@ Application components follow Atomic Design and compose the shared design system
 - **Organisms** compose molecules into complete interface sections with a clear feature responsibility, such as directories, editors, menus and settings sections.
 - **Templates** arrange organisms into reusable page-level layouts without owning route orchestration.
 
+## Shared structures
+
+- When two or more pages or components render the same structural markup with different labels, copy, data or optional sections, extract the shared structure into the component that owns that responsibility.
+- Pass differences as typed props, configuration or named content slots. Keep page-specific data, permissions, event handlers and wording in the consumer.
+- Do not duplicate a form, list, composer, header or action layout merely because its text or data differs. Do not create a generic wrapper for unrelated markup; the extracted component must own a coherent structure and behavior.
+- Prefer one source of truth for repeated field groups and action groups as well as their outer container. A shared page shell alone is not enough when its children still duplicate the same markup.
+
 ## Component boundaries
 
 - Every component has its own directory directly under its Atomic Design layer. Classify by composition and responsibility, not by file length or naming alone.
@@ -27,3 +34,17 @@ Application components follow Atomic Design and compose the shared design system
 - Do not use !important. Resolve cascade conflicts through clear ownership, token design, selector scope and import order.
 
 Keep domain behavior in application components and helpers. Import presentation primitives from DesignSystem; never import application components into the design system.
+
+
+## Shared structure examples
+
+The frontend uses typed data and shared rendering templates where the repeated structure has the same responsibility:
+
+- `FloatingNavigationLinks` and `AccountMenu` render navigation/menu items from configuration.
+- `HomePageRightSidebar` and `ProfilePage` render repeated identity previews from one preview template.
+- `CommunityMemberSection` owns the common card, request state, member list and pagination used by member directories.
+- `SocialAboutPanel` owns the common About panel while consumers provide permission-specific actions and notices.
+- `CommunityForumAccessNotice` and `CommunityForumAuthorAvatar` share only the repeated access/identity substructures.
+- `FieldLayout` and `ToolbarButton` centralize repeated Design System presentation without merging the underlying controls or editor behavior.
+
+When a consumer has a different interaction or layout responsibility, keep that behavior in the consumer and pass only the genuinely shared content through props or slots.

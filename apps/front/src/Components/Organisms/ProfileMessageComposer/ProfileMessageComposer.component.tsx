@@ -1,8 +1,7 @@
 import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { Link } from 'react-router'
 
-import { ComposerActions } from '@/Components/Molecules/ComposerActions'
-import { RichTextComposerField } from '@/Components/Organisms/RichTextComposerField'
+import { RichTextComposerForm } from '@/Components/Organisms/RichTextComposerForm'
 import { ROUTES } from '@/Constants/routes'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
@@ -59,8 +58,17 @@ export function ProfileMessageComposer({
   }
 
   return (
-    <form className="profile-message-form" onSubmit={onSubmit}>
-      {replyToName && (
+    <RichTextComposerForm
+      className="profile-message-form"
+      id="profile-message-content"
+      label={t('PROFILE_MESSAGES_COMPOSE_LABEL')}
+      value={content}
+      onChange={onContentChange}
+      onUploadImage={onUploadImage}
+      imageButtonLabel={t('RICH_TEXT_INSERT_IMAGE')}
+      imageUploadErrorLabel={t('RICH_TEXT_IMAGE_UPLOAD_FAILED')}
+      placeholder={t('RICH_TEXT_PLACEHOLDER')}
+      leadingContent={replyToName && (
         <div className="profile-message-form__reply-context">
           <span>{t('PROFILE_MESSAGE_REPLYING_TO', { name: replyToName })}</span>
           <Button type="button" variation="transparent" onClick={onCancelReply}>
@@ -68,38 +76,22 @@ export function ProfileMessageComposer({
           </Button>
         </div>
       )}
-      <RichTextComposerField
-        id="profile-message-content"
-        label={t('PROFILE_MESSAGES_COMPOSE_LABEL')}
-        value={content}
-        onChange={onContentChange}
-        maxHtmlLength={8000}
-        imageButtonLabel={t('RICH_TEXT_INSERT_IMAGE')}
-        imageUploadErrorLabel={t('RICH_TEXT_IMAGE_UPLOAD_FAILED')}
-        onUploadImage={onUploadImage}
-        placeholder={t('RICH_TEXT_PLACEHOLDER')}
-      />
-      {hasSendMessageError && (
+      error={hasSendMessageError && (
         <FormErrorMessage>
           {t(ERROR_TRANSLATIONS[sendMessageErrorCode ?? 'STORAGE_UNAVAILABLE'])}
         </FormErrorMessage>
       )}
-      <ComposerActions>
-        <Button
-          type="button"
-          variation="secondary"
-          disabled={!content || isSendingMessage}
-          onClick={() => {
-            onContentChange('')
-            onCancelReply?.()
-          }}
-        >
-          {t('ACTION_CANCEL')}
-        </Button>
-        <Button type="submit" variation="primary" disabled={!canSubmitMessage || isSendingMessage}>
-          {isSendingMessage ? t('AUTH_SUBMITTING') : t('PROFILE_MESSAGES_SEND')}
-        </Button>
-      </ComposerActions>
-    </form>
+      canSubmit={canSubmitMessage}
+      isSubmitting={isSendingMessage}
+      cancelDisabled={!content || isSendingMessage}
+      cancelLabel={t('ACTION_CANCEL')}
+      submitLabel={t('PROFILE_MESSAGES_SEND')}
+      submittingLabel={t('AUTH_SUBMITTING')}
+      onCancel={() => {
+        onContentChange('')
+        onCancelReply?.()
+      }}
+      onSubmit={onSubmit}
+    />
   )
 }

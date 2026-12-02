@@ -1,11 +1,12 @@
 import type { RichTextEditorProps } from './RichTextEditor.types'
+
+import Editor from 'react-simple-wysiwyg'
+
 import { HtmlSourceEditor } from '@/Components/Organisms/HtmlSourceEditor'
 import { RichTextToolbar } from '@/Components/Organisms/RichTextToolbar'
-import { useRichTextEditor } from './useRichTextEditor'
-import Editor from 'react-simple-wysiwyg'
-import { useTranslations } from '@/Hooks/Language'
-
 import { Button } from '@/DesignSystem'
+import { useTranslations } from '@/Hooks/Language'
+import { useRichTextEditor } from './useRichTextEditor'
 
 import './RichTextEditor.style.scss'
 
@@ -83,9 +84,22 @@ export function RichTextEditor({
         </fieldset>
       )}
       {maxHtmlLength !== undefined && (
-        <p className={`rich-text-editor__counter ${value.length > maxHtmlLength ? 'is-over-limit' : ''}`} aria-live="polite">
-          <span>{t('RICH_TEXT_HTML_CHARACTER_COUNT', { count: value.length.toLocaleString(), max: maxHtmlLength.toLocaleString() })}</span>
-          {value.length > maxHtmlLength && <strong>{t('RICH_TEXT_HTML_CHARACTER_LIMIT')}</strong>}
+        <p
+          className={
+            'rich-text-editor__counter ' +
+            (value.length > maxHtmlLength ? 'is-over-limit' : '')
+          }
+          aria-live="polite"
+        >
+          <span>
+            {t('RICH_TEXT_HTML_CHARACTER_COUNT', {
+              count: value.length.toLocaleString(),
+              max: maxHtmlLength.toLocaleString()
+            })}
+          </span>
+          {value.length > maxHtmlLength && (
+            <strong>{t('RICH_TEXT_HTML_CHARACTER_LIMIT')}</strong>
+          )}
         </p>
       )}
     </div>

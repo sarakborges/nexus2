@@ -1,8 +1,5 @@
 import type { AccountIdentityLinkProps } from './AccountIdentityLink.types'
-import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
-
-import { Link } from 'react-router'
-
+import { IdentityAvatarLink } from '@/Components/Molecules/IdentityAvatarLink'
 
 export function AccountIdentityLink({
   to,
@@ -21,12 +18,16 @@ export function AccountIdentityLink({
   onClick
 }: AccountIdentityLinkProps) {
   return (
-    <Link className={className} to={to} title={title} aria-label={ariaLabel} onClick={onClick}>
-      <IdentityAvatar
-        name={name}
-        picture={picture}
-        className={avatarClassName}
-      />
+    <IdentityAvatarLink
+      className={className}
+      to={to}
+      name={name}
+      picture={picture}
+      avatarClassName={avatarClassName}
+      ariaLabel={ariaLabel ?? null}
+      title={title ?? null}
+      onClick={onClick}
+    >
       <span className={copyClassName}>
         <span className={nameClassName}>{name}</span>
         {secondary !== undefined && (
@@ -35,6 +36,6 @@ export function AccountIdentityLink({
         {children}
       </span>
       {trailing}
-    </Link>
+    </IdentityAvatarLink>
   )
 }

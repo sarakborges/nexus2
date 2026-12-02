@@ -1,6 +1,6 @@
 import type { ToolbarCommandButtonProps } from './ToolbarCommandButton.types'
 import { useToolbarCommandButton } from './useToolbarCommandButton'
-import { Button } from '@/DesignSystem'
+import { ToolbarButton } from '@/DesignSystem'
 
 export function ToolbarCommandButton({
   title,
@@ -10,17 +10,13 @@ export function ToolbarCommandButton({
   const { handleMouseDown, isActive } = useToolbarCommandButton({ command })
 
   return (
-    <Button
-      variation="transparent"
+    <ToolbarButton
       className="rsw-btn rich-text-editor__toolbar-button"
-      data-active={isActive ? 'true' : 'false'}
-      aria-pressed={isActive}
-      type="button"
-      title={title}
-      aria-label={title}
+      label={title}
+      isActive={isActive}
       onMouseDown={handleMouseDown}
     >
       {children}
-    </Button>
+    </ToolbarButton>
   )
 }

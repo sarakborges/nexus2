@@ -124,26 +124,49 @@ test('page and route imports use the standardized directory names', () => {
   assert.deepEqual(staleImports, [])
 })
 
-test('Nexus control theme uses tokens instead of redeclaring Button and Input base styles', () => {
+test('Nexus theme tokens and shared form-control styles have a single owner', () => {
   const theme = readFileSync(path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'), 'utf8')
   const button = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
+    'utf8'
+  )
+  const formControl = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/_form-control.scss'),
     'utf8'
   )
   const input = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Atoms/Input/Input.style.scss'),
     'utf8'
   )
+  const select = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Select/Select.style.scss'),
+    'utf8'
+  )
 
   assert.ok(theme.includes('--nexus-button-font-size: 15px'))
   assert.ok(theme.includes('--nexus-button-font-weight: 500'))
+  assert.ok(theme.includes('--nexus-control-focus-border: var(--color-primary-weak)'))
+  assert.ok(theme.includes('--nexus-control-focus-shadow: 0 0 0 2px var(--nexus-accent-glow)'))
+  assert.doesNotMatch(theme, /:where\([^)]*(?:button|input|textarea|select)/)
+  assert.doesNotMatch(theme, /--nexus-input-focus-/)
+
   assert.ok(button.includes('font-size: var(--nexus-button-font-size, 14px)'))
   assert.ok(button.includes('font-weight: var(--nexus-button-font-weight, 400)'))
   assert.ok(button.includes('box-shadow: var(--nexus-control-shadow-hover)'))
   assert.ok(button.includes('box-shadow: var(--nexus-control-shadow-pressed)'))
   assert.ok(button.includes('var(--nexus-button-primary-active-background, var(--color-secondary-strong))'))
-  assert.ok(input.includes('border-color: var(--nexus-input-focus-border, var(--color-primary-weak))'))
-  assert.ok(input.includes('box-shadow: var(--nexus-input-focus-shadow, 0 0 0 2px var(--nexus-accent-glow))'))
+
+  assert.ok(formControl.includes('@mixin focus'))
+  assert.ok(formControl.includes('@mixin disabled'))
+  assert.ok(formControl.includes('var(--nexus-control-focus-border, var(--color-primary-strong))'))
+  assert.ok(formControl.includes('var(--nexus-control-focus-shadow, none)'))
+
+  for (const [name, styles] of [['Input', input], ['Select', select]]) {
+    assert.ok(styles.includes('@include formControl.base'), name)
+    assert.ok(styles.includes('@include formControl.focus'), name)
+    assert.ok(styles.includes('@include formControl.disabled'), name)
+    assert.doesNotMatch(styles, /:disabled|:focus-visible/, name)
+  }
 
   for (const selector of [
     '.button {',
@@ -157,13 +180,165 @@ test('Nexus control theme uses tokens instead of redeclaring Button and Input ba
 })
 
 
+test('sign-in and sign-up share one auth form implementation', () => {
+  const signIn = readFileSync(path.join(sourceRoot, 'Pages/SignInPage/index.tsx'), 'utf8')
+  const signUp = readFileSync(path.join(sourceRoot, 'Pages/SignUpPage/index.tsx'), 'utf8')
+  const authFormPanel = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/AuthFormPanel/AuthFormPanel.component.tsx'),
+    'utf8'
+  )
+  const authPageStyles = readFileSync(
+    path.join(sourceRoot, 'Components/Templates/AuthPageLayout/AuthPageLayout.style.scss'),
+    'utf8'
+  )
+
+  for (const page of [signIn, signUp]) {
+    assert.match(page, /<AuthFormPanel\b/)
+    assert.doesNotMatch(page, /<form\b|<Button\b|<FormErrorMessage\b|auth-form-content/)
+  }
+
+  assert.match(authFormPanel, /<form className="auth-form-panel__form"/)
+  assert.match(authFormPanel, /<FormErrorMessage/)
+  assert.match(authFormPanel, /<Button/)
+  assert.doesNotMatch(authPageStyles, /auth-form-content|\.auth-form\b/)
+})
+
+test('auth story features are configured as data and rendered from one template', () => {
+  const authPage = readFileSync(
+    path.join(sourceRoot, 'Components/Templates/AuthPageLayout/AuthPageLayout.component.tsx'),
+    'utf8'
+  )
+
+  assert.equal((authPage.match(/className="auth-split-page__feature"/g) ?? []).length, 1)
+  assert.match(authPage, /AUTH_STORY_FEATURES\.map\(\(\{ number, title, description \}\) =>/)
+
+  for (const key of [
+    'AUTH_STORY_PROFILES_TITLE',
+    'AUTH_STORY_PROFILES_DESCRIPTION',
+    'AUTH_STORY_COMMUNITIES_TITLE',
+    'AUTH_STORY_COMMUNITIES_DESCRIPTION',
+    'AUTH_STORY_CONNECTIONS_TITLE',
+    'AUTH_STORY_CONNECTIONS_DESCRIPTION'
+  ]) {
+    assert.ok(authPage.includes(key), key + ' must remain in the feature configuration')
+  }
+})
+
+test('profile and community create/edit pages share one entity form structure', () => {
+  const pagePaths = [
+    'Pages/CreateProfilePage/index.tsx',
+    'Pages/EditProfilePage/index.tsx',
+    'Pages/CreateCommunityPage/index.tsx',
+    'Pages/EditCommunityPage/index.tsx'
+  ]
+  const entityEditorForm = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/EntityEditorForm/EntityEditorForm.component.tsx'),
+    'utf8'
+  )
+
+  for (const relativePath of pagePaths) {
+    const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    assert.match(page, /<EntityEditorForm\b/, relativePath)
+    assert.doesNotMatch(
+      page,
+      /<form\b|<EntityDetailsFields\b|<FormErrorMessage\b|entity-form-page__actions/,
+      relativePath
+    )
+  }
+
+  assert.match(entityEditorForm, /<form className="entity-form-page__form"/)
+  assert.match(entityEditorForm, /<EntityDetailsFields/)
+  assert.match(entityEditorForm, /<FormErrorMessage/)
+  assert.match(entityEditorForm, /entity-form-page__actions/)
+  assert.match(entityEditorForm, /props.about.length > 8000/)
+})
+
+test('community and profile directories share one listing structure', () => {
+  const pagePaths = [
+    'Pages/CommunitiesPage/index.tsx',
+    'Pages/ProfileCommunitiesPage/index.tsx',
+    'Pages/ProfileFriendsPage/index.tsx'
+  ]
+  const listing = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/EntityDirectoryListing/EntityDirectoryListing.component.tsx'),
+    'utf8'
+  )
+
+  for (const relativePath of pagePaths) {
+    const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    assert.match(page, /<EntityDirectoryListing\b/, relativePath)
+    assert.doesNotMatch(
+      page,
+      /<RequestState\b|<EntityDirectoryGrid\b|<Pagination\b|<PaginatedListControls\b/,
+      relativePath
+    )
+  }
+
+  assert.match(listing, /<PaginatedListControls/)
+  assert.match(listing, /<RequestState/)
+  assert.match(listing, /<EntityDirectoryGrid/)
+  assert.match(listing, /<Pagination/)
+})
+
+test('rich-text post composers share one form and action structure', () => {
+  const componentPaths = [
+    'Components/Organisms/CommunityForumTopicComposer/CommunityForumTopicComposer.component.tsx',
+    'Components/Organisms/CommunityForumReplyComposer/CommunityForumReplyComposer.component.tsx',
+    'Components/Organisms/HomePagePostComposer/HomePagePostComposer.component.tsx',
+    'Components/Organisms/ProfileMessageComposer/ProfileMessageComposer.component.tsx'
+  ]
+  const sharedForm = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/RichTextComposerForm/RichTextComposerForm.component.tsx'),
+    'utf8'
+  )
+
+  for (const relativePath of componentPaths) {
+    const component = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    assert.match(component, /<RichTextComposerForm\b/, relativePath)
+    assert.doesNotMatch(
+      component,
+      /<form\b|<RichTextComposerField\b|<ComposerActions\b/,
+      relativePath
+    )
+  }
+
+  assert.match(sharedForm, /<form className=\{className\}/)
+  assert.match(sharedForm, /<RichTextComposerField/)
+  assert.match(sharedForm, /<ComposerActions/)
+  assert.match(sharedForm, /<Button type="submit"/)
+})
+
+test('sign-in and sign-up share the email and password field structure', () => {
+  const pagePaths = [
+    'Pages/SignInPage/index.tsx',
+    'Pages/SignUpPage/index.tsx'
+  ]
+  const credentialsFields = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/AuthCredentialsFields/AuthCredentialsFields.component.tsx'),
+    'utf8'
+  )
+
+  for (const relativePath of pagePaths) {
+    const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    assert.match(page, /<AuthCredentialsFields\b/, relativePath)
+    assert.doesNotMatch(page, /<FormField\b/, relativePath)
+  }
+
+  assert.equal((credentialsFields.match(/<FormField/g) ?? []).length, 1)
+  assert.match(credentialsFields, /fields\.map\(/)
+  assert.match(credentialsFields, /passwordConfirmation\s*\?/)
+  assert.match(credentialsFields, /AUTH_EMAIL_LABEL/)
+  assert.match(credentialsFields, /AUTH_PASSWORD_LABEL/)
+  assert.match(credentialsFields, /AUTH_CONFIRM_PASSWORD_LABEL/)
+})
+
 test('modal close control has a single component-scoped size definition', () => {
   const modal = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Organisms/Modal/Modal.style.scss'),
     'utf8'
   )
 
-  assert.equal(modal.split('&__close {').length - 1, 2)
+  assert.equal(modal.split('&__close.button {').length - 1, 2)
   assert.equal(modal.includes('.modal__close {'), false)
   assert.ok(modal.includes('width: var(--nexus-icon-button-size, 40px)'))
   assert.ok(modal.includes('height: var(--nexus-icon-button-size, 40px)'))

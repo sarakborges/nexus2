@@ -1,12 +1,11 @@
-import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { Link } from 'react-router'
 
+import { AuthCredentialsFields } from '@/Components/Organisms/AuthCredentialsFields'
+import { AuthFormPanel } from '@/Components/Organisms/AuthFormPanel'
 import { AuthPageLayout } from '@/Components/Templates/AuthPageLayout'
 import { ROUTES } from '@/Constants/routes'
-import { Button, FormField } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { useSignInPage } from './useSignInPage'
-
 
 export function SignInPage() {
   const { t } = useTranslations()
@@ -22,46 +21,30 @@ export function SignInPage() {
 
   return (
     <AuthPageLayout>
-      <section className="auth-form-content" aria-labelledby="sign-in-title">
-        <header className="auth-form-content__header">
-          <h1 className="auth-form-content__title" id="sign-in-title">
-            {t('AUTH_SIGN_IN_TITLE')}
-          </h1>
-          <p className="auth-form-content__description">
-            {t('AUTH_SIGN_IN_DESCRIPTION')}
-          </p>
-        </header>
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <FormField
-            id="email"
-            label={t('AUTH_EMAIL_LABEL')}
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-          <FormField
-            id="password"
-            label={t('AUTH_PASSWORD_LABEL')}
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-          {errorMessage && (
-            <FormErrorMessage>{errorMessage}</FormErrorMessage>
-          )}
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? t('AUTH_SUBMITTING') : t('AUTH_SIGN_IN_ACTION')}
-          </Button>
-        </form>
-        <p className="auth-form-content__footer">
-          {t('AUTH_NO_ACCOUNT')}{' '}
-          <Link to={ROUTES.signUp}>{t('AUTH_SIGN_UP_LINK')}</Link>
-        </p>
-      </section>
+      <AuthFormPanel
+        title={t('AUTH_SIGN_IN_TITLE')}
+        description={t('AUTH_SIGN_IN_DESCRIPTION')}
+        titleId="sign-in-title"
+        errorMessage={errorMessage}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSubmit}
+        submitLabel={t('AUTH_SIGN_IN_ACTION')}
+        submittingLabel={t('AUTH_SUBMITTING')}
+        footer={
+          <>
+            {t('AUTH_NO_ACCOUNT')}{' '}
+            <Link to={ROUTES.signUp}>{t('AUTH_SIGN_UP_LINK')}</Link>
+          </>
+        }
+      >
+        <AuthCredentialsFields
+          email={email}
+          password={password}
+          onEmailChange={setEmail}
+          onPasswordChange={setPassword}
+          passwordAutoComplete="current-password"
+        />
+      </AuthFormPanel>
     </AuthPageLayout>
   )
 }

@@ -7,22 +7,26 @@ import './RequestState.style.scss'
 
 export function RequestState({
   isLoading = false,
+  loadingMessage,
   isFetching = false,
   isError = false,
   isEmpty = false,
   emptyMessage,
   emptyAction,
   errorMessage,
+  retryLabel,
   onRetry,
   children
 }: RequestStateProps) {
   const { t } = useTranslations()
+  const loadingLabel = loadingMessage ?? t('REQUEST_LOADING')
+  const retryText = retryLabel ?? t('REQUEST_RETRY')
 
   if (isLoading) {
     return (
       <div className="request-state" role="status" aria-live="polite">
         <LoadingIndicator />
-        <span>{t('REQUEST_LOADING')}</span>
+        <span>{loadingLabel}</span>
       </div>
     )
   }
@@ -35,7 +39,7 @@ export function RequestState({
         </p>
         {onRetry && (
           <Button type="button" variation="secondary" onClick={onRetry}>
-            {t('REQUEST_RETRY')}
+            {retryText}
           </Button>
         )}
       </div>

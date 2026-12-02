@@ -1,5 +1,6 @@
 import { ProfileSwitcher } from '@/Components/Organisms/ProfileSwitcher'
 import type { AccountMenuProps } from './AccountMenu.types'
+import type { IconType } from 'react-icons'
 import {
   FiCopy,
   FiEdit3,
@@ -18,6 +19,27 @@ import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
 import { getProfileDuplicationLocationState } from '@/Utils/profileDuplication.utils'
 import './AccountMenu.style.scss'
+
+type AccountMenuLinkItem = {
+  kind: 'link'
+  key: string
+  label: string
+  Icon: IconType
+  to: string
+  state?: ReturnType<typeof getProfileDuplicationLocationState>
+}
+
+type AccountMenuActionItem = {
+  kind: 'action'
+  key: string
+  label: string
+  Icon: IconType
+  onSelect: () => void
+  disabled?: boolean
+  isDanger?: boolean
+}
+
+type AccountMenuItem = AccountMenuLinkItem | AccountMenuActionItem
 
 export function AccountMenu({
   profiles,
@@ -43,6 +65,97 @@ export function AccountMenu({
   onClose
 }: AccountMenuProps) {
   const { t } = useTranslations()
+
+  const groups: AccountMenuItem[][] = [
+    [
+      ...(editProfileRoute
+        ? [
+            {
+              kind: 'link' as const,
+              key: 'edit-profile',
+              to: editProfileRoute,
+              label: t('PROFILE_EDIT'),
+              Icon: FiEdit3
+            }
+          ]
+        : []),
+      ...(currentProfile
+        ? [
+            {
+              kind: 'link' as const,
+              key: 'duplicate-profile',
+              to: ROUTES.createProfile,
+              state: getProfileDuplicationLocationState(currentProfile),
+              label: t('PROFILE_DUPLICATE'),
+              Icon: FiCopy
+            }
+          ]
+        : [])
+    ],
+    [
+      {
+        kind: 'link',
+        key: 'create-profile',
+        to: ROUTES.createProfile,
+        label: t('HOME_CREATE_PROFILE'),
+        Icon: FiUserPlus
+      },
+      {
+        kind: 'link',
+        key: 'create-community',
+        to: ROUTES.createCommunity,
+        label: t('COMMUNITIES_CREATE'),
+        Icon: FiPlusCircle
+      }
+    ],
+    [
+      ...(currentProfile
+        ? [
+            {
+              kind: 'action' as const,
+              key: 'profile-settings',
+              label: t('PROFILE_SETTINGS_TITLE'),
+              Icon: FiSliders,
+              onSelect: () => {
+                onClose()
+                onOpenProfileSettings()
+              }
+            }
+          ]
+        : []),
+      {
+        kind: 'action',
+        key: 'display-settings',
+        label: t('DISPLAY_SETTINGS_TITLE'),
+        Icon: FiSettings,
+        onSelect: () => {
+          onClose()
+          onOpenSettings()
+        }
+      }
+    ],
+    [
+      {
+        kind: 'action',
+        key: 'delete-account',
+        label: t('ACCOUNT_DELETE'),
+        Icon: FiTrash2,
+        disabled: isDeletingAccount,
+        isDanger: true,
+        onSelect: onRequestDeleteAccount
+      },
+      {
+        kind: 'action',
+        key: 'sign-out',
+        label: isSigningOut ? t('NAVIGATION_SIGNING_OUT') : t('AUTH_SIGN_OUT'),
+        Icon: FiLogOut,
+        disabled: isSigningOut,
+        isDanger: true,
+        onSelect: onSignOut
+      }
+    ]
+  ]
+
   return (
     <div
       className="floating-navigation__menu floating-navigation__menu--account"
@@ -50,123 +163,72 @@ export function AccountMenu({
       role="menu"
       aria-label={t('NAVIGATION_ACCOUNT_MENU')}
     >
-      <div className="floating-navigation__menu-group">
-        <ProfileSwitcher
-          profiles={profiles}
-          hasProfiles={hasProfiles}
-          currentProfileId={currentProfileId}
-          isOpen={isProfileSwitcherOpen}
-          isSelectionPending={isSelectionPending}
-          isSelectionError={isSelectionError}
-          profilesLoading={profilesLoading}
-          profilesError={profilesError}
-          profilesSuccess={profilesSuccess}
-          onToggle={onToggleProfileSwitcher}
-          onRetry={onRetryProfiles}
-          onSelect={onSelectProfile}
-        />
+      {groups.map((group, groupIndex) => (
+        <div className="floating-navigation__menu-group" key={groupIndex}>
+          {groupIndex === 0 && (
+            <ProfileSwitcher
+              profiles={profiles}
+              hasProfiles={hasProfiles}
+              currentProfileId={currentProfileId}
+              isOpen={isProfileSwitcherOpen}
+              isSelectionPending={isSelectionPending}
+              isSelectionError={isSelectionError}
+              profilesLoading={profilesLoading}
+              profilesError={profilesError}
+              profilesSuccess={profilesSuccess}
+              onToggle={onToggleProfileSwitcher}
+              onRetry={onRetryProfiles}
+              onSelect={onSelectProfile}
+            />
+          )}
+          {group.map(item => {
+            const className = [
+              'floating-navigation__menu-item',
+              item.kind === 'action' && item.isDanger
+                ? 'floating-navigation__menu-item--danger'
+                : null
+            ]
+              .filter(Boolean)
+              .join(' ')
 
-        {editProfileRoute && (
-          <Link
-            className="floating-navigation__menu-item"
-            to={editProfileRoute}
-            role="menuitem"
-            onClick={onClose}
-          >
-            <FiEdit3 aria-hidden="true" />
-            <span>{t('PROFILE_EDIT')}</span>
-          </Link>
-        )}
-        {currentProfile && (
-          <Link
-            className="floating-navigation__menu-item"
-            to={ROUTES.createProfile}
-            state={getProfileDuplicationLocationState(currentProfile)}
-            role="menuitem"
-            onClick={onClose}
-          >
-            <FiCopy aria-hidden="true" />
-            <span>{t('PROFILE_DUPLICATE')}</span>
-          </Link>
-        )}
-      </div>
+            const content = (
+              <>
+                <item.Icon aria-hidden="true" />
+                <span>{item.label}</span>
+              </>
+            )
 
-      <div className="floating-navigation__menu-group">
-        <Link
-          className="floating-navigation__menu-item"
-          to={ROUTES.createProfile}
-          role="menuitem"
-          onClick={onClose}
-        >
-          <FiUserPlus aria-hidden="true" />
-          <span>{t('HOME_CREATE_PROFILE')}</span>
-        </Link>
-        <Link
-          className="floating-navigation__menu-item"
-          to={ROUTES.createCommunity}
-          role="menuitem"
-          onClick={onClose}
-        >
-          <FiPlusCircle aria-hidden="true" />
-          <span>{t('COMMUNITIES_CREATE')}</span>
-        </Link>
-      </div>
+            if (item.kind === 'link') {
+              return (
+                <Link
+                  key={item.key}
+                  className={className}
+                  to={item.to}
+                  state={item.state}
+                  role="menuitem"
+                  onClick={onClose}
+                >
+                  {content}
+                </Link>
+              )
+            }
 
-      <div className="floating-navigation__menu-group">
-        {currentProfile && (
-          <Button
-            variation="transparent"
-            className="floating-navigation__menu-item"
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              onClose()
-              onOpenProfileSettings()
-            }}
-          >
-            <FiSliders aria-hidden="true" />
-            <span>{t('PROFILE_SETTINGS_TITLE')}</span>
-          </Button>
-        )}
-        <Button
-          variation="transparent"
-          className="floating-navigation__menu-item"
-          type="button"
-          role="menuitem"
-          onClick={() => {
-            onClose()
-            onOpenSettings()
-          }}
-        >
-          <FiSettings aria-hidden="true" />
-          <span>{t('DISPLAY_SETTINGS_TITLE')}</span>
-        </Button>
-      </div>
-
-      <div className="floating-navigation__menu-group">
-        <Button
-          variation="transparent"
-          className="floating-navigation__menu-item floating-navigation__menu-item--danger"
-          type="button"
-          role="menuitem"
-          disabled={isDeletingAccount}
-          onClick={onRequestDeleteAccount}
-        >
-          <FiTrash2 aria-hidden="true" />
-          <span>{t('ACCOUNT_DELETE')}</span>
-        </Button>
-        <Button
-          variation="transparent"
-          className="floating-navigation__menu-item floating-navigation__menu-item--danger"
-          type="button"
-          role="menuitem"
-          disabled={isSigningOut}
-          onClick={onSignOut}
-        >
-          <FiLogOut aria-hidden="true" />
-          <span>{isSigningOut ? t('NAVIGATION_SIGNING_OUT') : t('AUTH_SIGN_OUT')}</span>
-        </Button>
-      </div>
+            return (
+              <Button
+                key={item.key}
+                variation="transparent"
+                className={className}
+                type="button"
+                role="menuitem"
+                disabled={item.disabled}
+                onClick={item.onSelect}
+              >
+                {content}
+              </Button>
+            )
+          })}
+        </div>
+      ))}
     </div>
   )
 }

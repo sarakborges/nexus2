@@ -1,6 +1,7 @@
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
 import { useNavigate } from 'react-router'
 
+import { CommunityForumAccessNotice } from '@/Components/Molecules/CommunityForumAccessNotice'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
 import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { CommunitySidebar } from '@/Components/Organisms/CommunitySidebar'
@@ -88,18 +89,18 @@ export function CreateCommunityForumTopicPage() {
             onUploadImage={uploadEditorImage}
           />
         ) : (
-          <div className="community-forum__join">
-            <p className="account-card__description">
-              {t('FORUM_MEMBERS_ONLY')}
-            </p>
-            {session && typeCompatibility.canInteract && (
-              <RelationshipActions
-                targetId={community.id}
-                targetKind="community"
-                relationship={viewerRelationship}
-              />
-            )}
-          </div>
+          <CommunityForumAccessNotice
+            message={t('FORUM_MEMBERS_ONLY')}
+            action={
+              session && typeCompatibility.canInteract ? (
+                <RelationshipActions
+                  targetId={community.id}
+                  targetKind="community"
+                  relationship={viewerRelationship}
+                />
+              ) : undefined
+            }
+          />
         )}
       </section>
     </SocialPageLayout>
