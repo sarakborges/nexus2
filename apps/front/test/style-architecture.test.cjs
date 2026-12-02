@@ -232,6 +232,33 @@ test('profile and community create/edit pages share one entity form structure', 
   assert.match(entityEditorForm, /props.about.length > 8000/)
 })
 
+test('community and profile directories share one listing structure', () => {
+  const pagePaths = [
+    'Pages/CommunitiesPage/index.tsx',
+    'Pages/ProfileCommunitiesPage/index.tsx',
+    'Pages/ProfileFriendsPage/index.tsx'
+  ]
+  const listing = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/EntityDirectoryListing/EntityDirectoryListing.component.tsx'),
+    'utf8'
+  )
+
+  for (const relativePath of pagePaths) {
+    const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    assert.match(page, /<EntityDirectoryListing\\b/, relativePath)
+    assert.doesNotMatch(
+      page,
+      /<RequestState\\b|<EntityDirectoryGrid\\b|<Pagination\\b|<PaginatedListControls\\b/,
+      relativePath
+    )
+  }
+
+  assert.match(listing, /<PaginatedListControls/)
+  assert.match(listing, /<RequestState/)
+  assert.match(listing, /<EntityDirectoryGrid/)
+  assert.match(listing, /<Pagination/)
+})
+
 test('modal close control has a single component-scoped size definition', () => {
   const modal = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Organisms/Modal/Modal.style.scss'),

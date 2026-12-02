@@ -7,6 +7,7 @@ export type { IdentityAvatarGridEntry, IdentityAvatarGridProps } from './Identit
 export { CommunityPrivacySelector } from './CommunityPrivacySelector'
 export { EntityDetailsFields } from './EntityDetailsFields'
 export { EntityDirectoryGrid } from './EntityDirectoryGrid'
+export { EntityDirectoryListing } from './EntityDirectoryListing'
 export { FloatingNavigationBar } from './FloatingNavigationBar'
 export { FloatingNavigationLinks } from './FloatingNavigationLinks'
 export { ProfileSwitcher } from './ProfileSwitcher'
