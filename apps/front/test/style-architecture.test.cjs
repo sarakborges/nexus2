@@ -147,7 +147,7 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
   assert.ok(theme.includes('--nexus-button-font-weight: 500'))
   assert.ok(theme.includes('--nexus-control-focus-border: var(--color-primary-weak)'))
   assert.ok(theme.includes('--nexus-control-focus-shadow: 0 0 0 2px var(--nexus-accent-glow)'))
-  assert.doesNotMatch(theme, /:where\\([^)]*(?:button|input|textarea|select)/)
+  assert.doesNotMatch(theme, /:where\([^)]*(?:button|input|textarea|select)/)
   assert.doesNotMatch(theme, /--nexus-input-focus-/)
 
   assert.ok(button.includes('font-size: var(--nexus-button-font-size, 14px)'))
@@ -193,14 +193,14 @@ test('sign-in and sign-up share one auth form implementation', () => {
   )
 
   for (const page of [signIn, signUp]) {
-    assert.match(page, /<AuthFormPanel\\b/)
-    assert.doesNotMatch(page, /<form\\b|<Button\\b|<FormErrorMessage\\b|auth-form-content/)
+    assert.match(page, /<AuthFormPanel\b/)
+    assert.doesNotMatch(page, /<form\b|<Button\b|<FormErrorMessage\b|auth-form-content/)
   }
 
   assert.match(authFormPanel, /<form className="auth-form-panel__form"/)
   assert.match(authFormPanel, /<FormErrorMessage/)
   assert.match(authFormPanel, /<Button/)
-  assert.doesNotMatch(authPageStyles, /auth-form-content|\\.auth-form\\b/)
+  assert.doesNotMatch(authPageStyles, /auth-form-content|\.auth-form\b/)
 })
 
 test('modal close control has a single component-scoped size definition', () => {
