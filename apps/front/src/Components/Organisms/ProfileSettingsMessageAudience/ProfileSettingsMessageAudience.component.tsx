@@ -10,20 +10,29 @@ export function ProfileSettingsMessageAudience({
 }: ProfileSettingsMessageAudienceProps) {
   const { t } = useTranslations()
 
+  const options = [
+    {
+      value: 'friends',
+      label: t('PROFILE_SETTINGS_FRIENDS_ONLY')
+    },
+    {
+      value: 'everyone',
+      label: t('PROFILE_SETTINGS_EVERYONE')
+    }
+  ] as const
+
   return (
     <section className="profile-settings-message-audience__section">
       <p>{t('PROFILE_SETTINGS_MESSAGES_DESCRIPTION')}</p>
       <PreferenceSelector title={t('PROFILE_SETTINGS_MESSAGES')}>
-        <PreferenceOption
-          label={t('PROFILE_SETTINGS_FRIENDS_ONLY')}
-          isSelected={value === 'friends'}
-          onSelect={() => onChange('friends')}
-        />
-        <PreferenceOption
-          label={t('PROFILE_SETTINGS_EVERYONE')}
-          isSelected={value === 'everyone'}
-          onSelect={() => onChange('everyone')}
-        />
+        {options.map(option => (
+          <PreferenceOption
+            key={option.value}
+            label={option.label}
+            isSelected={value === option.value}
+            onSelect={() => onChange(option.value)}
+          />
+        ))}
       </PreferenceSelector>
     </section>
   )
