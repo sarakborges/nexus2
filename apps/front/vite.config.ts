@@ -1,12 +1,48 @@
 import react from '@vitejs/plugin-react'
 import { URL, fileURLToPath } from 'node:url'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
+
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
+const LOCAL_FRONTEND_ORIGIN = 'http://localhost:5173'
+
+function isUnsafeMethod(method?: string): boolean {
+  return !SAFE_METHODS.has((method ?? 'GET').toUpperCase())
+}
+
+function createLocalProductionBffOriginGuard(): Plugin {
+  return {
+    name: 'nexus-local-production-bff-origin-guard',
+    configureServer(server) {
+      // The production BFF must never receive a rewritten Origin from an
+      // arbitrary website. Only requests opened through this local frontend
+      // are eligible for the trusted-origin rewrite below.
+      server.middlewares.use((req, res, next) => {
+        const pathname = req.url?.split('?')[0] ?? ''
+        if (pathname !== '/api' && !pathname.startsWith('/api/')) return next()
+        if (!isUnsafeMethod(req.method)) return next()
+
+        if (req.headers.origin !== LOCAL_FRONTEND_ORIGIN) {
+          res.statusCode = 403
+          res.setHeader('Content-Type', 'application/json; charset=utf-8')
+          res.end(JSON.stringify({
+            statusCode: 403,
+            message: 'CSRF_ORIGIN_INVALID'
+          }))
+          return
+        }
+
+        next()
+      })
+    }
+  }
+}
 
 export default defineConfig(({ mode }) => {
   const appDirectory = fileURLToPath(new URL('.', import.meta.url))
   const env = loadEnv(mode, appDirectory, '')
+  const isProductionBff = mode === 'production-bff'
   const defaultProxyTarget =
-    mode === 'production-bff'
+    isProductionBff
       // Use the verified project domain instead of a generated team alias.
       ? 'https://nexus-hope.vercel.app'
       : 'http://localhost:3001'
@@ -34,7 +70,7 @@ export default defineConfig(({ mode }) => {
   }
 
   const useProductionFallback =
-    mode === 'production-bff' &&
+    isProductionBff &&
     configuredProxyTarget !== undefined &&
     isLoopbackProxyTarget(configuredProxyTarget)
 
@@ -48,12 +84,16 @@ export default defineConfig(({ mode }) => {
     )
   }
 
-  // Browser requests intentionally stay same-origin (localhost:5173) so the
-  // local browser session uses local cookies; Vite forwards /api to this target.
+  // Browser requests intentionally stay same-origin (localhost:5173). The
+  // local BFF keeps that Host header; production-bff mode validates the local
+  // Origin and then rewrites it to the upstream BFF origin.
   console.info(`[vite] /api proxy target: ${proxyTarget}`)
 
+  const plugins: Plugin[] = [react()]
+  if (isProductionBff) plugins.push(createLocalProductionBffOriginGuard())
+
   return {
-    plugins: [react()],
+    plugins,
     server: {
       host: '0.0.0.0',
       port: 5173,
@@ -61,8 +101,23 @@ export default defineConfig(({ mode }) => {
       proxy: {
         '/api': {
           target: proxyTarget,
-          changeOrigin: true,
-          secure: true
+          changeOrigin: isProductionBff,
+          secure: true,
+          ...(isProductionBff
+            ? {
+                configure: proxy => {
+                  const upstreamOrigin = new URL(proxyTarget).origin
+                  proxy.on('proxyReq', (proxyReq, req) => {
+                    if (
+                      isUnsafeMethod(req.method) &&
+                      req.headers.origin === LOCAL_FRONTEND_ORIGIN
+                    ) {
+                      proxyReq.setHeader('Origin', upstreamOrigin)
+                    }
+                  })
+                }
+              }
+            : {})
         }
       }
     },
