@@ -236,3 +236,72 @@ test('FormField and SelectField share one structural field layout', () => {
   assert.equal(count(selectField, /<FieldLayout\b/g), 1)
   assert.match(shared, /<Label\b/)
 })
+
+
+test('home activity descriptions share one paragraph and link template', () => {
+  const source = readSource(
+    'Components/Molecules/HomePageActivityEntry/HomePageActivityEntry.component.tsx'
+  )
+
+  assert.match(source, /switch \(activity\.type\)/)
+  assert.equal(count(source, /<p className="home-page__activity-description">/g), 1)
+  assert.equal(count(source, /<Link\b/g), 1)
+  for (const type of ['friend_connected', 'community_created', 'community_membership']) {
+    assert.ok(source.includes(`case '${type}':`), `missing activity description: ${type}`)
+  }
+})
+
+test('authentication credentials render from one typed field template', () => {
+  const source = readSource(
+    'Components/Organisms/AuthCredentialsFields/AuthCredentialsFields.component.tsx'
+  )
+
+  assert.match(source, /const fields: CredentialField\[\] = \[/)
+  assert.match(source, /fields\.map\(/)
+  assert.equal(count(source, /<FormField\b/g), 1)
+  assert.match(source, /passwordConfirmation\.onChange/)
+})
+
+test('entity and community member directories share one account entry', () => {
+  const grid = readSource(
+    'Components/Organisms/EntityDirectoryGrid/EntityDirectoryGrid.component.tsx'
+  )
+  const member = readSource(
+    'Components/Molecules/CommunityMemberEntry/CommunityMemberEntry.component.tsx'
+  )
+  const shared = readSource(
+    'Components/Molecules/AccountDirectoryEntry/AccountDirectoryEntry.component.tsx'
+  )
+
+  assert.equal(count(grid, /<AccountDirectoryEntry\b/g), 1)
+  assert.equal(count(member, /<AccountDirectoryEntry\b/g), 1)
+  assert.equal(count(shared, /<AccountIdentityLink\b/g), 1)
+})
+
+test('forum author names share the link and unknown-author fallback', () => {
+  const consumers = [
+    'Components/Molecules/CommunityForumEntry/CommunityForumEntry.component.tsx',
+    'Components/Molecules/CommunityForumTopicItem/CommunityForumTopicItem.component.tsx'
+  ]
+
+  for (const file of consumers) {
+    assert.equal(count(readSource(file), /<CommunityForumAuthorName\b/g), 1)
+  }
+
+  const shared = readSource(
+    'Components/Molecules/CommunityForumAuthorName/CommunityForumAuthorName.component.tsx'
+  )
+  assert.equal(count(shared, /<Link\b/g), 1)
+  assert.match(shared, /unknownAuthorLabel/)
+})
+
+test('profile message actions share one button template', () => {
+  const source = readSource(
+    'Components/Molecules/ProfileMessageItem/ProfileMessageItem.component.tsx'
+  )
+
+  assert.equal(count(source, /<Button\b/g), 1)
+  assert.equal(count(source, /<ProfileMessageActionButton\b/g), 3)
+  assert.match(source, /ariaPressed=\{Boolean\(message\.isFavorite\)\}/)
+  assert.match(source, /profile-message__action--danger/)
+})
