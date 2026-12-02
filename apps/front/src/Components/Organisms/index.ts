@@ -48,6 +48,7 @@ export { ProfileSettingsModal } from './ProfileSettingsModal'
 
 export { AccountMenu } from './AccountMenu'
 export { NotificationsMenu } from './NotificationsMenu'
+export { SocialAboutPanel } from './SocialAboutPanel'
 export { SocialSidebar } from './SocialSidebar'
 export type { SocialSidebarProps, SocialSidebarNavigationItem } from './SocialSidebar'
 export { CommunityForumReplyComposer } from './CommunityForumReplyComposer'
