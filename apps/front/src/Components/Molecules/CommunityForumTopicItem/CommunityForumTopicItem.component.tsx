@@ -1,5 +1,5 @@
-import { Link } from 'react-router'
 import { CommunityForumAuthorAvatar } from '@/Components/Molecules/CommunityForumAuthorAvatar'
+import { CommunityForumAuthorName } from '@/Components/Molecules/CommunityForumAuthorName'
 import { Badge } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
@@ -36,11 +36,10 @@ export function CommunityForumTopicItem({
         </Link>
         <div className="community-forum-topic-item__meta">
           <span>
-            {author ? (
-              <Link to={ROUTES.profile + '/' + author.url}>{author.name}</Link>
-            ) : (
-              t('FORUM_UNKNOWN_AUTHOR')
-            )}
+            <CommunityForumAuthorName
+              author={author}
+              unknownAuthorLabel={t('FORUM_UNKNOWN_AUTHOR')}
+            />
           </span>
         </div>
       </div>
