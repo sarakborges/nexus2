@@ -1,5 +1,5 @@
 import type { SearchResultItem as SearchEntityResult } from '@nexus/common'
-import { Button } from '@/DesignSystem'
+import { RequestState } from '@/Components/Molecules/RequestState'
 import { ListSortSelect } from '@/Components/Molecules/ListSortSelect'
 import { Pagination } from '@/Components/Molecules/Pagination'
 import { SearchResultItem } from '@/Components/Molecules/SearchResultItem'
@@ -43,43 +43,35 @@ export function SearchResultsPanel({
         <ListSortSelect value={sort} onChange={onSortChange} />
       )}
 
-      {isLoading && (
-        <p className="search-results-panel__state" role="status">
-          {t('SEARCH_LOADING')}
-        </p>
-      )}
-
-      {isError && (
-        <div className="search-results-panel__state" role="alert">
-          <p>{t('SEARCH_FAILED')}</p>
-          <Button type="button" variation="secondary" onClick={onRetry}>
-            {t('SEARCH_RETRY')}
-          </Button>
-        </div>
-      )}
-
-      {isSuccess && totalItems === 0 && (
-        <p className="search-results-panel__state">{t('SEARCH_NO_RESULTS')}</p>
-      )}
-
-      {results.length > 0 && (
-        <div className="search-results-panel__results">
-          {results.map((item: SearchEntityResult) => {
-            const result = getSearchResultDetails(item)
-            return (
-              <SearchResultItem
-                key={`${result.kind}:${result.id}`}
-                name={result.name}
-                picture={result.picture}
-                address={result.address}
-                href={result.href}
-                about={result.about}
-                kindLabel={t(result.kind === 'profile' ? 'SEARCH_PROFILE' : 'SEARCH_COMMUNITY')}
-              />
-            )
-          })}
-        </div>
-      )}
+      <RequestState
+        isLoading={isLoading}
+        isError={isError}
+        isEmpty={isSuccess && totalItems === 0}
+        loadingMessage={t('SEARCH_LOADING')}
+        errorMessage={t('SEARCH_FAILED')}
+        emptyMessage={t('SEARCH_NO_RESULTS')}
+        retryLabel={t('SEARCH_RETRY')}
+        onRetry={onRetry}
+      >
+        {results.length > 0 && (
+          <div className="search-results-panel__results">
+            {results.map((item: SearchEntityResult) => {
+              const result = getSearchResultDetails(item)
+              return (
+                <SearchResultItem
+                  key={`${result.kind}:${result.id}`}
+                  name={result.name}
+                  picture={result.picture}
+                  address={result.address}
+                  href={result.href}
+                  about={result.about}
+                  kindLabel={t(result.kind === 'profile' ? 'SEARCH_PROFILE' : 'SEARCH_COMMUNITY')}
+                />
+              )
+            })}
+          </div>
+        )}
+      </RequestState>
 
       <Pagination
         page={page}
