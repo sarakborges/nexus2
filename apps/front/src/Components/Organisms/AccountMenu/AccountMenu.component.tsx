@@ -191,6 +191,13 @@ export function AccountMenu({
               .filter(Boolean)
               .join(' ')
 
+            const content = (
+              <>
+                <item.Icon aria-hidden="true" />
+                <span>{item.label}</span>
+              </>
+            )
+
             if (item.kind === 'link') {
               return (
                 <Link
@@ -201,8 +208,7 @@ export function AccountMenu({
                   role="menuitem"
                   onClick={onClose}
                 >
-                  <item.Icon aria-hidden="true" />
-                  <span>{item.label}</span>
+                  {content}
                 </Link>
               )
             }
@@ -217,8 +223,7 @@ export function AccountMenu({
                 disabled={item.disabled}
                 onClick={item.onSelect}
               >
-                <item.Icon aria-hidden="true" />
-                <span>{item.label}</span>
+                {content}
               </Button>
             )
           })}
