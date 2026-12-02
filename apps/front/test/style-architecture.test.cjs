@@ -203,6 +203,27 @@ test('sign-in and sign-up share one auth form implementation', () => {
   assert.doesNotMatch(authPageStyles, /auth-form-content|\.auth-form\b/)
 })
 
+test('auth story features are configured as data and rendered from one template', () => {
+  const authPage = readFileSync(
+    path.join(sourceRoot, 'Components/Templates/AuthPageLayout/AuthPageLayout.component.tsx'),
+    'utf8'
+  )
+
+  assert.equal((authPage.match(/className="auth-split-page__feature"/g) ?? []).length, 1)
+  assert.match(authPage, /AUTH_STORY_FEATURES\.map\(\(\{ number, title, description \}\) =>/)
+
+  for (const key of [
+    'AUTH_STORY_PROFILES_TITLE',
+    'AUTH_STORY_PROFILES_DESCRIPTION',
+    'AUTH_STORY_COMMUNITIES_TITLE',
+    'AUTH_STORY_COMMUNITIES_DESCRIPTION',
+    'AUTH_STORY_CONNECTIONS_TITLE',
+    'AUTH_STORY_CONNECTIONS_DESCRIPTION'
+  ]) {
+    assert.ok(authPage.includes(key), key + ' must remain in the feature configuration')
+  }
+})
+
 test('profile and community create/edit pages share one entity form structure', () => {
   const pagePaths = [
     'Pages/CreateProfilePage/index.tsx',
