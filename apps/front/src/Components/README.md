@@ -7,6 +7,13 @@ Application components follow Atomic Design and compose the shared design system
 - **Organisms** compose molecules into complete interface sections with a clear feature responsibility, such as directories, editors, menus and settings sections.
 - **Templates** arrange organisms into reusable page-level layouts without owning route orchestration.
 
+## Shared structures
+
+- When two or more pages or components render the same structural markup with different labels, copy, data or optional sections, extract the shared structure into the component that owns that responsibility.
+- Pass differences as typed props, configuration or named content slots. Keep page-specific data, permissions, event handlers and wording in the consumer.
+- Do not duplicate a form, list, composer, header or action layout merely because its text or data differs. Do not create a generic wrapper for unrelated markup; the extracted component must own a coherent structure and behavior.
+- Prefer one source of truth for repeated field groups and action groups as well as their outer container. A shared page shell alone is not enough when its children still duplicate the same markup.
+
 ## Component boundaries
 
 - Every component has its own directory directly under its Atomic Design layer. Classify by composition and responsibility, not by file length or naming alone.
