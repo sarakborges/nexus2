@@ -65,24 +65,31 @@ export function CreateProfilePage() {
         submitLabel={t('CREATE_PROFILE_ACTION')}
       >
         <PreferenceSelector title={t('PROFILE_TYPE_LABEL')}>
-          <PreferenceOption
-            label={t('PROFILE_TYPE_SOCIAL')}
-            description={t('PROFILE_TYPE_SOCIAL_DESCRIPTION')}
-            isSelected={type === 'social'}
-            onSelect={() => setType('social')}
-          />
-          <PreferenceOption
-            label={t('PROFILE_TYPE_RP')}
-            description={t('PROFILE_TYPE_RP_DESCRIPTION')}
-            isSelected={type === 'rp'}
-            onSelect={() => setType('rp')}
-          />
-          <PreferenceOption
-            label={t('PROFILE_TYPE_BUSINESS')}
-            description={t('PROFILE_TYPE_BUSINESS_DESCRIPTION')}
-            isSelected={type === 'business'}
-            onSelect={() => setType('business')}
-          />
+          {[
+            {
+              value: 'social',
+              label: t('PROFILE_TYPE_SOCIAL'),
+              description: t('PROFILE_TYPE_SOCIAL_DESCRIPTION')
+            },
+            {
+              value: 'rp',
+              label: t('PROFILE_TYPE_RP'),
+              description: t('PROFILE_TYPE_RP_DESCRIPTION')
+            },
+            {
+              value: 'business',
+              label: t('PROFILE_TYPE_BUSINESS'),
+              description: t('PROFILE_TYPE_BUSINESS_DESCRIPTION')
+            }
+          ].map(option => (
+            <PreferenceOption
+              key={option.value}
+              label={option.label}
+              description={option.description}
+              isSelected={type === option.value}
+              onSelect={() => setType(option.value)}
+            />
+          ))}
         </PreferenceSelector>
       </EntityEditorForm>
     </EntityFormPageLayout>
