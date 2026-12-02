@@ -1,0 +1,190 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const { test } = require('node:test')
+
+const sourceRoot = path.resolve(__dirname, '../src')
+
+function readSource(relativePath) {
+  return fs.readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+}
+
+function count(source, expression) {
+  return [...source.matchAll(expression)].length
+}
+
+test('floating navigation renders all destinations through one Link template', () => {
+  const source = readSource(
+    'Components/Organisms/FloatingNavigationLinks/FloatingNavigationLinks.component.tsx'
+  )
+
+  assert.match(source, /const links = \[/)
+  assert.match(source, /links\.map\(/)
+  assert.equal(count(source, /<Link\b/g), 1)
+  for (const key of ['my-profiles', 'home', 'profile', 'friends', 'messages', 'communities']) {
+    assert.ok(source.includes(`key: '${key}'`), `missing navigation destination: ${key}`)
+  }
+})
+
+test('account menu renders link and action entries through shared templates', () => {
+  const source = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+
+  assert.match(source, /const groups: AccountMenuItem\[\]\[\]/)
+  assert.match(source, /groups\.map\(/)
+  assert.match(source, /group\.map\(/)
+  assert.equal(count(source, /<Link\b/g), 1)
+  assert.equal(count(source, /<Button\b/g), 1)
+  assert.match(source, /groupIndex === 0[\s\S]*?<ProfileSwitcher/)
+})
+
+test('home sidebar renders previews from one configuration list', () => {
+  const source = readSource(
+    'Components/Organisms/HomePageRightSidebar/HomePageRightSidebar.component.tsx'
+  )
+
+  assert.match(source, /const previews: PreviewConfiguration\[\] = \[/)
+  assert.match(source, /previews\.map\(/)
+  assert.equal(count(source, /<EntityAvatarPreview\b/g), 1)
+})
+
+test('community member sections share their card, request, list and pagination structure', () => {
+  const directory = readSource(
+    'Components/Organisms/CommunityMemberDirectory/CommunityMemberDirectory.component.tsx'
+  )
+  const pending = readSource(
+    'Components/Organisms/CommunityPendingMembersSection/CommunityPendingMembersSection.component.tsx'
+  )
+  const shared = readSource(
+    'Components/Organisms/CommunityMemberSection/CommunityMemberSection.component.tsx'
+  )
+
+  assert.equal(count(directory, /<CommunityMemberSection\b/g), 1)
+  assert.equal(count(pending, /<CommunityMemberSection\b/g), 1)
+  assert.match(shared, /<RequestState\b/)
+  assert.match(shared, /<CommunityMemberList\b/)
+  assert.match(shared, /<Pagination\b/)
+})
+
+test('preference options use data-driven rendering', () => {
+  const files = [
+    'Components/Organisms/CommunityPrivacySelector/CommunityPrivacySelector.component.tsx',
+    'Components/Organisms/ProfileSettingsMessageAudience/ProfileSettingsMessageAudience.component.tsx',
+    'Pages/CreateProfilePage/index.tsx'
+  ]
+
+  for (const file of files) {
+    assert.match(readSource(file), /\.map\(option =>/)
+  }
+
+  assert.match(
+    readSource('Pages/CreateProfilePage/index.tsx'),
+    /const profileTypes = \[[\s\S]*?\] as const/
+  )
+})
+
+test('profile and community about panels use one shared panel structure', () => {
+  const shared = readSource(
+    'Components/Organisms/SocialAboutPanel/SocialAboutPanel.component.tsx'
+  )
+  const profile = readSource('Pages/ProfilePage/index.tsx')
+  const community = readSource(
+    'Components/Organisms/CommunityPageAboutPreview/CommunityPageAboutPreview.component.tsx'
+  )
+
+  assert.match(shared, /<SocialPanel\b/)
+  assert.match(shared, /<header\b/)
+  assert.equal(count(profile, /<SocialAboutPanel\b/g), 1)
+  assert.equal(count(community, /<SocialAboutPanel\b/g), 1)
+})
+
+test('forum access notices share one structure while allowing contextual actions', () => {
+  const consumers = [
+    'Pages/CommunityForumPage/index.tsx',
+    'Pages/CreateCommunityForumTopicPage/index.tsx',
+    'Components/Organisms/CommunityForumReplyComposer/CommunityForumReplyComposer.component.tsx'
+  ]
+
+  for (const file of consumers) {
+    assert.match(readSource(file), /<CommunityForumAccessNotice\b/)
+  }
+
+  const shared = readSource(
+    'Components/Molecules/CommunityForumAccessNotice/CommunityForumAccessNotice.component.tsx'
+  )
+  assert.match(shared, /signInHref/)
+  assert.match(shared, /action\}/)
+  assert.match(shared, /community-forum__join/)
+})
+
+test('account identity links compose the shared avatar link instead of duplicating it', () => {
+  const shared = readSource(
+    'Components/Molecules/IdentityAvatarLink/IdentityAvatarLink.component.tsx'
+  )
+  const account = readSource(
+    'Components/Molecules/AccountIdentityLink/AccountIdentityLink.component.tsx'
+  )
+
+  assert.match(shared, /<Link\b/)
+  assert.match(shared, /<IdentityAvatar\b/)
+  assert.match(account, /<IdentityAvatarLink\b/)
+  assert.equal(count(account, /<Link\b/g), 0)
+  assert.equal(count(account, /<IdentityAvatar\b/g), 0)
+})
+
+test('rich text toolbar consumers use the shared Design System button', () => {
+  const consumers = [
+    'Components/Atoms/ToolbarCommandButton/ToolbarCommandButton.component.tsx',
+    'Components/Atoms/RichTextLinkButton/RichTextLinkButton.component.tsx',
+    'Components/Molecules/InsertImageButton/InsertImageButton.component.tsx'
+  ]
+
+  for (const file of consumers) {
+    const source = readSource(file)
+    assert.match(source, /ToolbarButton/)
+    assert.equal(count(source, /<Button\b/g), 0)
+  }
+
+  const shared = readSource(
+    'DesignSystem/Atoms/ToolbarButton/ToolbarButton.component.tsx'
+  )
+  assert.equal(count(shared, /<Button\b/g), 1)
+})
+
+test('search results delegate loading, error and empty states to RequestState', () => {
+  const source = readSource(
+    'Components/Organisms/SearchResultsPanel/SearchResultsPanel.component.tsx'
+  )
+
+  assert.equal(count(source, /<RequestState\b/g), 1)
+  assert.match(source, /loadingMessage=/)
+  assert.match(source, /errorMessage=/)
+  assert.match(source, /emptyMessage=/)
+})
+
+test('entity edit page composes its page layout once for all request states', () => {
+  const source = readSource(
+    'Components/Templates/EntityEditPageLayout/EntityEditPageLayout.component.tsx'
+  )
+
+  assert.equal(count(source, /<EntityFormPageLayout\b/g), 1)
+  assert.match(source, /<RequestState\b/)
+  assert.match(source, /!isTypeCompatible/)
+})
+
+test('FormField and SelectField share one structural field layout', () => {
+  const formField = readSource(
+    'DesignSystem/Molecules/FormField/FormField.component.tsx'
+  )
+  const selectField = readSource(
+    'DesignSystem/Molecules/SelectField/SelectField.component.tsx'
+  )
+  const shared = readSource(
+    'DesignSystem/Molecules/FieldLayout/FieldLayout.component.tsx'
+  )
+
+  assert.equal(count(formField, /<FieldLayout\b/g), 1)
+  assert.equal(count(selectField, /<FieldLayout\b/g), 1)
+  assert.match(shared, /<Label\b/)
+})
