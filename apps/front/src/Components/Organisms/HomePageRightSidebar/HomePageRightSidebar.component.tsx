@@ -1,5 +1,5 @@
 import { EntityAvatarPreview } from '@/Components/Organisms/EntityAvatarPreview'
-import type { EntityAvatarPreviewProps } from '@/Components/Organisms/EntityAvatarPreview/EntityAvatarPreview.types'
+import type { EntityAvatarPreviewProps } from '@/Components/Organisms/EntityAvatarPreview'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
 import { useHomePageRightSidebar } from './useHomePageRightSidebar'
