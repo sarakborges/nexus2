@@ -34,3 +34,17 @@ Application components follow Atomic Design and compose the shared design system
 - Do not use !important. Resolve cascade conflicts through clear ownership, token design, selector scope and import order.
 
 Keep domain behavior in application components and helpers. Import presentation primitives from DesignSystem; never import application components into the design system.
+
+
+## Shared structure examples
+
+The frontend uses typed data and shared rendering templates where the repeated structure has the same responsibility:
+
+- `FloatingNavigationLinks` and `AccountMenu` render navigation/menu items from configuration.
+- `HomePageRightSidebar` and `ProfilePage` render repeated identity previews from one preview template.
+- `CommunityMemberSection` owns the common card, request state, member list and pagination used by member directories.
+- `SocialAboutPanel` owns the common About panel while consumers provide permission-specific actions and notices.
+- `CommunityForumAccessNotice` and `CommunityForumAuthorAvatar` share only the repeated access/identity substructures.
+- `FieldLayout` and `ToolbarButton` centralize repeated Design System presentation without merging the underlying controls or editor behavior.
+
+When a consumer has a different interaction or layout responsibility, keep that behavior in the consumer and pass only the genuinely shared content through props or slots.
