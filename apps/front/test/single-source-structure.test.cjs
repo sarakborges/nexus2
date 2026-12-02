@@ -162,7 +162,7 @@ test('rich text toolbar consumers use the shared Design System button', () => {
   }
 
   const shared = readSource(
-    'DesignSystem/Atoms/ToolbarButton/ToolbarButton.component.tsx'
+    'DesignSystem/Molecules/ToolbarButton/ToolbarButton.component.tsx'
   )
   assert.equal(count(shared, /<Button\b/g), 1)
 })
