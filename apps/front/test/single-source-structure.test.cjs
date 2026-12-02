@@ -43,6 +43,7 @@ test('account menu renders link and action entries through shared templates', ()
   assert.equal(count(source, /<item\.Icon\b/g), 1)
   assert.equal(count(source, /<span>\{item\.label\}<\/span>/g), 1)
   assert.match(source, /groupIndex === 0[\s\S]*?<ProfileSwitcher/)
+  assert.doesNotMatch(source, /filter\(group => group\.length > 0\)/)
 })
 
 test('home sidebar renders previews from one configuration list', () => {
@@ -51,6 +52,14 @@ test('home sidebar renders previews from one configuration list', () => {
   )
 
   assert.match(source, /const previews: PreviewConfiguration\[\] = \[/)
+  assert.match(source, /previews\.map\(/)
+  assert.equal(count(source, /<EntityAvatarPreview\b/g), 1)
+})
+
+test('profile sidebar renders friend and community previews from one configuration list', () => {
+  const source = readSource('Pages/ProfilePage/index.tsx')
+
+  assert.match(source, /const previews:/)
   assert.match(source, /previews\.map\(/)
   assert.equal(count(source, /<EntityAvatarPreview\b/g), 1)
 })
