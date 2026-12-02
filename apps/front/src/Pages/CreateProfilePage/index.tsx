@@ -8,6 +8,23 @@ import { useCreateProfilePage } from './useCreateProfilePage'
 
 export function CreateProfilePage() {
   const { t } = useTranslations()
+  const profileTypes = [
+    {
+      value: 'social',
+      label: t('PROFILE_TYPE_SOCIAL'),
+      description: t('PROFILE_TYPE_SOCIAL_DESCRIPTION')
+    },
+    {
+      value: 'rp',
+      label: t('PROFILE_TYPE_RP'),
+      description: t('PROFILE_TYPE_RP_DESCRIPTION')
+    },
+    {
+      value: 'business',
+      label: t('PROFILE_TYPE_BUSINESS'),
+      description: t('PROFILE_TYPE_BUSINESS_DESCRIPTION')
+    }
+  ] as const
   const {
     isAuthInitialized,
     name,
@@ -65,23 +82,7 @@ export function CreateProfilePage() {
         submitLabel={t('CREATE_PROFILE_ACTION')}
       >
         <PreferenceSelector title={t('PROFILE_TYPE_LABEL')}>
-          {[
-            {
-              value: 'social',
-              label: t('PROFILE_TYPE_SOCIAL'),
-              description: t('PROFILE_TYPE_SOCIAL_DESCRIPTION')
-            },
-            {
-              value: 'rp',
-              label: t('PROFILE_TYPE_RP'),
-              description: t('PROFILE_TYPE_RP_DESCRIPTION')
-            },
-            {
-              value: 'business',
-              label: t('PROFILE_TYPE_BUSINESS'),
-              description: t('PROFILE_TYPE_BUSINESS_DESCRIPTION')
-            }
-          ].map(option => (
+          {profileTypes.map(option => (
             <PreferenceOption
               key={option.value}
               label={option.label}
