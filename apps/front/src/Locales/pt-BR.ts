@@ -181,6 +181,8 @@ COMMON_VIEW_ALL: 'Ver todos',
     'O armazenamento do navegador está indisponível. Verifique as configurações e tente novamente.',
   AUTH_ERROR_CRYPTO:
     'Este contexto do navegador não oferece suporte ao processamento seguro de senhas.',
+  AUTH_ERROR_CSRF_ORIGIN:
+    'A origem desta solicitação não pôde ser validada. Atualize a página e tente novamente.',
   AUTH_ERROR_GENERIC: 'Ocorreu um erro. Tente novamente.',
   GETTING_STARTED_TITLE: 'Sua conta está pronta',
   GETTING_STARTED_DESCRIPTION:

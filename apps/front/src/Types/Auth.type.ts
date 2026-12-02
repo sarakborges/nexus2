@@ -11,6 +11,7 @@ export type AuthErrorCode =
   | 'AUTH_RATE_LIMIT_EXCEEDED'
   | 'STORAGE_UNAVAILABLE'
   | 'CRYPTO_UNAVAILABLE'
+  | 'CSRF_ORIGIN_INVALID'
   | 'NETWORK_ERROR'
 export type AuthenticatedUserResponse = {
   user: AuthenticatedUser

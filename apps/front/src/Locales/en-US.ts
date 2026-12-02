@@ -179,6 +179,8 @@ COMMON_VIEW_ALL: 'View all',
     'Browser storage is unavailable. Check your browser settings and try again.',
   AUTH_ERROR_CRYPTO:
     'This browser context does not support secure password processing.',
+  AUTH_ERROR_CSRF_ORIGIN:
+    'The origin of this request could not be verified. Refresh the page and try again.',
   AUTH_ERROR_GENERIC: 'Something went wrong. Please try again.',
   GETTING_STARTED_TITLE: 'Your account is ready',
   GETTING_STARTED_DESCRIPTION:

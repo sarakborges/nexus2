@@ -8,14 +8,9 @@ import type {
   SignUpCredentials
 } from '@nexus/common'
 import axios from 'axios'
+import type { AuthErrorCode } from '@/Types/Auth.type'
 
-export type AuthErrorCode =
-  | 'EMAIL_ALREADY_EXISTS'
-  | 'INVALID_CREDENTIALS'
-  | 'AUTH_RATE_LIMIT_EXCEEDED'
-  | 'STORAGE_UNAVAILABLE'
-  | 'CRYPTO_UNAVAILABLE'
-  | 'NETWORK_ERROR'
+export type { AuthErrorCode } from '@/Types/Auth.type'
 export class AuthError extends Error {
   code: AuthErrorCode
   constructor(code: AuthErrorCode) {
@@ -35,6 +30,7 @@ const AUTH_CODES = [
   'AUTH_RATE_LIMIT_EXCEEDED',
   'STORAGE_UNAVAILABLE',
   'CRYPTO_UNAVAILABLE',
+  'CSRF_ORIGIN_INVALID',
   'NETWORK_ERROR'
 ] as const
 
@@ -51,13 +47,8 @@ function toAuthError(error: unknown, fallback: AuthErrorCode): AuthError {
       return new AuthError(code as AuthErrorCode)
     }
 
-    // INVALID_CREDENTIALS is valid only for an explicit authentication
-    // rejection. Other 4xx responses (for example CSRF or DTO validation
-    // failures) must not be presented as a wrong email/password.
-    if (status === 401 && fallback === 'INVALID_CREDENTIALS') {
-      return new AuthError('INVALID_CREDENTIALS')
-    }
-
+    // The backend identifies invalid credentials explicitly. Unknown 4xx
+    // responses must not be guessed to mean that the email or password is wrong.
     return new AuthError('NETWORK_ERROR')
   }
 
