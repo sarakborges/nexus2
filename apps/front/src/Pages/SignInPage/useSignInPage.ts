@@ -2,7 +2,8 @@ import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { useSignInMutation } from '@/Hooks/Auth'
-import { getAuthErrorTranslationKeys } from '@/Constants/auth'
+import { getAuthErrorCodes } from '@/Services/Auth'
+import { AUTH_ERROR_TRANSLATION_KEYS } from '@/Constants/auth'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
 import type { UseSignInPageResult } from './useSignInPage.types'
@@ -24,7 +25,7 @@ export function useSignInPage(): UseSignInPageResult {
         replace: true
       })
     } catch (error) {
-      const messages = getAuthErrorTranslationKeys(error).map(key => t(key))
+      const messages = getAuthErrorCodes(error).map(code => t(AUTH_ERROR_TRANSLATION_KEYS[code]))
       setErrorMessage(messages.join(' '))
     }
   }

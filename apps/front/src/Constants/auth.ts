@@ -1,6 +1,5 @@
 import type { AuthErrorCode } from '@/Types/Auth.type'
 import type { TranslationKey } from '@/Types/Translation.type'
-import { getAuthErrorCodes } from '@/Services/Auth'
 
 export const AUTH_ERROR_TRANSLATION_KEYS = {
   EMAIL_ALREADY_EXISTS: 'AUTH_ERROR_EMAIL_EXISTS',
@@ -35,9 +34,3 @@ export const AUTH_ERROR_TRANSLATION_KEYS = {
   AUTH_CLIENT_FAILURE: 'AUTH_ERROR_CLIENT_FAILURE',
   AUTH_UNEXPECTED_RESPONSE: 'AUTH_ERROR_UNEXPECTED_RESPONSE'
 } as const satisfies Record<AuthErrorCode, TranslationKey>
-
-export function getAuthErrorTranslationKeys(error: unknown): TranslationKey[] {
-  return [...new Set(getAuthErrorCodes(error))].map(
-    code => AUTH_ERROR_TRANSLATION_KEYS[code]
-  )
-}

@@ -2,7 +2,8 @@ import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { useSignUpMutation } from '@/Hooks/Auth'
-import { getAuthErrorTranslationKeys } from '@/Constants/auth'
+import { getAuthErrorCodes } from '@/Services/Auth'
+import { AUTH_ERROR_TRANSLATION_KEYS } from '@/Constants/auth'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
 import type { UseSignUpPageResult } from './useSignUpPage.types'
@@ -27,7 +28,7 @@ export function useSignUpPage(): UseSignUpPageResult {
       await signUpMutation.mutateAsync({ email, password })
       navigate(ROUTES.gettingStarted, { replace: true })
     } catch (error) {
-      const messages = getAuthErrorTranslationKeys(error).map(key => t(key))
+      const messages = getAuthErrorCodes(error).map(code => t(AUTH_ERROR_TRANSLATION_KEYS[code]))
       setErrorMessage(messages.join(' '))
     }
   }
