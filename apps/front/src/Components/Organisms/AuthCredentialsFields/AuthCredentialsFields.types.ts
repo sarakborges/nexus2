@@ -3,7 +3,7 @@ export type AuthCredentialsFieldsProps = {
   password: string
   onEmailChange: (email: string) => void
   onPasswordChange: (password: string) => void
-  passwordAutoComplete: string
+  passwordAutoComplete: 'current-password' | 'new-password'
   passwordMinLength?: number
   passwordConfirmation?: {
     value: string

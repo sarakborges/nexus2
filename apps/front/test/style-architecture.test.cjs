@@ -299,8 +299,8 @@ test('sign-in and sign-up share the email and password field structure', () => {
 
   for (const relativePath of pagePaths) {
     const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
-    assert.match(page, /<AuthCredentialsFields\\b/, relativePath)
-    assert.doesNotMatch(page, /<FormField\\b/, relativePath)
+    assert.match(page, /<AuthCredentialsFields\b/, relativePath)
+    assert.doesNotMatch(page, /<FormField\b/, relativePath)
   }
 
   assert.equal((credentialsFields.match(/<FormField/g) ?? []).length, 3)
