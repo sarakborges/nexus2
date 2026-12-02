@@ -1,10 +1,23 @@
 const assert = require('node:assert/strict')
 const { EventEmitter } = require('node:events')
+const path = require('node:path')
 const { test } = require('node:test')
 
 async function loadConfig(mode) {
-  const { default: configure } = await import('../vite.config.ts')
-  return configure({ command: 'serve', mode })
+  // Node's native ESM loader does not execute .ts files in this workspace.
+  // Use Vite's own loader so the test exercises the same config compilation
+  // path used by the development server.
+  const { loadConfigFromFile } = await import('vite')
+  const configPath = path.resolve(__dirname, '../vite.config.ts')
+  const loaded = await loadConfigFromFile(
+    { command: 'serve', mode },
+    configPath,
+    path.dirname(configPath),
+    'silent'
+  )
+
+  assert.ok(loaded, `Vite did not load the config for mode "${mode}"`)
+  return loaded.config
 }
 
 function getOriginGuard(config) {
