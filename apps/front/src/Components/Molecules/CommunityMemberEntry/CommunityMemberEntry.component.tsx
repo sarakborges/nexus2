@@ -1,6 +1,6 @@
 import type { CommunityMemberEntryProps } from './CommunityMemberEntry.types'
 
-import { AccountIdentityLink } from '@/Components/Molecules/AccountIdentityLink'
+import { AccountDirectoryEntry } from '@/Components/Molecules/AccountDirectoryEntry'
 import { Badge } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
 import { CommunityMemberActions } from '@/Components/Molecules/CommunityMemberActions'
@@ -25,39 +25,35 @@ export function CommunityMemberEntry({
           : null
   const relationship =
     relationships.find(
-      (record) =>
+      record =>
         record.profiles[0] === profile.id &&
         record.profiles[1] === communityId
     ) ?? null
 
   return (
-    <article className="account-card__profile-entry">
-      <AccountIdentityLink
-        to={ROUTES.profile + '/' + profile.url}
-        name={profile.name}
-        picture={profile.picture}
-        secondary={'@' + profile.url}
-        className="account-card__profile-entry-identity"
-        avatarClassName="account-card__profile-entry-avatar"
-        copyClassName="account-card__profile-entry-copy"
-        nameClassName="account-card__link"
-        secondaryClassName="account-card__profile-entry-secondary"
-        title={profile.name}
-        ariaLabel={profile.name}
-      >
-        {roleKey && (
-          <Badge>{t(roleKey)}</Badge>
-        )}
-      </AccountIdentityLink>
-      {isStaff && actorProfileId && profile.role !== 'owner' && (
-        <CommunityMemberActions
-          memberProfileId={profile.id}
-          communityId={communityId}
-          actorProfileId={actorProfileId}
-          actorRole={actorRole as 'owner' | 'moderator'}
-          relationship={relationship}
-        />
-      )}
-    </article>
+    <AccountDirectoryEntry
+      className="account-card__profile-entry"
+      to={ROUTES.profile + '/' + profile.url}
+      name={profile.name}
+      picture={profile.picture}
+      secondary={'@' + profile.url}
+      identityClassName="account-card__profile-entry-identity"
+      avatarClassName="account-card__profile-entry-avatar"
+      copyClassName="account-card__profile-entry-copy"
+      nameClassName="account-card__link"
+      secondaryClassName="account-card__profile-entry-secondary"
+      identityContent={roleKey && <Badge>{t(roleKey)}</Badge>}
+      actions={
+        isStaff && actorProfileId && profile.role !== 'owner' ? (
+          <CommunityMemberActions
+            memberProfileId={profile.id}
+            communityId={communityId}
+            actorProfileId={actorProfileId}
+            actorRole={actorRole as 'owner' | 'moderator'}
+            relationship={relationship}
+          />
+        ) : null
+      }
+    />
   )
 }
