@@ -163,25 +163,24 @@ export function AccountMenu({
       role="menu"
       aria-label={t('NAVIGATION_ACCOUNT_MENU')}
     >
-      <div className="floating-navigation__menu-group">
-        <ProfileSwitcher
-          profiles={profiles}
-          hasProfiles={hasProfiles}
-          currentProfileId={currentProfileId}
-          isOpen={isProfileSwitcherOpen}
-          isSelectionPending={isSelectionPending}
-          isSelectionError={isSelectionError}
-          profilesLoading={profilesLoading}
-          profilesError={profilesError}
-          profilesSuccess={profilesSuccess}
-          onToggle={onToggleProfileSwitcher}
-          onRetry={onRetryProfiles}
-          onSelect={onSelectProfile}
-        />
-      </div>
-
       {groups.map((group, groupIndex) => (
         <div className="floating-navigation__menu-group" key={groupIndex}>
+          {groupIndex === 0 && (
+            <ProfileSwitcher
+              profiles={profiles}
+              hasProfiles={hasProfiles}
+              currentProfileId={currentProfileId}
+              isOpen={isProfileSwitcherOpen}
+              isSelectionPending={isSelectionPending}
+              isSelectionError={isSelectionError}
+              profilesLoading={profilesLoading}
+              profilesError={profilesError}
+              profilesSuccess={profilesSuccess}
+              onToggle={onToggleProfileSwitcher}
+              onRetry={onRetryProfiles}
+              onSelect={onSelectProfile}
+            />
+          )}
           {group.map(item => {
             const className = [
               'floating-navigation__menu-item',
