@@ -1,6 +1,6 @@
 import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
-import { Link } from 'react-router'
 
+import { CommunityForumAccessNotice } from '@/Components/Molecules/CommunityForumAccessNotice'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { RichTextComposerForm } from '@/Components/Organisms/RichTextComposerForm'
@@ -58,20 +58,19 @@ export function CommunityForumReplyComposer({
           onSubmit={onSubmit}
         />
       ) : (
-        <div className="community-forum__join">
-          <p className="account-card__description">
-            {isTopicLocked ? t('FORUM_LOCKED') : t('FORUM_MEMBERS_ONLY')}
-          </p>
-          {!hasSession && (
-            <Link to={ROUTES.signIn}>{t('AUTH_SIGN_IN_LINK')}</Link>
-          )}
-          {hasSession && !isMember && (
-            <RelationshipActions
-              targetId={communityId}
-              targetKind="community"
-            />
-          )}
-        </div>
+        <CommunityForumAccessNotice
+          message={isTopicLocked ? t('FORUM_LOCKED') : t('FORUM_MEMBERS_ONLY')}
+          signInHref={!hasSession ? ROUTES.signIn : undefined}
+          signInLabel={!hasSession ? t('AUTH_SIGN_IN_LINK') : undefined}
+          action={
+            hasSession && !isMember ? (
+              <RelationshipActions
+                targetId={communityId}
+                targetKind="community"
+              />
+            ) : undefined
+          }
+        />
       )}
     </section>
   )
