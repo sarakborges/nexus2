@@ -40,6 +40,7 @@ export type { CommunityPageForumPreviewProps } from './CommunityPageForumPreview
 export { EntityAvatarPreview } from './EntityAvatarPreview'
 export type { EntityAvatarPreviewProps } from './EntityAvatarPreview'
 export { CommunityMemberDirectory } from './CommunityMemberDirectory'
+export { CommunityMemberSection } from './CommunityMemberSection'
 export { CommunityPendingMembersSection } from './CommunityPendingMembersSection'
 export { ProfileMessageList } from './ProfileMessageList'
 export { ProfileSettingsActivityMatrix } from './ProfileSettingsActivityMatrix'
