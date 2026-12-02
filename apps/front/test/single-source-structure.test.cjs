@@ -148,6 +148,24 @@ test('account identity links compose the shared avatar link instead of duplicati
   assert.equal(count(account, /<IdentityAvatar\b/g), 0)
 })
 
+test('forum entry and topic item share author avatar and unknown-author fallback', () => {
+  const entry = readSource(
+    'Components/Molecules/CommunityForumEntry/CommunityForumEntry.component.tsx'
+  )
+  const topic = readSource(
+    'Components/Molecules/CommunityForumTopicItem/CommunityForumTopicItem.component.tsx'
+  )
+  const shared = readSource(
+    'Components/Molecules/CommunityForumAuthorAvatar/CommunityForumAuthorAvatar.component.tsx'
+  )
+
+  assert.equal(count(entry, /<CommunityForumAuthorAvatar\\b/g), 1)
+  assert.equal(count(topic, /<CommunityForumAuthorAvatar\\b/g), 1)
+  assert.match(shared, /<IdentityAvatarLink\\b/)
+  assert.match(shared, /<IdentityAvatar\\b/)
+  assert.match(shared, /name="\\?"/)
+})
+
 test('rich text toolbar consumers use the shared Design System button', () => {
   const consumers = [
     'Components/Atoms/ToolbarCommandButton/ToolbarCommandButton.component.tsx',
