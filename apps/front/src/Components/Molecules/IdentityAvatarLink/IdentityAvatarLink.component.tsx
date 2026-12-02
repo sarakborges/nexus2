@@ -10,20 +10,24 @@ export function IdentityAvatarLink({
   className,
   avatarClassName,
   ariaLabel,
-  title
+  title,
+  onClick,
+  children
 }: IdentityAvatarLinkProps) {
   return (
     <Link
       className={className}
       to={to}
-      aria-label={ariaLabel ?? name}
-      title={title ?? name}
+      aria-label={ariaLabel === null ? undefined : ariaLabel ?? name}
+      title={title === null ? undefined : title ?? name}
+      onClick={onClick}
     >
       <IdentityAvatar
         className={avatarClassName}
         name={name}
         picture={picture}
       />
+      {children}
     </Link>
   )
 }
