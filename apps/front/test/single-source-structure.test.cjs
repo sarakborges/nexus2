@@ -174,10 +174,10 @@ test('floating navigation backdrop uses the Design System Button', () => {
     'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss'
   )
 
-  assert.doesNotMatch(component, /<button\\b/)
+  assert.equal(component.includes('<button'), false)
   assert.ok(component.includes('className="floating-navigation__sidebar-backdrop"'))
-  assert.match(styles, /&__sidebar-backdrop\\.button/)
-  assert.match(styles, /&\\.button--transparent:active/)
+  assert.ok(styles.includes('&__sidebar-backdrop.button'))
+  assert.ok(styles.includes('&.button--transparent:active'))
 })
 
 test('rich text toolbar consumers use the shared Design System button', () => {
