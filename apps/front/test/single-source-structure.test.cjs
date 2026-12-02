@@ -166,6 +166,20 @@ test('forum entry and topic item share author avatar and unknown-author fallback
   assert.ok(shared.includes('name="?"'))
 })
 
+test('floating navigation backdrop uses the Design System Button', () => {
+  const component = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.component.tsx'
+  )
+  const styles = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss'
+  )
+
+  assert.doesNotMatch(component, /<button\\b/)
+  assert.ok(component.includes('className="floating-navigation__sidebar-backdrop"'))
+  assert.match(styles, /&__sidebar-backdrop\\.button/)
+  assert.match(styles, /&\\.button--transparent:active/)
+})
+
 test('rich text toolbar consumers use the shared Design System button', () => {
   const consumers = [
     'Components/Atoms/ToolbarCommandButton/ToolbarCommandButton.component.tsx',
