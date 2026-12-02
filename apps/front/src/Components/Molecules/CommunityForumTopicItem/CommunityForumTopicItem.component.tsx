@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
-import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
-import { IdentityAvatarLink } from '@/Components/Molecules/IdentityAvatarLink'
+import { CommunityForumAuthorAvatar } from '@/Components/Molecules/CommunityForumAuthorAvatar'
 import { Badge } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
@@ -19,20 +18,10 @@ export function CommunityForumTopicItem({
   return (
     <article className="community-forum-topic-item">
       <div className="community-forum-topic-item__author">
-        {author ? (
-          <IdentityAvatarLink
-            to={ROUTES.profile + '/' + author.url}
-            name={author.name}
-            picture={author.picture}
-            avatarClassName="community-forum-topic-item__avatar"
-          />
-        ) : (
-          <IdentityAvatar
-            className="community-forum-topic-item__avatar"
-            name="?"
-            picture=""
-          />
-        )}
+        <CommunityForumAuthorAvatar
+          author={author}
+          avatarClassName="community-forum-topic-item__avatar"
+        />
       </div>
       <div className="community-forum-topic-item__main">
         <div className="community-forum-topic-item__labels">
