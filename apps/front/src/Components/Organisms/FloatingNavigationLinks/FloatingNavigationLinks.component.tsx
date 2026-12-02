@@ -46,12 +46,6 @@ export function FloatingNavigationLinks({
                   to: profileRoute,
                   label: t('NAVIGATION_PROFILE'),
                   Icon: FiUser
-                },
-                {
-                  key: 'friends',
-                  to: profileRoute + '/friends',
-                  label: t('PROFILE_FRIENDS_LINK'),
-                  Icon: FiUserCheck
                 }
               ]
             : []),
@@ -62,6 +56,16 @@ export function FloatingNavigationLinks({
                   to: messagesRoute,
                   label: t('NAVIGATION_MESSAGES'),
                   Icon: FiMessageCircle
+                }
+              ]
+            : []),
+          ...(profileRoute
+            ? [
+                {
+                  key: 'friends',
+                  to: profileRoute + '/friends',
+                  label: t('PROFILE_FRIENDS_LINK'),
+                  Icon: FiUserCheck
                 }
               ]
             : []),
