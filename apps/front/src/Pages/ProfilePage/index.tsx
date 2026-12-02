@@ -5,10 +5,10 @@ import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { ROUTES } from '@/Constants/routes'
 import { Button, RichTextContent } from '@/DesignSystem'
-import { SocialPanel } from '@/Components/Atoms/SocialPanel'
 import { useTranslations } from '@/Hooks/Language'
 import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { EntityAvatarPreview } from '@/Components/Organisms/EntityAvatarPreview'
+import { SocialAboutPanel } from '@/Components/Organisms/SocialAboutPanel'
 import { useProfilePage } from './useProfilePage'
 
 import './ProfilePage.style.scss'
@@ -109,37 +109,34 @@ export function ProfilePage() {
         isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
         message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
       />
-      <SocialPanel className="social-panel--about">
-        <header className="social-panel__header">
-          <h2 className="social-panel__title">
-            {t('PROFILE_ABOUT_LABEL')}
-          </h2>
-          <div className="social-panel__header-actions">
-            {isOwner && canInteract ? (
-              <Button
-                type="button"
-                variation="primary"
-                className="profile-page__action"
-                onClick={openEditProfile}
-              >
-                {t('PROFILE_EDIT')}
-              </Button>
-            ) : (
-              <RelationshipActions
-                targetId={profile.id}
-                relationship={viewerRelationship}
-                className="profile-page__relationship-actions"
-                buttonClassName="profile-page__action"
-              />
-            )}
-          </div>
-        </header>
+      <SocialAboutPanel
+        title={t('PROFILE_ABOUT_LABEL')}
+        actions={
+          isOwner && canInteract ? (
+            <Button
+              type="button"
+              variation="primary"
+              className="profile-page__action"
+              onClick={openEditProfile}
+            >
+              {t('PROFILE_EDIT')}
+            </Button>
+          ) : (
+            <RelationshipActions
+              targetId={profile.id}
+              relationship={viewerRelationship}
+              className="profile-page__relationship-actions"
+              buttonClassName="profile-page__action"
+            />
+          )
+        }
+      >
         {profile.about ? (
           <RichTextContent className="social-panel__body" html={profile.about} />
         ) : (
           <p className="social-panel__body">{t('PROFILE_ABOUT_EMPTY')}</p>
         )}
-      </SocialPanel>
+      </SocialAboutPanel>
     </SocialPageLayout>
   )
 }
