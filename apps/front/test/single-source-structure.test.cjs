@@ -24,6 +24,10 @@ test('floating navigation renders all destinations through one Link template', (
   for (const key of ['my-profiles', 'home', 'profile', 'friends', 'messages', 'communities']) {
     assert.ok(source.includes(`key: '${key}'`), `missing navigation destination: ${key}`)
   }
+  assert.ok(
+    source.indexOf("key: 'messages'") < source.indexOf("key: 'friends'"),
+    'messages must remain before friends in the navigation'
+  )
 })
 
 test('account menu renders link and action entries through shared templates', () => {
