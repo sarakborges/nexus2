@@ -305,3 +305,34 @@ test('profile message actions share one button template', () => {
   assert.match(source, /ariaPressed=\{Boolean\(message\.isFavorite\)\}/)
   assert.match(source, /profile-message__action--danger/)
 })
+
+
+test('authenticated and guest routes share one session initialization error state', () => {
+  const routes = [
+    'Routes/AuthenticatedRoute.component.tsx',
+    'Routes/GuestRoute.component.tsx'
+  ]
+
+  for (const file of routes) {
+    const source = readSource(file)
+    assert.equal(count(source, /<RouteSessionErrorState\\b/g), 1)
+    assert.match(source, /RouteSessionErrorState\\.component/)
+  }
+
+  const shared = readSource('Routes/RouteSessionErrorState.component.tsx')
+  assert.equal(count(shared, /<RequestState\\b/g), 1)
+  assert.match(shared, /onRetry/)
+})
+
+test('modal close action uses the Design System Button', () => {
+  const component = readSource(
+    'DesignSystem/Organisms/Modal/Modal.component.tsx'
+  )
+  const styles = readSource(
+    'DesignSystem/Organisms/Modal/Modal.style.scss'
+  )
+
+  assert.equal(count(component, /<Button\\b/g), 1)
+  assert.equal(count(component, /<button\\b/g), 0)
+  assert.match(styles, /&__close\\.button/)
+})
