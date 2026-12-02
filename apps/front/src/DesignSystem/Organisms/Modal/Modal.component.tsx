@@ -1,5 +1,6 @@
 import { FiX } from 'react-icons/fi'
 
+import { Button } from '@/DesignSystem/Atoms/Button'
 import { Text } from '@/DesignSystem/Atoms/Text'
 
 import type { ModalProps } from './Modal.types'
@@ -36,14 +37,14 @@ export function Modal({
           <Text as="h2" id={titleId} className="modal__title">
             {title}
           </Text>
-          <button
+          <Button
             className="modal__close"
-            type="button"
+            variation="transparent"
             onClick={onClose}
             aria-label={closeLabel}
           >
             <FiX aria-hidden="true" />
-          </button>
+          </Button>
         </header>
         {children}
       </div>
