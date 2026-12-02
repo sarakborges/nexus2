@@ -89,11 +89,8 @@ export default defineConfig(({ mode }) => {
   // Origin and then rewrites it to the upstream BFF origin.
   console.info(`[vite] /api proxy target: ${proxyTarget}`)
 
-  const plugins: Plugin[] = [react()]
-  if (isProductionBff) plugins.push(createLocalProductionBffOriginGuard())
-
   return {
-    plugins,
+    plugins: [react(), ...(isProductionBff ? [createLocalProductionBffOriginGuard()] : [])],
     server: {
       host: '0.0.0.0',
       port: 5173,
