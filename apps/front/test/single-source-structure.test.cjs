@@ -36,6 +36,8 @@ test('account menu renders link and action entries through shared templates', ()
   assert.match(source, /group\.map\(/)
   assert.equal(count(source, /<Link\b/g), 1)
   assert.equal(count(source, /<Button\b/g), 1)
+  assert.equal(count(source, /<item\.Icon\b/g), 1)
+  assert.equal(count(source, /<span>\{item\.label\}<\/span>/g), 1)
   assert.match(source, /groupIndex === 0[\s\S]*?<ProfileSwitcher/)
 })
 
