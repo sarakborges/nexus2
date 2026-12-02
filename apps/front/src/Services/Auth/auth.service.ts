@@ -1,4 +1,3 @@
-import { api, getApiErrorCode } from '../Http/api'
 import type {
   AuthMeResponse,
   AuthSession,
@@ -8,59 +7,190 @@ import type {
   SignUpCredentials
 } from '@nexus/common'
 import axios from 'axios'
+import { api } from '../Http/api'
 import type { AuthErrorCode } from '@/Types/Auth.type'
 
 export type { AuthErrorCode } from '@/Types/Auth.type'
+
+type AuthErrorOptions = {
+  codes?: AuthErrorCode[]
+  status?: number
+}
+
 export class AuthError extends Error {
-  code: AuthErrorCode
-  constructor(code: AuthErrorCode) {
+  readonly code: AuthErrorCode
+  readonly codes: AuthErrorCode[]
+  readonly status?: number
+
+  constructor(code: AuthErrorCode, options: AuthErrorOptions = {}) {
     super(code)
     this.name = 'AuthError'
     this.code = code
+    this.codes = [...new Set(options.codes?.length ? options.codes : [code])]
+    this.status = options.status
   }
 }
+
 type AuthResponse = { user: AuthenticatedUser; authenticated: true }
+type ApiErrorPayload = {
+  code?: unknown
+  message?: unknown
+}
 const toSession = (response: AuthMeResponse): AuthSession => ({
   ...response,
   authenticatedAt: Date.now()
 })
-const AUTH_CODES = [
-  'EMAIL_ALREADY_EXISTS',
-  'INVALID_CREDENTIALS',
-  'AUTH_RATE_LIMIT_EXCEEDED',
-  'STORAGE_UNAVAILABLE',
-  'CRYPTO_UNAVAILABLE',
-  'CSRF_ORIGIN_INVALID',
-  'NETWORK_ERROR'
-] as const
 
-function toAuthError(error: unknown, fallback: AuthErrorCode): AuthError {
-  if (axios.isAxiosError(error)) {
-    const status = error.response?.status
+const SERVER_AUTH_ERROR_CODES: Record<string, AuthErrorCode> = {
+  EMAIL_ALREADY_EXISTS: 'EMAIL_ALREADY_EXISTS',
+  INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',
+  AUTH_RATE_LIMIT_EXCEEDED: 'AUTH_RATE_LIMIT_EXCEEDED',
+  STORAGE_UNAVAILABLE: 'STORAGE_UNAVAILABLE',
+  CRYPTO_UNAVAILABLE: 'CRYPTO_UNAVAILABLE',
+  CSRF_ORIGIN_INVALID: 'CSRF_ORIGIN_INVALID',
+  ACCOUNT_NOT_FOUND: 'AUTH_ACCOUNT_UNAVAILABLE',
+  BACKEND_UNAVAILABLE: 'AUTH_BACKEND_UNAVAILABLE'
+}
 
-    if (status === undefined || status >= 500) {
-      return new AuthError('NETWORK_ERROR')
-    }
+function normalizeServerCode(value: unknown): AuthErrorCode | null {
+  if (typeof value !== 'string') return null
+  const normalized = value.trim()
+  return SERVER_AUTH_ERROR_CODES[normalized] ?? null
+}
 
-    const code = getApiErrorCode(error, '')
-    if (AUTH_CODES.includes(code as (typeof AUTH_CODES)[number])) {
-      return new AuthError(code as AuthErrorCode)
-    }
+function normalizeValidationMessage(value: unknown): AuthErrorCode {
+  if (typeof value !== 'string') return 'AUTH_VALIDATION_FAILED'
+  const message = value.trim().toLowerCase()
 
-    // The backend identifies invalid credentials explicitly. Unknown 4xx
-    // responses must not be guessed to mean that the email or password is wrong.
-    return new AuthError('NETWORK_ERROR')
+  if (message === 'email must be an email') return 'AUTH_EMAIL_INVALID'
+  if (message === 'email must be shorter than or equal to 254 characters') {
+    return 'AUTH_EMAIL_TOO_LONG'
+  }
+  if (message === 'password must be longer than or equal to 1 characters') {
+    return 'AUTH_PASSWORD_REQUIRED'
+  }
+  if (message === 'password must be longer than or equal to 8 characters') {
+    return 'AUTH_PASSWORD_TOO_SHORT'
+  }
+  if (message === 'password must be shorter than or equal to 128 characters') {
+    return 'AUTH_PASSWORD_TOO_LONG'
+  }
+  if (message === 'password must be a string') return 'AUTH_PASSWORD_INVALID'
+  if (/^property .+ should not exist$/.test(message)) {
+    return 'AUTH_FIELD_NOT_ALLOWED'
+  }
+  if (/unexpected end of json|unexpected token|invalid json|malformed json/.test(message)) {
+    return 'AUTH_MALFORMED_REQUEST'
   }
 
-  const code = getApiErrorCode(error, '')
-  return new AuthError(
-    AUTH_CODES.includes(code as (typeof AUTH_CODES)[number])
-      ? (code as AuthErrorCode)
-      : fallback === 'INVALID_CREDENTIALS'
-        ? 'NETWORK_ERROR'
-        : fallback
-  )
+  return 'AUTH_VALIDATION_FAILED'
 }
+
+function createAuthError(
+  code: AuthErrorCode,
+  status?: number,
+  codes: AuthErrorCode[] = [code]
+): AuthError {
+  return new AuthError(code, { status, codes })
+}
+
+function toHttpAuthError(status: number, payload?: ApiErrorPayload): AuthError {
+  const serverCode = normalizeServerCode(payload?.code) ??
+    normalizeServerCode(payload?.message)
+
+  if (serverCode) return createAuthError(serverCode, status)
+
+  if (Array.isArray(payload?.message)) {
+    const validationCodes = payload.message.map(normalizeValidationMessage)
+    return createAuthError(
+      validationCodes[0] ?? 'AUTH_VALIDATION_FAILED',
+      status,
+      validationCodes.length ? validationCodes : ['AUTH_VALIDATION_FAILED']
+    )
+  }
+
+  switch (status) {
+    case 400: {
+      const message = typeof payload?.message === 'string'
+        ? payload.message.toLowerCase()
+        : ''
+      return createAuthError(
+        /json|unexpected|malformed/.test(message)
+          ? 'AUTH_MALFORMED_REQUEST'
+          : 'AUTH_VALIDATION_FAILED',
+        status
+      )
+    }
+    case 401:
+      return createAuthError('AUTH_UNAUTHORIZED', status)
+    case 403:
+      return createAuthError('AUTH_ACCESS_DENIED', status)
+    case 404:
+      return createAuthError('AUTH_ENDPOINT_NOT_FOUND', status)
+    case 405:
+      return createAuthError('AUTH_METHOD_NOT_ALLOWED', status)
+    case 408:
+    case 504:
+      return createAuthError('AUTH_REQUEST_TIMEOUT', status)
+    case 409:
+      return createAuthError('AUTH_CONFLICT', status)
+    case 413:
+      return createAuthError('AUTH_REQUEST_TOO_LARGE', status)
+    case 415:
+      return createAuthError('AUTH_UNSUPPORTED_CONTENT_TYPE', status)
+    case 422:
+      return createAuthError('AUTH_VALIDATION_FAILED', status)
+    case 429:
+      return createAuthError('AUTH_RATE_LIMIT_EXCEEDED', status)
+    case 502:
+      return createAuthError('AUTH_BACKEND_UNAVAILABLE', status)
+    case 503:
+      return createAuthError('AUTH_SERVICE_UNAVAILABLE', status)
+    default:
+      if (status >= 500) return createAuthError('AUTH_SERVER_FAILURE', status)
+      return createAuthError('AUTH_UNEXPECTED_RESPONSE', status)
+  }
+}
+
+function toTransportAuthError(error: unknown): AuthError {
+  if (axios.isAxiosError(error)) {
+    const code = error.code?.toUpperCase()
+    if (code === 'ERR_CANCELED' || error.name === 'CanceledError') {
+      return createAuthError('AUTH_REQUEST_ABORTED')
+    }
+    if (code === 'ECONNABORTED' || code === 'ETIMEDOUT') {
+      return createAuthError('AUTH_REQUEST_TIMEOUT')
+    }
+    return createAuthError('AUTH_NETWORK_FAILURE')
+  }
+
+  if (error instanceof Error && error.name === 'AbortError') {
+    return createAuthError('AUTH_REQUEST_ABORTED')
+  }
+  return createAuthError('AUTH_CLIENT_FAILURE')
+}
+
+function toAuthError(error: unknown): AuthError {
+  if (error instanceof AuthError) return error
+
+  if (axios.isAxiosError(error)) {
+    const status = error.response?.status
+    if (typeof status === 'number') {
+      return toHttpAuthError(
+        status,
+        error.response?.data as ApiErrorPayload | undefined
+      )
+    }
+    return toTransportAuthError(error)
+  }
+
+  return toTransportAuthError(error)
+}
+
+export function getAuthErrorCodes(error: unknown): AuthErrorCode[] {
+  return error instanceof AuthError ? error.codes : ['AUTH_CLIENT_FAILURE']
+}
+
 const PROFILE_ACTIVITY_TYPES = new Set([
   'friend_connected',
   'profile_post',
@@ -130,9 +260,10 @@ export async function signInUser(
     })
     return data.user
   } catch (error) {
-    throw toAuthError(error, 'INVALID_CREDENTIALS')
+    throw toAuthError(error)
   }
 }
+
 export async function signUpUser(
   credentials: SignUpCredentials
 ): Promise<AuthenticatedUser> {
@@ -143,9 +274,10 @@ export async function signUpUser(
     })
     return data.user
   } catch (error) {
-    throw toAuthError(error, 'NETWORK_ERROR')
+    throw toAuthError(error)
   }
 }
+
 export async function getCurrentAuthSession(): Promise<AuthSession | null> {
   try {
     const { data } = await api.get<unknown>('/auth/me')
@@ -159,14 +291,16 @@ export async function getCurrentAuthSession(): Promise<AuthSession | null> {
     throw error
   }
 }
+
 export async function refreshAuthSession(): Promise<AuthenticatedUser> {
   try {
     const { data } = await api.post<AuthResponse>('/auth/refresh')
     return data.user
   } catch (error) {
-    throw toAuthError(error, 'INVALID_CREDENTIALS')
+    throw toAuthError(error)
   }
 }
+
 export async function setCurrentProfile(
   profileId: string
 ): Promise<AuthenticatedUser> {
@@ -176,10 +310,11 @@ export async function setCurrentProfile(
       { profileId }
     )
     return data.user
-  } catch {
-    throw new AuthError('NETWORK_ERROR')
+  } catch (error) {
+    throw toAuthError(error)
   }
 }
+
 export async function deleteCurrentAccount(): Promise<void> {
   await api.delete('/auth/account')
 }

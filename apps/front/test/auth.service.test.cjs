@@ -26,25 +26,7 @@ function loadAuthService(api) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename))
   const originalLoad = Module._load
   Module._load = function (request, parent, isMain) {
-    if (request === '../Http/api') {
-      return {
-        api,
-        getApiErrorCode(error, fallback) {
-          const response = error?.response?.data
-          if (typeof response?.code === 'string' && response.code.trim())
-            return response.code
-          if (typeof response?.message === 'string' && response.message.trim())
-            return response.message
-          if (Array.isArray(response?.message)) {
-            const first = response.message.find(
-              item => typeof item === 'string' && item.trim()
-            )
-            if (typeof first === 'string') return first
-          }
-          return error instanceof Error ? error.message : fallback
-        }
-      }
-    }
+    if (request === '../Http/api') return { api }
     if (request === 'axios') {
       return { isAxiosError: error => Boolean(error?.isAxiosError) }
     }
@@ -59,86 +41,147 @@ function loadAuthService(api) {
   return loaded.exports
 }
 
-async function assertSignInError(error, expectedCode) {
+function axiosError({ status, code, message, name = 'AxiosError' } = {}) {
+  const error = Object.assign(new Error(
+    typeof message === 'string' ? message : 'Request failed'
+  ), {
+    isAxiosError: true,
+    name,
+    code
+  })
+  if (status !== undefined) {
+    error.response = {
+      status,
+      data: message === undefined ? {} : { message }
+    }
+  }
+  return error
+}
+
+async function assertAuthError(action, error, expectedCode, expectedCodes = [expectedCode]) {
   const auth = loadAuthService({
     async post() { throw error }
   })
+  const credentials = { email: 'person@example.com', password: 'secure-password' }
+  const operation = action === 'sign-up' ? auth.signUpUser(credentials) : auth.signInUser(credentials)
 
   await assert.rejects(
-    auth.signInUser({ email: 'person@example.com', password: 'secure-password' }),
-    received => received instanceof auth.AuthError && received.code === expectedCode
+    operation,
+    received => {
+      assert.ok(received instanceof auth.AuthError)
+      assert.equal(received.code, expectedCode)
+      assert.deepEqual(received.codes, expectedCodes)
+      return true
+    }
   )
 }
 
-async function assertSignUpError(error, expectedCode) {
-  const auth = loadAuthService({
-    async post() { throw error }
-  })
-
-  await assert.rejects(
-    auth.signUpUser({ email: 'person@example.com', password: 'secure-password' }),
-    received => received instanceof auth.AuthError && received.code === expectedCode
-  )
-}
-
-test('sign-in maps backend 5xx failures to a generic network error, not invalid credentials', async () => {
-  await assertSignInError(Object.assign(new Error('Backend unavailable'), {
-    isAxiosError: true,
-    response: { status: 503, data: { message: 'BACKEND_UNAVAILABLE' } }
-  }), 'NETWORK_ERROR')
-})
-
-test('sign-in maps transport failures without an HTTP response to a network error', async () => {
-  await assertSignInError(Object.assign(new Error('Network Error'), {
-    isAxiosError: true
-  }), 'NETWORK_ERROR')
-})
-
-test('sign-in preserves explicit invalid-credentials and rate-limit responses', async () => {
-  await assertSignInError(Object.assign(new Error('Unauthorized'), {
-    isAxiosError: true,
-    response: { status: 401, data: { message: 'INVALID_CREDENTIALS' } }
+test('preserves explicit business errors from the backend', async () => {
+  await assertAuthError('sign-in', axiosError({
+    status: 401,
+    message: 'INVALID_CREDENTIALS'
   }), 'INVALID_CREDENTIALS')
-
-  await assertSignInError(Object.assign(new Error('Too many requests'), {
-    isAxiosError: true,
-    response: { status: 429, data: { message: 'AUTH_RATE_LIMIT_EXCEEDED' } }
+  await assertAuthError('sign-up', axiosError({
+    status: 409,
+    message: 'EMAIL_ALREADY_EXISTS'
+  }), 'EMAIL_ALREADY_EXISTS')
+  await assertAuthError('sign-in', axiosError({
+    status: 429,
+    message: 'AUTH_RATE_LIMIT_EXCEEDED'
   }), 'AUTH_RATE_LIMIT_EXCEEDED')
-})
-
-test('sign-in preserves the CSRF error instead of showing a generic or invalid-credentials message', async () => {
-  await assertSignInError(Object.assign(new Error('Forbidden'), {
-    isAxiosError: true,
-    response: { status: 403, data: { message: 'CSRF_ORIGIN_INVALID' } }
+  await assertAuthError('sign-in', axiosError({
+    status: 403,
+    message: 'CSRF_ORIGIN_INVALID'
   }), 'CSRF_ORIGIN_INVALID')
+  await assertAuthError('sign-in', axiosError({
+    status: 401,
+    message: 'ACCOUNT_NOT_FOUND'
+  }), 'AUTH_ACCOUNT_UNAVAILABLE')
+  await assertAuthError('sign-up', axiosError({
+    status: 502,
+    message: 'BACKEND_UNAVAILABLE'
+  }), 'AUTH_BACKEND_UNAVAILABLE')
 })
 
-test('sign-up preserves the CSRF error instead of showing a generic message', async () => {
-  await assertSignUpError(Object.assign(new Error('Forbidden'), {
-    isAxiosError: true,
-    response: { status: 403, data: { message: 'CSRF_ORIGIN_INVALID' } }
-  }), 'CSRF_ORIGIN_INVALID')
+test('maps each email and password validation failure to its own code', async () => {
+  const cases = [
+    ['email must be an email', 'AUTH_EMAIL_INVALID'],
+    ['email must be shorter than or equal to 254 characters', 'AUTH_EMAIL_TOO_LONG'],
+    ['password must be longer than or equal to 1 characters', 'AUTH_PASSWORD_REQUIRED'],
+    ['password must be longer than or equal to 8 characters', 'AUTH_PASSWORD_TOO_SHORT'],
+    ['password must be shorter than or equal to 128 characters', 'AUTH_PASSWORD_TOO_LONG'],
+    ['password must be a string', 'AUTH_PASSWORD_INVALID'],
+    ['property unexpected should not exist', 'AUTH_FIELD_NOT_ALLOWED']
+  ]
+
+  for (const [message, code] of cases) {
+    await assertAuthError('sign-up', axiosError({
+      status: 400,
+      message: [message]
+    }), code)
+  }
 })
 
-test('unknown forbidden responses remain generic and are not presented as invalid credentials', async () => {
-  await assertSignInError(Object.assign(new Error('Forbidden'), {
-    isAxiosError: true,
-    response: { status: 403, data: { message: 'Forbidden' } }
-  }), 'NETWORK_ERROR')
+test('preserves every field validation failure when the backend returns several', async () => {
+  await assertAuthError('sign-up', axiosError({
+    status: 400,
+    message: [
+      'email must be an email',
+      'password must be longer than or equal to 8 characters'
+    ]
+  }), 'AUTH_EMAIL_INVALID', [
+    'AUTH_EMAIL_INVALID',
+    'AUTH_PASSWORD_TOO_SHORT'
+  ])
 })
 
-test('sign-in does not misreport DTO validation errors as incorrect credentials', async () => {
-  await assertSignInError(Object.assign(new Error('Bad Request'), {
-    isAxiosError: true,
-    response: { status: 400, data: { message: ['email must be an email'] } }
-  }), 'NETWORK_ERROR')
+test('uses a distinct validation fallback for unknown DTO constraints', async () => {
+  await assertAuthError('sign-up', axiosError({
+    status: 400,
+    message: ['request payload failed a new validation rule']
+  }), 'AUTH_VALIDATION_FAILED')
 })
 
-test('sign-in does not guess that an unclassified 401 means invalid credentials', async () => {
-  await assertSignInError(Object.assign(new Error('Unauthorized'), {
-    isAxiosError: true,
-    response: { status: 401, data: { message: 'Unauthorized' } }
-  }), 'NETWORK_ERROR')
+test('maps HTTP failures to distinct outcomes instead of one generic message', async () => {
+  const cases = [
+    [400, 'Invalid request', 'AUTH_VALIDATION_FAILED'],
+    [400, 'Unexpected end of JSON input', 'AUTH_MALFORMED_REQUEST'],
+    [401, 'Unauthorized', 'AUTH_UNAUTHORIZED'],
+    [403, 'Forbidden', 'AUTH_ACCESS_DENIED'],
+    [404, 'Not Found', 'AUTH_ENDPOINT_NOT_FOUND'],
+    [405, 'Method Not Allowed', 'AUTH_METHOD_NOT_ALLOWED'],
+    [408, 'Request Timeout', 'AUTH_REQUEST_TIMEOUT'],
+    [409, 'Conflict', 'AUTH_CONFLICT'],
+    [413, 'Payload Too Large', 'AUTH_REQUEST_TOO_LARGE'],
+    [415, 'Unsupported Media Type', 'AUTH_UNSUPPORTED_CONTENT_TYPE'],
+    [422, 'Unprocessable Entity', 'AUTH_VALIDATION_FAILED'],
+    [429, 'Too Many Requests', 'AUTH_RATE_LIMIT_EXCEEDED'],
+    [500, 'Internal Server Error', 'AUTH_SERVER_FAILURE'],
+    [502, 'Bad Gateway', 'AUTH_BACKEND_UNAVAILABLE'],
+    [503, 'Service Unavailable', 'AUTH_SERVICE_UNAVAILABLE'],
+    [504, 'Gateway Timeout', 'AUTH_REQUEST_TIMEOUT']
+  ]
+
+  for (const [status, message, expected] of cases) {
+    await assertAuthError('sign-in', axiosError({ status, message }), expected)
+  }
+})
+
+test('maps transport timeouts, aborted requests and network failures separately', async () => {
+  await assertAuthError('sign-in', axiosError({ code: 'ECONNABORTED' }), 'AUTH_REQUEST_TIMEOUT')
+  await assertAuthError('sign-in', axiosError({ code: 'ETIMEDOUT' }), 'AUTH_REQUEST_TIMEOUT')
+  await assertAuthError('sign-in', axiosError({
+    code: 'ERR_CANCELED',
+    name: 'CanceledError'
+  }), 'AUTH_REQUEST_ABORTED')
+  await assertAuthError('sign-in', axiosError({ code: 'ERR_NETWORK' }), 'AUTH_NETWORK_FAILURE')
+})
+
+test('normalizes browser abort and unexpected client errors separately', async () => {
+  await assertAuthError('sign-up', Object.assign(new Error('Aborted'), {
+    name: 'AbortError'
+  }), 'AUTH_REQUEST_ABORTED')
+  await assertAuthError('sign-up', new TypeError('Unexpected client failure'), 'AUTH_CLIENT_FAILURE')
 })
 
 test('sign-in and sign-up trim whitespace around the submitted email', async () => {
