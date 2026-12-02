@@ -1,9 +1,8 @@
 import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { EntityDetailsFields } from '@/Components/Organisms/EntityDetailsFields'
 import { Button } from '@/DesignSystem/Atoms/Button'
-import type { EntityEditorFormProps } from './EntityEditorForm.types'
-
 import { useTranslations } from '@/Hooks/Language'
+import type { EntityEditorFormProps } from './EntityEditorForm.types'
 
 export function EntityEditorForm(props: EntityEditorFormProps) {
   const { t } = useTranslations()

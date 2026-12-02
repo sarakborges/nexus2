@@ -1,16 +1,16 @@
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
 import { CommunityForumEntry } from '@/Components/Molecules/CommunityForumEntry'
 import { CommunityForumTopicModerationActions } from '@/Components/Molecules/CommunityForumTopicModerationActions'
-import { CommunityForumReplyComposer } from '@/Components/Organisms/CommunityForumReplyComposer'
 import { Pagination } from '@/Components/Molecules/Pagination'
 import { RequestState } from '@/Components/Molecules/RequestState'
-import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
-import { Button } from '@/DesignSystem'
+import { CommunityForumReplyComposer } from '@/Components/Organisms/CommunityForumReplyComposer'
 import { CommunitySidebar } from '@/Components/Organisms/CommunitySidebar'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
+import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
+import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { useCommunityForumTopicPage } from './useCommunityForumTopicPage'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 
 import '../CommunityForumPage/CommunityForumPage.style.scss'
 
@@ -81,7 +81,6 @@ export function CommunityForumTopicPage() {
         isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
         message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
       />
-      
       <section className="account-card community-forum community-forum__topic-detail-card">
         <header className="account-card__header">
           <div>
@@ -91,7 +90,6 @@ export function CommunityForumTopicPage() {
             </p>
           </div>
         </header>
-
         <CommunityForumEntry
           className="community-forum-entry community-forum-entry--post"
           author={topicAuthor}
@@ -111,15 +109,15 @@ export function CommunityForumTopicPage() {
             onDeleteTopic={deleteTopic}
           />
           {topic.isLocked && (
-            <p className="account-card__description">{t('FORUM_LOCKED')}</p>)}
-          
+            <p className="account-card__description">
+              {t('FORUM_LOCKED')}
+            </p>
+          )}
         </CommunityForumEntry>
-
         <section className="community-forum__replies">
           <h2>
             {t('FORUM_REPLIES')} ({detail.replies.totalItems})
           </h2>
-
           <RequestState
             isLoading={!isAuthInitialized}
             isFetching={topicPageQuery.isFetching}
@@ -144,8 +142,8 @@ export function CommunityForumTopicPage() {
                     >
                       {t('FORUM_DELETE')}
                     </Button>
-                  </div>)}
-                
+                  </div>
+                )}
               </CommunityForumEntry>
             ))}
           </RequestState>
@@ -157,7 +155,6 @@ export function CommunityForumTopicPage() {
           />
         </section>
       </section>
-
       <CommunityForumReplyComposer
         isLoading={!isAuthInitialized}
         isError={topicPageQuery.isError}
