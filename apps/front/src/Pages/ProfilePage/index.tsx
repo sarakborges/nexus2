@@ -106,11 +106,11 @@ export function ProfilePage() {
         />
       }
       rightSidebar={
-        <div className="profile-page__previews">
+        <>
           {previews.map(({ key, ...preview }) => (
             <EntityAvatarPreview key={key} {...preview} />
           ))}
-        </div>
+        </>
       }
     >
       <RequestState isFetching={profilePageQuery.isFetching} />
