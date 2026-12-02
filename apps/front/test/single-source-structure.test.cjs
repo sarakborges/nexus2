@@ -159,8 +159,8 @@ test('forum entry and topic item share author avatar and unknown-author fallback
     'Components/Molecules/CommunityForumAuthorAvatar/CommunityForumAuthorAvatar.component.tsx'
   )
 
-  assert.equal(count(entry, /<CommunityForumAuthorAvatar\\b/g), 1)
-  assert.equal(count(topic, /<CommunityForumAuthorAvatar\\b/g), 1)
+  assert.equal(entry.split('<CommunityForumAuthorAvatar').length - 1, 1)
+  assert.equal(topic.split('<CommunityForumAuthorAvatar').length - 1, 1)
   assert.match(shared, /<IdentityAvatarLink\\b/)
   assert.match(shared, /<IdentityAvatar\\b/)
   assert.ok(shared.includes('name="?"'))
