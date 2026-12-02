@@ -6,7 +6,7 @@ export type AccountDirectoryEntryProps = {
   className: string
   to: string
   name: string
-  picture: string | null
+  picture: string
   secondary?: string
   identityClassName: string
   avatarClassName: string
