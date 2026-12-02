@@ -1,5 +1,6 @@
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
 import { Pagination } from '@/Components/Molecules/Pagination'
+import { CommunityForumAccessNotice } from '@/Components/Molecules/CommunityForumAccessNotice'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
@@ -97,16 +98,16 @@ export function CommunityForumPage() {
         )}
 
         {!canPublish && session && typeCompatibility.canInteract && (
-          <div className="community-forum__join">
-            <p className="account-card__description">
-              {t('FORUM_MEMBERS_ONLY')}
-            </p>
-            <RelationshipActions
-              targetId={community.id}
-              targetKind="community"
-              relationship={viewerRelationship}
-            />
-          </div>
+          <CommunityForumAccessNotice
+            message={t('FORUM_MEMBERS_ONLY')}
+            action={
+              <RelationshipActions
+                targetId={community.id}
+                targetKind="community"
+                relationship={viewerRelationship}
+              />
+            }
+          />
         )}
 
         <RequestState
