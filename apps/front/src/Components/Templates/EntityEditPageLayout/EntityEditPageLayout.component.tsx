@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { EntityFormPageLayout } from '../EntityFormPageLayout'
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { useTranslations } from '@/Hooks/Language'
@@ -24,7 +26,7 @@ export function EntityEditPageLayout({
   if (!hasValidRequest) return notFound
   if (!isLoading && !isError && !isEntityAvailable) return notFound
 
-  let content
+  let content: ReactNode
   let showHeader = false
 
   if (isLoading) {
