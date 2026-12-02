@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { AccountIdentityLink } from '@/Components/Molecules/AccountIdentityLink'
 import { Button, RichTextContent } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
@@ -6,6 +8,38 @@ import { FiCornerUpLeft, FiStar, FiTrash2 } from 'react-icons/fi'
 import type { ProfileMessageItemProps } from './ProfileMessageItem.types'
 
 import './ProfileMessageItem.style.scss'
+
+type ProfileMessageActionButtonProps = {
+  icon: ReactNode
+  label: string
+  onClick: () => void
+  disabled: boolean
+  className?: string
+  ariaPressed?: boolean
+}
+
+function ProfileMessageActionButton({
+  icon,
+  label,
+  onClick,
+  disabled,
+  className = 'profile-message__action',
+  ariaPressed
+}: ProfileMessageActionButtonProps) {
+  return (
+    <Button
+      type="button"
+      variation="transparent"
+      className={className}
+      disabled={disabled}
+      aria-pressed={ariaPressed}
+      onClick={onClick}
+    >
+      {icon}
+      <span>{label}</span>
+    </Button>
+  )
+}
 
 export function ProfileMessageItem({
   item,
@@ -54,16 +88,22 @@ export function ProfileMessageItem({
         )}
         <div className="profile-message__header-actions">
           {item.canFavorite && (
-            <Button type="button" variation="transparent" className="profile-message__action" disabled={isActionPending} aria-pressed={Boolean(message.isFavorite)} onClick={() => onFavorite(item)}>
-              <FiStar aria-hidden="true" />
-              <span>{t(message.isFavorite ? 'PROFILE_MESSAGE_UNFAVORITE' : 'PROFILE_MESSAGE_FAVORITE')}</span>
-            </Button>
+            <ProfileMessageActionButton
+              icon={<FiStar aria-hidden="true" />}
+              label={t(message.isFavorite ? 'PROFILE_MESSAGE_UNFAVORITE' : 'PROFILE_MESSAGE_FAVORITE')}
+              disabled={isActionPending}
+              ariaPressed={Boolean(message.isFavorite)}
+              onClick={() => onFavorite(item)}
+            />
           )}
           {item.canDelete && (
-            <Button type="button" variation="transparent" className="profile-message__action profile-message__action--danger" disabled={isActionPending} onClick={() => onDelete(item)}>
-              <FiTrash2 aria-hidden="true" />
-              <span>{t('PROFILE_MESSAGE_DELETE')}</span>
-            </Button>
+            <ProfileMessageActionButton
+              icon={<FiTrash2 aria-hidden="true" />}
+              label={t('PROFILE_MESSAGE_DELETE')}
+              className="profile-message__action profile-message__action--danger"
+              disabled={isActionPending}
+              onClick={() => onDelete(item)}
+            />
           )}
         </div>
       </header>
@@ -73,16 +113,12 @@ export function ProfileMessageItem({
       />
       <footer className="profile-message__actions">
         {item.canReply && sender && (
-          <Button
-            type="button"
-            variation="transparent"
-            className="profile-message__action"
+          <ProfileMessageActionButton
+            icon={<FiCornerUpLeft aria-hidden="true" />}
+            label={t('PROFILE_MESSAGE_REPLY')}
             disabled={isActionPending}
             onClick={() => onReply(sender)}
-          >
-            <FiCornerUpLeft aria-hidden="true" />
-            <span>{t('PROFILE_MESSAGE_REPLY')}</span>
-          </Button>
+          />
         )}
       </footer>
     </article>
