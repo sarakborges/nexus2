@@ -1,4 +1,3 @@
-
 import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { EntityDetailsFields } from '@/Components/Organisms/EntityDetailsFields'
 import { Button } from '@/DesignSystem/Atoms/Button'
@@ -8,7 +7,7 @@ import { useTranslations } from '@/Hooks/Language'
 
 export function EntityEditorForm(props: EntityEditorFormProps) {
   const { t } = useTranslations()
-  const sharedFields: SharedEntityFields = {
+  const sharedFields = {
     name: props.name,
     url: props.url,
     picture: props.picture,

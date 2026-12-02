@@ -217,10 +217,10 @@ test('profile and community create/edit pages share one entity form structure', 
 
   for (const relativePath of pagePaths) {
     const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
-    assert.match(page, /<EntityEditorForm\\b/, relativePath)
+    assert.match(page, /<EntityEditorForm\b/, relativePath)
     assert.doesNotMatch(
       page,
-      /<form\\b|<EntityDetailsFields\\b|<FormErrorMessage\\b|entity-form-page__actions/,
+      /<form\b|<EntityDetailsFields\b|<FormErrorMessage\b|entity-form-page__actions/,
       relativePath
     )
   }
@@ -245,10 +245,10 @@ test('community and profile directories share one listing structure', () => {
 
   for (const relativePath of pagePaths) {
     const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
-    assert.match(page, /<EntityDirectoryListing\\b/, relativePath)
+    assert.match(page, /<EntityDirectoryListing\b/, relativePath)
     assert.doesNotMatch(
       page,
-      /<RequestState\\b|<EntityDirectoryGrid\\b|<Pagination\\b|<PaginatedListControls\\b/,
+      /<RequestState\b|<EntityDirectoryGrid\b|<Pagination\b|<PaginatedListControls\b/,
       relativePath
     )
   }
@@ -273,10 +273,10 @@ test('rich-text post composers share one form and action structure', () => {
 
   for (const relativePath of componentPaths) {
     const component = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
-    assert.match(component, /<RichTextComposerForm\\b/, relativePath)
+    assert.match(component, /<RichTextComposerForm\b/, relativePath)
     assert.doesNotMatch(
       component,
-      /<form\\b|<RichTextComposerField\\b|<ComposerActions\\b/,
+      /<form\b|<RichTextComposerField\b|<ComposerActions\b/,
       relativePath
     )
   }
