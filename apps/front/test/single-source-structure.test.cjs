@@ -315,12 +315,12 @@ test('authenticated and guest routes share one session initialization error stat
 
   for (const file of routes) {
     const source = readSource(file)
-    assert.equal(count(source, /<RouteSessionErrorState\\b/g), 1)
-    assert.match(source, /RouteSessionErrorState\\.component/)
+    assert.equal(count(source, /<RouteSessionErrorState\b/g), 1)
+    assert.match(source, /RouteSessionErrorState\.component/)
   }
 
   const shared = readSource('Routes/RouteSessionErrorState.component.tsx')
-  assert.equal(count(shared, /<RequestState\\b/g), 1)
+  assert.equal(count(shared, /<RequestState\b/g), 1)
   assert.match(shared, /onRetry/)
 })
 
@@ -332,7 +332,7 @@ test('modal close action uses the Design System Button', () => {
     'DesignSystem/Organisms/Modal/Modal.style.scss'
   )
 
-  assert.equal(count(component, /<Button\\b/g), 1)
-  assert.equal(count(component, /<button\\b/g), 0)
+  assert.equal(count(component, /<Button\b/g), 1)
+  assert.equal(count(component, /<button\b/g), 0)
   assert.match(styles, /&__close\\.button/)
 })

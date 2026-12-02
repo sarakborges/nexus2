@@ -324,8 +324,9 @@ test('sign-in and sign-up share the email and password field structure', () => {
     assert.doesNotMatch(page, /<FormField\b/, relativePath)
   }
 
-  assert.equal((credentialsFields.match(/<FormField/g) ?? []).length, 3)
-  assert.match(credentialsFields, /passwordConfirmation &&/)
+  assert.equal((credentialsFields.match(/<FormField/g) ?? []).length, 1)
+  assert.match(credentialsFields, /fields\.map\(/)
+  assert.match(credentialsFields, /passwordConfirmation\s*\?/)
   assert.match(credentialsFields, /AUTH_EMAIL_LABEL/)
   assert.match(credentialsFields, /AUTH_PASSWORD_LABEL/)
   assert.match(credentialsFields, /AUTH_CONFIRM_PASSWORD_LABEL/)
@@ -337,7 +338,7 @@ test('modal close control has a single component-scoped size definition', () => 
     'utf8'
   )
 
-  assert.equal(modal.split('&__close {').length - 1, 2)
+  assert.equal(modal.split('&__close.button {').length - 1, 2)
   assert.equal(modal.includes('.modal__close {'), false)
   assert.ok(modal.includes('width: var(--nexus-icon-button-size, 40px)'))
   assert.ok(modal.includes('height: var(--nexus-icon-button-size, 40px)'))
