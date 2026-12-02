@@ -20,45 +20,35 @@ export function EntityEditPageLayout({
   children
 }: EntityEditPageLayoutProps) {
   const { t } = useTranslations()
-  const loadingState = (
-    <EntityFormPageLayout>
-      <RequestState isLoading />
-    </EntityFormPageLayout>
-  )
 
   if (!hasValidRequest) return notFound
-  if (isLoading) return loadingState
+  if (!isLoading && !isError && !isEntityAvailable) return notFound
 
-  if (isError) {
-    return (
-      <EntityFormPageLayout>
-        <RequestState isError onRetry={onRetry} />
-      </EntityFormPageLayout>
+  let content
+  let showHeader = false
+
+  if (isLoading) {
+    content = <RequestState isLoading />
+  } else if (isError) {
+    content = <RequestState isError onRetry={onRetry} />
+  } else if (isTypeChecking || !isFormReady) {
+    content = <RequestState isLoading />
+  } else if (!isTypeCompatible) {
+    content = (
+      <p className="profile-type-notice" role="alert">
+        {t('PROFILE_TYPE_MISMATCH_NOTICE')}
+      </p>
     )
+  } else {
+    showHeader = true
+    content = children
   }
-
-  if (!isEntityAvailable) return notFound
-  if (isTypeChecking) return loadingState
-
-  if (!isTypeCompatible) {
-    return (
-      <EntityFormPageLayout>
-        <p className="profile-type-notice" role="alert">
-          {t('PROFILE_TYPE_MISMATCH_NOTICE')}
-        </p>
-      </EntityFormPageLayout>
-    )
-  }
-
-  if (!isFormReady) return loadingState
 
   return (
     <EntityFormPageLayout
-      title={title}
-      description={description}
-      titleId={titleId}
+      {...(showHeader ? { title, description, titleId } : {})}
     >
-      {children}
+      {content}
     </EntityFormPageLayout>
   )
 }
