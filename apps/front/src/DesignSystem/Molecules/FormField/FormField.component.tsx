@@ -1,5 +1,5 @@
 import { Input } from '@/DesignSystem/Atoms/Input'
-import { Label } from '@/DesignSystem/Atoms/Label'
+import { FieldLayout } from '../FieldLayout'
 
 import type { FormFieldProps } from './FormField.types'
 
@@ -17,14 +17,14 @@ export function FormField({
   const describedBy = [ariaDescribedBy, descriptionId].filter(Boolean).join(' ') || undefined
 
   return (
-    <div className="form-field">
-      <Label htmlFor={id}>{label}</Label>
+    <FieldLayout
+      id={id}
+      label={label}
+      className="form-field"
+      description={description}
+      descriptionClassName="form-field__description"
+    >
       <Input id={id} name={name} aria-describedby={describedBy} {...inputProps} />
-      {description && (
-        <p className="form-field__description" id={descriptionId}>
-          {description}
-        </p>
-      )}
-    </div>
+    </FieldLayout>
   )
 }
