@@ -1,3 +1,4 @@
+export { AuthFormPanel } from './AuthFormPanel'
 export { CommunityForumTopicList } from './CommunityForumTopicList'
 export type { CommunityForumTopicListProps } from './CommunityForumTopicList'
 export { IdentityAvatarGrid } from './IdentityAvatarGrid'

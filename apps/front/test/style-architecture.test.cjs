@@ -180,6 +180,29 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
 })
 
 
+test('sign-in and sign-up share one auth form implementation', () => {
+  const signIn = readFileSync(path.join(sourceRoot, 'Pages/SignInPage/index.tsx'), 'utf8')
+  const signUp = readFileSync(path.join(sourceRoot, 'Pages/SignUpPage/index.tsx'), 'utf8')
+  const authFormPanel = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/AuthFormPanel/AuthFormPanel.component.tsx'),
+    'utf8'
+  )
+  const authPageStyles = readFileSync(
+    path.join(sourceRoot, 'Components/Templates/AuthPageLayout/AuthPageLayout.style.scss'),
+    'utf8'
+  )
+
+  for (const page of [signIn, signUp]) {
+    assert.match(page, /<AuthFormPanel\\b/)
+    assert.doesNotMatch(page, /<form\\b|<Button\\b|<FormErrorMessage\\b|auth-form-content/)
+  }
+
+  assert.match(authFormPanel, /<form className="auth-form-panel__form"/)
+  assert.match(authFormPanel, /<FormErrorMessage/)
+  assert.match(authFormPanel, /<Button/)
+  assert.doesNotMatch(authPageStyles, /auth-form-content|\\.auth-form\\b/)
+})
+
 test('modal close control has a single component-scoped size definition', () => {
   const modal = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Organisms/Modal/Modal.style.scss'),
