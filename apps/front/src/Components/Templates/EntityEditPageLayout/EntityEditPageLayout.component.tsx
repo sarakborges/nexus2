@@ -31,7 +31,7 @@ export function EntityEditPageLayout({
     content = <RequestState isLoading />
   } else if (isError) {
     content = <RequestState isError onRetry={onRetry} />
-  } else if (isTypeChecking || !isFormReady) {
+  } else if (isTypeChecking) {
     content = <RequestState isLoading />
   } else if (!isTypeCompatible) {
     content = (
@@ -39,6 +39,8 @@ export function EntityEditPageLayout({
         {t('PROFILE_TYPE_MISMATCH_NOTICE')}
       </p>
     )
+  } else if (!isFormReady) {
+    content = <RequestState isLoading />
   } else {
     showHeader = true
     content = children
