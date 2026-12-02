@@ -154,7 +154,7 @@ export function AccountMenu({
         onSelect: onSignOut
       }
     ]
-  ].filter(group => group.length > 0)
+  ]
 
   return (
     <div
