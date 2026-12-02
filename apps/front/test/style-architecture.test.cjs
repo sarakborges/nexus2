@@ -203,6 +203,35 @@ test('sign-in and sign-up share one auth form implementation', () => {
   assert.doesNotMatch(authPageStyles, /auth-form-content|\.auth-form\b/)
 })
 
+test('profile and community create/edit pages share one entity form structure', () => {
+  const pagePaths = [
+    'Pages/CreateProfilePage/index.tsx',
+    'Pages/EditProfilePage/index.tsx',
+    'Pages/CreateCommunityPage/index.tsx',
+    'Pages/EditCommunityPage/index.tsx'
+  ]
+  const entityEditorForm = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/EntityEditorForm/EntityEditorForm.component.tsx'),
+    'utf8'
+  )
+
+  for (const relativePath of pagePaths) {
+    const page = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    assert.match(page, /<EntityEditorForm\\b/, relativePath)
+    assert.doesNotMatch(
+      page,
+      /<form\\b|<EntityDetailsFields\\b|<FormErrorMessage\\b|entity-form-page__actions/,
+      relativePath
+    )
+  }
+
+  assert.match(entityEditorForm, /<form className="entity-form-page__form"/)
+  assert.match(entityEditorForm, /<EntityDetailsFields/)
+  assert.match(entityEditorForm, /<FormErrorMessage/)
+  assert.match(entityEditorForm, /entity-form-page__actions/)
+  assert.match(entityEditorForm, /props.about.length > 8000/)
+})
+
 test('modal close control has a single component-scoped size definition', () => {
   const modal = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Organisms/Modal/Modal.style.scss'),

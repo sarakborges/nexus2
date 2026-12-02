@@ -1,11 +1,8 @@
-import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
+import { EntityEditorForm } from '@/Components/Organisms/EntityEditorForm'
 import { EntityEditPageLayout } from '@/Components/Templates/EntityEditPageLayout'
-import { EntityDetailsFields } from '@/Components/Organisms/EntityDetailsFields'
-import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { useEditProfilePage } from './useEditProfilePage'
-
 
 export function EditProfilePage() {
   const { t } = useTranslations()
@@ -42,38 +39,24 @@ export function EditProfilePage() {
       notFound={<NotFoundState />}
     >
       {form && profile && (
-        <form className="entity-form-page__form" onSubmit={handleSubmit}>
-          <EntityDetailsFields
-            entity="profile"
-            name={form.name}
-            url={form.url}
-            picture={profile.picture}
-            about={form.about}
-            onNameChange={(name) => updateForm({ name })}
-            onUrlChange={(url) => updateForm({ url })}
-            onPictureChange={updateProfilePicture}
-            onAboutChange={(about) => updateForm({ about })}
-            targetId={profile.id}
-            onUploadImage={uploadEditorImage}
-          />
-          {errorMessage && (
-            <FormErrorMessage>{errorMessage}</FormErrorMessage>
-          )}
-          <div className="entity-form-page__actions">
-            <Button
-              type="button"
-              variation="secondary"
-              onClick={cancelEdit}
-            >
-              {t('ACTION_CANCEL')}
-            </Button>
-            <Button type="submit" disabled={isSubmitting || form.about.length > 8000}>
-              {isSubmitting
-                ? t('AUTH_SUBMITTING')
-                : t('PROFILE_UPDATE_ACTION')}
-            </Button>
-          </div>
-        </form>
+        <EntityEditorForm
+          entity="profile"
+          name={form.name}
+          url={form.url}
+          picture={profile.picture}
+          about={form.about}
+          targetId={profile.id}
+          onNameChange={(name) => updateForm({ name })}
+          onUrlChange={(url) => updateForm({ url })}
+          onPictureChange={updateProfilePicture}
+          onAboutChange={(about) => updateForm({ about })}
+          onUploadImage={uploadEditorImage}
+          errorMessage={errorMessage}
+          isSubmitting={isSubmitting}
+          onSubmit={handleSubmit}
+          onCancel={cancelEdit}
+          submitLabel={t('PROFILE_UPDATE_ACTION')}
+        />
       )}
     </EntityEditPageLayout>
   )

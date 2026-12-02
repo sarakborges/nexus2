@@ -1,11 +1,8 @@
-import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
-import { EntityDetailsFields } from '@/Components/Organisms/EntityDetailsFields'
 import { CommunityPrivacySelector } from '@/Components/Organisms/CommunityPrivacySelector'
+import { EntityEditorForm } from '@/Components/Organisms/EntityEditorForm'
 import { EntityFormPageLayout } from '@/Components/Templates/EntityFormPageLayout'
-import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { useCreateCommunityPage } from './useCreateCommunityPage'
-
 
 export function CreateCommunityPage() {
   const { t } = useTranslations()
@@ -33,41 +30,25 @@ export function CreateCommunityPage() {
       description={t('COMMUNITY_CREATE_DESCRIPTION')}
       titleId="create-community-title"
     >
-      <form className="entity-form-page__form" onSubmit={handleSubmit}>
-        <EntityDetailsFields
-          entity="community"
-          name={name}
-          url={url}
-          picture={picture}
-          about={about}
-          onNameChange={setName}
-          onUrlChange={setUrl}
-          onPictureChange={setPicture}
-          onAboutChange={setAbout}
-          onUploadImage={uploadEditorImage}
-        />
-        {errorMessage && (
-          <FormErrorMessage>{errorMessage}</FormErrorMessage>
-        )}
-        <CommunityPrivacySelector
-          value={privacy}
-          onChange={setPrivacy}
-        />
-        <div className="entity-form-page__actions">
-          <Button
-            type="button"
-            variation="secondary"
-            onClick={handleCancel}
-          >
-            {t('ACTION_CANCEL')}
-          </Button>
-          <Button type="submit" disabled={isSubmitting || about.length > 8000}>
-            {isSubmitting
-              ? t('AUTH_SUBMITTING')
-              : t('COMMUNITY_CREATE_ACTION')}
-          </Button>
-        </div>
-      </form>
+      <EntityEditorForm
+        entity="community"
+        name={name}
+        url={url}
+        picture={picture}
+        about={about}
+        onNameChange={setName}
+        onUrlChange={setUrl}
+        onPictureChange={setPicture}
+        onAboutChange={setAbout}
+        onUploadImage={uploadEditorImage}
+        errorMessage={errorMessage}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSubmit}
+        onCancel={handleCancel}
+        submitLabel={t('COMMUNITY_CREATE_ACTION')}
+      >
+        <CommunityPrivacySelector value={privacy} onChange={setPrivacy} />
+      </EntityEditorForm>
     </EntityFormPageLayout>
   )
 }

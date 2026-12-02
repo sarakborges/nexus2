@@ -1,10 +1,8 @@
-import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { PreferenceOption } from '@/Components/Molecules/PreferenceOption'
-import { EntityDetailsFields } from '@/Components/Organisms/EntityDetailsFields'
+import { EntityEditorForm } from '@/Components/Organisms/EntityEditorForm'
 import { PreferenceSelector } from '@/Components/Organisms/PreferenceSelector'
 import { EntityFormPageLayout } from '@/Components/Templates/EntityFormPageLayout'
-import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { useCreateProfilePage } from './useCreateProfilePage'
 
@@ -44,25 +42,28 @@ export function CreateProfilePage() {
       description={t('CREATE_PROFILE_DESCRIPTION')}
       titleId="create-profile-title"
     >
-      <form className="entity-form-page__form" onSubmit={handleSubmit}>
-        {duplicateMediaOmitted && (
-          <p role="status">{t('PROFILE_DUPLICATE_MEDIA_NOTE')}</p>
-        )}
-        <EntityDetailsFields
-          entity="profile"
-          name={name}
-          url={url}
-          picture={picture}
-          about={about}
-          onNameChange={setName}
-          onUrlChange={setUrl}
-          onPictureChange={setPicture}
-          onAboutChange={setAbout}
-          onUploadImage={uploadEditorImage}
-        />
-        {errorMessage && (
-          <FormErrorMessage>{errorMessage}</FormErrorMessage>
-        )}
+      <EntityEditorForm
+        entity="profile"
+        name={name}
+        url={url}
+        picture={picture}
+        about={about}
+        onNameChange={setName}
+        onUrlChange={setUrl}
+        onPictureChange={setPicture}
+        onAboutChange={setAbout}
+        onUploadImage={uploadEditorImage}
+        beforeFields={
+          duplicateMediaOmitted && (
+            <p role="status">{t('PROFILE_DUPLICATE_MEDIA_NOTE')}</p>
+          )
+        }
+        errorMessage={errorMessage}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSubmit}
+        onCancel={handleCancel}
+        submitLabel={t('CREATE_PROFILE_ACTION')}
+      >
         <PreferenceSelector title={t('PROFILE_TYPE_LABEL')}>
           <PreferenceOption
             label={t('PROFILE_TYPE_SOCIAL')}
@@ -83,21 +84,7 @@ export function CreateProfilePage() {
             onSelect={() => setType('business')}
           />
         </PreferenceSelector>
-        <div className="entity-form-page__actions">
-          <Button
-            type="button"
-            variation="secondary"
-            onClick={handleCancel}
-          >
-            {t('ACTION_CANCEL')}
-          </Button>
-          <Button type="submit" disabled={isSubmitting || about.length > 8000}>
-            {isSubmitting
-              ? t('AUTH_SUBMITTING')
-              : t('CREATE_PROFILE_ACTION')}
-          </Button>
-        </div>
-      </form>
+      </EntityEditorForm>
     </EntityFormPageLayout>
   )
 }
