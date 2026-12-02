@@ -1,30 +1,10 @@
-import type { FormEventHandler, ReactNode } from 'react'
-import type {
-  EntityDetailsEntity,
-  EntityDetailsFieldsProps
-} from '@/Components/Organisms/EntityDetailsFields/EntityDetailsFields.types'
 
 import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { EntityDetailsFields } from '@/Components/Organisms/EntityDetailsFields'
 import { Button } from '@/DesignSystem/Atoms/Button'
+import type { EntityEditorFormProps } from './EntityEditorForm.types'
+
 import { useTranslations } from '@/Hooks/Language'
-
-type SharedEntityFields = Omit<EntityDetailsFieldsProps, 'entity' | 'actorProfileId'>
-
-type EntityEditorFormBaseProps = SharedEntityFields & {
-  errorMessage?: string | null
-  isSubmitting: boolean
-  onSubmit: FormEventHandler<HTMLFormElement>
-  onCancel: () => void
-  submitLabel: string
-  beforeFields?: ReactNode
-  children?: ReactNode
-}
-
-export type EntityEditorFormProps = EntityEditorFormBaseProps & (
-  | { entity: 'profile'; actorProfileId?: never }
-  | { entity: 'community'; actorProfileId?: string }
-)
 
 export function EntityEditorForm(props: EntityEditorFormProps) {
   const { t } = useTranslations()
