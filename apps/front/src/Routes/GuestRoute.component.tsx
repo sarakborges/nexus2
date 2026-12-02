@@ -1,9 +1,10 @@
 import { Navigate, Outlet } from 'react-router'
 
-import { RequestState } from '@/Components'
 import { ROUTES } from '@/Constants/routes'
 import { useAuthSession } from '@/Hooks/Auth'
+
 import { RouteLoadingState } from './RouteLoadingState.component'
+import { RouteSessionErrorState } from './RouteSessionErrorState.component'
 
 export function GuestRoute() {
   const authQuery = useAuthSession()
@@ -14,16 +15,7 @@ export function GuestRoute() {
   if (!isInitialized) return <RouteLoadingState />
 
   if (initializationError) {
-    return (
-      <main className="account-page">
-        <section className="account-card">
-          <RequestState
-            isError
-            onRetry={() => void authQuery.refetch()}
-          />
-        </section>
-      </main>
-    )
+    return <RouteSessionErrorState onRetry={() => void authQuery.refetch()} />
   }
 
   if (session) {
