@@ -52,6 +52,7 @@ export { CommunityForumReplyComposer } from './CommunityForumReplyComposer'
 export { CommunityForumTopicComposer } from './CommunityForumTopicComposer'
 export { ProfileMessageComposer } from './ProfileMessageComposer'
 export { RichTextComposerField } from './RichTextComposerField'
+export { RichTextComposerForm } from './RichTextComposerForm'
 export { RichTextEditor } from './RichTextEditor'
 
 export { SearchResultsPanel } from './SearchResultsPanel'

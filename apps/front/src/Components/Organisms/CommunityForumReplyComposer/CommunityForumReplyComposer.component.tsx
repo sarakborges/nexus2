@@ -1,12 +1,10 @@
 import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { Link } from 'react-router'
 
-import { ComposerActions } from '@/Components/Molecules/ComposerActions'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
 import { RequestState } from '@/Components/Molecules/RequestState'
-import { RichTextComposerField } from '@/Components/Organisms/RichTextComposerField'
+import { RichTextComposerForm } from '@/Components/Organisms/RichTextComposerForm'
 import { ROUTES } from '@/Constants/routes'
-import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import type { CommunityForumReplyComposerProps } from './CommunityForumReplyComposer.types'
 import './CommunityForumReplyComposer.style.scss'
@@ -40,38 +38,25 @@ export function CommunityForumReplyComposer({
           onRetry={onRetry}
         />
       ) : canReply ? (
-        <form
+        <RichTextComposerForm
           className="community-forum-reply-composer"
+          id="forum-reply-content"
+          label={t('FORUM_REPLY')}
+          value={value}
+          onChange={onChange}
+          onUploadImage={onUploadImage}
+          imageButtonLabel={t('RICH_TEXT_INSERT_IMAGE')}
+          imageUploadErrorLabel={t('RICH_TEXT_IMAGE_UPLOAD_FAILED')}
+          placeholder={t('RICH_TEXT_PLACEHOLDER')}
+          error={hasError && <FormErrorMessage>{t('FORUM_TOPIC_ERROR')}</FormErrorMessage>}
+          canSubmit={canSubmit}
+          isSubmitting={isSending}
+          cancelDisabled={!value || isSending}
+          cancelLabel={t('ACTION_CANCEL')}
+          submitLabel={t('FORUM_PUBLISH_REPLY')}
+          onCancel={onCancel}
           onSubmit={onSubmit}
-        >
-          <RichTextComposerField
-            id="forum-reply-content"
-            label={t('FORUM_REPLY')}
-            value={value}
-            onChange={onChange}
-            maxHtmlLength={8000}
-            imageButtonLabel={t('RICH_TEXT_INSERT_IMAGE')}
-            imageUploadErrorLabel={t('RICH_TEXT_IMAGE_UPLOAD_FAILED')}
-            onUploadImage={onUploadImage}
-            placeholder={t('RICH_TEXT_PLACEHOLDER')}
-          />
-          {hasError && (
-            <FormErrorMessage>{t('FORUM_TOPIC_ERROR')}</FormErrorMessage>
-          )}
-          <ComposerActions>
-            <Button
-              type="button"
-              variation="secondary"
-              disabled={!value || isSending}
-              onClick={onCancel}
-            >
-              {t('ACTION_CANCEL')}
-            </Button>
-            <Button type="submit" variation="primary" disabled={!canSubmit || isSending}>
-              {t('FORUM_PUBLISH_REPLY')}
-            </Button>
-          </ComposerActions>
-        </form>
+        />
       ) : (
         <div className="community-forum__join">
           <p className="account-card__description">

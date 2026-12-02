@@ -259,6 +259,34 @@ test('community and profile directories share one listing structure', () => {
   assert.match(listing, /<Pagination/)
 })
 
+test('rich-text post composers share one form and action structure', () => {
+  const componentPaths = [
+    'Components/Organisms/CommunityForumTopicComposer/CommunityForumTopicComposer.component.tsx',
+    'Components/Organisms/CommunityForumReplyComposer/CommunityForumReplyComposer.component.tsx',
+    'Components/Organisms/HomePagePostComposer/HomePagePostComposer.component.tsx',
+    'Components/Organisms/ProfileMessageComposer/ProfileMessageComposer.component.tsx'
+  ]
+  const sharedForm = readFileSync(
+    path.join(sourceRoot, 'Components/Organisms/RichTextComposerForm/RichTextComposerForm.component.tsx'),
+    'utf8'
+  )
+
+  for (const relativePath of componentPaths) {
+    const component = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    assert.match(component, /<RichTextComposerForm\\b/, relativePath)
+    assert.doesNotMatch(
+      component,
+      /<form\\b|<RichTextComposerField\\b|<ComposerActions\\b/,
+      relativePath
+    )
+  }
+
+  assert.match(sharedForm, /<form className=\{className\}/)
+  assert.match(sharedForm, /<RichTextComposerField/)
+  assert.match(sharedForm, /<ComposerActions/)
+  assert.match(sharedForm, /<Button type="submit"/)
+})
+
 test('modal close control has a single component-scoped size definition', () => {
   const modal = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Organisms/Modal/Modal.style.scss'),
