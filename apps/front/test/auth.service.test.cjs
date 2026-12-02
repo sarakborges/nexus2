@@ -63,7 +63,13 @@ async function assertAuthError(action, error, expectedCode, expectedCodes = [exp
     async post() { throw error }
   })
   const credentials = { email: 'person@example.com', password: 'secure-password' }
-  const operation = action === 'sign-up' ? auth.signUpUser(credentials) : auth.signInUser(credentials)
+  const operation = action === 'sign-up'
+    ? auth.signUpUser(credentials)
+    : action === 'refresh'
+      ? auth.refreshAuthSession()
+      : action === 'current-profile'
+        ? auth.setCurrentProfile('profile-1')
+        : auth.signInUser(credentials)
 
   await assert.rejects(
     operation,
@@ -101,6 +107,14 @@ test('preserves explicit business errors from the backend', async () => {
     status: 502,
     message: 'BACKEND_UNAVAILABLE'
   }), 'AUTH_BACKEND_UNAVAILABLE')
+  await assertAuthError('current-profile', axiosError({
+    status: 403,
+    message: 'PROFILE_NOT_OWNED'
+  }), 'AUTH_PROFILE_NOT_OWNED')
+  await assertAuthError('current-profile', axiosError({
+    status: 404,
+    message: 'PROFILE_NOT_FOUND'
+  }), 'AUTH_PROFILE_NOT_FOUND')
 })
 
 test('maps each email and password validation failure to its own code', async () => {
@@ -165,6 +179,14 @@ test('maps HTTP failures to distinct outcomes instead of one generic message', a
   for (const [status, message, expected] of cases) {
     await assertAuthError('sign-in', axiosError({ status, message }), expected)
   }
+})
+
+test('maps access and refresh token failures to dedicated session outcomes', async () => {
+  await assertAuthError('current-profile', axiosError({ status: 401, message: 'ACCESS_TOKEN_MISSING' }), 'AUTH_ACCESS_TOKEN_MISSING')
+  await assertAuthError('current-profile', axiosError({ status: 401, message: 'ACCESS_TOKEN_INVALID_OR_EXPIRED' }), 'AUTH_ACCESS_TOKEN_INVALID')
+  await assertAuthError('refresh', axiosError({ status: 401, message: 'REFRESH_TOKEN_MISSING' }), 'AUTH_REFRESH_TOKEN_MISSING')
+  await assertAuthError('refresh', axiosError({ status: 401, message: 'REFRESH_TOKEN_INVALID' }), 'AUTH_REFRESH_TOKEN_INVALID')
+  await assertAuthError('refresh', axiosError({ status: 401, message: 'REFRESH_TOKEN_REVOKED' }), 'AUTH_REFRESH_TOKEN_REVOKED')
 })
 
 test('maps transport timeouts, aborted requests and network failures separately', async () => {
