@@ -1,6 +1,4 @@
-import { CommunityMemberList } from '@/Components/Molecules/CommunityMemberList'
-import { Pagination } from '@/Components/Molecules/Pagination'
-import { RequestState } from '@/Components/Molecules/RequestState'
+import { CommunityMemberSection } from '@/Components/Organisms/CommunityMemberSection'
 import { useTranslations } from '@/Hooks/Language'
 import type { CommunityPendingMembersSectionProps } from './CommunityPendingMembersSection.types'
 
@@ -22,42 +20,23 @@ export function CommunityPendingMembersSection({
   const { t } = useTranslations()
 
   return (
-    <section className="account-card community-pending-members-section">
-      <header className="account-card__header">
-        <div>
-          <h1 className="account-card__title">
-            {t('COMMUNITY_PENDING_REQUESTS')}
-          </h1>
-          <p className="account-card__description">
-            {t('COMMUNITY_PENDING_COUNT', { count: totalPending })}
-          </p>
-        </div>
-      </header>
-      <RequestState
-        isLoading={pageQuery.isLoading}
-        isFetching={pageQuery.isFetching}
-        isError={pageQuery.isError}
-        isEmpty={pageQuery.isSuccess && totalPending === 0}
-        emptyMessage={t('COMMUNITY_MEMBERS_PENDING_EMPTY')}
-        onRetry={() => void pageQuery.refetch()}
-      >
-        <CommunityMemberList
-          members={pending}
-          relationships={relationships}
-          communityId={communityId}
-          actorProfileId={actorProfileId}
-          actorRole={actorRole}
-          isStaff={isStaff}
-        />
-      </RequestState>
-      {totalPending > pageSize && (
-        <Pagination
-          page={page}
-          pageSize={pageSize}
-          totalItems={totalPending}
-          onPageChange={onPageChange}
-        />
-      )}
-    </section>
+    <CommunityMemberSection
+      className="community-pending-members-section"
+      title={t('COMMUNITY_PENDING_REQUESTS')}
+      description={t('COMMUNITY_PENDING_COUNT', { count: totalPending })}
+      pageQuery={pageQuery}
+      members={pending}
+      totalItems={totalPending}
+      page={page}
+      pageSize={pageSize}
+      onPageChange={onPageChange}
+      emptyMessage={t('COMMUNITY_MEMBERS_PENDING_EMPTY')}
+      showPagination={totalPending > pageSize}
+      relationships={relationships}
+      communityId={communityId}
+      actorProfileId={actorProfileId}
+      actorRole={actorRole}
+      isStaff={isStaff}
+    />
   )
 }
