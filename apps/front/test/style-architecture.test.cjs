@@ -124,26 +124,49 @@ test('page and route imports use the standardized directory names', () => {
   assert.deepEqual(staleImports, [])
 })
 
-test('Nexus control theme uses tokens instead of redeclaring Button and Input base styles', () => {
+test('Nexus theme tokens and shared form-control styles have a single owner', () => {
   const theme = readFileSync(path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'), 'utf8')
   const button = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
+    'utf8'
+  )
+  const formControl = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/_form-control.scss'),
     'utf8'
   )
   const input = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Atoms/Input/Input.style.scss'),
     'utf8'
   )
+  const select = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Select/Select.style.scss'),
+    'utf8'
+  )
 
   assert.ok(theme.includes('--nexus-button-font-size: 15px'))
   assert.ok(theme.includes('--nexus-button-font-weight: 500'))
+  assert.ok(theme.includes('--nexus-control-focus-border: var(--color-primary-weak)'))
+  assert.ok(theme.includes('--nexus-control-focus-shadow: 0 0 0 2px var(--nexus-accent-glow)'))
+  assert.doesNotMatch(theme, /:where\\([^)]*(?:button|input|textarea|select)/)
+  assert.doesNotMatch(theme, /--nexus-input-focus-/)
+
   assert.ok(button.includes('font-size: var(--nexus-button-font-size, 14px)'))
   assert.ok(button.includes('font-weight: var(--nexus-button-font-weight, 400)'))
   assert.ok(button.includes('box-shadow: var(--nexus-control-shadow-hover)'))
   assert.ok(button.includes('box-shadow: var(--nexus-control-shadow-pressed)'))
   assert.ok(button.includes('var(--nexus-button-primary-active-background, var(--color-secondary-strong))'))
-  assert.ok(input.includes('border-color: var(--nexus-input-focus-border, var(--color-primary-weak))'))
-  assert.ok(input.includes('box-shadow: var(--nexus-input-focus-shadow, 0 0 0 2px var(--nexus-accent-glow))'))
+
+  assert.ok(formControl.includes('@mixin focus'))
+  assert.ok(formControl.includes('@mixin disabled'))
+  assert.ok(formControl.includes('var(--nexus-control-focus-border, var(--color-primary-strong))'))
+  assert.ok(formControl.includes('var(--nexus-control-focus-shadow, none)'))
+
+  for (const [name, styles] of [['Input', input], ['Select', select]]) {
+    assert.ok(styles.includes('@include formControl.base'), name)
+    assert.ok(styles.includes('@include formControl.focus'), name)
+    assert.ok(styles.includes('@include formControl.disabled'), name)
+    assert.doesNotMatch(styles, /:disabled|:focus-visible/, name)
+  }
 
   for (const selector of [
     '.button {',

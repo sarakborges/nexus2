@@ -3,14 +3,10 @@
 .select {
   @include formControl.base;
   @include formControl.focus;
+  @include formControl.disabled;
 
   appearance: auto;
   -webkit-appearance: menulist;
-}
-
-.select:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
 }
 
 .select option {

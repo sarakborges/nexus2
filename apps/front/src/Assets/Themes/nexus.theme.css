@@ -10,20 +10,15 @@
     ),
     var(--color-surface);
   --nexus-control-radius: 0;
+  --nexus-control-focus-border: var(--color-primary-weak);
+  --nexus-control-focus-shadow: 0 0 0 2px var(--nexus-accent-glow);
   --nexus-button-font-size: 15px;
   --nexus-button-font-weight: 500;
   --nexus-button-primary-active-background: var(--color-secondary-strong);
   --nexus-control-shadow-hover: 0 2px 0 rgb(5 5 5 / 72%);
   --nexus-control-shadow-pressed: 0 1px 0 rgb(5 5 5 / 72%);
   --nexus-accent-glow: rgb(103 90 218 / 22%);
-  --nexus-input-focus-border: var(--color-primary-weak);
-  --nexus-input-focus-shadow: 0 0 0 2px var(--nexus-accent-glow);
   --nexus-icon-button-size: 40px;
   --nexus-icon-size: 20px;
   --avatar-shape-radius: 0;
-}
-
-:where(a, button, input, textarea, select):focus-visible {
-  outline-color: var(--color-primary-weak);
-  outline-offset: 3px;
 }

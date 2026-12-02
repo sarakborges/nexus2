@@ -17,8 +17,16 @@
 
 @mixin focus {
   &:not(:disabled):focus-visible {
-    border-color: var(--color-primary-strong);
-    outline: 2px solid var(--color-primary-strong);
+    border-color: var(--nexus-control-focus-border, var(--color-primary-strong));
+    outline: 2px solid var(--nexus-control-focus-border, var(--color-primary-strong));
     outline-offset: 1px;
+    box-shadow: var(--nexus-control-focus-shadow, none);
+  }
+}
+
+@mixin disabled {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
   }
 }
