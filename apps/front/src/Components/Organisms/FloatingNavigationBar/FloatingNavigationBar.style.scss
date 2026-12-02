@@ -239,7 +239,7 @@
       object-fit: cover;
     }
   }
-  &__sidebar-backdrop {
+  &__sidebar-backdrop.button {
 
     display: none;
 
@@ -296,7 +296,7 @@
       width: 64px;
     }
 
-    &__sidebar-backdrop {
+    &__sidebar-backdrop.button {
       position: fixed;
       z-index: 118;
       inset: 58px 0 0;
@@ -307,11 +307,23 @@
       min-height: 0;
       padding: 0;
       border: 0;
+      border-radius: 0;
       background: rgb(0 0 0 / 38%);
+      box-shadow: none;
       cursor: default;
+
+      &.button--transparent:not(:disabled):not([aria-disabled='true']):hover {
+        border-color: transparent;
+        background: rgb(0 0 0 / 38%);
+        box-shadow: none;
+      }
+
+      &.button--transparent:active {
+        box-shadow: none;
+      }
     }
 
-    &.is-collapsed &__sidebar-backdrop {
+    &.is-collapsed &__sidebar-backdrop.button {
       display: none;
     }
 
