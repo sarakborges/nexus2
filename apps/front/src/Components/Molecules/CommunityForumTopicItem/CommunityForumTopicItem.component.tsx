@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 import { CommunityForumAuthorAvatar } from '@/Components/Molecules/CommunityForumAuthorAvatar'
 import { CommunityForumAuthorName } from '@/Components/Molecules/CommunityForumAuthorName'
 import { Badge } from '@/DesignSystem'
