@@ -1,7 +1,6 @@
-import { Link } from 'react-router'
 import { CommunityForumAuthorAvatar } from '@/Components/Molecules/CommunityForumAuthorAvatar'
+import { CommunityForumAuthorName } from '@/Components/Molecules/CommunityForumAuthorName'
 import { RichTextContent } from '@/DesignSystem'
-import { ROUTES } from '@/Constants/routes'
 import type { CommunityForumEntryProps } from './CommunityForumEntry.types'
 
 import './CommunityForumEntry.style.scss'
@@ -26,11 +25,10 @@ export function CommunityForumEntry({
       <div className="community-forum-entry__main">
         <header className="community-forum-entry__header">
           <span>
-            {author ? (
-              <Link to={ROUTES.profile + '/' + author.url}>{author.name}</Link>
-            ) : (
-              unknownAuthorLabel
-            )}
+            <CommunityForumAuthorName
+              author={author}
+              unknownAuthorLabel={unknownAuthorLabel}
+            />
           </span>
           <time dateTime={new Date(createdAt).toISOString()}>
             {new Date(createdAt).toLocaleString()}
