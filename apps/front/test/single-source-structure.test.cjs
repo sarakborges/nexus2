@@ -163,6 +163,7 @@ test('forum entry and topic item share author avatar and unknown-author fallback
   assert.equal(topic.split('<CommunityForumAuthorAvatar').length - 1, 1)
   assert.ok(shared.includes('<IdentityAvatarLink'))
   assert.ok(shared.includes('<IdentityAvatar'))
+  assert.ok(shared.includes("to={ROUTES.profile + '/' + author.url}"))
   assert.ok(shared.includes('name="?"'))
 })
 
