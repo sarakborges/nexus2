@@ -114,7 +114,8 @@ export function FloatingNavigationBar({
         </div>
       </header>
       {!isSidebarCollapsed && (
-        <button
+        <Button
+          variation="transparent"
           className="floating-navigation__sidebar-backdrop"
           type="button"
           aria-label={t('SETTINGS_CLOSE')}
