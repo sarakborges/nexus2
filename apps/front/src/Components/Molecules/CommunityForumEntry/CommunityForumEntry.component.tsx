@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
-import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
-import { IdentityAvatarLink } from '@/Components/Molecules/IdentityAvatarLink'
+import { CommunityForumAuthorAvatar } from '@/Components/Molecules/CommunityForumAuthorAvatar'
 import { RichTextContent } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
 import type { CommunityForumEntryProps } from './CommunityForumEntry.types'
@@ -18,21 +17,11 @@ export function CommunityForumEntry({
   return (
     <article className={className}>
       <aside className="community-forum-entry__author-column">
-        {author ? (
-          <IdentityAvatarLink
-            className="community-forum-entry__author-link"
-            to={ROUTES.profile + '/' + author.url}
-            name={author.name}
-            picture={author.picture}
-            avatarClassName="community-forum-entry__author-avatar"
-          />
-        ) : (
-          <IdentityAvatar
-            className="community-forum-entry__author-avatar"
-            name="?"
-            picture=""
-          />
-        )}
+        <CommunityForumAuthorAvatar
+          author={author}
+          avatarClassName="community-forum-entry__author-avatar"
+          linkClassName="community-forum-entry__author-link"
+        />
       </aside>
       <div className="community-forum-entry__main">
         <header className="community-forum-entry__header">
