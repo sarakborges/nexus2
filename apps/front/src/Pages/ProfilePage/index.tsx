@@ -8,6 +8,7 @@ import { Button, RichTextContent } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { EntityAvatarPreview } from '@/Components/Organisms/EntityAvatarPreview'
+import type { EntityAvatarPreviewProps } from '@/Components/Organisms/EntityAvatarPreview'
 import { SocialAboutPanel } from '@/Components/Organisms/SocialAboutPanel'
 import { useProfilePage } from './useProfilePage'
 
@@ -52,6 +53,47 @@ export function ProfilePage() {
 
   if (!profile) return <NotFoundState />
 
+  const previews: (EntityAvatarPreviewProps & { key: string })[] = [
+    {
+      key: 'friends',
+      title: t('PROFILE_FRIENDS_TITLE'),
+      totalItems: profilePageQuery.data?.friends.totalItems,
+      allHref: `${ROUTES.profile}/${profile.url}/friends`,
+      allLabel: t('COMMON_VIEW_ALL'),
+      isLoading: profilePageQuery.isLoading,
+      isFetching: profilePageQuery.isFetching,
+      isError: profilePageQuery.isError,
+      isEmpty: profilePageQuery.isSuccess && friends.length === 0,
+      emptyMessage: t('RELATIONSHIP_FRIENDS_EMPTY'),
+      onRetry: () => void profilePageQuery.refetch(),
+      entries: friends.map(friend => ({
+        id: friend.id,
+        name: friend.name,
+        picture: friend.picture,
+        href: `${ROUTES.profile}/${friend.url}`
+      }))
+    },
+    {
+      key: 'communities',
+      title: t('PROFILE_COMMUNITIES_TITLE'),
+      totalItems: profilePageQuery.data?.communities.totalItems,
+      allHref: `${ROUTES.profile}/${profile.url}/communities`,
+      allLabel: t('COMMON_VIEW_ALL'),
+      isLoading: profilePageQuery.isLoading,
+      isFetching: profilePageQuery.isFetching,
+      isError: profilePageQuery.isError,
+      isEmpty: profilePageQuery.isSuccess && communities.length === 0,
+      emptyMessage: t('PROFILE_COMMUNITIES_EMPTY'),
+      onRetry: () => void profilePageQuery.refetch(),
+      entries: communities.map(community => ({
+        id: community.id,
+        name: community.name,
+        picture: community.picture,
+        href: `${ROUTES.community}/${community.url}`
+      }))
+    }
+  ]
+
   return (
     <SocialPageLayout
       className="social-page--profile"
@@ -64,44 +106,11 @@ export function ProfilePage() {
         />
       }
       rightSidebar={
-        <>
-          <EntityAvatarPreview
-            title={t('PROFILE_FRIENDS_TITLE')}
-            totalItems={profilePageQuery.data?.friends.totalItems}
-            allHref={`${ROUTES.profile}/${profile.url}/friends`}
-            allLabel={t('COMMON_VIEW_ALL')}
-            isLoading={profilePageQuery.isLoading}
-            isFetching={profilePageQuery.isFetching}
-            isError={profilePageQuery.isError}
-            isEmpty={profilePageQuery.isSuccess && friends.length === 0}
-            emptyMessage={t('RELATIONSHIP_FRIENDS_EMPTY')}
-            onRetry={() => void profilePageQuery.refetch()}
-            entries={friends.map((friend) => ({
-              id: friend.id,
-              name: friend.name,
-              picture: friend.picture,
-              href: `${ROUTES.profile}/${friend.url}`
-            }))}
-          />
-          <EntityAvatarPreview
-            title={t('PROFILE_COMMUNITIES_TITLE')}
-            totalItems={profilePageQuery.data?.communities.totalItems}
-            allHref={`${ROUTES.profile}/${profile.url}/communities`}
-            allLabel={t('COMMON_VIEW_ALL')}
-            isLoading={profilePageQuery.isLoading}
-            isFetching={profilePageQuery.isFetching}
-            isError={profilePageQuery.isError}
-            isEmpty={profilePageQuery.isSuccess && communities.length === 0}
-            emptyMessage={t('PROFILE_COMMUNITIES_EMPTY')}
-            onRetry={() => void profilePageQuery.refetch()}
-            entries={communities.map((community) => ({
-              id: community.id,
-              name: community.name,
-              picture: community.picture,
-              href: `${ROUTES.community}/${community.url}`
-            }))}
-          />
-        </>
+        <div className="profile-page__previews">
+          {previews.map(({ key, ...preview }) => (
+            <EntityAvatarPreview key={key} {...preview} />
+          ))}
+        </div>
       }
     >
       <RequestState isFetching={profilePageQuery.isFetching} />
