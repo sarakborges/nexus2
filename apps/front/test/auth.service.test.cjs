@@ -70,6 +70,17 @@ async function assertSignInError(error, expectedCode) {
   )
 }
 
+async function assertSignUpError(error, expectedCode) {
+  const auth = loadAuthService({
+    async post() { throw error }
+  })
+
+  await assert.rejects(
+    auth.signUpUser({ email: 'person@example.com', password: 'secure-password' }),
+    received => received instanceof auth.AuthError && received.code === expectedCode
+  )
+}
+
 test('sign-in maps backend 5xx failures to a generic network error, not invalid credentials', async () => {
   await assertSignInError(Object.assign(new Error('Backend unavailable'), {
     isAxiosError: true,
@@ -95,10 +106,24 @@ test('sign-in preserves explicit invalid-credentials and rate-limit responses', 
   }), 'AUTH_RATE_LIMIT_EXCEEDED')
 })
 
-test('sign-in does not misreport CSRF or other forbidden responses as incorrect credentials', async () => {
+test('sign-in preserves the CSRF error instead of showing a generic or invalid-credentials message', async () => {
   await assertSignInError(Object.assign(new Error('Forbidden'), {
     isAxiosError: true,
     response: { status: 403, data: { message: 'CSRF_ORIGIN_INVALID' } }
+  }), 'CSRF_ORIGIN_INVALID')
+})
+
+test('sign-up preserves the CSRF error instead of showing a generic message', async () => {
+  await assertSignUpError(Object.assign(new Error('Forbidden'), {
+    isAxiosError: true,
+    response: { status: 403, data: { message: 'CSRF_ORIGIN_INVALID' } }
+  }), 'CSRF_ORIGIN_INVALID')
+})
+
+test('unknown forbidden responses remain generic and are not presented as invalid credentials', async () => {
+  await assertSignInError(Object.assign(new Error('Forbidden'), {
+    isAxiosError: true,
+    response: { status: 403, data: { message: 'Forbidden' } }
   }), 'NETWORK_ERROR')
 })
 
@@ -109,11 +134,11 @@ test('sign-in does not misreport DTO validation errors as incorrect credentials'
   }), 'NETWORK_ERROR')
 })
 
-test('sign-in treats an unclassified 401 as invalid credentials', async () => {
+test('sign-in does not guess that an unclassified 401 means invalid credentials', async () => {
   await assertSignInError(Object.assign(new Error('Unauthorized'), {
     isAxiosError: true,
     response: { status: 401, data: { message: 'Unauthorized' } }
-  }), 'INVALID_CREDENTIALS')
+  }), 'NETWORK_ERROR')
 })
 
 test('sign-in and sign-up trim whitespace around the submitted email', async () => {
