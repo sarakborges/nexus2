@@ -163,7 +163,7 @@ test('forum entry and topic item share author avatar and unknown-author fallback
   assert.equal(count(topic, /<CommunityForumAuthorAvatar\\b/g), 1)
   assert.match(shared, /<IdentityAvatarLink\\b/)
   assert.match(shared, /<IdentityAvatar\\b/)
-  assert.match(shared, /name="\\?"/)
+  assert.ok(shared.includes('name="?"'))
 })
 
 test('rich text toolbar consumers use the shared Design System button', () => {
