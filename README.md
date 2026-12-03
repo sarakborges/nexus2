@@ -44,11 +44,11 @@ The target can be overridden with `BFF_PROXY_TARGET` in the Vite mode's environm
 
 The root `vercel.json` defines three container services in one Vercel project:
 
-| Service | Dockerfile | Public access |
-| --- | --- | --- |
-| `front` | `Dockerfile.front` | All non-API routes |
-| `bff` | `Dockerfile.bff` | `/api/*` |
-| `back` | `Dockerfile.back` | Private; BFF service binding only |
+| Service | Dockerfile         | Public access                     |
+| ------- | ------------------ | --------------------------------- |
+| `front` | `Dockerfile.front` | All non-API routes                |
+| `bff`   | `Dockerfile.bff`   | `/api/*`                          |
+| `back`  | `Dockerfile.back`  | Private; BFF service binding only |
 
 All three services use the repository root as their Docker build context so they can access the common npm lockfile and workspace packages. Each Dockerfile builds only its own application. The BFF receives `BACKEND_SERVICE_URL` from its Vercel binding and appends the backend's `/api` prefix. Vercel's top-level rewrites send API requests directly to the BFF; the frontend container only serves the SPA. The browser never receives a backend URL or database credential. No public `VITE_BFF_URL` is needed.
 
@@ -156,7 +156,6 @@ Paginated views keep `page` and `pageSize` in the URL. Community member moderati
 ## Existing browser data
 
 This refactor removes normal application persistence from browser storage. Existing localStorage/sessionStorage records are not automatically imported into backend storage; import should be performed as a deliberate one-time migration before removing the old browser data from any environment that contains important records.
-
 
 ## Profile selection
 

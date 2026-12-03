@@ -1,4 +1,9 @@
-import type { Community, Profile, ProfilePageData, Relationship } from '@nexus/common'
+import type {
+  Community,
+  Profile,
+  ProfilePageData,
+  Relationship
+} from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
 
 export type UseProfilePageResult = {

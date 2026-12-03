@@ -35,7 +35,6 @@ Application components follow Atomic Design and compose the shared design system
 
 Keep domain behavior in application components and helpers. Import presentation primitives from DesignSystem; never import application components into the design system.
 
-
 ## Shared structure examples
 
 The frontend uses typed data and shared rendering templates where the repeated structure has the same responsibility:

@@ -1,5 +1,6 @@
-import type { MouseEvent, SyntheticEvent } from 'react'
 import type { ModalProps } from './Modal.types'
+
+import type { MouseEvent, SyntheticEvent } from 'react'
 
 export type UseModalDialogOptions = Pick<
   ModalProps,

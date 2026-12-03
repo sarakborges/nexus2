@@ -1,5 +1,6 @@
-import { ProfileMessageItem } from '@/Components/Molecules/ProfileMessageItem'
 import type { ProfileMessageListProps } from './ProfileMessageList.types'
+
+import { ProfileMessageItem } from '@/Components/Molecules/ProfileMessageItem'
 
 import './ProfileMessageList.style.scss'
 
@@ -12,7 +13,7 @@ export function ProfileMessageList({
 }: ProfileMessageListProps) {
   return (
     <div className="profile-message-list">
-      {items.map(item => (
+      {items.map((item) => (
         <ProfileMessageItem
           key={item.message.id}
           item={item}

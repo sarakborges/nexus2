@@ -1,6 +1,7 @@
 import type { ProfileSettings } from '@nexus/common'
 
-export type ProfileActivityType = ProfileSettings['publishActivityTypes'][number]
+export type ProfileActivityType =
+  ProfileSettings['publishActivityTypes'][number]
 
 export type ProfileSettingsDraft = {
   profileId: string

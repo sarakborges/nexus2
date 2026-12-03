@@ -1,4 +1,5 @@
 import type { CommunityForumTopicListProps } from './CommunityForumTopicList.types'
+
 import { CommunityForumTopicItem } from '@/Components/Molecules/CommunityForumTopicItem'
 
 import './CommunityForumTopicList.style.scss'

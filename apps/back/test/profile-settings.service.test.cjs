@@ -1,7 +1,10 @@
 const assert = require('node:assert/strict')
 const { test } = require('node:test')
 const { ForbiddenException } = require('@nestjs/common')
-const { ProfileSettingsService, DEFAULT_PROFILE_SETTINGS } = require('../dist/api/domain/profile-settings.service.js')
+const {
+  ProfileSettingsService,
+  DEFAULT_PROFILE_SETTINGS
+} = require('../dist/api/domain/profile-settings.service.js')
 
 function createService({ ownerProfiles = ['profile-1'], settings = [] } = {}) {
   const calls = []
@@ -12,19 +15,22 @@ function createService({ ownerProfiles = ['profile-1'], settings = [] } = {}) {
   }
 
   const assertOwnsProfile = (userId, profileId) => {
-    const account = records.accounts.find(item => item.id === userId)
+    const account = records.accounts.find((item) => item.id === userId)
     if (!account) throw new Error('ACCOUNT_NOT_FOUND')
-    if (!records.profiles.some(profile => profile.id === profileId)) {
+    if (!records.profiles.some((profile) => profile.id === profileId)) {
       throw new Error('PROFILE_NOT_FOUND')
     }
-    if (!account.profiles.includes(profileId)) throw new Error('PROFILE_NOT_OWNED')
+    if (!account.profiles.includes(profileId))
+      throw new Error('PROFILE_NOT_OWNED')
   }
 
   const repository = {
     async getProfileSettings(userId, profileId) {
       calls.push(['get', userId, profileId])
       assertOwnsProfile(userId, profileId)
-      const stored = records.profile_settings.find(item => item.profileId === profileId)
+      const stored = records.profile_settings.find(
+        (item) => item.profileId === profileId
+      )
       return {
         ...structuredClone(DEFAULT_PROFILE_SETTINGS),
         ...(stored ?? {})
@@ -33,14 +39,18 @@ function createService({ ownerProfiles = ['profile-1'], settings = [] } = {}) {
     async updateProfileSettings(userId, profileId, patch) {
       calls.push(['update', userId, profileId, structuredClone(patch)])
       assertOwnsProfile(userId, profileId)
-      const current = records.profile_settings.find(item => item.profileId === profileId)
+      const current = records.profile_settings.find(
+        (item) => item.profileId === profileId
+      )
       const next = {
         ...structuredClone(DEFAULT_PROFILE_SETTINGS),
         ...(current ?? {}),
         ...patch
       }
       records.profile_settings = [
-        ...records.profile_settings.filter(item => item.profileId !== profileId),
+        ...records.profile_settings.filter(
+          (item) => item.profileId !== profileId
+        ),
         { profileId, ...structuredClone(next) }
       ]
       return structuredClone(next)
@@ -56,11 +66,16 @@ function createService({ ownerProfiles = ['profile-1'], settings = [] } = {}) {
 
 test('profile settings return defaults for profiles without saved preferences', async () => {
   const { service } = createService()
-  assert.deepEqual(await service.getSettings('user-1', 'profile-1'), DEFAULT_PROFILE_SETTINGS)
+  assert.deepEqual(
+    await service.getSettings('user-1', 'profile-1'),
+    DEFAULT_PROFILE_SETTINGS
+  )
 })
 
 test('profile settings persist independently for each owned profile', async () => {
-  const { service, records } = createService({ ownerProfiles: ['profile-1', 'profile-2'] })
+  const { service, records } = createService({
+    ownerProfiles: ['profile-1', 'profile-2']
+  })
   const saved = await service.updateSettings('user-1', 'profile-2', {
     messageAudience: 'friends',
     publishActivityTypes: ['profile_post'],
@@ -77,8 +92,16 @@ test('profile settings persist independently for each owned profile', async () =
 
 test('profile settings cannot be read or changed for profiles not owned by the account', async () => {
   const { service } = createService()
-  await assert.rejects(service.getSettings('user-1', 'profile-2'), error => error instanceof ForbiddenException)
-  await assert.rejects(service.updateSettings('user-1', 'profile-2', { messageAudience: 'friends' }), error => error instanceof ForbiddenException)
+  await assert.rejects(
+    service.getSettings('user-1', 'profile-2'),
+    (error) => error instanceof ForbiddenException
+  )
+  await assert.rejects(
+    service.updateSettings('user-1', 'profile-2', {
+      messageAudience: 'friends'
+    }),
+    (error) => error instanceof ForbiddenException
+  )
 })
 
 test('profile settings use targeted relational reads and writes without collection snapshots', async () => {
@@ -102,9 +125,14 @@ test('profile settings use targeted relational reads and writes without collecti
 
   assert.deepEqual(await service.getSettings('user-1', 'profile-1'), settings)
   assert.deepEqual(
-    await service.updateSettings('user-1', 'profile-1', { messageAudience: 'everyone' }),
+    await service.updateSettings('user-1', 'profile-1', {
+      messageAudience: 'everyone'
+    }),
     { ...settings, messageAudience: 'everyone' }
   )
-  assert.deepEqual(calls.map(call => call[0]), ['get', 'update'])
+  assert.deepEqual(
+    calls.map((call) => call[0]),
+    ['get', 'update']
+  )
   assert.equal('transaction' in repository, false)
 })

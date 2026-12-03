@@ -1,11 +1,13 @@
+import type { ProfileMessageItemProps } from './ProfileMessageItem.types'
+import { FiCornerUpLeft, FiStar, FiTrash2 } from 'react-icons/fi'
+
 import type { ReactNode } from 'react'
 
 import { AccountIdentityLink } from '@/Components/Molecules/AccountIdentityLink'
-import { Button, RichTextContent } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
+import { Button, RichTextContent } from '@/DesignSystem'
+import type { ButtonSize, ButtonVariation } from '@/DesignSystem/Atoms/Button'
 import { useTranslations } from '@/Hooks/Language'
-import { FiCornerUpLeft, FiStar, FiTrash2 } from 'react-icons/fi'
-import type { ProfileMessageItemProps } from './ProfileMessageItem.types'
 
 import './ProfileMessageItem.style.scss'
 
@@ -14,7 +16,8 @@ type ProfileMessageActionButtonProps = {
   label: string
   onClick: () => void
   disabled: boolean
-  className?: string
+  size?: ButtonSize
+  variation?: ButtonVariation
   ariaPressed?: boolean
 }
 
@@ -23,14 +26,15 @@ function ProfileMessageActionButton({
   label,
   onClick,
   disabled,
-  className = 'profile-message__action',
+  size = 'compact',
+  variation = 'transparent',
   ariaPressed
 }: ProfileMessageActionButtonProps) {
   return (
     <Button
       type="button"
-      variation="transparent"
-      className={className}
+      variation={variation}
+      size={size}
       disabled={disabled}
       aria-pressed={ariaPressed}
       onClick={onClick}
@@ -64,7 +68,7 @@ export function ProfileMessageItem({
             className="profile-message__sender"
             avatarClassName="profile-message__avatar"
             copyClassName="profile-message__sender-copy"
-            nameClassName="account-card__link"
+            nameClassName="profile-message__sender-name"
           >
             <time
               className="profile-message__date"
@@ -90,7 +94,12 @@ export function ProfileMessageItem({
           {item.canFavorite && (
             <ProfileMessageActionButton
               icon={<FiStar aria-hidden="true" />}
-              label={t(message.isFavorite ? 'PROFILE_MESSAGE_UNFAVORITE' : 'PROFILE_MESSAGE_FAVORITE')}
+              size="dense"
+              label={t(
+                message.isFavorite
+                  ? 'PROFILE_MESSAGE_UNFAVORITE'
+                  : 'PROFILE_MESSAGE_FAVORITE'
+              )}
               disabled={isActionPending}
               ariaPressed={Boolean(message.isFavorite)}
               onClick={() => onFavorite(item)}
@@ -100,7 +109,8 @@ export function ProfileMessageItem({
             <ProfileMessageActionButton
               icon={<FiTrash2 aria-hidden="true" />}
               label={t('PROFILE_MESSAGE_DELETE')}
-              className="profile-message__action profile-message__action--danger"
+              size="dense"
+              variation="danger-ghost"
               disabled={isActionPending}
               onClick={() => onDelete(item)}
             />

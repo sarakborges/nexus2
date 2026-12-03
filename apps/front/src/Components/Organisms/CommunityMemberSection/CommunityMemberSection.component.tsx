@@ -1,7 +1,8 @@
+import type { CommunityMemberSectionProps } from './CommunityMemberSection.types'
+
 import { CommunityMemberList } from '@/Components/Molecules/CommunityMemberList'
 import { Pagination } from '@/Components/Molecules/Pagination'
 import { RequestState } from '@/Components/Molecules/RequestState'
-import type { CommunityMemberSectionProps } from './CommunityMemberSection.types'
 
 export function CommunityMemberSection({
   className,

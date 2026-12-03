@@ -6,14 +6,14 @@ const test = require('node:test')
 const sourceRoot = path.resolve(__dirname, '../src')
 
 function walk(directory) {
-  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const entryPath = path.join(directory, entry.name)
     return entry.isDirectory() ? walk(entryPath) : [entryPath]
   })
 }
 
 function walkDirectories(directory) {
-  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     if (!entry.isDirectory()) return []
     const entryPath = path.join(directory, entry.name)
     return [entryPath, ...walkDirectories(entryPath)]
@@ -21,16 +21,197 @@ function walkDirectories(directory) {
 }
 
 const sourceFiles = walk(sourceRoot)
-const styleFiles = sourceFiles.filter(file => /\.(?:css|scss|sass)$/i.test(file))
-const codeFiles = sourceFiles.filter(file => /\.(?:ts|tsx|js|jsx)$/i.test(file))
+const styleFiles = sourceFiles.filter((file) =>
+  /\.(?:css|scss|sass)$/i.test(file)
+)
+const codeFiles = sourceFiles.filter((file) =>
+  /\.(?:ts|tsx|js|jsx)$/i.test(file)
+)
+
+test('shared components are not restyled through parent component selectors', () => {
+  const forbiddenSelectors = [
+    [
+      'Components/Molecules/ActionConfirmationModal/ActionConfirmationModal.style.scss',
+      /\.button\b/
+    ],
+    [
+      'Components/Molecules/AvatarUploadField/AvatarUploadField.style.scss',
+      /\.(?:button|input)\b/
+    ],
+    [
+      'Components/Molecules/FloatingNavigationSearch/FloatingNavigationSearch.style.scss',
+      /\.(?:input|select)\b|\bbutton\s*\{/
+    ],
+    [
+      'Components/Molecules/PaginatedListControls/PaginatedListControls.style.scss',
+      /\.input\b/
+    ],
+    [
+      'Components/Molecules/SocialPreviewPanel/SocialPreviewPanel.style.scss',
+      /\.(?:button|social-panel)\b/
+    ],
+    ['Components/Organisms/AccountMenu/AccountMenu.style.scss', /\.button\b/],
+    [
+      'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss',
+      /\.button\b/
+    ],
+    [
+      'Components/Organisms/AuthFormPanel/AuthFormPanel.style.scss',
+      /\.button\b/
+    ],
+    [
+      'Components/Organisms/NotificationsMenu/NotificationsMenu.style.scss',
+      /\.button\b/
+    ],
+    [
+      'Components/Organisms/ProfileSettingsModal/ProfileSettingsModal.style.scss',
+      /\.button\b/
+    ],
+    [
+      'Components/Organisms/ProfileSwitcher/ProfileSwitcher.style.scss',
+      /\.button\b|\.identity-avatar\b/
+    ],
+    [
+      'Components/Organisms/RichTextEditor/RichTextEditor.style.scss',
+      /\.input\b/
+    ],
+    [
+      'Components/Organisms/RichTextToolbar/RichTextToolbar.style.scss',
+      /\.select\b/
+    ],
+    [
+      'Components/Templates/AuthenticatedPageTemplate/AuthenticatedPageTemplate.style.scss',
+      /\.request-state\b/
+    ],
+    [
+      'Components/Templates/EntityFormPageLayout/EntityFormPageLayout.style.scss',
+      /\.button\b/
+    ],
+    [
+      'Components/Templates/SocialPageLayout/SocialPageLayout.style.scss',
+      /\.(?:account-card|social-panel|request-state|profile-message-form)\b/
+    ],
+    [
+      'Pages/CommunityForumPage/CommunityForumPage.style.scss',
+      /\.request-state\b/
+    ],
+    ['Pages/MyProfilesPage/MyProfilesPage.style.scss', /\.button\b/],
+    [
+      'Components/Organisms/ToastViewport/ToastViewport.style.scss',
+      /(?:^|[\s,])\.toast(?:\s*\{|,)/
+    ],
+    [
+      'Components/Molecules/ProfileMessageItem/ProfileMessageItem.style.scss',
+      /\.account-card__link\b|\.profile-message__action\b/
+    ]
+  ]
+
+  const violations = forbiddenSelectors.flatMap(([relativePath, pattern]) => {
+    const styles = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    return pattern.test(styles) ? [relativePath] : []
+  })
+
+  assert.deepEqual(violations, [])
+})
+
+test('global reset preserves inherited font sizes and native focus outlines', () => {
+  const reset = readFileSync(path.join(sourceRoot, 'Assets/reset.css'), 'utf8')
+
+  assert.doesNotMatch(reset, /font-size:\s*0\s*;/)
+  assert.doesNotMatch(reset, /outline:\s*none\s*;/)
+})
+
+
+
+test('Button maps every declared size to its corresponding style modifier', () => {
+  const component = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.component.tsx'),
+    'utf8'
+  )
+  const types = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.types.ts'),
+    'utf8'
+  )
+  const styles = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
+    'utf8'
+  )
+
+  assert.match(types, /ButtonSize = 'default' \| 'compact' \| 'dense'/)
+  assert.match(component, /size === 'compact' \? 'button--compact'/)
+  assert.match(component, /size === 'dense' \? 'button--dense'/)
+  assert.match(styles, /&--compact\s*\{/)
+  assert.match(styles, /&--dense\s*\{/)
+})
+
+
+test('application components are referenced outside their own files and barrels', () => {
+  const componentFiles = codeFiles.filter((file) =>
+    /[\\/]Components[\\/].+\\.component\\.tsx$/.test(file)
+  )
+  const orphanedComponents = componentFiles
+    .filter((file) => {
+      const componentName = path.basename(path.dirname(file))
+      return !codeFiles.some((candidate) => {
+        if (
+          candidate === file ||
+          ['index.ts', 'index.tsx'].includes(path.basename(candidate))
+        ) {
+          return false
+        }
+
+        return readFileSync(candidate, 'utf8').includes(componentName)
+      })
+    })
+    .map((file) => path.relative(sourceRoot, file))
+
+  assert.deepEqual(orphanedComponents, [])
+})
+
+test('every component and page style sheet is imported by its owner', () => {
+  const unimportedStyles = styleFiles
+    .filter((file) => file.endsWith('.style.scss'))
+    .filter((file) => {
+      const componentDirectory = path.dirname(file)
+      const componentName = path.basename(componentDirectory)
+      const styleName = path.basename(file).replace('.style.scss', '')
+      const ownerCandidates = [
+        path.join(componentDirectory, styleName + '.component.tsx'),
+        path.join(componentDirectory, 'index.tsx'),
+        path.join(componentDirectory, styleName + '.tsx'),
+        path.join(componentDirectory, componentName + '.component.tsx')
+      ]
+      const ownerPath = ownerCandidates.find((candidate) =>
+        existsSync(candidate)
+      )
+
+      if (!ownerPath) return true
+
+      const owner = readFileSync(ownerPath, 'utf8')
+      return !owner.includes(path.basename(file))
+    })
+    .map((file) => path.relative(sourceRoot, file))
+
+  assert.deepEqual(unimportedStyles, [])
+})
+
+test('removed navigation selectors have no remaining stylesheet definitions', () => {
+  const styles = styleFiles
+    .map((file) => readFileSync(file, 'utf8'))
+    .join('\n')
+
+  assert.doesNotMatch(styles, /&__collapsed-search\s*\{/)
+  assert.doesNotMatch(styles, /&__account-label\s*\{/)
+  assert.doesNotMatch(styles, /floating-navigation__menu-item--danger/)
+})
 
 test('frontend styles do not use !important', () => {
-  const violations = styleFiles.flatMap(file => {
+  const violations = styleFiles.flatMap((file) => {
     const content = readFileSync(file, 'utf8')
     return content
       .split(/\r?\n/)
       .map((line, index) => ({ file, line: index + 1, content: line.trim() }))
-      .filter(entry => /!important\b/i.test(entry.content))
+      .filter((entry) => /!important\b/i.test(entry.content))
   })
 
   assert.deepEqual(violations, [])
@@ -43,7 +224,7 @@ test('brand and status palette tokens have one source of truth', () => {
     'Assets/Themes/dark.theme.css',
     'Assets/Themes/nexus.theme.css'
   ]
-  const palette = paletteFiles.map(file => ({
+  const palette = paletteFiles.map((file) => ({
     file,
     content: readFileSync(path.join(sourceRoot, file), 'utf8')
   }))
@@ -73,13 +254,20 @@ test('brand and status palette tokens have one source of truth', () => {
   ]
 
   for (const token of tokens) {
-    const declaration = new RegExp('^\\s*' + token + '\\s*:', 'm')
-    assert.match(sourceOfTruth.content, declaration, token + ' must be declared in main.theme.css')
+    const declaresToken = (content) =>
+      content
+        .split(/\r?\n/)
+        .some((line) => line.trimStart().startsWith(token + ':'))
+
+    assert.ok(
+      declaresToken(sourceOfTruth.content),
+      token + ' must be declared in main.theme.css'
+    )
 
     for (const appearance of palette.slice(1)) {
-      assert.doesNotMatch(
-        appearance.content,
-        declaration,
+      assert.equal(
+        declaresToken(appearance.content),
+        false,
         token + ' must not be redeclared in ' + appearance.file
       )
     }
@@ -88,24 +276,36 @@ test('brand and status palette tokens have one source of truth', () => {
 
 test('loading indicator provides an accessible reduced-motion-aware spin', () => {
   const indicator = readFileSync(
-    path.join(sourceRoot, 'DesignSystem/Atoms/LoadingIndicator/LoadingIndicator.style.scss'),
+    path.join(
+      sourceRoot,
+      'DesignSystem/Atoms/LoadingIndicator/LoadingIndicator.style.scss'
+    ),
     'utf8'
   )
 
   assert.match(indicator, /@keyframes\s+loading-indicator-spin/)
-  assert.match(indicator, /animation:\s*loading-indicator-spin\s+800ms\s+linear\s+infinite/)
+  assert.match(
+    indicator,
+    /animation:\s*loading-indicator-spin\s+800ms\s+linear\s+infinite/
+  )
   assert.match(indicator, /@media\s*\(prefers-reduced-motion:\s*reduce\)/)
 })
 
 test('reduced-motion reset outranks component-level animation declarations', () => {
-  const globalStyles = readFileSync(path.join(sourceRoot, 'Assets/main.css'), 'utf8')
-  assert.match(globalStyles, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*html:root\s+\*/)
+  const globalStyles = readFileSync(
+    path.join(sourceRoot, 'Assets/main.css'),
+    'utf8'
+  )
+  assert.match(
+    globalStyles,
+    /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*html:root\s+\*/
+  )
   assert.match(globalStyles, /html:root\s+\*::before/)
   assert.match(globalStyles, /html:root\s+\*::after/)
 })
 
 test('source directories use PascalCase consistently', () => {
-  const invalidDirectories = walkDirectories(sourceRoot).filter(directory => {
+  const invalidDirectories = walkDirectories(sourceRoot).filter((directory) => {
     const name = path.basename(directory)
     return !/^[A-Z][A-Za-z0-9]*$/.test(name)
   })
@@ -116,7 +316,7 @@ test('source directories use PascalCase consistently', () => {
 })
 
 test('page and route imports use the standardized directory names', () => {
-  const staleImports = codeFiles.flatMap(file => {
+  const staleImports = codeFiles.flatMap((file) => {
     const content = readFileSync(file, 'utf8')
     return /@\/pages\/|@\/routes(?:['"])/.test(content) ? [file] : []
   })
@@ -125,7 +325,10 @@ test('page and route imports use the standardized directory names', () => {
 })
 
 test('Nexus theme tokens and shared form-control styles have a single owner', () => {
-  const theme = readFileSync(path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'), 'utf8')
+  const theme = readFileSync(
+    path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'),
+    'utf8'
+  )
   const button = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
     'utf8'
@@ -145,23 +348,41 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
 
   assert.ok(theme.includes('--nexus-button-font-size: 15px'))
   assert.ok(theme.includes('--nexus-button-font-weight: 500'))
-  assert.ok(theme.includes('--nexus-control-focus-border: var(--color-primary-weak)'))
-  assert.ok(theme.includes('--nexus-control-focus-shadow: 0 0 0 2px var(--nexus-accent-glow)'))
+  assert.ok(
+    theme.includes('--nexus-control-focus-border: var(--color-primary-weak)')
+  )
+  assert.ok(
+    theme.includes(
+      '--nexus-control-focus-shadow: 0 0 0 2px var(--nexus-accent-glow)'
+    )
+  )
   assert.doesNotMatch(theme, /:where\([^)]*(?:button|input|textarea|select)/)
   assert.doesNotMatch(theme, /--nexus-input-focus-/)
 
   assert.ok(button.includes('font-size: var(--nexus-button-font-size, 14px)'))
-  assert.ok(button.includes('font-weight: var(--nexus-button-font-weight, 400)'))
+  assert.ok(
+    button.includes('font-weight: var(--nexus-button-font-weight, 400)')
+  )
   assert.ok(button.includes('box-shadow: var(--nexus-control-shadow-hover)'))
   assert.ok(button.includes('box-shadow: var(--nexus-control-shadow-pressed)'))
-  assert.ok(button.includes('var(--nexus-button-primary-active-background, var(--color-secondary-strong))'))
+  assert.ok(
+    button.includes('--nexus-button-primary-active-background')
+  )
+  assert.ok(button.includes('var(--color-secondary-strong)'))
 
   assert.ok(formControl.includes('@mixin focus'))
   assert.ok(formControl.includes('@mixin disabled'))
-  assert.ok(formControl.includes('var(--nexus-control-focus-border, var(--color-primary-strong))'))
+  assert.ok(
+    formControl.includes(
+      'var(--nexus-control-focus-border, var(--color-primary-strong))'
+    )
+  )
   assert.ok(formControl.includes('var(--nexus-control-focus-shadow, none)'))
 
-  for (const [name, styles] of [['Input', input], ['Select', select]]) {
+  for (const [name, styles] of [
+    ['Input', input],
+    ['Select', select]
+  ]) {
     assert.ok(styles.includes('@include formControl.base'), name)
     assert.ok(styles.includes('@include formControl.focus'), name)
     assert.ok(styles.includes('@include formControl.disabled'), name)
@@ -175,26 +396,44 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
     '.button--cancel {',
     '.input {'
   ]) {
-    assert.equal(theme.includes(selector), false, `${selector} must be owned by its component`)
+    assert.equal(
+      theme.includes(selector),
+      false,
+      `${selector} must be owned by its component`
+    )
   }
 })
 
-
 test('sign-in and sign-up share one auth form implementation', () => {
-  const signIn = readFileSync(path.join(sourceRoot, 'Pages/SignInPage/index.tsx'), 'utf8')
-  const signUp = readFileSync(path.join(sourceRoot, 'Pages/SignUpPage/index.tsx'), 'utf8')
+  const signIn = readFileSync(
+    path.join(sourceRoot, 'Pages/SignInPage/index.tsx'),
+    'utf8'
+  )
+  const signUp = readFileSync(
+    path.join(sourceRoot, 'Pages/SignUpPage/index.tsx'),
+    'utf8'
+  )
   const authFormPanel = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/AuthFormPanel/AuthFormPanel.component.tsx'),
+    path.join(
+      sourceRoot,
+      'Components/Organisms/AuthFormPanel/AuthFormPanel.component.tsx'
+    ),
     'utf8'
   )
   const authPageStyles = readFileSync(
-    path.join(sourceRoot, 'Components/Templates/AuthPageLayout/AuthPageLayout.style.scss'),
+    path.join(
+      sourceRoot,
+      'Components/Templates/AuthPageLayout/AuthPageLayout.style.scss'
+    ),
     'utf8'
   )
 
   for (const page of [signIn, signUp]) {
     assert.match(page, /<AuthFormPanel\b/)
-    assert.doesNotMatch(page, /<form\b|<Button\b|<FormErrorMessage\b|auth-form-content/)
+    assert.doesNotMatch(
+      page,
+      /<form\b|<Button\b|<FormErrorMessage\b|auth-form-content/
+    )
   }
 
   assert.match(authFormPanel, /<form className="auth-form-panel__form"/)
@@ -205,12 +444,21 @@ test('sign-in and sign-up share one auth form implementation', () => {
 
 test('auth story features are configured as data and rendered from one template', () => {
   const authPage = readFileSync(
-    path.join(sourceRoot, 'Components/Templates/AuthPageLayout/AuthPageLayout.component.tsx'),
+    path.join(
+      sourceRoot,
+      'Components/Templates/AuthPageLayout/AuthPageLayout.component.tsx'
+    ),
     'utf8'
   )
 
-  assert.equal((authPage.match(/className="auth-split-page__feature"/g) ?? []).length, 1)
-  assert.match(authPage, /AUTH_STORY_FEATURES\.map\(\(\{ number, title, description \}\) =>/)
+  assert.equal(
+    (authPage.match(/className="auth-split-page__feature"/g) ?? []).length,
+    1
+  )
+  assert.match(
+    authPage,
+    /AUTH_STORY_FEATURES\.map\(\(\{ number, title, description \}\) =>/
+  )
 
   for (const key of [
     'AUTH_STORY_PROFILES_TITLE',
@@ -220,7 +468,10 @@ test('auth story features are configured as data and rendered from one template'
     'AUTH_STORY_CONNECTIONS_TITLE',
     'AUTH_STORY_CONNECTIONS_DESCRIPTION'
   ]) {
-    assert.ok(authPage.includes(key), key + ' must remain in the feature configuration')
+    assert.ok(
+      authPage.includes(key),
+      key + ' must remain in the feature configuration'
+    )
   }
 })
 
@@ -232,7 +483,10 @@ test('profile and community create/edit pages share one entity form structure', 
     'Pages/EditCommunityPage/index.tsx'
   ]
   const entityEditorForm = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/EntityEditorForm/EntityEditorForm.component.tsx'),
+    path.join(
+      sourceRoot,
+      'Components/Organisms/EntityEditorForm/EntityEditorForm.component.tsx'
+    ),
     'utf8'
   )
 
@@ -260,7 +514,10 @@ test('community and profile directories share one listing structure', () => {
     'Pages/ProfileFriendsPage/index.tsx'
   ]
   const listing = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/EntityDirectoryListing/EntityDirectoryListing.component.tsx'),
+    path.join(
+      sourceRoot,
+      'Components/Organisms/EntityDirectoryListing/EntityDirectoryListing.component.tsx'
+    ),
     'utf8'
   )
 
@@ -288,7 +545,10 @@ test('rich-text post composers share one form and action structure', () => {
     'Components/Organisms/ProfileMessageComposer/ProfileMessageComposer.component.tsx'
   ]
   const sharedForm = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/RichTextComposerForm/RichTextComposerForm.component.tsx'),
+    path.join(
+      sourceRoot,
+      'Components/Organisms/RichTextComposerForm/RichTextComposerForm.component.tsx'
+    ),
     'utf8'
   )
 
@@ -305,16 +565,16 @@ test('rich-text post composers share one form and action structure', () => {
   assert.match(sharedForm, /<form className=\{className\}/)
   assert.match(sharedForm, /<RichTextComposerField/)
   assert.match(sharedForm, /<ComposerActions/)
-  assert.match(sharedForm, /<Button type="submit"/)
+  assert.match(sharedForm, /<Button\b[\s\S]*?type="submit"/)
 })
 
 test('sign-in and sign-up share the email and password field structure', () => {
-  const pagePaths = [
-    'Pages/SignInPage/index.tsx',
-    'Pages/SignUpPage/index.tsx'
-  ]
+  const pagePaths = ['Pages/SignInPage/index.tsx', 'Pages/SignUpPage/index.tsx']
   const credentialsFields = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/AuthCredentialsFields/AuthCredentialsFields.component.tsx'),
+    path.join(
+      sourceRoot,
+      'Components/Organisms/AuthCredentialsFields/AuthCredentialsFields.component.tsx'
+    ),
     'utf8'
   )
 
@@ -332,50 +592,56 @@ test('sign-in and sign-up share the email and password field structure', () => {
   assert.match(credentialsFields, /AUTH_CONFIRM_PASSWORD_LABEL/)
 })
 
-test('modal close control has a single component-scoped size definition', () => {
+test('modal close control uses the shared icon button variant', () => {
   const modal = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Organisms/Modal/Modal.style.scss'),
     'utf8'
   )
+  const button = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
+    'utf8'
+  )
 
-  assert.equal(modal.split('&__close.button {').length - 1, 2)
-  assert.equal(modal.includes('.modal__close {'), false)
-  assert.ok(modal.includes('width: var(--nexus-icon-button-size, 40px)'))
-  assert.ok(modal.includes('height: var(--nexus-icon-button-size, 40px)'))
+  assert.equal(modal.split('&__close {').length - 1, 2)
+  assert.doesNotMatch(modal, /&__close\.button/)
+  assert.ok(modal.includes('position: absolute'))
+  assert.ok(button.includes('&--icon'))
+  assert.ok(button.includes('width: var(--nexus-icon-button-size, 40px)'))
+  assert.ok(button.includes('height: var(--nexus-icon-button-size, 40px)'))
 })
-
 
 test('shared form error atom replaces legacy auth-specific error classes', () => {
   const obsoleteClasses = ['auth-card__error', 'form-field__error']
-  const references = codeFiles.flatMap(file => {
+  const references = codeFiles.flatMap((file) => {
     const content = readFileSync(file, 'utf8')
     return obsoleteClasses
-      .filter(className => content.includes(className))
-      .map(className => ({ file, className }))
+      .filter((className) => content.includes(className))
+      .map((className) => ({ file, className }))
   })
 
   assert.deepEqual(references, [])
 })
 
-
 test('Nexus theme contains no unconsumed tokens or obsolete auth-card selectors', () => {
   const themePath = path.join(sourceRoot, 'Assets/Themes/nexus.theme.css')
   const unusedTokens = ['--nexus-control-shadow', '--nexus-accent-highlight']
-  const tokenReferences = sourceFiles.flatMap(file => {
+  const tokenReferences = sourceFiles.flatMap((file) => {
     if (file === themePath) return []
     const content = readFileSync(file, 'utf8')
     return unusedTokens
-      .filter(token => [
-        `var(${token})`,
-        `var(${token},`,
-        `getPropertyValue('${token}')`,
-        `getPropertyValue("${token}")`,
-        `setProperty('${token}'`,
-        `setProperty("${token}"`
-      ].some(reference => content.includes(reference)))
-      .map(token => ({ file, token }))
+      .filter((token) =>
+        [
+          `var(${token})`,
+          `var(${token},`,
+          `getPropertyValue('${token}')`,
+          `getPropertyValue("${token}")`,
+          `setProperty('${token}'`,
+          `setProperty("${token}"`
+        ].some((reference) => content.includes(reference))
+      )
+      .map((token) => ({ file, token }))
   })
-  const authCardReferences = codeFiles.filter(file =>
+  const authCardReferences = codeFiles.filter((file) =>
     readFileSync(file, 'utf8').includes('auth-card')
   )
 
@@ -383,10 +649,12 @@ test('Nexus theme contains no unconsumed tokens or obsolete auth-card selectors'
   assert.deepEqual(authCardReferences, [])
 })
 
-
 test('entity directory styles are nested under the owning AccountCard block', () => {
   const styles = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/EntityDirectoryGrid/EntityDirectoryGrid.style.scss'),
+    path.join(
+      sourceRoot,
+      'Components/Atoms/AccountCard/AccountCard.style.scss'
+    ),
     'utf8'
   )
 
@@ -396,14 +664,19 @@ test('entity directory styles are nested under the owning AccountCard block', ()
   assert.equal(styles.includes('.account-card__profile-entry {'), false)
 })
 
-
 test('community page and member directory styles use component-scoped BEM nesting', () => {
   const forumPreviewStyles = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/CommunityPageForumPreview/CommunityPageForumPreview.style.scss'),
+    path.join(
+      sourceRoot,
+      'Components/Organisms/CommunityPageForumPreview/CommunityPageForumPreview.style.scss'
+    ),
     'utf8'
   )
   const memberDirectoryStyles = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/CommunityMemberDirectory/CommunityMemberDirectory.style.scss'),
+    path.join(
+      sourceRoot,
+      'Components/Organisms/CommunityMemberDirectory/CommunityMemberDirectory.style.scss'
+    ),
     'utf8'
   )
 
@@ -413,14 +686,25 @@ test('community page and member directory styles use component-scoped BEM nestin
 
   assert.ok(memberDirectoryStyles.startsWith('.community-member-directory {'))
   assert.ok(memberDirectoryStyles.includes('&__tabs {'))
-  assert.equal(memberDirectoryStyles.includes('.community-member-directory__tabs {'), false)
+  assert.equal(
+    memberDirectoryStyles.includes('.community-member-directory__tabs {'),
+    false
+  )
 })
 
-
 test('Nexus card tokens are consumed by card components instead of global selector overrides', () => {
-  const theme = readFileSync(path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'), 'utf8')
-  const mainTheme = readFileSync(path.join(sourceRoot, 'Assets/Themes/main.theme.css'), 'utf8')
-  const darkTheme = readFileSync(path.join(sourceRoot, 'Assets/Themes/dark.theme.css'), 'utf8')
+  const theme = readFileSync(
+    path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'),
+    'utf8'
+  )
+  const mainTheme = readFileSync(
+    path.join(sourceRoot, 'Assets/Themes/main.theme.css'),
+    'utf8'
+  )
+  const darkTheme = readFileSync(
+    path.join(sourceRoot, 'Assets/Themes/dark.theme.css'),
+    'utf8'
+  )
   const cardStyles = [
     'Components/Atoms/AccountCard/AccountCard.style.scss',
     'Components/Atoms/SocialPanel/SocialPanel.style.scss',
@@ -431,12 +715,19 @@ test('Nexus card tokens are consumed by card components instead of global select
   ]
 
   assert.ok(theme.includes('--nexus-card-background:'))
-  assert.ok(mainTheme.includes('--nexus-card-shadow: 0 8px 18px rgb(0 0 0 / 38%)'))
+  assert.ok(
+    mainTheme.includes('--nexus-card-shadow: 0 8px 18px rgb(0 0 0 / 38%)')
+  )
   assert.equal(darkTheme.includes('--nexus-card-shadow:'), false)
 
   for (const file of cardStyles) {
     const styles = readFileSync(path.join(sourceRoot, file), 'utf8')
-    assert.ok(styles.includes('background: var(--nexus-card-background, var(--color-surface))'), file)
+    assert.ok(
+      styles.includes(
+        'background: var(--nexus-card-background, var(--color-surface))'
+      ),
+      file
+    )
     assert.ok(styles.includes('box-shadow: var(--nexus-card-shadow)'), file)
   }
 
@@ -449,30 +740,38 @@ test('Nexus card tokens are consumed by card components instead of global select
     '.profile-message-form,',
     '.profile-message,'
   ]) {
-    assert.equal(theme.includes(selector), false, `${selector} must be styled by its component`)
+    assert.equal(
+      theme.includes(selector),
+      false,
+      `${selector} must be styled by its component`
+    )
   }
 
-  const obsoleteForumSelectors = ['community-forum__topic', 'community-forum__composer']
-  const references = codeFiles.flatMap(file => {
+  const obsoleteForumSelectors = [
+    'community-forum__topic',
+    'community-forum__composer'
+  ]
+  const references = codeFiles.flatMap((file) => {
     const source = readFileSync(file, 'utf8')
     const classTokens = source.match(/[A-Za-z0-9_-]+/g) ?? []
     return obsoleteForumSelectors
-      .filter(className => classTokens.includes(className))
-      .map(className => ({ file, className }))
+      .filter((className) => classTokens.includes(className))
+      .map((className) => ({ file, className }))
   })
   assert.deepEqual(references, [])
 })
 
-
 test('image sizing has one low-specificity global definition', () => {
   const reset = readFileSync(path.join(sourceRoot, 'Assets/reset.css'), 'utf8')
-  const mainStyles = readFileSync(path.join(sourceRoot, 'Assets/main.css'), 'utf8')
+  const mainStyles = readFileSync(
+    path.join(sourceRoot, 'Assets/main.css'),
+    'utf8'
+  )
 
   assert.equal(reset.includes('img {'), false)
   assert.ok(mainStyles.includes(':where(img, video, canvas) {'))
   assert.ok(mainStyles.includes('max-width: 100%'))
 })
-
 
 test('component directories contain one implementation and no nested components', () => {
   const componentLayerRoots = [
@@ -490,11 +789,11 @@ test('component directories contain one implementation and no nested components'
   for (const relativeRoot of componentLayerRoots) {
     const layerRoot = path.join(sourceRoot, relativeRoot)
     const componentDirectories = readdirSync(layerRoot, { withFileTypes: true })
-      .filter(entry => entry.isDirectory())
-      .map(entry => path.join(layerRoot, entry.name))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => path.join(layerRoot, entry.name))
 
     for (const directory of componentDirectories) {
-      const implementations = walk(directory).filter(file =>
+      const implementations = walk(directory).filter((file) =>
         file.endsWith('.component.tsx')
       )
       const expectedImplementation = path.join(
@@ -508,7 +807,9 @@ test('component directories contain one implementation and no nested components'
       ) {
         violations.push({
           directory: path.relative(sourceRoot, directory),
-          implementations: implementations.map(file => path.relative(sourceRoot, file))
+          implementations: implementations.map((file) =>
+            path.relative(sourceRoot, file)
+          )
         })
       }
     }
@@ -526,32 +827,33 @@ test('component imports respect Atomic Design layer boundaries', () => {
     const componentsIndex = segments.lastIndexOf('Components')
     const designSystemIndex = segments.lastIndexOf('DesignSystem')
     const isDesignSystemFile = designSystemIndex >= 0
-    const sourceLayer = componentsIndex >= 0
-      ? segments[componentsIndex + 1]
-      : null
-    const sourceComponent = componentsIndex >= 0 &&
-      segments.length > componentsIndex + 3
-      ? segments[componentsIndex + 2]
-      : null
+    const sourceLayer =
+      componentsIndex >= 0 ? segments[componentsIndex + 1] : null
+    const sourceComponent =
+      componentsIndex >= 0 && segments.length > componentsIndex + 3
+        ? segments[componentsIndex + 2]
+        : null
 
     if (
       !isDesignSystemFile &&
       (!layerOrder.includes(sourceLayer) || !sourceComponent)
-    ) continue
+    )
+      continue
 
     const content = readFileSync(file, 'utf8')
-    const imports = [...content.matchAll(
-      /\b(?:from\s*|import\s*(?:\(\s*)?)['"]([^'"]+)['"]/g
-    )].map(match => match[1])
+    const imports = [
+      ...content.matchAll(/\b(?:from\s*|import\s*(?:\(\s*)?)['"]([^'"]+)['"]/g)
+    ].map((match) => match[1])
 
     for (const importPath of imports) {
-      const resolvedImport = importPath === '@/Components'
-        ? path.join(sourceRoot, 'Components')
-        : importPath.startsWith('@/Components/')
-          ? path.resolve(sourceRoot, importPath.slice(2))
-          : importPath.startsWith('.')
-            ? path.resolve(path.dirname(file), importPath)
-            : null
+      const resolvedImport =
+        importPath === '@/Components'
+          ? path.join(sourceRoot, 'Components')
+          : importPath.startsWith('@/Components/')
+            ? path.resolve(sourceRoot, importPath.slice(2))
+            : importPath.startsWith('.')
+              ? path.resolve(path.dirname(file), importPath)
+              : null
 
       if (!resolvedImport) continue
 
@@ -560,7 +862,8 @@ test('component imports respect Atomic Design layer boundaries', () => {
         relativeImport === '..' ||
         relativeImport.startsWith('..' + path.sep) ||
         path.isAbsolute(relativeImport)
-      ) continue
+      )
+        continue
 
       const targetSegments = relativeImport.split(path.sep)
       if (targetSegments[0] !== 'Components') continue
@@ -577,14 +880,12 @@ test('component imports respect Atomic Design layer boundaries', () => {
         continue
       }
 
-      if (
-        !layerOrder.includes(targetLayer) ||
-        !targetComponent
-      ) {
+      if (!layerOrder.includes(targetLayer) || !targetComponent) {
         violations.push({
           file: path.relative(sourceRoot, file),
           importPath,
-          reason: 'Component imports must target an explicit component, not an aggregate barrel'
+          reason:
+            'Component imports must target an explicit component, not an aggregate barrel'
         })
         continue
       }
@@ -595,9 +896,8 @@ test('component imports respect Atomic Design layer boundaries', () => {
 
       const sourceIndex = layerOrder.indexOf(sourceLayer)
       const targetIndex = layerOrder.indexOf(targetLayer)
-      const invalidDependency = sourceLayer === 'Atoms'
-        ? true
-        : targetIndex > sourceIndex
+      const invalidDependency =
+        sourceLayer === 'Atoms' ? true : targetIndex > sourceIndex
 
       if (invalidDependency) {
         violations.push({

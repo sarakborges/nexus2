@@ -1,7 +1,8 @@
+import type { ActionConfirmationModalProps } from './ActionConfirmationModal.types'
+
 import { createPortal } from 'react-dom'
 
 import { Button, Modal } from '@/DesignSystem'
-import type { ActionConfirmationModalProps } from './ActionConfirmationModal.types'
 
 import './ActionConfirmationModal.style.scss'
 
@@ -36,6 +37,7 @@ export function ActionConfirmationModal({
         <div className="action-confirmation-modal__actions">
           <Button
             variation="secondary"
+            mobileFullWidth
             type="button"
             disabled={isConfirming}
             onClick={handleClose}
@@ -44,6 +46,7 @@ export function ActionConfirmationModal({
           </Button>
           <Button
             variation="cancel"
+            mobileFullWidth
             type="button"
             disabled={isConfirming}
             onClick={onConfirm}

@@ -1,9 +1,5 @@
-import type {
-  PaginationParams,
-  ProfileMessagesPageData
-} from '@nexus/common'
-
 import { api } from '../Http/api'
+import type { PaginationParams, ProfileMessagesPageData } from '@nexus/common'
 
 export async function getProfileMessagesPage(
   url: string,

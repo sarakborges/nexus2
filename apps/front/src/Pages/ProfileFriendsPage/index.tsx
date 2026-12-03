@@ -1,14 +1,16 @@
+import { useProfileFriendsPage } from './useProfileFriendsPage'
+
+import { Link } from 'react-router'
+
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
-import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { EntityDirectoryListing } from '@/Components/Organisms/EntityDirectoryListing'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
+import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
-import { Link } from 'react-router'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
-import { useProfileFriendsPage } from './useProfileFriendsPage'
 
 export function ProfileFriendsPage() {
   const { t } = useTranslations()
@@ -70,7 +72,9 @@ export function ProfileFriendsPage() {
         onSortChange={setSort}
         notice={
           <ProfileTypeNotice
-            isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+            isVisible={
+              !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+            }
             message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
           />
         }
@@ -98,7 +102,9 @@ export function ProfileFriendsPage() {
           actions: canInteract ? (
             <RelationshipActions
               targetId={friend.id}
-              relationship={friendRelationshipsByProfileId.get(friend.id) ?? null}
+              relationship={
+                friendRelationshipsByProfileId.get(friend.id) ?? null
+              }
             />
           ) : undefined
         }))}

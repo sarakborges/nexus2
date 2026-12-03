@@ -40,13 +40,21 @@ test('successful account deletion clears both browser authentication cookies', a
   })
   const response = createResponse()
 
-  await controller.proxy({
-    path: '/api/auth/account',
-    method: 'DELETE',
-    headers: { cookie: 'nexus_access=access-token; nexus_refresh=refresh-token', origin: 'http://localhost:5173', host: 'localhost:5173', 'x-forwarded-proto': 'http' },
-    query: {},
-    body: undefined
-  }, response)
+  await controller.proxy(
+    {
+      path: '/api/auth/account',
+      method: 'DELETE',
+      headers: {
+        cookie: 'nexus_access=access-token; nexus_refresh=refresh-token',
+        origin: 'http://localhost:5173',
+        host: 'localhost:5173',
+        'x-forwarded-proto': 'http'
+      },
+      query: {},
+      body: undefined
+    },
+    response
+  )
 
   assert.equal(response.statusCode, 200)
   assert.deepEqual(response.body, { success: true })
@@ -65,13 +73,21 @@ test('failed account deletion does not clear the current session', async () => {
   })
   const response = createResponse()
 
-  await controller.proxy({
-    path: '/api/auth/account',
-    method: 'DELETE',
-    headers: { cookie: 'nexus_access=access-token; nexus_refresh=refresh-token', origin: 'http://localhost:5173', host: 'localhost:5173', 'x-forwarded-proto': 'http' },
-    query: {},
-    body: undefined
-  }, response)
+  await controller.proxy(
+    {
+      path: '/api/auth/account',
+      method: 'DELETE',
+      headers: {
+        cookie: 'nexus_access=access-token; nexus_refresh=refresh-token',
+        origin: 'http://localhost:5173',
+        host: 'localhost:5173',
+        'x-forwarded-proto': 'http'
+      },
+      query: {},
+      body: undefined
+    },
+    response
+  )
 
   assert.equal(response.statusCode, 500)
   assert.equal(response.headers['set-cookie'], undefined)

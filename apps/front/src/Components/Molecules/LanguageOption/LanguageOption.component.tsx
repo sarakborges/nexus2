@@ -1,9 +1,9 @@
 import type { LanguageOptionProps } from './LanguageOption.types'
+
 import { LanguageFlag } from '@/Components/Atoms/LanguageFlag'
 import { PreferenceOption } from '@/Components/Molecules/PreferenceOption'
 import { LANGUAGE_PREFERENCE_NAME_KEYS } from '@/Constants/languages'
 import { useTranslations } from '@/Hooks/Language/useTranslations.hook'
-
 
 export function LanguageOption({ language }: LanguageOptionProps) {
   const {

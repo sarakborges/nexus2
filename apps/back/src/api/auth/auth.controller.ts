@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, Post, UseGuards } from '@nestjs/common'
+import { Body, Controller, Delete, Get, Headers, Post, Req, UseGuards } from '@nestjs/common'
 import type { AuthTokenPair } from '@nexus/common'
 import { AuthService } from './auth.service'
 import type { AuthenticatedUserContext } from './auth.types'
@@ -39,6 +39,18 @@ export class AuthController {
   }
   @Post('refresh') refresh(@Body() body: RefreshDto): Promise<AuthTokenPair> { return this.auth.refresh(body.refreshToken) }
   @Post('sign-out') async signOut(@Body() body: RefreshDto): Promise<{ success: true }> { await this.auth.signOut(body.refreshToken); return { success: true } }
+  @Get('session-status')
+  @UseGuards(JwtAccessGuard)
+  sessionStatus(
+    @Req()
+    request: { accessTokenExpiresAt: number }
+  ): { valid: true; expiresAt: number } {
+    return {
+      valid: true,
+      expiresAt: request.accessTokenExpiresAt
+    }
+  }
+
   @Get('me') @UseGuards(JwtAccessGuard)
   me(@CurrentUser() user: AuthenticatedUserContext) {
     return this.meService.getMe(user.id)

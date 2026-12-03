@@ -1,12 +1,13 @@
+import type { UseSignInPageResult } from './useSignInPage.types'
+
 import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router'
 
-import { useSignInMutation } from '@/Hooks/Auth'
 import { AUTH_ERROR_TRANSLATION_KEYS } from '@/Constants/auth'
 import { ROUTES } from '@/Constants/routes'
+import { useSignInMutation } from '@/Hooks/Auth'
 import { useTranslations } from '@/Hooks/Language'
 import { AuthError } from '@/Services/Auth'
-import type { UseSignInPageResult } from './useSignInPage.types'
 
 export function useSignInPage(): UseSignInPageResult {
   const navigate = useNavigate()

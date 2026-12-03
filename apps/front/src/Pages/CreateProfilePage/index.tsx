@@ -1,10 +1,11 @@
-import { RequestState } from '@/Components/Molecules/RequestState'
+import { useCreateProfilePage } from './useCreateProfilePage'
+
 import { PreferenceOption } from '@/Components/Molecules/PreferenceOption'
+import { RequestState } from '@/Components/Molecules/RequestState'
 import { EntityEditorForm } from '@/Components/Organisms/EntityEditorForm'
 import { PreferenceSelector } from '@/Components/Organisms/PreferenceSelector'
 import { EntityFormPageLayout } from '@/Components/Templates/EntityFormPageLayout'
 import { useTranslations } from '@/Hooks/Language'
-import { useCreateProfilePage } from './useCreateProfilePage'
 
 export function CreateProfilePage() {
   const { t } = useTranslations()
@@ -82,7 +83,7 @@ export function CreateProfilePage() {
         submitLabel={t('CREATE_PROFILE_ACTION')}
       >
         <PreferenceSelector title={t('PROFILE_TYPE_LABEL')}>
-          {profileTypes.map(option => (
+          {profileTypes.map((option) => (
             <PreferenceOption
               key={option.value}
               label={option.label}

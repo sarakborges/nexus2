@@ -7,44 +7,54 @@ function createAccountService(accounts) {
   const repository = {
     async getAccountById(id) {
       calls.push({ method: 'getAccountById', id })
-      return structuredClone(accounts.find(account => account.id === id) ?? null)
+      return structuredClone(
+        accounts.find((account) => account.id === id) ?? null
+      )
     },
     async changeAccountProfile(change) {
       calls.push({ method: 'changeAccountProfile', ...structuredClone(change) })
-      const account = accounts.find(item => item.id === change.accountId)
+      const account = accounts.find((item) => item.id === change.accountId)
       if (!account) throw new Error('ACCOUNT_NOT_FOUND')
 
       const profiles = [...account.profiles]
       if (change.action === 'select') {
-        if (!profiles.includes(change.profileId)) throw new Error('PROFILE_NOT_OWNED')
+        if (!profiles.includes(change.profileId))
+          throw new Error('PROFILE_NOT_OWNED')
         account.currentProfile = change.profileId
         return
       }
       if (change.action === 'add') {
-        if (!profiles.includes(change.profileId)) profiles.push(change.profileId)
+        if (!profiles.includes(change.profileId))
+          profiles.push(change.profileId)
         account.profiles = profiles
-        if (change.makeCurrent || !account.currentProfile) account.currentProfile = change.profileId
+        if (change.makeCurrent || !account.currentProfile)
+          account.currentProfile = change.profileId
         return
       }
 
       if (!profiles.includes(change.profileId)) return
-      account.profiles = profiles.filter(id => id !== change.profileId)
+      account.profiles = profiles.filter((id) => id !== change.profileId)
       if (account.currentProfile === change.profileId) {
-        account.currentProfile = change.previousCurrentProfileId &&
+        account.currentProfile =
+          change.previousCurrentProfileId &&
           account.profiles.includes(change.previousCurrentProfileId)
-          ? change.previousCurrentProfileId
-          : account.profiles[0] ?? null
+            ? change.previousCurrentProfileId
+            : (account.profiles[0] ?? null)
       }
     },
     async deleteAccount(userId, now) {
       calls.push({ method: 'deleteAccount', userId, now })
-      const index = accounts.findIndex(account => account.id === userId)
+      const index = accounts.findIndex((account) => account.id === userId)
       if (index < 0) throw new Error('ACCOUNT_NOT_FOUND')
       accounts.splice(index, 1)
     },
     async updateAccountPreferences(userId, preferences) {
-      calls.push({ method: 'updateAccountPreferences', userId, preferences: structuredClone(preferences) })
-      const account = accounts.find(item => item.id === userId)
+      calls.push({
+        method: 'updateAccountPreferences',
+        userId,
+        preferences: structuredClone(preferences)
+      })
+      const account = accounts.find((item) => item.id === userId)
       if (!account) throw new Error('ACCOUNT_NOT_FOUND')
       account.preferences = {
         language: 'system',
@@ -129,7 +139,8 @@ test('getUser still reports a missing account', async () => {
 
   await assert.rejects(
     service.getUser('missing-user'),
-    error => error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
+    (error) =>
+      error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
   )
 })
 
@@ -141,14 +152,16 @@ test('current profile selection uses the targeted account mutation', async () =>
   const result = await service.updateCurrentProfile('user-1', 'profile-2')
 
   assert.equal(result.currentProfile, 'profile-2')
-  assert.deepEqual(calls.slice(0, 1), [{
-    method: 'changeAccountProfile',
-    accountId: 'user-1',
-    profileId: 'profile-2',
-    action: 'select',
-    makeCurrent: true,
-    previousCurrentProfileId: null
-  }])
+  assert.deepEqual(calls.slice(0, 1), [
+    {
+      method: 'changeAccountProfile',
+      accountId: 'user-1',
+      profileId: 'profile-2',
+      action: 'select',
+      makeCurrent: true,
+      previousCurrentProfileId: null
+    }
+  ])
 })
 
 test('adding a profile persists through the targeted account mutation', async () => {
@@ -169,23 +182,28 @@ test('removing the current profile uses the supplied replacement profile', async
 
   await service.removeProfile('user-1', 'profile-1', 'profile-2')
 
-  assert.deepEqual(calls, [{
-    method: 'changeAccountProfile',
-    accountId: 'user-1',
-    profileId: 'profile-1',
-    action: 'remove',
-    makeCurrent: false,
-    previousCurrentProfileId: 'profile-2'
-  }])
+  assert.deepEqual(calls, [
+    {
+      method: 'changeAccountProfile',
+      accountId: 'user-1',
+      profileId: 'profile-1',
+      action: 'remove',
+      makeCurrent: false,
+      previousCurrentProfileId: 'profile-2'
+    }
+  ])
 })
 
 test('updating preferences uses the targeted account mutation', async () => {
   const { service, calls } = createAccountService([account()])
 
-  assert.deepEqual(await service.updatePreferences('user-1', { theme: 'dark' }), {
-    language: 'system',
-    theme: 'dark'
-  })
+  assert.deepEqual(
+    await service.updatePreferences('user-1', { theme: 'dark' }),
+    {
+      language: 'system',
+      theme: 'dark'
+    }
+  )
   assert.equal(calls[0].method, 'updateAccountPreferences')
 })
 
@@ -194,7 +212,8 @@ test('updating preferences preserves the missing-account error', async () => {
 
   await assert.rejects(
     service.updatePreferences('missing-user', { theme: 'dark' }),
-    error => error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
+    (error) =>
+      error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
   )
 })
 
@@ -203,7 +222,8 @@ test('selecting a profile not owned by the account is forbidden', async () => {
 
   await assert.rejects(
     service.updateCurrentProfile('user-1', 'foreign-profile'),
-    error => error.getStatus() === 403 && error.message === 'PROFILE_NOT_OWNED'
+    (error) =>
+      error.getStatus() === 403 && error.message === 'PROFILE_NOT_OWNED'
   )
 })
 
@@ -220,10 +240,10 @@ test('deleteAccount preserves the missing-account error', async () => {
   const { service } = createAccountService([])
   await assert.rejects(
     service.deleteAccount('missing-user'),
-    error => error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
+    (error) =>
+      error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
   )
 })
-
 
 test('selecting a nonexistent profile returns not found rather than an authentication error', async () => {
   const service = new AccountService({
@@ -234,6 +254,7 @@ test('selecting a nonexistent profile returns not found rather than an authentic
 
   await assert.rejects(
     service.updateCurrentProfile('user-1', 'missing-profile'),
-    error => error.getStatus() === 404 && error.message === 'PROFILE_NOT_FOUND'
+    (error) =>
+      error.getStatus() === 404 && error.message === 'PROFILE_NOT_FOUND'
   )
 })

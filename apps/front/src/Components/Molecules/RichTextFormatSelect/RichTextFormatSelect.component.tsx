@@ -1,10 +1,17 @@
-import { useRef, useState } from 'react'
+import type { RichTextFormatSelectProps } from './RichTextFormatSelect.types'
 import { useEditorState } from 'react-simple-wysiwyg'
 
-import { Select } from '@/DesignSystem'
-import type { RichTextFormatSelectProps } from './RichTextFormatSelect.types'
+import { useRef, useState } from 'react'
 
-export function RichTextFormatSelect({ command, label, options }: RichTextFormatSelectProps) {
+import { Select } from '@/DesignSystem'
+
+import './RichTextFormatSelect.style.scss'
+
+export function RichTextFormatSelect({
+  command,
+  label,
+  options
+}: RichTextFormatSelectProps) {
   const editorState = useEditorState()
   const savedRange = useRef<Range | null>(null)
   const [value, setValue] = useState('')
@@ -23,7 +30,14 @@ export function RichTextFormatSelect({ command, label, options }: RichTextFormat
     const selection = window.getSelection()
     const range = savedRange.current
 
-    if (!editor || !selection || !range || !editor.contains(range.commonAncestorContainer)) return
+    if (
+      !editor ||
+      !selection ||
+      !range ||
+      !editor.contains(range.commonAncestorContainer)
+    ) {
+      return
+    }
 
     editor.focus()
     selection.removeAllRanges()
@@ -34,20 +48,22 @@ export function RichTextFormatSelect({ command, label, options }: RichTextFormat
   }
 
   return (
-    <Select
-      className="rsw-dd rich-text-editor__format-select"
-      aria-label={label}
-      title={label}
-      value={value}
-      onMouseDown={rememberSelection}
-      onChange={(event) => applyFormat(event.target.value)}
-    >
-      <option value="">{label}</option>
-      {options.map(option => (
-        <option value={option.value} key={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </Select>
+    <div className="rich-text-format-select">
+      <Select
+        className="rsw-dd"
+        aria-label={label}
+        title={label}
+        value={value}
+        onMouseDown={rememberSelection}
+        onChange={(event) => applyFormat(event.target.value)}
+      >
+        <option value="">{label}</option>
+        {options.map((option) => (
+          <option value={option.value} key={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </Select>
+    </div>
   )
 }

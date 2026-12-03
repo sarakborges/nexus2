@@ -1,12 +1,13 @@
+import type { UseSignUpPageResult } from './useSignUpPage.types'
+
 import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router'
 
-import { useSignUpMutation } from '@/Hooks/Auth'
 import { AUTH_ERROR_TRANSLATION_KEYS } from '@/Constants/auth'
 import { ROUTES } from '@/Constants/routes'
+import { useSignUpMutation } from '@/Hooks/Auth'
 import { useTranslations } from '@/Hooks/Language'
 import { AuthError } from '@/Services/Auth'
-import type { UseSignUpPageResult } from './useSignUpPage.types'
 
 export function useSignUpPage(): UseSignUpPageResult {
   const navigate = useNavigate()

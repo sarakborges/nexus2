@@ -1,6 +1,9 @@
+import { useSearchPage } from './useSearchPage'
+
+import './SearchPage.style.scss'
+
 import { SearchResultsPanel } from '@/Components/Organisms/SearchResultsPanel'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
-import { useSearchPage } from './useSearchPage'
 
 export function SearchPage() {
   const {

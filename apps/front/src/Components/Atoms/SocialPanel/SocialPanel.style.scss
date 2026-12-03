@@ -8,6 +8,11 @@
   background: var(--nexus-card-background, var(--color-surface));
   box-shadow: var(--nexus-card-shadow);
 
+  &--compact {
+    gap: var(--nexus-space-3, 12px);
+    padding: var(--nexus-space-4, 16px);
+  }
+
   &__header {
     display: flex;
     align-items: center;

@@ -17,9 +17,13 @@ function loadTypeScriptModule(relativePath) {
   })
 
   const errors = (compiled.diagnostics ?? []).filter(
-    diagnostic => diagnostic.category === ts.DiagnosticCategory.Error
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error
   )
-  assert.deepEqual(errors, [], 'TypeScript utility should transpile without diagnostics')
+  assert.deepEqual(
+    errors,
+    [],
+    'TypeScript utility should transpile without diagnostics'
+  )
 
   const loaded = new Module(filename, module)
   loaded.filename = filename
@@ -29,7 +33,9 @@ function loadTypeScriptModule(relativePath) {
 }
 
 test('normalizeEntityUrl trims whitespace, removes a leading @ and lowercases', () => {
-  const { normalizeEntityUrl } = loadTypeScriptModule('Utils/entityUrl.utils.ts')
+  const { normalizeEntityUrl } = loadTypeScriptModule(
+    'Utils/entityUrl.utils.ts'
+  )
 
   assert.equal(normalizeEntityUrl('  @Sara.B  '), 'sara.b')
   assert.equal(normalizeEntityUrl('Community-42'), 'community-42')
@@ -44,8 +50,10 @@ test('profile duplication removes managed upload images and managed avatars', ()
     id: 'profile-1',
     name: 'Sara',
     url: 'sara',
-    picture: 'https://project.supabase.co/storage/v1/object/public/nexus-avatars/sara.png',
-    about: '<p>Hello</p><img src="/api/uploads/550e8400-e29b-41d4-a716-446655440000/content"><img src="https://example.com/external.png">',
+    picture:
+      'https://project.supabase.co/storage/v1/object/public/nexus-avatars/sara.png',
+    about:
+      '<p>Hello</p><img src="/api/uploads/550e8400-e29b-41d4-a716-446655440000/content"><img src="https://example.com/external.png">',
     type: 'social',
     createdAt: 1,
     lastActivity: 2
@@ -100,6 +108,12 @@ test('page query keys isolate profile data by viewer and active profile', () => 
 test('ID-list query keys are deterministic regardless of input order', () => {
   const { queryKeys } = loadTypeScriptModule('Services/Query/queryKeys.ts')
 
-  assert.deepEqual(queryKeys.profiles.byIds(['b', 'a']), queryKeys.profiles.byIds(['a', 'b']))
-  assert.deepEqual(queryKeys.communities.byIds(['y', 'x']), queryKeys.communities.byIds(['x', 'y']))
+  assert.deepEqual(
+    queryKeys.profiles.byIds(['b', 'a']),
+    queryKeys.profiles.byIds(['a', 'b'])
+  )
+  assert.deepEqual(
+    queryKeys.communities.byIds(['y', 'x']),
+    queryKeys.communities.byIds(['x', 'y'])
+  )
 })

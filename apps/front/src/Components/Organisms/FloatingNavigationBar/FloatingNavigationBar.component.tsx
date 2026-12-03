@@ -61,7 +61,7 @@ export function FloatingNavigationBar({
     handleSignOut
   } = useFloatingNavigationBar({ onOpenSettings })
 
-  if (!isAuthenticated) return null
+  if (!isAuthenticated || !hasProfiles) return null
 
   return createPortal(
     <div
@@ -78,45 +78,48 @@ export function FloatingNavigationBar({
             key={location.pathname + ':' + location.search}
           />
           <span className="floating-navigation__spacer" />
-          <div className="floating-navigation__notification-container">
-            <NotificationsMenu
-              isOpen={activePanel === 'notifications'}
-              onToggle={() => togglePanel('notifications')}
-              onClose={closePanels}
-            />
-          </div>
-          <Button
-            variation="transparent"
-            className="floating-navigation__account-trigger"
-            type="button"
-            aria-label={t('NAVIGATION_ACCOUNT_MENU')}
-            aria-expanded={activePanel === 'account'}
-            aria-controls="floating-account-menu"
-            onClick={() => togglePanel('account')}
-          >
-            {currentProfile ? (
-              <IdentityAvatar
-                className="floating-navigation__topbar-avatar"
-                name={currentProfile.name}
-                picture={currentProfile.picture}
+          <div className="floating-navigation__actions">
+            <div className="floating-navigation__notification-container">
+              <NotificationsMenu
+                isOpen={activePanel === 'notifications'}
+                onToggle={() => togglePanel('notifications')}
+                onClose={closePanels}
               />
-            ) : (
-              <FiUser
-                className="floating-navigation__account-icon"
+            </div>
+            <Button
+              className="floating-navigation__account-trigger"
+              variation="toolbar"
+              mobileIconOnly
+              type="button"
+              aria-label={t('NAVIGATION_ACCOUNT_MENU')}
+              aria-expanded={activePanel === 'account'}
+              aria-controls="floating-account-menu"
+              onClick={() => togglePanel('account')}
+            >
+              {currentProfile ? (
+                <IdentityAvatar
+                  size="navigation"
+                  name={currentProfile.name}
+                  picture={currentProfile.picture}
+                />
+              ) : (
+                <FiUser
+                  className="floating-navigation__account-icon"
+                  aria-hidden="true"
+                />
+              )}
+              <FiChevronDown
+                className="floating-navigation__account-chevron"
                 aria-hidden="true"
               />
-            )}
-            <FiChevronDown
-              className="floating-navigation__account-chevron"
-              aria-hidden="true"
-            />
-          </Button>
+            </Button>
+          </div>
         </div>
       </header>
       {!isSidebarCollapsed && (
         <Button
-          variation="transparent"
           className="floating-navigation__sidebar-backdrop"
+          variation="backdrop"
           type="button"
           aria-label={t('SETTINGS_CLOSE')}
           onClick={() => {
@@ -139,8 +142,8 @@ export function FloatingNavigationBar({
           onNavigate={closeNavigationAfterNavigate}
         />
         <Button
-          variation="transparent"
           className="floating-navigation__sidebar-toggle"
+          variation="navigation"
           type="button"
           aria-label={
             isSidebarCollapsed

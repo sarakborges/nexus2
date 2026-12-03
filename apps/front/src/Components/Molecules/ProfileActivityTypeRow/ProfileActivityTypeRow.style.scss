@@ -1,6 +1,9 @@
 .profile-activity-type-row {
   display: grid;
-  grid-template-columns: minmax(220px, 2fr) minmax(120px, 1fr) minmax(120px, 1fr);
+  grid-template-columns: minmax(220px, 2fr) minmax(120px, 1fr) minmax(
+      120px,
+      1fr
+    );
   min-width: 0;
   border-top: var(--nexus-border-width, 2px) solid var(--color-border);
 

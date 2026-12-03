@@ -51,7 +51,7 @@ test('Realtime verification does not run signature validation when the IP limit 
 
   await assert.rejects(
     controller.verifyTopicChanged(event, '203.0.113.42'),
-    error => error.getStatus() === 429
+    (error) => error.getStatus() === 429
   )
   assert.equal(signatureChecks, 0)
 })

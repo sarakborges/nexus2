@@ -7,15 +7,14 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, appDirectory, '')
   const defaultProxyTarget =
     mode === 'production-bff'
-      // Use the verified project domain instead of a generated team alias.
-      ? 'https://nexus-hope.vercel.app'
+      ? // Use the verified project domain instead of a generated team alias.
+        'https://nexus-hope.vercel.app'
       : 'http://localhost:3001'
 
   // Shell environment variables take precedence over mode-specific .env files.
   // The fallback to loadEnv keeps support for .env configuration.
   const configuredProxyTarget = (
-    process.env.BFF_PROXY_TARGET ??
-    env.BFF_PROXY_TARGET
+    process.env.BFF_PROXY_TARGET ?? env.BFF_PROXY_TARGET
   )?.trim()
 
   const isLoopbackProxyTarget = (target: string): boolean => {

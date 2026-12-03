@@ -1,14 +1,15 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router'
+import type { NotificationsMenuProps } from './NotificationsMenu.types'
 import { FiBell } from 'react-icons/fi'
 
+import { useEffect } from 'react'
+import { Link } from 'react-router'
+
 import { NotificationActivityEntry } from '@/Components/Molecules/NotificationActivityEntry'
-import { Button } from '@/DesignSystem'
-import type { NotificationsMenuProps } from './NotificationsMenu.types'
 import { ROUTES } from '@/Constants/routes'
-import { useTranslations } from '@/Hooks/Language'
-import { useAuthSessionState } from '@/Hooks/Auth'
+import { Button } from '@/DesignSystem'
 import { useMarkActivityNotificationsReadMutation } from '@/Hooks/Activity'
+import { useAuthSessionState } from '@/Hooks/Auth'
+import { useTranslations } from '@/Hooks/Language'
 
 import './NotificationsMenu.style.scss'
 
@@ -18,25 +19,27 @@ export function NotificationsMenu({
   onClose
 }: NotificationsMenuProps) {
   const { t } = useTranslations()
-  const sessionActivities = useAuthSessionState(state => state.session?.activities)
+  const sessionActivities = useAuthSessionState(
+    (state) => state.session?.activities
+  )
   const activities = sessionActivities?.slice(0, 8) ?? []
-  const unreadCount = activities.filter(activity => !activity.isRead).length
-  const { mutate: markNotificationsRead } = useMarkActivityNotificationsReadMutation()
+  const unreadCount = activities.filter((activity) => !activity.isRead).length
+  const { mutate: markNotificationsRead } =
+    useMarkActivityNotificationsReadMutation()
 
   useEffect(() => {
     if (!isOpen) return
     const unreadIds = (sessionActivities ?? [])
       .slice(0, 8)
-      .filter(activity => !activity.isRead)
-      .map(activity => activity.id)
+      .filter((activity) => !activity.isRead)
+      .map((activity) => activity.id)
     if (unreadIds.length > 0) markNotificationsRead(unreadIds)
   }, [isOpen, sessionActivities, markNotificationsRead])
 
   return (
     <>
       <Button
-        variation="transparent"
-        className="floating-navigation__notification-trigger"
+        variation="icon"
         type="button"
         aria-label={t('NOTIFICATIONS_BUTTON')}
         aria-expanded={isOpen}
@@ -66,7 +69,7 @@ export function NotificationsMenu({
               {t('NOTIFICATIONS_EMPTY')}
             </p>
           )}
-          {activities.map(activity => (
+          {activities.map((activity) => (
             <NotificationActivityEntry
               key={activity.id}
               activity={activity}

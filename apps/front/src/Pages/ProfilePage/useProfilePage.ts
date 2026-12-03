@@ -1,13 +1,13 @@
+import type { UseProfilePageResult } from './useProfilePage.types'
 import { useQuery } from '@tanstack/react-query'
 
 import { useNavigate, useParams } from 'react-router'
 
+import { ROUTES } from '@/Constants/routes'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { getProfilePage } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
 import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
-import { ROUTES } from '@/Constants/routes'
-import { useAuthSessionState } from '@/Hooks/Auth'
-import type { UseProfilePageResult } from './useProfilePage.types'
 
 export function useProfilePage(): UseProfilePageResult {
   const { url } = useParams<{ url: string }>()
@@ -21,7 +21,11 @@ export function useProfilePage(): UseProfilePageResult {
   const requestedUrl = normalizeEntityUrl(url)
 
   const profilePageQuery = useQuery({
-    queryKey: queryKeys.profilePage(requestedUrl, viewerUserId, currentProfileId),
+    queryKey: queryKeys.profilePage(
+      requestedUrl,
+      viewerUserId,
+      currentProfileId
+    ),
     queryFn: () => getProfilePage(requestedUrl),
     enabled: Boolean(requestedUrl && isAuthInitialized),
     staleTime: 30 * 1000
@@ -29,7 +33,10 @@ export function useProfilePage(): UseProfilePageResult {
   const profile = profilePageQuery.data?.profile
   const currentProfileType = profilePageQuery.data?.currentProfileType ?? null
   const isChecking = Boolean(currentProfileId && profilePageQuery.isLoading)
-  const isCompatible = !currentProfileId || (profilePageQuery.isSuccess && currentProfileType === (profile?.type ?? 'social'))
+  const isCompatible =
+    !currentProfileId ||
+    (profilePageQuery.isSuccess &&
+      currentProfileType === (profile?.type ?? 'social'))
   const typeCompatibility = {
     isChecking,
     isCompatible,

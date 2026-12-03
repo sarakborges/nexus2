@@ -1,21 +1,30 @@
-import sanitizeHtml = require('sanitize-html')
 import type { CommunityForumTopicDetail } from '@nexus/common'
 
-const colorValue = /^(?:#[0-9a-f]{3,8}|(?:rgb|rgba|hsl|hsla)\([\d\s.,%+\-/]+\)|[a-z]{1,20})$/i
-const managedEditorImageSource = /^\/api\/uploads\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/content$/i
+import sanitizeHtml = require('sanitize-html')
+
+const colorValue =
+  /^(?:#[0-9a-f]{3,8}|(?:rgb|rgba|hsl|hsla)\([\d\s.,%+\-/]+\)|[a-z]{1,20})$/i
+const managedEditorImageSource =
+  /^\/api\/uploads\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/content$/i
 
 const allowedStyles: NonNullable<sanitizeHtml.IOptions['allowedStyles']> = {
   '*': {
     color: [colorValue],
     'background-color': [colorValue],
-    'font-size': [/^(?:xx-small|x-small|small|medium|large|x-large|xx-large|smaller|larger|(?:0|[1-9]\d?)(?:\.\d+)?(?:px|pt|em|rem|%)?)$/i],
+    'font-size': [
+      /^(?:xx-small|x-small|small|medium|large|x-large|xx-large|smaller|larger|(?:0|[1-9]\d?)(?:\.\d+)?(?:px|pt|em|rem|%)?)$/i
+    ],
     'font-weight': [/^(?:normal|bold|bolder|lighter|[1-9]00)$/i],
-    'font-family': [/^(?:Arial|Verdana|Georgia|Times New Roman|Courier New|Trebuchet MS|sans-serif|serif|monospace)$/i],
+    'font-family': [
+      /^(?:serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-serif|ui-sans-serif|ui-monospace|ui-rounded|emoji|math|fangsong|Arial|Verdana|Georgia|Times New Roman|Courier New|Trebuchet MS)$/i
+    ],
     'font-style': [/^(?:normal|italic|oblique)$/i],
     'text-decoration': [/^(?:none|underline|line-through|overline)$/i],
     'text-align': [/^(?:left|right|center|justify|start|end)$/i],
     'line-height': [/^(?:normal|(?:0|[1-5](?:\.\d+)?)(?:px|pt|em|rem|%)?)$/i],
-    'vertical-align': [/^(?:baseline|sub|super|top|middle|bottom|text-top|text-bottom)$/i],
+    'vertical-align': [
+      /^(?:baseline|sub|super|top|middle|bottom|text-top|text-bottom)$/i
+    ],
     'text-transform': [/^(?:none|capitalize|uppercase|lowercase)$/i],
     'white-space': [/^(?:normal|pre|pre-wrap|pre-line|nowrap)$/i]
   }
@@ -37,15 +46,54 @@ const allowedFontFamilies = new Map([
   ['georgia', 'Georgia'],
   ['times new roman', 'Times New Roman'],
   ['courier new', 'Courier New'],
-  ['trebuchet ms', 'Trebuchet MS']
+  ['trebuchet ms', 'Trebuchet MS'],
+  ['serif', 'serif'],
+  ['sans-serif', 'sans-serif'],
+  ['monospace', 'monospace'],
+  ['cursive', 'cursive'],
+  ['fantasy', 'fantasy'],
+  ['system-ui', 'system-ui'],
+  ['ui-serif', 'ui-serif'],
+  ['ui-sans-serif', 'ui-sans-serif'],
+  ['ui-monospace', 'ui-monospace'],
+  ['ui-rounded', 'ui-rounded'],
+  ['emoji', 'emoji'],
+  ['math', 'math'],
+  ['fangsong', 'fangsong']
 ])
 
 const sanitizerOptions: sanitizeHtml.IOptions = {
   allowedTags: [
-    'a', 'b', 'blockquote', 'br', 'code', 'del', 'div', 'em', 'font',
-    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'img',
-    'li', 'ol', 'p', 'pre', 's', 'small', 'span', 'strong',
-    'sub', 'sup', 'u', 'ul'
+    'a',
+    'b',
+    'blockquote',
+    'br',
+    'code',
+    'del',
+    'div',
+    'em',
+    'font',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'hr',
+    'i',
+    'img',
+    'li',
+    'ol',
+    'p',
+    'pre',
+    's',
+    'small',
+    'span',
+    'strong',
+    'sub',
+    'sup',
+    'u',
+    'ul'
   ],
   allowedAttributes: {
     '*': ['style'],
@@ -59,7 +107,9 @@ const sanitizerOptions: sanitizeHtml.IOptions = {
       const styles: string[] = []
       const family = attributes.face?.trim().toLowerCase()
       const safeFamily = family ? allowedFontFamilies.get(family) : undefined
-      const size = attributes.size ? legacyFontSizes[attributes.size] : undefined
+      const size = attributes.size
+        ? legacyFontSizes[attributes.size]
+        : undefined
 
       if (safeFamily) styles.push(`font-family:${safeFamily}`)
       if (size) styles.push(`font-size:${size}`)
@@ -87,25 +137,43 @@ const sanitizerOptions: sanitizeHtml.IOptions = {
   allowProtocolRelative: false,
   disallowedTagsMode: 'discard',
   nonTextTags: [
-    'style', 'script', 'textarea', 'option', 'xmp',
-    'iframe', 'object', 'embed', 'svg', 'math', 'template',
-    'noscript', 'noembed', 'noframes'
+    'style',
+    'script',
+    'textarea',
+    'option',
+    'xmp',
+    'iframe',
+    'object',
+    'embed',
+    'svg',
+    'math',
+    'template',
+    'noscript',
+    'noembed',
+    'noframes'
   ],
   nestingLimit: 20
 }
 
 export function sanitizeRichText(value: string): string {
-  return sanitizeHtml(typeof value === 'string' ? value : '', sanitizerOptions).trim()
+  return sanitizeHtml(
+    typeof value === 'string' ? value : '',
+    sanitizerOptions
+  ).trim()
 }
 
-export function sanitizeRichTextItems<T extends { content: string }>(items: readonly T[]): T[] {
-  return items.map(item => ({
+export function sanitizeRichTextItems<T extends { content: string }>(
+  items: readonly T[]
+): T[] {
+  return items.map((item) => ({
     ...item,
     content: sanitizeRichText(item.content ?? '')
   }))
 }
 
-export function sanitizeRichTextPage<T extends { items: Array<{ content: string }> }>(page: T): T {
+export function sanitizeRichTextPage<
+  T extends { items: Array<{ content: string }> }
+>(page: T): T {
   return {
     ...page,
     items: sanitizeRichTextItems(page.items)

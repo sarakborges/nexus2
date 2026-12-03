@@ -1,12 +1,13 @@
-import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
+import { useCommunityMembersPage } from './useCommunityMembersPage'
+
 import { PaginatedListControls } from '@/Components/Molecules/PaginatedListControls'
-import { CommunitySidebar } from '@/Components/Organisms/CommunitySidebar'
-import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
-import { useTranslations } from '@/Hooks/Language'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { CommunityMemberDirectory } from '@/Components/Organisms/CommunityMemberDirectory'
 import { CommunityPendingMembersSection } from '@/Components/Organisms/CommunityPendingMembersSection'
-import { useCommunityMembersPage } from './useCommunityMembersPage'
+import { CommunitySidebar } from '@/Components/Organisms/CommunitySidebar'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
+import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
+import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
+import { useTranslations } from '@/Hooks/Language'
 
 import './CommunityMembersPage.style.scss'
 
@@ -77,7 +78,7 @@ export function CommunityMembersPage() {
       }
     >
       <div className="community-members-page">
-        {(totalMembers > 0 && (
+        {totalMembers > 0 && (
           <PaginatedListControls
             key={query}
             query={query}
@@ -85,7 +86,7 @@ export function CommunityMembersPage() {
             onQueryChange={setQuery}
             onSortChange={setSort}
           />
-        ))}
+        )}
         {isStaff && (
           <CommunityPendingMembersSection
             pageQuery={communityMembersPageQuery}
@@ -99,8 +100,9 @@ export function CommunityMembersPage() {
             actorProfileId={actorProfileId}
             actorRole={currentRole}
             isStaff={isStaff}
-          />)}
-        
+          />
+        )}
+
         <CommunityMemberDirectory
           pageQuery={communityMembersPageQuery}
           typeCompatibility={typeCompatibility}

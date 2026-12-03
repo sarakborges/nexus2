@@ -9,4 +9,5 @@ export type ToastProps = {
   role?: 'status' | 'alert'
   onDismiss?: () => void
   className?: string
+  mobileFullWidth?: boolean
 }

@@ -1,9 +1,10 @@
-import { useId } from 'react'
+import type { ListSortSelectProps } from './ListSortSelect.types'
 import type { ListSort } from '@nexus/common'
+
+import { useId } from 'react'
 
 import { SelectField } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import type { ListSortSelectProps } from './ListSortSelect.types'
 
 import './ListSortSelect.style.scss'
 

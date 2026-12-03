@@ -1,13 +1,23 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { ForbiddenException, ConflictException, NotFoundException } = require('@nestjs/common')
-const { ProfileRelationshipService } = require('../dist/api/domain/profile-relationship.service.js')
+const {
+  ForbiddenException,
+  ConflictException,
+  NotFoundException
+} = require('@nestjs/common')
+const {
+  ProfileRelationshipService
+} = require('../dist/api/domain/profile-relationship.service.js')
 
 test('profile relationship writes use targeted relational operations and return the canonical pair', async () => {
   const calls = []
   const repository = {
-    async upsertProfileRelationship(change) { calls.push(['upsert', change]) },
-    async removeProfileRelationship(change) { calls.push(['remove', change]) },
+    async upsertProfileRelationship(change) {
+      calls.push(['upsert', change])
+    },
+    async removeProfileRelationship(change) {
+      calls.push(['remove', change])
+    }
   }
   const service = new ProfileRelationshipService(repository)
 
@@ -34,7 +44,10 @@ test('profile relationship writes use targeted relational operations and return 
   assert.equal(calls[0][1].userId, 'account-1')
   assert.equal(calls[0][1].type, 'requested')
   assert.equal(calls[1][0], 'remove')
-  assert.equal(calls[1][1].sourceProfileId, 'ffffffff-ffff-4fff-8fff-ffffffffffff')
+  assert.equal(
+    calls[1][1].sourceProfileId,
+    'ffffffff-ffff-4fff-8fff-ffffffffffff'
+  )
   assert.equal('transaction' in repository, false)
 })
 
@@ -52,44 +65,70 @@ test('profile relationship RPC errors preserve domain error codes', async () => 
   for (const [message, ErrorType] of cases) {
     const repository = {
       async upsertProfileRelationship() {
-        throw new Error('Supabase relational request failed (403): {"message":"' + message + '"}')
+        throw new Error(
+          'Supabase relational request failed (403): {"message":"' +
+            message +
+            '"}'
+        )
       },
       async removeProfileRelationship() {
-        throw new Error('Supabase relational request failed (403): {"message":"' + message + '"}')
+        throw new Error(
+          'Supabase relational request failed (403): {"message":"' +
+            message +
+            '"}'
+        )
       }
     }
     const service = new ProfileRelationshipService(repository)
     await assert.rejects(
-      service.updateProfileRelationship('account-1', 'profile-1', 'profile-2', 'requested'),
-      error => error instanceof ErrorType && error.message === message
+      service.updateProfileRelationship(
+        'account-1',
+        'profile-1',
+        'profile-2',
+        'requested'
+      ),
+      (error) => error instanceof ErrorType && error.message === message
     )
     await assert.rejects(
       service.removeProfileRelationship('account-1', 'profile-1', 'profile-2'),
-      error => error instanceof ErrorType && error.message === message
+      (error) => error instanceof ErrorType && error.message === message
     )
   }
 })
-
 
 test('profile relationship reads use targeted repository queries without snapshots', async () => {
   const repository = {
     async getProfileRelationships(userId, profileId) {
       assert.equal(userId, 'account-1')
       assert.equal(profileId, 'profile-1')
-      return [{ profiles: ['profile-1','profile-2'], type: 'connection', updatedAt: 1 }]
+      return [
+        {
+          profiles: ['profile-1', 'profile-2'],
+          type: 'connection',
+          updatedAt: 1
+        }
+      ]
     },
     async getProfileFriends(profileId, page) {
       assert.equal(profileId, 'profile-1')
       assert.equal(page, 2)
       return {
-        items: [{ id: 'profile-2', about: '<p>Friend</p><script>unsafe()</script>' }],
-        page: 2, pageSize: 20, totalItems: 21, totalPages: 2
+        items: [
+          { id: 'profile-2', about: '<p>Friend</p><script>unsafe()</script>' }
+        ],
+        page: 2,
+        pageSize: 20,
+        totalItems: 21,
+        totalPages: 2
       }
-    },
+    }
   }
   const service = new ProfileRelationshipService(repository)
-  const relationships = await service.getProfileRelationships('account-1','profile-1')
-  const friends = await service.getProfileFriends('profile-1',{ page: 2 })
+  const relationships = await service.getProfileRelationships(
+    'account-1',
+    'profile-1'
+  )
+  const friends = await service.getProfileFriends('profile-1', { page: 2 })
   assert.equal(relationships.length, 1)
   assert.equal(friends.items[0].about.includes('<script>'), false)
   assert.equal('transaction' in repository, false)

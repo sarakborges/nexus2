@@ -1,10 +1,9 @@
+import type { ModalProps } from './Modal.types'
+import { useModalDialog } from './useModalDialog'
 import { FiX } from 'react-icons/fi'
 
 import { Button } from '@/DesignSystem/Atoms/Button'
 import { Text } from '@/DesignSystem/Atoms/Text'
-
-import type { ModalProps } from './Modal.types'
-import { useModalDialog } from './useModalDialog'
 
 import './Modal.style.scss'
 
@@ -17,11 +16,12 @@ export function Modal({
   className,
   closeLabel = 'Close'
 }: ModalProps) {
-  const { dialogRef, titleId, handleCancel, handleBackdropClick } = useModalDialog({
-    open,
-    onClose,
-    closeOnBackdrop
-  })
+  const { dialogRef, titleId, handleCancel, handleBackdropClick } =
+    useModalDialog({
+      open,
+      onClose,
+      closeOnBackdrop
+    })
   const classNames = ['modal', className].filter(Boolean).join(' ')
 
   return (
@@ -39,7 +39,7 @@ export function Modal({
           </Text>
           <Button
             className="modal__close"
-            variation="transparent"
+            variation="icon"
             onClick={onClose}
             aria-label={closeLabel}
           >

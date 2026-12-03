@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import type { FloatingNavigationLinksProps } from './FloatingNavigationLinks.types'
 import {
   FiGlobe,
   FiHome,
@@ -8,10 +8,11 @@ import {
   FiUsers
 } from 'react-icons/fi'
 
+import { Link } from 'react-router'
+
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
 
-import type { FloatingNavigationLinksProps } from './FloatingNavigationLinks.types'
 import './FloatingNavigationLinks.style.scss'
 
 export function FloatingNavigationLinks({

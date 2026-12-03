@@ -1,6 +1,5 @@
-import type { CommunityForumPageData, PaginationParams } from '@nexus/common'
-
 import { api } from '../Http/api'
+import type { CommunityForumPageData, PaginationParams } from '@nexus/common'
 
 export async function getCommunityForumPage(
   url: string,

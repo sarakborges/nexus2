@@ -1,7 +1,9 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { UnauthorizedException } = require('@nestjs/common')
-const { CommunityForumComposerPageService } = require('../dist/api/domain/community-forum-composer-page.service.js')
+const {
+  CommunityForumComposerPageService
+} = require('../dist/api/domain/community-forum-composer-page.service.js')
 
 test('forum composer delegates to the relational query and sanitizes the selected profile', async () => {
   const calls = []
@@ -27,11 +29,15 @@ test('forum composer delegates to the relational query and sanitizes the selecte
 
 test('forum composer maps a missing account from the relational query', async () => {
   const service = new CommunityForumComposerPageService({
-    async getCommunityForumComposerPage() { throw new Error('ACCOUNT_NOT_FOUND') }
+    async getCommunityForumComposerPage() {
+      throw new Error('ACCOUNT_NOT_FOUND')
+    }
   })
   await assert.rejects(
     service.getCommunityForumComposerPage('public', 'missing-user'),
-    error => error instanceof UnauthorizedException &&
-      error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
+    (error) =>
+      error instanceof UnauthorizedException &&
+      error.getStatus() === 401 &&
+      error.message === 'ACCOUNT_NOT_FOUND'
   )
 })

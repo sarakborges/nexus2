@@ -1,5 +1,6 @@
-import type { MouseEvent } from 'react'
 import type { RichTextLinkButtonProps } from './RichTextLinkButton.types'
+
+import type { MouseEvent } from 'react'
 
 export type UseRichTextLinkButtonOptions = Pick<
   RichTextLinkButtonProps,

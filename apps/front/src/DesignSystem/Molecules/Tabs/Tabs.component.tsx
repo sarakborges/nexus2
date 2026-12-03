@@ -1,16 +1,23 @@
-import { Button } from '@/DesignSystem/Atoms/Button'
 import type { TabsProps } from './Tabs.types'
+
+import { Button } from '@/DesignSystem/Atoms/Button'
 
 import './Tabs.style.scss'
 
-export function Tabs({ options, value, onChange, ariaLabel, className }: TabsProps) {
+export function Tabs({
+  options,
+  value,
+  onChange,
+  ariaLabel,
+  className
+}: TabsProps) {
   return (
     <div
       className={['ds-tabs', className].filter(Boolean).join(' ')}
       role="tablist"
       aria-label={ariaLabel}
     >
-      {options.map(option => {
+      {options.map((option) => {
         const selected = option.value === value
         return (
           <Button

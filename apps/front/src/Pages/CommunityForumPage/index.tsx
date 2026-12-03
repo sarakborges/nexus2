@@ -1,17 +1,18 @@
+import { useCommunityForumPage } from './useCommunityForumPage'
+
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
-import { Pagination } from '@/Components/Molecules/Pagination'
 import { CommunityForumAccessNotice } from '@/Components/Molecules/CommunityForumAccessNotice'
+import { PaginatedListControls } from '@/Components/Molecules/PaginatedListControls'
+import { Pagination } from '@/Components/Molecules/Pagination'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
 import { RequestState } from '@/Components/Molecules/RequestState'
-import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
-import { PaginatedListControls } from '@/Components/Molecules/PaginatedListControls'
 import { CommunityForumTopicList } from '@/Components/Organisms/CommunityForumTopicList'
 import { CommunitySidebar } from '@/Components/Organisms/CommunitySidebar'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
+import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
-import { useCommunityForumPage } from './useCommunityForumPage'
 
 import './CommunityForumPage.style.scss'
 
@@ -69,7 +70,9 @@ export function CommunityForumPage() {
     >
       <section className="community-forum social-page__content-stack">
         <ProfileTypeNotice
-          isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+          isVisible={
+            !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+          }
           message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
         />
 
@@ -119,9 +122,7 @@ export function CommunityForumPage() {
             (!canReadForum || forumPageQuery.data.topics.totalItems === 0)
           }
           emptyMessage={
-            !canReadForum
-              ? t('COMMUNITY_PRIVATE_RESTRICTED')
-              : t('FORUM_EMPTY')
+            !canReadForum ? t('COMMUNITY_PRIVATE_RESTRICTED') : t('FORUM_EMPTY')
           }
           onRetry={() => void forumPageQuery.refetch()}
         >

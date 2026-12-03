@@ -50,7 +50,8 @@ export function AvatarUploadField({
       </div>
       <div className="avatar-upload-field__actions">
         <Button
-          className="avatar-upload-field__button"
+          size="compact"
+          mobileFullWidth
           type="button"
           variation="secondary"
           disabled={busy}
@@ -60,9 +61,10 @@ export function AvatarUploadField({
         </Button>
         {value && (
           <Button
-            className="avatar-upload-field__remove"
+            size="compact"
+            mobileFullWidth
             type="button"
-            variation="transparent"
+            variation="danger-ghost"
             disabled={busy}
             onClick={() => void handleRemove()}
           >
@@ -72,7 +74,7 @@ export function AvatarUploadField({
       </div>
       <Input
         ref={inputRef}
-        className="avatar-upload-field__input"
+        hidden
         type="file"
         accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
         aria-label={label}

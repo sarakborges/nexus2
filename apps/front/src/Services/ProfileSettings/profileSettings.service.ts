@@ -1,5 +1,5 @@
-import type { ProfileSettings } from '@nexus/common'
 import { api } from '../Http/api'
+import type { ProfileSettings } from '@nexus/common'
 
 export async function saveProfileSettings(
   profileId: string,

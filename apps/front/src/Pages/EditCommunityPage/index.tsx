@@ -1,9 +1,10 @@
+import { useEditCommunityPage } from './useEditCommunityPage'
+
 import { CommunityPrivacySelector } from '@/Components/Organisms/CommunityPrivacySelector'
 import { EntityEditorForm } from '@/Components/Organisms/EntityEditorForm'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { EntityEditPageLayout } from '@/Components/Templates/EntityEditPageLayout'
 import { useTranslations } from '@/Hooks/Language'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
-import { useEditCommunityPage } from './useEditCommunityPage'
 
 export function EditCommunityPage() {
   const { t } = useTranslations()

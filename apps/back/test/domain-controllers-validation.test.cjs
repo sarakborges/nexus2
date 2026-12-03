@@ -2,17 +2,38 @@ require('reflect-metadata')
 
 const assert = require('node:assert/strict')
 const { test } = require('node:test')
-const { BadRequestException, ParseUUIDPipe, ValidationPipe } = require('@nestjs/common')
-const { ROUTE_ARGS_METADATA, METHOD_METADATA, GUARDS_METADATA } = require('@nestjs/common/constants')
+const {
+  BadRequestException,
+  ParseUUIDPipe,
+  ValidationPipe
+} = require('@nestjs/common')
+const {
+  ROUTE_ARGS_METADATA,
+  METHOD_METADATA,
+  GUARDS_METADATA
+} = require('@nestjs/common/constants')
 const { RequestMethod } = require('@nestjs/common')
 const { JwtAccessGuard } = require('../dist/api/auth/jwt-access.guard.js')
 const { DomainController } = require('../dist/api/domain/domain.controller.js')
-const { CommunitiesController } = require('../dist/api/domain/communities.controller.js')
-const { ProfileMessagesController } = require('../dist/api/domain/profile-messages.controller.js')
-const { UploadsController } = require('../dist/api/uploads/uploads.controller.js')
-const { ProfilesController } = require('../dist/api/domain/profiles.controller.js')
-const { RelationshipsController } = require('../dist/api/domain/relationships.controller.js')
-const { IdsQueryDto, RemoveProfileRelationDto } = require('../dist/api/domain/domain.dto.js')
+const {
+  CommunitiesController
+} = require('../dist/api/domain/communities.controller.js')
+const {
+  ProfileMessagesController
+} = require('../dist/api/domain/profile-messages.controller.js')
+const {
+  UploadsController
+} = require('../dist/api/uploads/uploads.controller.js')
+const {
+  ProfilesController
+} = require('../dist/api/domain/profiles.controller.js')
+const {
+  RelationshipsController
+} = require('../dist/api/domain/relationships.controller.js')
+const {
+  IdsQueryDto,
+  RemoveProfileRelationDto
+} = require('../dist/api/domain/domain.dto.js')
 const { PaginationDto } = require('../dist/api/pagination/pagination.dto.js')
 
 const validId = '550e8400-e29b-41d4-a716-446655440000'
@@ -37,18 +58,18 @@ const protectedControllers = [
 ]
 
 function routeArguments(controller, methodName) {
-  return Reflect.getMetadata(
-    ROUTE_ARGS_METADATA,
-    controller,
-    methodName
-  ) ?? {}
+  return Reflect.getMetadata(ROUTE_ARGS_METADATA, controller, methodName) ?? {}
 }
 
 test('friends route binds ParseUUIDPipe and rejects invalid profile IDs before calling the service', async () => {
   const args = routeArguments(RelationshipsController, 'getFriends')
-  const profileArgument = Object.values(args).find(argument => argument.data === 'profileId')
+  const profileArgument = Object.values(args).find(
+    (argument) => argument.data === 'profileId'
+  )
   assert.ok(profileArgument, 'profileId route argument must be registered')
-  const pipe = profileArgument.pipes.find(candidate => candidate instanceof ParseUUIDPipe)
+  const pipe = profileArgument.pipes.find(
+    (candidate) => candidate instanceof ParseUUIDPipe
+  )
   assert.ok(pipe, 'profileId must use ParseUUIDPipe')
 
   const calls = []
@@ -62,7 +83,7 @@ test('friends route binds ParseUUIDPipe and rejects invalid profile IDs before c
 
   await assert.rejects(
     pipe.transform('not-a-uuid', metadata),
-    error => error instanceof BadRequestException && error.getStatus() === 400
+    (error) => error instanceof BadRequestException && error.getStatus() === 400
   )
   assert.deepEqual(calls, [])
 
@@ -73,7 +94,7 @@ test('friends route binds ParseUUIDPipe and rejects invalid profile IDs before c
 
 test('profiles IDs route binds IdsQueryDto and validates query values before calling the service', async () => {
   const args = routeArguments(ProfilesController, 'getProfiles')
-  assert.ok(Object.values(args).some(argument => argument.index === 0))
+  assert.ok(Object.values(args).some((argument) => argument.index === 0))
   const parameterTypes = Reflect.getMetadata(
     'design:paramtypes',
     ProfilesController.prototype,
@@ -94,15 +115,22 @@ test('profiles IDs route binds IdsQueryDto and validates query values before cal
     whitelist: true,
     forbidNonWhitelisted: true
   })
-  const metadata = { type: 'query', metatype: parameterTypes[0], data: undefined }
+  const metadata = {
+    type: 'query',
+    metatype: parameterTypes[0],
+    data: undefined
+  }
 
   await assert.rejects(
     validationPipe.transform({ ids: [validId, 'not-a-uuid'] }, metadata),
-    error => error instanceof BadRequestException && error.getStatus() === 400
+    (error) => error instanceof BadRequestException && error.getStatus() === 400
   )
   await assert.rejects(
-    validationPipe.transform({ ids: Array.from({ length: 101 }, () => validId) }, metadata),
-    error => error instanceof BadRequestException && error.getStatus() === 400
+    validationPipe.transform(
+      { ids: Array.from({ length: 101 }, () => validId) },
+      metadata
+    ),
+    (error) => error instanceof BadRequestException && error.getStatus() === 400
   )
   assert.deepEqual(calls, [])
 
@@ -110,7 +138,10 @@ test('profiles IDs route binds IdsQueryDto and validates query values before cal
   await controller.getProfiles(scalar)
   assert.deepEqual(calls[0], [validId])
 
-  const repeated = await validationPipe.transform({ ids: [validId, secondId] }, metadata)
+  const repeated = await validationPipe.transform(
+    { ids: [validId, secondId] },
+    metadata
+  )
   await controller.getProfiles(repeated)
   assert.deepEqual(calls[1], [validId, secondId])
 
@@ -119,16 +150,21 @@ test('profiles IDs route binds IdsQueryDto and validates query values before cal
   assert.deepEqual(calls[2], [])
 })
 
-
 test('every UUID route and query parameter is protected by ParseUUIDPipe', () => {
   for (const ControllerClass of protectedControllers) {
-    for (const methodName of Object.getOwnPropertyNames(ControllerClass.prototype)) {
+    for (const methodName of Object.getOwnPropertyNames(
+      ControllerClass.prototype
+    )) {
       const args = routeArguments(ControllerClass, methodName)
       for (const argument of Object.values(args)) {
         if (!uuidParameterNames.has(argument.data)) continue
         assert.ok(
-          argument.pipes?.some(pipe => pipe instanceof ParseUUIDPipe),
-          ControllerClass.name + '.' + methodName + ' must validate ' + argument.data
+          argument.pipes?.some((pipe) => pipe instanceof ParseUUIDPipe),
+          ControllerClass.name +
+            '.' +
+            methodName +
+            ' must validate ' +
+            argument.data
         )
       }
     }
@@ -144,7 +180,9 @@ test('every state-changing domain and upload route requires an access-token guar
   ])
 
   for (const ControllerClass of protectedControllers) {
-    for (const methodName of Object.getOwnPropertyNames(ControllerClass.prototype)) {
+    for (const methodName of Object.getOwnPropertyNames(
+      ControllerClass.prototype
+    )) {
       const handler = ControllerClass.prototype[methodName]
       if (typeof handler !== 'function') continue
       const method = Reflect.getMetadata(METHOD_METADATA, handler)
@@ -159,7 +197,6 @@ test('every state-changing domain and upload route requires an access-token guar
   }
 })
 
-
 test('remove relationship body uses a runtime DTO and rejects malformed or extra fields', async () => {
   const parameterTypes = Reflect.getMetadata(
     'design:paramtypes',
@@ -173,27 +210,40 @@ test('remove relationship body uses a runtime DTO and rejects malformed or extra
     whitelist: true,
     forbidNonWhitelisted: true
   })
-  const metadata = { type: 'body', metatype: parameterTypes[1], data: undefined }
+  const metadata = {
+    type: 'body',
+    metatype: parameterTypes[1],
+    data: undefined
+  }
   await assert.rejects(
-    validationPipe.transform({
-      sourceProfileId: 'not-a-uuid',
-      targetProfileId: secondId
-    }, metadata),
-    error => error instanceof BadRequestException && error.getStatus() === 400
+    validationPipe.transform(
+      {
+        sourceProfileId: 'not-a-uuid',
+        targetProfileId: secondId
+      },
+      metadata
+    ),
+    (error) => error instanceof BadRequestException && error.getStatus() === 400
   )
   await assert.rejects(
-    validationPipe.transform({
-      sourceProfileId: validId,
-      targetProfileId: secondId,
-      type: 'blocked'
-    }, metadata),
-    error => error instanceof BadRequestException && error.getStatus() === 400
+    validationPipe.transform(
+      {
+        sourceProfileId: validId,
+        targetProfileId: secondId,
+        type: 'blocked'
+      },
+      metadata
+    ),
+    (error) => error instanceof BadRequestException && error.getStatus() === 400
   )
 
-  const body = await validationPipe.transform({
-    sourceProfileId: validId,
-    targetProfileId: secondId
-  }, metadata)
+  const body = await validationPipe.transform(
+    {
+      sourceProfileId: validId,
+      targetProfileId: secondId
+    },
+    metadata
+  )
   const calls = []
   const controller = new RelationshipsController({
     removeProfileRelationship(...args) {
@@ -213,7 +263,7 @@ test('community member tab is validated through PaginationDto instead of an unty
   assert.equal(parameterTypes?.[2], PaginationDto)
   const args = routeArguments(RelationshipsController, 'members')
   assert.ok(
-    Object.values(args).some(argument => argument.index === 2),
+    Object.values(args).some((argument) => argument.index === 2),
     'members must bind the PaginationDto as a query object'
   )
 
@@ -222,10 +272,14 @@ test('community member tab is validated through PaginationDto instead of an unty
     whitelist: true,
     forbidNonWhitelisted: true
   })
-  const metadata = { type: 'query', metatype: parameterTypes[2], data: undefined }
+  const metadata = {
+    type: 'query',
+    metatype: parameterTypes[2],
+    data: undefined
+  }
   await assert.rejects(
     validationPipe.transform({ tab: 'unexpected' }, metadata),
-    error => error instanceof BadRequestException && error.getStatus() === 400
+    (error) => error instanceof BadRequestException && error.getStatus() === 400
   )
   const query = await validationPipe.transform({ tab: 'staff' }, metadata)
   const calls = []

@@ -15,7 +15,8 @@ export const queryClient = new QueryClient({
           !axios.isAxiosError(error) ||
           axios.isCancel(error) ||
           error.code === 'ERR_CANCELED'
-        ) return false
+        )
+          return false
         const status = error.response?.status
         return status === undefined || status === 408 || status >= 500
       }

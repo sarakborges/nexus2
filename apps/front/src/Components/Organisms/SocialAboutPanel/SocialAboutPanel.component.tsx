@@ -1,5 +1,6 @@
-import { SocialPanel } from '@/Components/Atoms/SocialPanel'
 import type { SocialAboutPanelProps } from './SocialAboutPanel.types'
+
+import { SocialPanel } from '@/Components/Atoms/SocialPanel'
 
 export function SocialAboutPanel({
   title,

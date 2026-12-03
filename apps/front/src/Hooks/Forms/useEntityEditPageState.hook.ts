@@ -1,11 +1,11 @@
-import { useMemo } from 'react'
-import { useQuery } from '@tanstack/react-query'
-
-import { useEntityFormDraft } from './useEntityFormDraft.hook'
 import type {
   UseEntityEditPageStateOptions,
   UseEntityEditPageStateResult
 } from './useEntityEditPageState.types'
+import { useEntityFormDraft } from './useEntityFormDraft.hook'
+import { useQuery } from '@tanstack/react-query'
+
+import { useMemo } from 'react'
 
 export function useEntityEditPageState<TData, TEntity, TForm>({
   queryKey,
@@ -18,7 +18,11 @@ export function useEntityEditPageState<TData, TEntity, TForm>({
   getCurrentProfileType,
   createInitialForm,
   fallbackEntityType = 'social'
-}: UseEntityEditPageStateOptions<TData, TEntity, TForm>): UseEntityEditPageStateResult<TData, TEntity, TForm> {
+}: UseEntityEditPageStateOptions<
+  TData,
+  TEntity,
+  TForm
+>): UseEntityEditPageStateResult<TData, TEntity, TForm> {
   const query = useQuery({
     queryKey,
     queryFn,

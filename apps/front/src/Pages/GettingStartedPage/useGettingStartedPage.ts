@@ -1,8 +1,9 @@
+import type { UseGettingStartedPageResult } from './useGettingStartedPage.types'
+
 import { useNavigate } from 'react-router'
 
-import { useSignOutMutation } from '@/Hooks/Auth'
 import { ROUTES } from '@/Constants/routes'
-import type { UseGettingStartedPageResult } from './useGettingStartedPage.types'
+import { useSignOutMutation } from '@/Hooks/Auth'
 
 export function useGettingStartedPage(): UseGettingStartedPageResult {
   const navigate = useNavigate()

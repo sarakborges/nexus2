@@ -1,16 +1,17 @@
+import type { UseCreateCommunityPageResult } from './useCreateCommunityPage.types'
 import type { CommunityPrivacy } from '@nexus/common'
+
 import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { ROUTES } from '@/Constants/routes'
-import { useEntityDetailsDraft } from '@/Hooks/Forms'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useCreateCommunityMutation } from '@/Hooks/Community'
+import { useEntityDetailsDraft } from '@/Hooks/Forms'
 import { useTranslations } from '@/Hooks/Language'
 import { getApiErrorCode } from '@/Services/Http/api'
 import { uploadEditorImage } from '@/Services/Uploads'
-import { useAuthSessionState } from '@/Hooks/Auth'
 import { useToastStore } from '@/Stores/Toast.store'
-import type { UseCreateCommunityPageResult } from './useCreateCommunityPage.types'
 
 export function useCreateCommunityPage(): UseCreateCommunityPageResult {
   const navigate = useNavigate()

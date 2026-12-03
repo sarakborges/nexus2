@@ -1,6 +1,5 @@
-import type { ProfileEditPageData } from '@nexus/common'
-
 import { api } from '../Http/api'
+import type { ProfileEditPageData } from '@nexus/common'
 
 export async function getProfileEditPage(
   url: string

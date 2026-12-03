@@ -1,10 +1,11 @@
+import type { HomePageActivityEntryProps } from './HomePageActivityEntry.types'
+
 import { Link } from 'react-router'
 
 import { AccountIdentityLink } from '@/Components/Molecules/AccountIdentityLink'
-import { RichTextContent } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
+import { RichTextContent } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import type { HomePageActivityEntryProps } from './HomePageActivityEntry.types'
 
 import './HomePageActivityEntry.style.scss'
 
@@ -75,12 +76,14 @@ export function HomePageActivityEntry({
           className="home-page__activity-post"
           html={activity.content}
         />
-      ) : description && (
-        <p className="home-page__activity-description">
-          <span>{description.prefix} </span>
-          <Link to={description.href}>{description.label}</Link>
-          {description.suffix}
-        </p>
+      ) : (
+        description && (
+          <p className="home-page__activity-description">
+            <span>{description.prefix} </span>
+            <Link to={description.href}>{description.label}</Link>
+            {description.suffix}
+          </p>
+        )
       )}
     </article>
   )

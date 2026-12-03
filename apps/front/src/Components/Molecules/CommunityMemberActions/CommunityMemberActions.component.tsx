@@ -31,9 +31,7 @@ export function CommunityMemberActions({
 
   return (
     <div className="account-card__relationship-actions">
-      {hasError && (
-        <RequestState isError onRetry={retryLastOperation} />
-      )}
+      {hasError && <RequestState isError onRetry={retryLastOperation} />}
       {relationship.type === 'blocked' ? (
         <Button
           variation="secondary"

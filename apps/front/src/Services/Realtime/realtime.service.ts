@@ -1,5 +1,6 @@
-import { api } from '@/Services/Http/api'
 import { createThrottledTopicRefresh } from './realtime-refresh.utils'
+
+import { api } from '@/Services/Http/api'
 
 type RealtimeConfig =
   | { enabled: false }
@@ -61,12 +62,9 @@ export function subscribeToCommunityForumTopic(
     pendingTopicChange = null
     if (!candidate || candidate.changedAt <= lastAcceptedChangedAt) return
 
-    void verifyTopicChange(topicId, candidate).then(valid => {
-      if (
-        stopped ||
-        !valid ||
-        candidate.changedAt <= lastAcceptedChangedAt
-      ) return
+    void verifyTopicChange(topicId, candidate).then((valid) => {
+      if (stopped || !valid || candidate.changedAt <= lastAcceptedChangedAt)
+        return
 
       lastAcceptedChangedAt = candidate.changedAt
       topicRefresh.notify()
@@ -98,7 +96,8 @@ export function subscribeToCommunityForumTopic(
       if (stopped || !config.enabled) return
 
       const websocketUrl = new URL('/realtime/v1/websocket', config.supabaseUrl)
-      websocketUrl.protocol = websocketUrl.protocol === 'https:' ? 'wss:' : 'ws:'
+      websocketUrl.protocol =
+        websocketUrl.protocol === 'https:' ? 'wss:' : 'ws:'
       websocketUrl.searchParams.set('apikey', config.publishableKey)
       websocketUrl.searchParams.set('vsn', '1.0.0')
 
@@ -112,28 +111,32 @@ export function subscribeToCommunityForumTopic(
         }
 
         const joinRef = String(++messageRef)
-        currentSocket.send(JSON.stringify({
-          topic: channel,
-          event: 'phx_join',
-          payload: {
-            config: {
-              broadcast: { ack: false, self: false },
-              presence: { enabled: false },
-              private: false
-            }
-          },
-          ref: joinRef,
-          join_ref: joinRef
-        }))
+        currentSocket.send(
+          JSON.stringify({
+            topic: channel,
+            event: 'phx_join',
+            payload: {
+              config: {
+                broadcast: { ack: false, self: false },
+                presence: { enabled: false },
+                private: false
+              }
+            },
+            ref: joinRef,
+            join_ref: joinRef
+          })
+        )
 
         heartbeatTimer = window.setInterval(() => {
           if (currentSocket.readyState !== WebSocket.OPEN) return
-          currentSocket.send(JSON.stringify({
-            topic: 'phoenix',
-            event: 'heartbeat',
-            payload: {},
-            ref: String(++messageRef)
-          }))
+          currentSocket.send(
+            JSON.stringify({
+              topic: 'phoenix',
+              event: 'heartbeat',
+              payload: {},
+              ref: String(++messageRef)
+            })
+          )
         }, 20_000)
       })
 

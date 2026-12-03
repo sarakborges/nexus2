@@ -1,4 +1,5 @@
 import type { UseSettingsModalController } from './useSettingsModal.types'
+
 import { useSettingsStore } from '@/Stores/Settings.store'
 
 export function useSettingsModal(): UseSettingsModalController {

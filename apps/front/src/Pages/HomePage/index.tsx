@@ -1,11 +1,12 @@
-import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
-import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
-import { useTranslations } from '@/Hooks/Language'
 import { formatHomeActivityDate } from './formatHomeActivityDate'
 import { useHomePage } from './useHomePage'
+
 import { HomePageActivityFeed } from '@/Components/Organisms/HomePageActivityFeed'
 import { HomePagePostComposer } from '@/Components/Organisms/HomePagePostComposer'
 import { HomePageRightSidebar } from '@/Components/Organisms/HomePageRightSidebar'
+import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
+import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
+import { useTranslations } from '@/Hooks/Language'
 
 import './HomePage.style.scss'
 

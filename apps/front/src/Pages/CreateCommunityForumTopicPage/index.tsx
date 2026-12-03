@@ -1,16 +1,17 @@
-import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
+import { useCreateCommunityForumTopicPage } from './useCreateCommunityForumTopicPage'
+
 import { useNavigate } from 'react-router'
 
+import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
 import { CommunityForumAccessNotice } from '@/Components/Molecules/CommunityForumAccessNotice'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
-import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
+import { CommunityForumTopicComposer } from '@/Components/Organisms/CommunityForumTopicComposer'
 import { CommunitySidebar } from '@/Components/Organisms/CommunitySidebar'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
+import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
-import { CommunityForumTopicComposer } from '@/Components/Organisms/CommunityForumTopicComposer'
-import { useCreateCommunityForumTopicPage } from './useCreateCommunityForumTopicPage'
 
 import '../CommunityForumPage/CommunityForumPage.style.scss'
 
@@ -64,9 +65,11 @@ export function CreateCommunityForumTopicPage() {
     >
       <section className="community-forum social-page__content-stack">
         <ProfileTypeNotice
-        isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
-        message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
-      />
+          isVisible={
+            !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+          }
+          message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
+        />
         <header className="account-card__header">
           <div>
             <h1 className="account-card__title">{t('FORUM_NEW_TOPIC')}</h1>
@@ -85,7 +88,9 @@ export function CreateCommunityForumTopicPage() {
             isSubmitting={createMutation.isPending}
             hasError={createMutation.isError}
             onSubmit={submit}
-            onCancel={() => navigate(ROUTES.community + '/' + community.url + '/forum')}
+            onCancel={() =>
+              navigate(ROUTES.community + '/' + community.url + '/forum')
+            }
             onUploadImage={uploadEditorImage}
           />
         ) : (

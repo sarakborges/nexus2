@@ -3,6 +3,7 @@ import type {
   CommunityMemberOperation,
   UseCommunityMemberActionsOptions
 } from './useCommunityMemberActions.types'
+
 import { useState } from 'react'
 
 import { useCommunityRelationshipMutation } from '@/Hooks/CommunityRelationship'
@@ -45,9 +46,7 @@ export function useCommunityMemberActions({
     confirmTransfer,
     pending: mutation.isPending,
     hasError: mutation.isError,
-    retryLastOperation: lastOperation
-      ? () => run(lastOperation)
-      : undefined,
+    retryLastOperation: lastOperation ? () => run(lastOperation) : undefined,
     run,
     confirmOwnershipTransfer: () => setConfirmTransfer(true),
     cancelOwnershipTransfer: () => setConfirmTransfer(false)

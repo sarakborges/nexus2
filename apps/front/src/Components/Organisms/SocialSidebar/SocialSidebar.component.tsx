@@ -1,6 +1,8 @@
-import { Link } from 'react-router'
-import { IdentityAvatarLink } from '@/Components/Molecules/IdentityAvatarLink'
 import type { SocialSidebarProps } from './SocialSidebar.types'
+
+import { Link } from 'react-router'
+
+import { IdentityAvatarLink } from '@/Components/Molecules/IdentityAvatarLink'
 
 import './SocialSidebar.style.scss'
 
@@ -31,7 +33,7 @@ export function SocialSidebar({
         {relationshipActions}
       </section>
       <nav className="social-side-menu" aria-label={navigationLabel}>
-        {navigationItems.map(item => (
+        {navigationItems.map((item) => (
           <Link
             key={item.href}
             to={item.href}

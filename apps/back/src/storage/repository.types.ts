@@ -1,12 +1,61 @@
-import type { AuthenticatedUser, Community, CommunityForumReply, CommunityForumTopic, CommunityRelationshipType, Profile, ProfileMessage, RecentActivity, RelationshipType, UserPreferences } from '@nexus/common'
-export type { ActivityFeedCursor, AuthenticatedUser, Community, UserPreferences, CommunitiesPageData, CommunityEditPageData, CommunityForumComposerPageData, CommunityForumPageData, CommunityForumReply, CommunityForumTopic, CommunityForumTopicDetail, CommunityForumTopicSummary, CommunityForumTopicPageData, CommunityMember, CommunityMembersPageData, CommunityPageData, CommunityRelationship, CommunityRelationshipType, ListSort, PaginatedResult, Profile, ProfileDirectoryPageData, ProfileEditPageData, ProfileMessage, ProfileMessagesPageData, ProfilePageData, ProfilePost, ProfileSettings, RecentActivity, Relationship, RelationshipType, SearchResultItem, SearchScope } from '@nexus/common'
+import type {
+  AuthenticatedUser,
+  Community,
+  CommunityForumReply,
+  CommunityForumTopic,
+  CommunityRelationshipType,
+  Profile,
+  ProfileMessage,
+  RecentActivity,
+  RelationshipType,
+  UserPreferences
+} from '@nexus/common'
+
+export type {
+  ActivityFeedCursor,
+  AuthenticatedUser,
+  Community,
+  UserPreferences,
+  CommunitiesPageData,
+  CommunityEditPageData,
+  CommunityForumComposerPageData,
+  CommunityForumPageData,
+  CommunityForumReply,
+  CommunityForumTopic,
+  CommunityForumTopicDetail,
+  CommunityForumTopicSummary,
+  CommunityForumTopicPageData,
+  CommunityMember,
+  CommunityMembersPageData,
+  CommunityPageData,
+  CommunityRelationship,
+  CommunityRelationshipType,
+  ListSort,
+  PaginatedResult,
+  Profile,
+  ProfileDirectoryPageData,
+  ProfileEditPageData,
+  ProfileMessage,
+  ProfileMessagesPageData,
+  ProfilePageData,
+  ProfilePost,
+  ProfileSettings,
+  RecentActivity,
+  Relationship,
+  RelationshipType,
+  SearchResultItem,
+  SearchScope
+} from '@nexus/common'
 
 export type AccountRepositoryRecord = AuthenticatedUser & {
   password: { hash: string; salt: string }
   preferences?: UserPreferences
 }
 
-export type AccountCredentialsRecord = Pick<AccountRepositoryRecord, 'id' | 'email' | 'password'>
+export type AccountCredentialsRecord = Pick<
+  AccountRepositoryRecord,
+  'id' | 'email' | 'password'
+>
 
 export type RefreshTokenWrite = {
   id: string
@@ -54,10 +103,7 @@ export type ProfileRelationshipRemoval = {
 }
 
 export type CommunityRelationshipAction =
-  | CommunityRelationshipType
-  | 'remove'
-  | 'demote'
-  | 'transfer'
+  CommunityRelationshipType | 'remove' | 'demote' | 'transfer'
 
 export type CommunityRelationshipChange = {
   userId: string
@@ -188,7 +234,6 @@ export type CommunityUpdateWrite = {
   editorImageIds: readonly string[]
 }
 
-
 export type MediaFileRecord = {
   id: string
   ownerUserId: string | null
@@ -204,7 +249,14 @@ export type MediaFileRecord = {
   createdAt: number
   completedAt: number | null
   expiresAt: number | null
-  resourceType: 'profile' | 'community' | 'profile-message' | 'profile-post' | 'community-forum-topic' | 'community-forum-reply' | null
+  resourceType:
+    | 'profile'
+    | 'community'
+    | 'profile-message'
+    | 'profile-post'
+    | 'community-forum-topic'
+    | 'community-forum-reply'
+    | null
   resourceId: string | null
   messageFromProfileId: string | null
   messageToProfileId: string | null
@@ -254,7 +306,11 @@ export type PreviousAvatarDeletionSchedule = {
   safeAge: number
   leaseMs: number
 }
-export type EditorImageReadRequest = { userId: string | null; id: string; now: number }
+export type EditorImageReadRequest = {
+  userId: string | null
+  id: string
+  now: number
+}
 export type CommunityAvatarReadRequest = { userId: string | null; id: string }
 export type PreviousCommunityAvatarDeletionSchedule = {
   id: string

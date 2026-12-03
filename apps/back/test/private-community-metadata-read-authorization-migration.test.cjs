@@ -23,7 +23,10 @@ for (const name of [
 ]) {
   test(`${name} requires a matching profile type for private-community metadata`, () => {
     const sql = body(name)
-    assert.match(sql, /join public\.profiles member_profile on member_profile\.id = r\.profile_id/i)
+    assert.match(
+      sql,
+      /join public\.profiles member_profile on member_profile\.id = r\.profile_id/i
+    )
     assert.match(sql, /member_profile\.type = c\.type/i)
     assert.match(sql, /r\.type in \('owner','moderator','connection'\)/i)
   })
@@ -33,6 +36,9 @@ test('private editor-image authorization uses the owner-inherited community type
   const sql = body('nexus_get_editor_image')
   assert.match(sql, /owner_relation\.type = 'owner'/i)
   assert.match(sql, /owner_profile\.type/i)
-  assert.match(sql, /coalesce\([\s\S]*owner_profile\.type[\s\S]*community\.type[\s\S]*\)[\s\S]*into v_privacy,v_community_type/i)
+  assert.match(
+    sql,
+    /coalesce\([\s\S]*owner_profile\.type[\s\S]*community\.type[\s\S]*\)[\s\S]*into v_privacy,v_community_type/i
+  )
   assert.match(sql, /member_profile\.type=v_community_type/i)
 })

@@ -1,4 +1,8 @@
-import type { ActivityFeedCursor, AuthSession, RecentActivity } from '@nexus/common'
+import type {
+  ActivityFeedCursor,
+  AuthSession,
+  RecentActivity
+} from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
 
 export type HomePageActivityFeedProps = {

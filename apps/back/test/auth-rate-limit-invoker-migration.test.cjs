@@ -32,7 +32,10 @@ test('auth rate-limit RPC executes with invoker privileges', () => {
 })
 
 test('auth rate-limit storage remains RLS protected and only the internal role receives table grants', () => {
-  assert.match(initialMigration, /alter table private\.nexus_auth_rate_limits enable row level security/i)
+  assert.match(
+    initialMigration,
+    /alter table private\.nexus_auth_rate_limits enable row level security/i
+  )
   assert.match(
     initialMigration,
     /revoke all on table private\.nexus_auth_rate_limits from public, anon, authenticated/i
@@ -52,14 +55,17 @@ test('auth rate-limit storage remains RLS protected and only the internal role r
 })
 
 test('auth rate-limit invoker policy depends on the existing private server-secret validator', () => {
-  assert.match(
-    hardeningMigration,
-    /grant usage on schema private to anon/i
-  )
+  assert.match(hardeningMigration, /grant usage on schema private to anon/i)
   assert.match(
     hardeningMigration,
     /grant execute on function private\.nexus_server_request_authorized\(\) to anon/i
   )
-  assert.match(initialMigration, /private\.nexus_server_request_authorized\(\)/i)
-  assert.match(initialMigration, /if not private\.nexus_server_request_authorized\(\) then/i)
+  assert.match(
+    initialMigration,
+    /private\.nexus_server_request_authorized\(\)/i
+  )
+  assert.match(
+    initialMigration,
+    /if not private\.nexus_server_request_authorized\(\) then/i
+  )
 })

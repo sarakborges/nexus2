@@ -1,16 +1,13 @@
+import type { UseProfilesByIdsResult } from './useProfilesByIds.types'
 import { useQuery } from '@tanstack/react-query'
 
 import { useMemo } from 'react'
 
 import { getProfilesByIds } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import type { UseProfilesByIdsResult } from './useProfilesByIds.types'
 
 export function useProfilesByIds(profileIds: string[]): UseProfilesByIdsResult {
-  const normalizedIds = useMemo(
-    () => [...new Set(profileIds)],
-    [profileIds]
-  )
+  const normalizedIds = useMemo(() => [...new Set(profileIds)], [profileIds])
   const profilesQuery = useQuery({
     queryKey: queryKeys.profiles.byIds(normalizedIds),
     queryFn: () => getProfilesByIds(normalizedIds),

@@ -1,19 +1,23 @@
-import { useState, type FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
+import { type FormEvent, useState } from 'react'
+
+import type {
+  HomePagePostComposerProps,
+  UseHomePagePostComposerResult
+} from '@/Components/Organisms/HomePagePostComposer/HomePagePostComposer.types'
 import { hasRichTextContent } from '@/Components/Organisms/RichTextEditor/richText.utils'
 import { useTranslations } from '@/Hooks/Language'
 import { createProfilePost } from '@/Services/Home'
 import { queryKeys } from '@/Services/Query/queryKeys'
 import { uploadEditorImage } from '@/Services/Uploads'
 import { useToastStore } from '@/Stores/Toast.store'
-import type { HomePagePostComposerProps, UseHomePagePostComposerResult } from '@/Components/Organisms/HomePagePostComposer/HomePagePostComposer.types'
 
 export function useHomePagePostComposer({
   currentProfile
 }: HomePagePostComposerProps): UseHomePagePostComposerResult {
   const { t } = useTranslations()
-  const showToast = useToastStore(state => state.showToast)
+  const showToast = useToastStore((state) => state.showToast)
   const queryClient = useQueryClient()
   const [content, setContent] = useState('')
 

@@ -1,3 +1,5 @@
+import { useCommunityForumTopicPage } from './useCommunityForumTopicPage'
+
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
 import { CommunityForumEntry } from '@/Components/Molecules/CommunityForumEntry'
 import { CommunityForumTopicModerationActions } from '@/Components/Molecules/CommunityForumTopicModerationActions'
@@ -10,7 +12,6 @@ import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPage
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { useCommunityForumTopicPage } from './useCommunityForumTopicPage'
 
 import '../CommunityForumPage/CommunityForumPage.style.scss'
 
@@ -78,7 +79,9 @@ export function CommunityForumTopicPage() {
       }
     >
       <ProfileTypeNotice
-        isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+        isVisible={
+          !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+        }
         message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
       />
       <section className="account-card community-forum community-forum__topic-detail-card">
@@ -109,9 +112,7 @@ export function CommunityForumTopicPage() {
             onDeleteTopic={deleteTopic}
           />
           {topic.isLocked && (
-            <p className="account-card__description">
-              {t('FORUM_LOCKED')}
-            </p>
+            <p className="account-card__description">{t('FORUM_LOCKED')}</p>
           )}
         </CommunityForumEntry>
         <section className="community-forum__replies">

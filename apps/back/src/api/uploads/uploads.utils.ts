@@ -10,8 +10,7 @@ export function isWithinAvatarDraftRetention(
   now = Date.now()
 ): boolean {
   return (
-    (record.completedAt ?? record.createdAt) + ORPHAN_AVATAR_RETENTION_MS >
-    now
+    (record.completedAt ?? record.createdAt) + ORPHAN_AVATAR_RETENTION_MS > now
   )
 }
 
@@ -22,17 +21,37 @@ export function getTotalSize(
 ): number {
   const total = contentRange?.split('/').pop()
   const parsedTotal = total ? Number(total) : Number(contentLength)
-  return Number.isSafeInteger(parsedTotal) && parsedTotal > 0 ? parsedTotal : bodySize
+  return Number.isSafeInteger(parsedTotal) && parsedTotal > 0
+    ? parsedTotal
+    : bodySize
 }
 
 export function detectMime(bytes: Buffer): string | null {
-  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg'
-  if (bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return 'image/png'
+  if (
+    bytes.length >= 3 &&
+    bytes[0] === 0xff &&
+    bytes[1] === 0xd8 &&
+    bytes[2] === 0xff
+  )
+    return 'image/jpeg'
+  if (
+    bytes.length >= 8 &&
+    bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+  )
+    return 'image/png'
   const prefix = bytes.subarray(0, 6).toString('ascii')
   if (prefix === 'GIF87a' || prefix === 'GIF89a') return 'image/gif'
-  if (bytes.length >= 12 && bytes.subarray(0, 4).toString('ascii') === 'RIFF' &&
-    bytes.subarray(8, 12).toString('ascii') === 'WEBP') return 'image/webp'
-  if (bytes.length >= 12 && bytes.subarray(4, 12).toString('ascii').startsWith('ftypavif')) return 'image/avif'
+  if (
+    bytes.length >= 12 &&
+    bytes.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    bytes.subarray(8, 12).toString('ascii') === 'WEBP'
+  )
+    return 'image/webp'
+  if (
+    bytes.length >= 12 &&
+    bytes.subarray(4, 12).toString('ascii').startsWith('ftypavif')
+  )
+    return 'image/avif'
   return null
 }
 
@@ -44,10 +63,13 @@ export type ImageDimensions = {
 function readPngDimensions(bytes: Buffer): ImageDimensions | null {
   if (
     bytes.length < 24 ||
-    !bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ||
+    !bytes
+      .subarray(0, 8)
+      .equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ||
     bytes.readUInt32BE(8) !== 13 ||
     bytes.toString('ascii', 12, 16) !== 'IHDR'
-  ) return null
+  )
+    return null
 
   return {
     width: bytes.readUInt32BE(16),
@@ -57,10 +79,8 @@ function readPngDimensions(bytes: Buffer): ImageDimensions | null {
 
 function readGifDimensions(bytes: Buffer): ImageDimensions | null {
   const signature = bytes.subarray(0, 6).toString('ascii')
-  if (
-    bytes.length < 10 ||
-    (signature !== 'GIF87a' && signature !== 'GIF89a')
-  ) return null
+  if (bytes.length < 10 || (signature !== 'GIF87a' && signature !== 'GIF89a'))
+    return null
 
   return {
     width: bytes.readUInt16LE(6),
@@ -73,7 +93,8 @@ function readWebpDimensions(bytes: Buffer): ImageDimensions | null {
     bytes.length < 20 ||
     bytes.toString('ascii', 0, 4) !== 'RIFF' ||
     bytes.toString('ascii', 8, 12) !== 'WEBP'
-  ) return null
+  )
+    return null
 
   const chunkType = bytes.toString('ascii', 12, 16)
   const chunkSize = bytes.readUInt32LE(16)
@@ -94,7 +115,8 @@ function readWebpDimensions(bytes: Buffer): ImageDimensions | null {
       bytes[23] !== 0x9d ||
       bytes[24] !== 0x01 ||
       bytes[25] !== 0x2a
-    ) return null
+    )
+      return null
 
     return {
       width: bytes.readUInt16LE(26) & 0x3fff,
@@ -118,11 +140,7 @@ function readWebpDimensions(bytes: Buffer): ImageDimensions | null {
 }
 
 function readJpegDimensions(bytes: Buffer): ImageDimensions | null {
-  if (
-    bytes.length < 4 ||
-    bytes[0] !== 0xff ||
-    bytes[1] !== 0xd8
-  ) return null
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null
 
   let offset = 2
   while (offset + 4 <= bytes.length) {

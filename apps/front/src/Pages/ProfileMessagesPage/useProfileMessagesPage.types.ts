@@ -5,12 +5,13 @@ import type {
   Relationship
 } from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
-import type { Dispatch, SetStateAction, FormEvent } from 'react'
 
-import type { useUrlPagination } from '@/Hooks/useUrlPagination'
-import type { uploadEditorImage } from '@/Services/Uploads'
-import type { ProfileMessageErrorCode } from '@/Services/ProfileMessage'
+import type { Dispatch, FormEvent, SetStateAction } from 'react'
+
 import type { ProfileMessageViewModel } from '@/Components/Organisms/ProfileMessageList/ProfileMessageList.types'
+import type { useUrlPagination } from '@/Hooks/useUrlPagination'
+import type { ProfileMessageErrorCode } from '@/Services/ProfileMessage'
+import type { uploadEditorImage } from '@/Services/Uploads'
 
 export type UseProfileMessagesPageResult = {
   requestedUrl: string

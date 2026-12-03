@@ -1,7 +1,7 @@
 import type { EntityDirectoryListingProps } from './EntityDirectoryListing.types'
 
-import { Pagination } from '@/Components/Molecules/Pagination'
 import { PaginatedListControls } from '@/Components/Molecules/PaginatedListControls'
+import { Pagination } from '@/Components/Molecules/Pagination'
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { EntityDirectoryGrid } from '@/Components/Organisms/EntityDirectoryGrid'
 

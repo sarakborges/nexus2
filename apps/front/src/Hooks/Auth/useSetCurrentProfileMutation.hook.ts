@@ -1,9 +1,9 @@
+import type { UseSetCurrentProfileMutationResult } from './useSetCurrentProfileMutation.types'
 import type { AuthSession, PaginatedResult, Profile } from '@nexus/common'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { getCurrentAuthSession, setCurrentProfile } from '@/Services/Auth'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import type { UseSetCurrentProfileMutationResult } from './useSetCurrentProfileMutation.types'
 
 export function useSetCurrentProfileMutation(): UseSetCurrentProfileMutationResult {
   const queryClient = useQueryClient()
@@ -19,12 +19,13 @@ export function useSetCurrentProfileMutation(): UseSetCurrentProfileMutationResu
         throw new Error('CURRENT_PROFILE_UPDATE_FAILED')
       }
 
-      const cachedProfile = queryClient
-        .getQueriesData<PaginatedResult<Profile>>({
-          queryKey: ['profiles', 'owned', user.id]
-        })
-        .flatMap(([, page]) => page?.items ?? [])
-        .find(profile => profile.id === profileId) ??
+      const cachedProfile =
+        queryClient
+          .getQueriesData<PaginatedResult<Profile>>({
+            queryKey: ['profiles', 'owned', user.id]
+          })
+          .flatMap(([, page]) => page?.items ?? [])
+          .find((profile) => profile.id === profileId) ??
         (currentSession.currentProfile?.id === profileId
           ? currentSession.currentProfile
           : null)
@@ -73,7 +74,9 @@ export function useSetCurrentProfileMutation(): UseSetCurrentProfileMutationResu
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.auth.session }),
         queryClient.invalidateQueries({ queryKey: ['community-forum-page'] }),
-        queryClient.invalidateQueries({ queryKey: ['community-forum-topic-page'] })
+        queryClient.invalidateQueries({
+          queryKey: ['community-forum-topic-page']
+        })
       ])
     }
   })

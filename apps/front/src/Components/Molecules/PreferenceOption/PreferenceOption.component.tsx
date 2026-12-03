@@ -3,6 +3,8 @@ import { FaCheck } from 'react-icons/fa'
 
 import { Button, Text } from '@/DesignSystem'
 
+import './PreferenceOption.style.scss'
+
 export function PreferenceOption({
   label,
   description,

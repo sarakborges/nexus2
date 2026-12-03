@@ -1,5 +1,4 @@
 import { AuthenticatedPageTemplate } from '../AuthenticatedPageTemplate'
-
 import type { EntityFormPageLayoutProps } from './EntityFormPageLayout.types'
 
 import './EntityFormPageLayout.style.scss'
@@ -12,10 +11,7 @@ export function EntityFormPageLayout({
 }: EntityFormPageLayoutProps) {
   return (
     <AuthenticatedPageTemplate className="entity-form-page-template">
-      <section
-        className="entity-form-page"
-        aria-labelledby={titleId}
-      >
+      <section className="entity-form-page" aria-labelledby={titleId}>
         {(title || description) && (
           <header className="entity-form-page__header">
             {title && (

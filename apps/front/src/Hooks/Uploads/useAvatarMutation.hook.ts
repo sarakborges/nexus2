@@ -1,3 +1,9 @@
+import type {
+  AvatarMutationResult,
+  AvatarMutationVariables,
+  AvatarPurpose,
+  UseAvatarMutationResult
+} from './useAvatarMutation.types'
 import { useMutation } from '@tanstack/react-query'
 
 import {
@@ -6,12 +12,6 @@ import {
   updateProfileAvatar,
   uploadFile
 } from '@/Services/Uploads'
-import type {
-  AvatarMutationResult,
-  AvatarMutationVariables,
-  AvatarPurpose,
-  UseAvatarMutationResult
-} from './useAvatarMutation.types'
 
 type AvatarMutationTarget = {
   purpose: AvatarPurpose

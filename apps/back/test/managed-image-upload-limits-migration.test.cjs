@@ -17,7 +17,10 @@ test('managed image Storage buckets enforce the one-MiB file limit', () => {
     'nexus-community-avatars',
     'nexus-editor-images'
   ]) {
-    assert.ok(migration.includes("'" + bucket + "'"), bucket + ' must have the one-MiB Storage cap')
+    assert.ok(
+      migration.includes("'" + bucket + "'"),
+      bucket + ' must have the one-MiB Storage cap'
+    )
   }
 
   assert.match(migration, /begin\s*;/i)

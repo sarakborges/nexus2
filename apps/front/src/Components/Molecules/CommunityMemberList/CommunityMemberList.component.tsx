@@ -1,5 +1,6 @@
-import { CommunityMemberEntry } from '@/Components/Molecules/CommunityMemberEntry'
 import type { CommunityMemberListProps } from './CommunityMemberList.types'
+
+import { CommunityMemberEntry } from '@/Components/Molecules/CommunityMemberEntry'
 
 export function CommunityMemberList({
   members,
@@ -11,7 +12,7 @@ export function CommunityMemberList({
 }: CommunityMemberListProps) {
   return (
     <div className="account-card__profile-list account-card__profile-list--grid">
-      {members.map(profile => (
+      {members.map((profile) => (
         <CommunityMemberEntry
           key={profile.id}
           profile={profile}

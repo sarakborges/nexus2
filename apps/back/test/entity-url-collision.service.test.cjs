@@ -2,11 +2,16 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { ProfileService } = require('../dist/api/domain/profile.service.js')
 const { CommunityService } = require('../dist/api/domain/community.service.js')
-const { DomainAccessService } = require('../dist/api/domain/domain-access.service.js')
+const {
+  DomainAccessService
+} = require('../dist/api/domain/domain-access.service.js')
 
-const uniqueViolation = code => new Error(
-  'Supabase relational request failed (409): {"code":"23505","message":"' + code + '"}'
-)
+const uniqueViolation = (code) =>
+  new Error(
+    'Supabase relational request failed (409): {"code":"23505","message":"' +
+      code +
+      '"}'
+  )
 
 test('profile creation appends the first available numeric URL suffix', async () => {
   const attemptedUrls = []
@@ -72,7 +77,11 @@ test('community creation appends the first available numeric URL suffix', async 
     privacy: 'public'
   })
 
-  assert.deepEqual(attemptedUrls, ['same-community', 'same-community-2', 'same-community-3'])
+  assert.deepEqual(attemptedUrls, [
+    'same-community',
+    'same-community-2',
+    'same-community-3'
+  ])
   assert.equal(result.url, 'same-community-3')
 })
 
@@ -81,7 +90,9 @@ test('profile creation does not retry unrelated database unique violations', asy
   const data = {
     async createProfile() {
       attempts += 1
-      throw new Error('Supabase relational request failed (409): {"code":"23505","message":"PROFILE_ID_ALREADY_EXISTS"}')
+      throw new Error(
+        'Supabase relational request failed (409): {"code":"23505","message":"PROFILE_ID_ALREADY_EXISTS"}'
+      )
     }
   }
   const service = new ProfileService(data, {}, new DomainAccessService(data))

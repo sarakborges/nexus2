@@ -10,17 +10,12 @@ export function InsertImageButton({
   onUploadImage,
   onUploadingChange
 }: InsertImageButtonProps) {
-  const {
-    inputRef,
-    error,
-    isDisabled,
-    handleMouseDown,
-    handleFileChange
-  } = useInsertImageButton({
-    uploadErrorLabel,
-    onUploadImage,
-    onUploadingChange
-  })
+  const { inputRef, error, isDisabled, handleMouseDown, handleFileChange } =
+    useInsertImageButton({
+      uploadErrorLabel,
+      onUploadImage,
+      onUploadingChange
+    })
 
   return (
     <>
@@ -34,7 +29,7 @@ export function InsertImageButton({
       </ToolbarButton>
       <Input
         ref={inputRef}
-        className="rich-text-editor__file-input"
+        hidden
         type="file"
         accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
         aria-label={label}

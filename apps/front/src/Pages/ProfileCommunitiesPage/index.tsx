@@ -1,13 +1,15 @@
-import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
-import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
-import { EntityDirectoryListing } from '@/Components/Organisms/EntityDirectoryListing'
-import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
-import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
+import { useProfileCommunitiesPage } from './useProfileCommunitiesPage'
+
 import { Link } from 'react-router'
+
+import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
+import { EntityDirectoryListing } from '@/Components/Organisms/EntityDirectoryListing'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
+import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
+import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
+import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
-import { useProfileCommunitiesPage } from './useProfileCommunitiesPage'
 
 export function ProfileCommunitiesPage() {
   const { t } = useTranslations()
@@ -67,7 +69,9 @@ export function ProfileCommunitiesPage() {
         onSortChange={setSort}
         notice={
           <ProfileTypeNotice
-            isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+            isVisible={
+              !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+            }
             message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
           />
         }

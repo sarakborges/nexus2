@@ -1,7 +1,9 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { UnauthorizedException } = require('@nestjs/common')
-const { ProfileEditPageService } = require('../dist/api/domain/profile-edit-page.service.js')
+const {
+  ProfileEditPageService
+} = require('../dist/api/domain/profile-edit-page.service.js')
 
 test('profile edit page uses the relational page query and sanitizes the profile', async () => {
   const calls = []
@@ -27,11 +29,15 @@ test('profile edit page uses the relational page query and sanitizes the profile
 
 test('profile edit page maps a missing account from the relational query', async () => {
   const service = new ProfileEditPageService({
-    async getProfileEditPage() { throw new Error('ACCOUNT_NOT_FOUND') }
+    async getProfileEditPage() {
+      throw new Error('ACCOUNT_NOT_FOUND')
+    }
   })
   await assert.rejects(
     service.getProfileEditPage('profile', 'missing-user'),
-    error => error instanceof UnauthorizedException &&
-      error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
+    (error) =>
+      error instanceof UnauthorizedException &&
+      error.getStatus() === 401 &&
+      error.message === 'ACCOUNT_NOT_FOUND'
   )
 })

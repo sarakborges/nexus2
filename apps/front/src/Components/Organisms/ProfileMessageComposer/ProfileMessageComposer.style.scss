@@ -2,6 +2,7 @@
   display: grid;
   gap: var(--nexus-space-4, 16px);
   width: min(100%, 1000px);
+  min-width: 0;
   padding: var(--nexus-space-5, 20px);
   border: var(--nexus-border-width, 2px) solid var(--color-border);
   border-radius: var(--nexus-card-radius);

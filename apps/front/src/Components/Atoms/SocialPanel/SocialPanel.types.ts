@@ -1,3 +1,7 @@
 import type { HTMLAttributes } from 'react'
 
-export type SocialPanelProps = HTMLAttributes<HTMLElement>
+export type SocialPanelDensity = 'default' | 'compact'
+
+export type SocialPanelProps = HTMLAttributes<HTMLElement> & {
+  density?: SocialPanelDensity
+}

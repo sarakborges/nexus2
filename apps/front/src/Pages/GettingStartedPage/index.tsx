@@ -1,12 +1,11 @@
-import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
-import { Button, ButtonLink } from '@/DesignSystem'
-import { AccountCard } from '@/Components/Atoms/AccountCard'
-import { AuthenticatedPageTemplate } from '@/Components/Templates/AuthenticatedPageTemplate'
-import { useTranslations } from '@/Hooks/Language'
 import { useGettingStartedPage } from './useGettingStartedPage'
 
+import { AccountCard } from '@/Components/Atoms/AccountCard'
+import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
+import { AuthenticatedPageTemplate } from '@/Components/Templates/AuthenticatedPageTemplate'
 import { ROUTES } from '@/Constants/routes'
-
+import { Button, ButtonLink } from '@/DesignSystem'
+import { useTranslations } from '@/Hooks/Language'
 
 export function GettingStartedPage() {
   const { t } = useTranslations()

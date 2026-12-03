@@ -1,7 +1,9 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { UnauthorizedException } = require('@nestjs/common')
-const { CommunityPageService } = require('../dist/api/domain/community-page.service.js')
+const {
+  CommunityPageService
+} = require('../dist/api/domain/community-page.service.js')
 
 test('community page uses the relational page query and sanitizes member and forum authors', async () => {
   const calls = []
@@ -14,14 +16,26 @@ test('community page uses the relational page query and sanitizes member and for
     canEditCommunity: false,
     pendingRequestCount: 0,
     members: {
-      items: [{ id: 'member-1', about: '<p>Member</p><script>unsafe()</script>' }],
-      page: 1, pageSize: 20, totalItems: 1, totalPages: 1
+      items: [
+        { id: 'member-1', about: '<p>Member</p><script>unsafe()</script>' }
+      ],
+      page: 1,
+      pageSize: 20,
+      totalItems: 1,
+      totalPages: 1
     },
     forumTopics: {
-      items: [{ id: 'topic-1', content: '<p>Topic</p><script>unsafe()</script>' }],
-      page: 1, pageSize: 20, totalItems: 1, totalPages: 1
+      items: [
+        { id: 'topic-1', content: '<p>Topic</p><script>unsafe()</script>' }
+      ],
+      page: 1,
+      pageSize: 20,
+      totalItems: 1,
+      totalPages: 1
     },
-    forumAuthors: [{ id: 'author-1', about: '<p>Author</p><script>unsafe()</script>' }]
+    forumAuthors: [
+      { id: 'author-1', about: '<p>Author</p><script>unsafe()</script>' }
+    ]
   }
   const service = new CommunityPageService({
     async getCommunityPage(...args) {
@@ -39,11 +53,15 @@ test('community page uses the relational page query and sanitizes member and for
 
 test('community page maps a missing account from the relational query', async () => {
   const service = new CommunityPageService({
-    async getCommunityPage() { throw new Error('ACCOUNT_NOT_FOUND') }
+    async getCommunityPage() {
+      throw new Error('ACCOUNT_NOT_FOUND')
+    }
   })
   await assert.rejects(
     service.getCommunityPage('community', 'missing-user'),
-    error => error instanceof UnauthorizedException &&
-      error.getStatus() === 401 && error.message === 'ACCOUNT_NOT_FOUND'
+    (error) =>
+      error instanceof UnauthorizedException &&
+      error.getStatus() === 401 &&
+      error.message === 'ACCOUNT_NOT_FOUND'
   )
 })

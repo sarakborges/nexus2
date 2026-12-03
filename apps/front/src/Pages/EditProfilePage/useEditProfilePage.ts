@@ -1,23 +1,22 @@
+import type { ProfileForm } from './EditProfilePage.types'
+import type { UseEditProfilePageResult } from './useEditProfilePage.types'
 import type { Profile, ProfileEditPageData } from '@nexus/common'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { type FormEvent, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
-import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
-
 import { ROUTES } from '@/Constants/routes'
-import { useUpdateProfileMutation } from '@/Hooks/Profile'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useEntityEditPageState } from '@/Hooks/Forms'
 import { useTranslations } from '@/Hooks/Language'
-import { uploadEditorImage } from '@/Services/Uploads'
+import { useUpdateProfileMutation } from '@/Hooks/Profile'
 import { getApiErrorCode } from '@/Services/Http/api'
 import { getProfileEditPage } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
+import { uploadEditorImage } from '@/Services/Uploads'
 import { useToastStore } from '@/Stores/Toast.store'
-import type { ProfileForm } from './EditProfilePage.types'
-import type { UseEditProfilePageResult } from './useEditProfilePage.types'
+import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 
 function createProfileEditForm(profile: Profile): ProfileForm {
   return { name: profile.name, url: profile.url, about: profile.about }
@@ -37,7 +36,11 @@ export function useEditProfilePage(): UseEditProfilePageResult {
   const showToast = useToastStore((state) => state.showToast)
   const requestedUrl = normalizeEntityUrl(url)
 
-  const editState = useEntityEditPageState<ProfileEditPageData, Profile, ProfileForm>({
+  const editState = useEntityEditPageState<
+    ProfileEditPageData,
+    Profile,
+    ProfileForm
+  >({
     queryKey: queryKeys.profileEditPage(
       requestedUrl,
       viewerUserId,

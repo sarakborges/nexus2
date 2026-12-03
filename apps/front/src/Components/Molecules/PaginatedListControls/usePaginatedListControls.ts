@@ -1,10 +1,10 @@
-import { useState } from 'react'
-
 import type {
   PaginatedListSearchDraft,
   UsePaginatedListControlsOptions,
   UsePaginatedListControlsResult
 } from './usePaginatedListControls.types'
+
+import { useState } from 'react'
 
 export function usePaginatedListControls({
   query,
@@ -15,12 +15,13 @@ export function usePaginatedListControls({
 
   return {
     value,
-    setValue: nextValue => setDraft({
-      sourceQuery: query,
-      value: nextValue
-    }),
+    setValue: (nextValue) =>
+      setDraft({
+        sourceQuery: query,
+        value: nextValue
+      }),
     isUnchanged: value.trim() === query.trim(),
-    submit: event => {
+    submit: (event) => {
       event.preventDefault()
       onQueryChange(value)
     }

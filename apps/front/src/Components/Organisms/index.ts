@@ -4,7 +4,10 @@ export { EntityEditorForm } from './EntityEditorForm'
 export { CommunityForumTopicList } from './CommunityForumTopicList'
 export type { CommunityForumTopicListProps } from './CommunityForumTopicList'
 export { IdentityAvatarGrid } from './IdentityAvatarGrid'
-export type { IdentityAvatarGridEntry, IdentityAvatarGridProps } from './IdentityAvatarGrid'
+export type {
+  IdentityAvatarGridEntry,
+  IdentityAvatarGridProps
+} from './IdentityAvatarGrid'
 export { CommunityPrivacySelector } from './CommunityPrivacySelector'
 export { EntityDetailsFields } from './EntityDetailsFields'
 export { EntityDirectoryGrid } from './EntityDirectoryGrid'
@@ -50,7 +53,10 @@ export { AccountMenu } from './AccountMenu'
 export { NotificationsMenu } from './NotificationsMenu'
 export { SocialAboutPanel } from './SocialAboutPanel'
 export { SocialSidebar } from './SocialSidebar'
-export type { SocialSidebarProps, SocialSidebarNavigationItem } from './SocialSidebar'
+export type {
+  SocialSidebarProps,
+  SocialSidebarNavigationItem
+} from './SocialSidebar'
 export { CommunityForumReplyComposer } from './CommunityForumReplyComposer'
 export { CommunityForumTopicComposer } from './CommunityForumTopicComposer'
 export { ProfileMessageComposer } from './ProfileMessageComposer'

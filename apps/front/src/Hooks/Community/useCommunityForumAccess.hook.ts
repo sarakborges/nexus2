@@ -1,12 +1,13 @@
-import type { CommunityRelationship } from '@nexus/common'
-import { useMemo } from 'react'
-
-import { useCommunityAccess } from '@/Hooks/Community/useCommunityAccess.hook'
-import { useProfilesByIds } from '@/Hooks/Profile'
 import type {
   UseCommunityForumAccessOptions,
   UseCommunityForumAccessResult
 } from './useCommunityForumAccess.types'
+import type { CommunityRelationship } from '@nexus/common'
+
+import { useMemo } from 'react'
+
+import { useCommunityAccess } from '@/Hooks/Community/useCommunityAccess.hook'
+import { useProfilesByIds } from '@/Hooks/Profile'
 
 const PUBLISH_ROLES: CommunityRelationship['type'][] = [
   'owner',

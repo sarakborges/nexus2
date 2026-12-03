@@ -1,19 +1,24 @@
-import { useEffect, useRef, useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { useLocation, useNavigate } from 'react-router'
-
 import type {
   NavigationPanel,
   OpenPanel,
   UseFloatingNavigationBarOptions,
   UseFloatingNavigationBarResult
 } from './useFloatingNavigationBar.types'
-import { useDeleteAccountMutation, useSetCurrentProfileMutation, useSignOutMutation } from '@/Hooks/Auth'
+import { useQuery } from '@tanstack/react-query'
+
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
+
 import { ROUTES } from '@/Constants/routes'
+import {
+  useDeleteAccountMutation,
+  useSetCurrentProfileMutation,
+  useSignOutMutation
+} from '@/Hooks/Auth'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useTranslations } from '@/Hooks/Language'
 import { getProfilesByIds } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
 import { useToastStore } from '@/Stores/Toast.store'
 
 export function useFloatingNavigationBar({
@@ -25,7 +30,8 @@ export function useFloatingNavigationBar({
   const navigationRef = useRef<HTMLDivElement>(null)
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null)
   const [isProfileSwitcherOpen, setIsProfileSwitcherOpen] = useState(false)
-  const [isDeleteAccountConfirmationOpen, setIsDeleteAccountConfirmationOpen] = useState(false)
+  const [isDeleteAccountConfirmationOpen, setIsDeleteAccountConfirmationOpen] =
+    useState(false)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
     () =>
       typeof window !== 'undefined' &&
@@ -53,9 +59,10 @@ export function useFloatingNavigationBar({
     (profilesQuery.data ?? []).map((profile) => [profile.id, profile] as const)
   )
   const profiles = profileIds.flatMap((profileId) => {
-    const profile = profileId === currentProfileId
-      ? currentProfile
-      : otherProfilesById.get(profileId)
+    const profile =
+      profileId === currentProfileId
+        ? currentProfile
+        : otherProfilesById.get(profileId)
     return profile ? [profile] : []
   })
   const profileRoute = currentProfile
@@ -104,7 +111,10 @@ export function useFloatingNavigationBar({
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target
-      if (!(target instanceof Node) || !navigationRef.current?.contains(target)) {
+      if (
+        !(target instanceof Node) ||
+        !navigationRef.current?.contains(target)
+      ) {
         setOpenPanel(null)
         setIsProfileSwitcherOpen(false)
       }
@@ -136,7 +146,8 @@ export function useFloatingNavigationBar({
   }
 
   const cancelDeleteAccount = () => {
-    if (!deleteAccountMutation.isPending) setIsDeleteAccountConfirmationOpen(false)
+    if (!deleteAccountMutation.isPending)
+      setIsDeleteAccountConfirmationOpen(false)
   }
 
   const confirmDeleteAccount = () => {
@@ -177,16 +188,18 @@ export function useFloatingNavigationBar({
       }
     },
     collapseSidebar: () => setIsSidebarCollapsed(true),
-    toggleSidebar: () => setIsSidebarCollapsed(value => !value),
+    toggleSidebar: () => setIsSidebarCollapsed((value) => !value),
     togglePanel,
-    toggleProfileSwitcher: () =>
-      setIsProfileSwitcherOpen((open) => !open),
+    toggleProfileSwitcher: () => setIsProfileSwitcherOpen((open) => !open),
     profiles,
     hasProfiles: profileIds.length > 0,
     currentProfileId,
     isProfileSwitcherOpen,
-    profilesLoading: Boolean(currentProfileId && !currentProfile) ||
-      (isProfileSwitcherOpen && otherProfileIds.length > 0 && profilesQuery.isLoading),
+    profilesLoading:
+      Boolean(currentProfileId && !currentProfile) ||
+      (isProfileSwitcherOpen &&
+        otherProfileIds.length > 0 &&
+        profilesQuery.isLoading),
     profilesError: profilesQuery.isError,
     profilesSuccess: Boolean(currentProfile) || profilesQuery.isSuccess,
     isSelectionPending: profileSelectionMutation.isPending,

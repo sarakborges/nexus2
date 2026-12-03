@@ -1,11 +1,11 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { deleteProfileMessage } from '@/Services/ProfileMessage'
 import type {
   DeleteProfileMessageMutationVariables,
   UseDeleteProfileMessageMutationOptions,
   UseDeleteProfileMessageMutationResult
 } from './useDeleteProfileMessageMutation.types'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+import { deleteProfileMessage } from '@/Services/ProfileMessage'
 
 export function useDeleteProfileMessageMutation({
   profileUrl

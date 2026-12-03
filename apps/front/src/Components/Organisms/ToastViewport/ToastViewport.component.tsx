@@ -1,6 +1,7 @@
+import { useToastViewport } from './useToastViewport'
+
 import { Toast } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { useToastViewport } from './useToastViewport'
 
 import './ToastViewport.style.scss'
 
@@ -15,6 +16,7 @@ export function ToastViewport() {
       {items.map((item) => (
         <Toast
           key={item.id}
+          mobileFullWidth
           duration={4500}
           tone={item.tone}
           role={item.tone === 'error' ? 'alert' : 'status'}

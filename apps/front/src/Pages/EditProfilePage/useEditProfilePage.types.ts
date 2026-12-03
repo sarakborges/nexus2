@@ -1,9 +1,10 @@
+import type { ProfileForm } from './EditProfilePage.types'
 import type { AuthSession, Profile, ProfileEditPageData } from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
+
 import type { FormEvent } from 'react'
 
 import type { uploadEditorImage } from '@/Services/Uploads'
-import type { ProfileForm } from './EditProfilePage.types'
 
 export type UseEditProfilePageResult = {
   requestedUrl: string

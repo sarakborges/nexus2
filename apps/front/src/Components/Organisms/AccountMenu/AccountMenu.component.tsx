@@ -1,4 +1,3 @@
-import { ProfileSwitcher } from '@/Components/Organisms/ProfileSwitcher'
 import type { AccountMenuProps } from './AccountMenu.types'
 import type { IconType } from 'react-icons'
 import {
@@ -14,10 +13,12 @@ import {
 
 import { Link } from 'react-router'
 
-import { Button } from '@/DesignSystem'
+import { ProfileSwitcher } from '@/Components/Organisms/ProfileSwitcher'
 import { ROUTES } from '@/Constants/routes'
+import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { getProfileDuplicationLocationState } from '@/Utils/profileDuplication.utils'
+
 import './AccountMenu.style.scss'
 
 type AccountMenuLinkItem = {
@@ -181,16 +182,7 @@ export function AccountMenu({
               onSelect={onSelectProfile}
             />
           )}
-          {group.map(item => {
-            const className = [
-              'floating-navigation__menu-item',
-              item.kind === 'action' && item.isDanger
-                ? 'floating-navigation__menu-item--danger'
-                : null
-            ]
-              .filter(Boolean)
-              .join(' ')
-
+          {group.map((item) => {
             const content = (
               <>
                 <item.Icon aria-hidden="true" />
@@ -202,7 +194,7 @@ export function AccountMenu({
               return (
                 <Link
                   key={item.key}
-                  className={className}
+                  className="floating-navigation__menu-item"
                   to={item.to}
                   state={item.state}
                   role="menuitem"
@@ -216,8 +208,7 @@ export function AccountMenu({
             return (
               <Button
                 key={item.key}
-                variation="transparent"
-                className={className}
+                variation={item.isDanger ? 'menu-danger' : 'menu'}
                 type="button"
                 role="menuitem"
                 disabled={item.disabled}

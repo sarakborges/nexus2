@@ -9,10 +9,17 @@ export function Toast({
   tone = 'info',
   role = 'status',
   onDismiss,
-  className
+  className,
+  mobileFullWidth = false
 }: ToastProps) {
   const { isVisible } = useToast({ duration, onDismiss })
-  const classNames = ['toast', className].filter(Boolean).join(' ')
+  const classNames = [
+    'toast',
+    mobileFullWidth ? 'toast--mobile-full-width' : null,
+    className
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   if (!isVisible) return null
 

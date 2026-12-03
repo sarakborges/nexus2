@@ -28,7 +28,8 @@ test('deleteProfile maps ownership failures to forbidden', async () => {
 
   await assert.rejects(
     service.deleteProfile('account-1', 'profile-1'),
-    error => error.getStatus() === 403 && error.message === 'PROFILE_NOT_OWNED'
+    (error) =>
+      error.getStatus() === 403 && error.message === 'PROFILE_NOT_OWNED'
   )
 })
 
@@ -41,6 +42,7 @@ test('deleteProfile maps a missing profile to not found', async () => {
 
   await assert.rejects(
     service.deleteProfile('account-1', 'missing-profile'),
-    error => error.getStatus() === 404 && error.message === 'PROFILE_NOT_FOUND'
+    (error) =>
+      error.getStatus() === 404 && error.message === 'PROFILE_NOT_FOUND'
   )
 })

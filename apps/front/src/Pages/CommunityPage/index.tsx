@@ -1,15 +1,15 @@
-import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
-import { EntityAvatarPreview } from '@/Components/Organisms/EntityAvatarPreview'
-import { ROUTES } from '@/Constants/routes'
-import { useTranslations } from '@/Hooks/Language'
-import { RequestState } from '@/Components/Molecules/RequestState'
-import { CommunitySidebar } from '@/Components/Organisms/CommunitySidebar'
-import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
-import { CommunityPageAboutPreview } from '@/Components/Organisms/CommunityPageAboutPreview'
-import { CommunityPageForumPreview } from '@/Components/Organisms/CommunityPageForumPreview'
 import { useCommunityPage } from './useCommunityPage'
 
+import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
+import { RequestState } from '@/Components/Molecules/RequestState'
+import { CommunityPageAboutPreview } from '@/Components/Organisms/CommunityPageAboutPreview'
+import { CommunityPageForumPreview } from '@/Components/Organisms/CommunityPageForumPreview'
+import { CommunitySidebar } from '@/Components/Organisms/CommunitySidebar'
+import { EntityAvatarPreview } from '@/Components/Organisms/EntityAvatarPreview'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
+import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
+import { ROUTES } from '@/Constants/routes'
+import { useTranslations } from '@/Hooks/Language'
 
 export function CommunityPage() {
   const { t } = useTranslations()
@@ -74,14 +74,17 @@ export function CommunityPage() {
           isLoading={communityPageQuery.isLoading}
           isFetching={communityPageQuery.isFetching}
           isError={communityPageQuery.isError}
-          isEmpty={!canViewMembers || (communityPageQuery.isSuccess && members.length === 0)}
+          isEmpty={
+            !canViewMembers ||
+            (communityPageQuery.isSuccess && members.length === 0)
+          }
           emptyMessage={
             canViewMembers
               ? t('COMMUNITY_MEMBERS_EMPTY')
               : t('COMMUNITY_PRIVATE_RESTRICTED')
           }
           onRetry={() => void communityPageQuery.refetch()}
-          entries={members.map(member => ({
+          entries={members.map((member) => ({
             id: member.id,
             href: `${ROUTES.profile}/${member.url}`,
             name: member.name,
@@ -91,7 +94,9 @@ export function CommunityPage() {
       }
     >
       <ProfileTypeNotice
-        isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+        isVisible={
+          !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+        }
         message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
       />
       <CommunityPageAboutPreview

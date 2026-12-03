@@ -65,7 +65,9 @@ test('DomainService retrieves recent activity only from relational feed rows', a
       ]
     },
     async transaction() {
-      throw new Error('DomainService activity must not load collection snapshots.')
+      throw new Error(
+        'DomainService activity must not load collection snapshots.'
+      )
     }
   }
   const service = createDomainService(repository)
@@ -73,12 +75,14 @@ test('DomainService retrieves recent activity only from relational feed rows', a
   const activity = await service.getRecentActivity('user')
 
   assert.equal(calls, 1)
-  assert.deepEqual(activity.map(item => item.id), [
-    'community:created',
-    'friend:connected',
-    'post:friend'
-  ])
-  assert.deepEqual(activity.map(item => item.updatedAt), [300, 200, 100])
+  assert.deepEqual(
+    activity.map((item) => item.id),
+    ['community:created', 'friend:connected', 'post:friend']
+  )
+  assert.deepEqual(
+    activity.map((item) => item.updatedAt),
+    [300, 200, 100]
+  )
   assert.equal(activity[0].community.id, 'community-1')
   assert.equal(activity[1].friend.id, 'friend-a')
   assert.equal(activity[2].content, '<p>Friend post</p>')

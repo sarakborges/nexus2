@@ -1,5 +1,6 @@
-import { AccountIdentityLink } from '@/Components/Molecules/AccountIdentityLink'
 import type { SearchResultItemProps } from './SearchResultItem.types'
+
+import { AccountIdentityLink } from '@/Components/Molecules/AccountIdentityLink'
 
 import './SearchResultItem.style.scss'
 

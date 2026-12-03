@@ -1,13 +1,10 @@
 import type { ProfileSwitcherProps } from './ProfileSwitcher.types'
-import {
-  FiCheck,
-  FiChevronDown,
-  FiUsers
-} from 'react-icons/fi'
+import { FiCheck, FiChevronDown, FiUsers } from 'react-icons/fi'
 
 import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
+
 import './ProfileSwitcher.style.scss'
 
 export function ProfileSwitcher({
@@ -38,8 +35,9 @@ export function ProfileSwitcher({
 
   return (
     <div className="floating-navigation__profile-switcher">
-      <Button variation="transparent"
-        className="floating-navigation__menu-item floating-navigation__profile-toggle"
+      <Button
+        variation="navigation"
+        className="floating-navigation__profile-toggle"
         type="button"
         role="menuitem"
         aria-expanded={isOpen}
@@ -73,11 +71,7 @@ export function ProfileSwitcher({
           {profilesError && (
             <div className="floating-navigation__profile-status" role="alert">
               <span>{t('NAVIGATION_PROFILES_ERROR')}</span>
-              <Button variation="transparent"
-                className="floating-navigation__profile-retry"
-                type="button"
-                onClick={onRetry}
-              >
+              <Button variation="text" type="button" onClick={onRetry}>
                 {t('NAVIGATION_PROFILES_RETRY')}
               </Button>
             </div>
@@ -90,8 +84,8 @@ export function ProfileSwitcher({
           {profiles.map((profile) => {
             const isCurrent = profile.id === currentProfileId
             return (
-              <Button variation="transparent"
-                className="floating-navigation__profile-option"
+              <Button
+                variation="menu"
                 key={profile.id}
                 type="button"
                 role="menuitemradio"
@@ -100,7 +94,7 @@ export function ProfileSwitcher({
                 onClick={() => onSelect(profile.id)}
               >
                 <IdentityAvatar
-                  className="floating-navigation__profile-avatar"
+                  size="small"
                   name={profile.name}
                   picture={profile.picture}
                 />
@@ -108,7 +102,10 @@ export function ProfileSwitcher({
                   {profile.name}
                 </span>
                 {isCurrent && (
-                  <FiCheck aria-label={t('HOME_CURRENT_PROFILE')} />
+                  <FiCheck
+                    className="floating-navigation__profile-current-check"
+                    aria-label={t('HOME_CURRENT_PROFILE')}
+                  />
                 )}
               </Button>
             )

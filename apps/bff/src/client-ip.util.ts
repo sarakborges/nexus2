@@ -1,7 +1,9 @@
-import { isIP } from 'node:net'
 import type { Request } from 'express'
+import { isIP } from 'node:net'
 
-function firstForwardedAddress(header: string | string[] | undefined): string | undefined {
+function firstForwardedAddress(
+  header: string | string[] | undefined
+): string | undefined {
   const value = Array.isArray(header) ? header[0] : header
   return value?.split(',')[0]?.trim()
 }
@@ -13,11 +15,7 @@ export function getClientIp(req: Request): string {
   const forwardedValue = vercelForwarded
     ? vercelForwarded
     : firstForwardedAddress(req.headers['x-forwarded-for'])
-  const candidates = [
-    forwardedValue,
-    req.ip,
-    req.socket?.remoteAddress
-  ]
+  const candidates = [forwardedValue, req.ip, req.socket?.remoteAddress]
 
   for (const candidate of candidates) {
     if (candidate && isIP(candidate)) return candidate

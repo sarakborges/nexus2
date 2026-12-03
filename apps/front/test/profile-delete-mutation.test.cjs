@@ -20,9 +20,13 @@ function loadDeleteProfileMutation(queryClient, services = {}) {
     reportDiagnostics: true
   })
   const errors = (compiled.diagnostics ?? []).filter(
-    diagnostic => diagnostic.category === ts.DiagnosticCategory.Error
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error
   )
-  assert.deepEqual(errors, [], 'Profile deletion hook should transpile without diagnostics')
+  assert.deepEqual(
+    errors,
+    [],
+    'Profile deletion hook should transpile without diagnostics'
+  )
 
   let mutationOptions
   const loaded = new Module(filename, module)
@@ -34,17 +38,22 @@ function loadDeleteProfileMutation(queryClient, services = {}) {
     if (request === '@tanstack/react-query') {
       return {
         useQueryClient: () => queryClient,
-        useMutation: options => {
+        useMutation: (options) => {
           mutationOptions = options
           return options
         }
       }
     }
     if (request === '@/Services/Auth') {
-      return { getCurrentAuthSession: services.getCurrentAuthSession ?? (async () => null) }
+      return {
+        getCurrentAuthSession:
+          services.getCurrentAuthSession ?? (async () => null)
+      }
     }
     if (request === '@/Services/Profile') {
-      return { deleteUserProfile: services.deleteUserProfile ?? (async () => undefined) }
+      return {
+        deleteUserProfile: services.deleteUserProfile ?? (async () => undefined)
+      }
     }
     if (request === '@/Services/Query/queryKeys') {
       return { queryKeys: { auth: { session: ['auth', 'session'] } } }
@@ -68,7 +77,8 @@ test('profile deletion invalidates profile, relationship, community membership a
   const calls = []
   const queryClient = {
     setQueryData: (...args) => calls.push({ type: 'setQueryData', args }),
-    invalidateQueries: async (...args) => calls.push({ type: 'invalidateQueries', args })
+    invalidateQueries: async (...args) =>
+      calls.push({ type: 'invalidateQueries', args })
   }
   const { getOptions } = loadDeleteProfileMutation(queryClient)
   const options = getOptions()
@@ -79,8 +89,8 @@ test('profile deletion invalidates profile, relationship, community membership a
   })
 
   const invalidated = calls
-    .filter(call => call.type === 'invalidateQueries')
-    .map(call => call.args[0].queryKey)
+    .filter((call) => call.type === 'invalidateQueries')
+    .map((call) => call.args[0].queryKey)
 
   for (const expected of [
     ['auth', 'session'],
@@ -92,13 +102,15 @@ test('profile deletion invalidates profile, relationship, community membership a
     ['profile-page']
   ]) {
     assert.ok(
-      invalidated.some(key => key.length === expected.length &&
-        key.every((part, index) => part === expected[index])),
+      invalidated.some(
+        (key) =>
+          key.length === expected.length &&
+          key.every((part, index) => part === expected[index])
+      ),
       'expected invalidation for ' + expected.join('/')
     )
   }
 })
-
 
 test('profile deletion remains successful with a locally corrected session when session refresh fails', async () => {
   const previousSession = {
@@ -118,7 +130,8 @@ test('profile deletion remains successful with a locally corrected session when 
   const queryClient = {
     getQueryData: () => previousSession,
     setQueryData: (...args) => calls.push({ type: 'setQueryData', args }),
-    invalidateQueries: async (...args) => calls.push({ type: 'invalidateQueries', args })
+    invalidateQueries: async (...args) =>
+      calls.push({ type: 'invalidateQueries', args })
   }
   const { getOptions } = loadDeleteProfileMutation(queryClient, {
     async deleteUserProfile(profileId) {
@@ -139,18 +152,24 @@ test('profile deletion remains successful with a locally corrected session when 
   assert.deepEqual(result.activities, [])
   assert.equal(result.activityCursor, null)
   assert.equal(result.hasMoreActivities, false)
-  assert.ok(calls.some(call =>
-    call.type === 'deleteUserProfile' && call.profileId === 'deleted-profile'
-  ))
+  assert.ok(
+    calls.some(
+      (call) =>
+        call.type === 'deleteUserProfile' &&
+        call.profileId === 'deleted-profile'
+    )
+  )
 
   await options.onSuccess(result)
 
-  const sessionUpdate = calls.find(call => call.type === 'setQueryData')
+  const sessionUpdate = calls.find((call) => call.type === 'setQueryData')
   assert.deepEqual(sessionUpdate.args, [['auth', 'session'], result])
   const invalidated = calls
-    .filter(call => call.type === 'invalidateQueries')
-    .map(call => call.args[0].queryKey)
-  assert.ok(invalidated.some(key =>
-    key.length === 2 && key[0] === 'auth' && key[1] === 'session'
-  ))
+    .filter((call) => call.type === 'invalidateQueries')
+    .map((call) => call.args[0].queryKey)
+  assert.ok(
+    invalidated.some(
+      (key) => key.length === 2 && key[0] === 'auth' && key[1] === 'session'
+    )
+  )
 })

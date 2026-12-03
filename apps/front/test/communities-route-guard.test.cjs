@@ -26,11 +26,15 @@ function getTagName(node) {
 
 function getAttributeExpression(opening, attributeName) {
   const attribute = opening.attributes.properties.find(
-    property =>
+    (property) =>
       ts.isJsxAttribute(property) &&
       property.name.getText(sourceFile) === attributeName
   )
-  if (!attribute || !attribute.initializer || !ts.isJsxExpression(attribute.initializer)) {
+  if (
+    !attribute ||
+    !attribute.initializer ||
+    !ts.isJsxExpression(attribute.initializer)
+  ) {
     return null
   }
   return attribute.initializer.expression?.getText(sourceFile) ?? null
@@ -38,11 +42,15 @@ function getAttributeExpression(opening, attributeName) {
 
 function getElementComponent(opening) {
   const attribute = opening.attributes.properties.find(
-    property =>
+    (property) =>
       ts.isJsxAttribute(property) &&
       property.name.getText(sourceFile) === 'element'
   )
-  if (!attribute || !attribute.initializer || !ts.isJsxExpression(attribute.initializer)) {
+  if (
+    !attribute ||
+    !attribute.initializer ||
+    !ts.isJsxExpression(attribute.initializer)
+  ) {
     return null
   }
 
@@ -66,14 +74,11 @@ function findRoute(pathExpression) {
         if (getAttributeExpression(opening, 'path') === pathExpression) {
           matches.push(routeAncestors)
         }
-        nextAncestors = [
-          ...routeAncestors,
-          getElementComponent(opening)
-        ]
+        nextAncestors = [...routeAncestors, getElementComponent(opening)]
       }
     }
 
-    ts.forEachChild(node, child => visit(child, nextAncestors))
+    ts.forEachChild(node, (child) => visit(child, nextAncestors))
   }
 
   visit(sourceFile)
@@ -83,7 +88,11 @@ function findRoute(pathExpression) {
 test('the communities directory is behind authentication and an active-profile guard', () => {
   const matches = findRoute('ROUTES.communities')
 
-  assert.equal(matches.length, 1, 'the communities route should be registered exactly once')
+  assert.equal(
+    matches.length,
+    1,
+    'the communities route should be registered exactly once'
+  )
   assert.ok(
     matches[0].includes('AuthenticatedRoute'),
     'the route must be nested inside AuthenticatedRoute'
@@ -97,7 +106,11 @@ test('the communities directory is behind authentication and an active-profile g
 test('public community discovery remains available through search', () => {
   const matches = findRoute('ROUTES.search')
 
-  assert.equal(matches.length, 1, 'the search route should be registered exactly once')
+  assert.equal(
+    matches.length,
+    1,
+    'the search route should be registered exactly once'
+  )
   assert.equal(matches[0].includes('AuthenticatedRoute'), false)
   assert.equal(matches[0].includes('ProfileRequiredRoute'), false)
 })

@@ -48,6 +48,7 @@ function axiosFailure(status, message) {
   })
 }
 
+
 test('refresh rotates cookies and returns the authenticated user', async () => {
   const controller = createController(async () => ({
     data: {
@@ -76,7 +77,8 @@ test('a rejected refresh token clears cookies and returns 401', async () => {
 
   await assert.rejects(
     controller.refresh(createRequest(), response),
-    error => error.getStatus?.() === 401 && error.message === 'REFRESH_TOKEN_INVALID'
+    (error) =>
+      error.getStatus?.() === 401 && error.message === 'REFRESH_TOKEN_INVALID'
   )
 
   const cookies = response.headers['set-cookie']
@@ -93,7 +95,7 @@ test('a transient backend 503 preserves cookies and propagates the upstream erro
 
   await assert.rejects(
     controller.refresh(createRequest(), response),
-    error => error.getStatus?.() === 503
+    (error) => error.getStatus?.() === 503
   )
 
   assert.equal(response.headers['set-cookie'], undefined)
@@ -107,7 +109,8 @@ test('a backend network failure becomes 502 without clearing cookies', async () 
 
   await assert.rejects(
     controller.refresh(createRequest(), response),
-    error => error.getStatus?.() === 502 &&
+    (error) =>
+      error.getStatus?.() === 502 &&
       error.getResponse?.()?.message === 'BACKEND_UNAVAILABLE'
   )
 
@@ -124,7 +127,8 @@ test('a malformed refresh cookie is treated as missing and clears stale cookies'
 
   await assert.rejects(
     controller.refresh(createRequest('nexus_refresh=%E0%A4%A'), response),
-    error => error.getStatus?.() === 401 && error.message === 'REFRESH_TOKEN_MISSING'
+    (error) =>
+      error.getStatus?.() === 401 && error.message === 'REFRESH_TOKEN_MISSING'
   )
 
   assert.equal(requestCount, 0)
@@ -142,7 +146,8 @@ test('a missing refresh cookie clears stale auth cookies and returns 401', async
 
   await assert.rejects(
     controller.refresh(createRequest(''), response),
-    error => error.getStatus?.() === 401 && error.message === 'REFRESH_TOKEN_MISSING'
+    (error) =>
+      error.getStatus?.() === 401 && error.message === 'REFRESH_TOKEN_MISSING'
   )
 
   assert.equal(requestCount, 0)
@@ -171,13 +176,17 @@ async function assertAuthRouteForwardsServerDerivedClientIp(route) {
   })
   const credentials = { email: 'person@example.com', password: 'correct-horse' }
 
-  const result = route === 'sign-in'
-    ? await controller.signIn(credentials, request, response)
-    : await controller.signUp(credentials, request, response)
+  const result =
+    route === 'sign-in'
+      ? await controller.signIn(credentials, request, response)
+      : await controller.signUp(credentials, request, response)
 
   assert.equal(upstreamRequest.url.endsWith('/auth/' + route), true)
   assert.deepEqual(upstreamRequest.body, credentials)
-  assert.equal(upstreamRequest.config.headers['x-nexus-client-ip'], '203.0.113.42')
+  assert.equal(
+    upstreamRequest.config.headers['x-nexus-client-ip'],
+    '203.0.113.42'
+  )
   assert.deepEqual(result, { user, authenticated: true })
   assert.match(response.headers['set-cookie'][0], /nexus_access=access-token/)
   assert.match(response.headers['set-cookie'][1], /nexus_refresh=refresh-token/)

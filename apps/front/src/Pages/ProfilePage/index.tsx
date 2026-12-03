@@ -1,16 +1,17 @@
+import { useProfilePage } from './useProfilePage'
+
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
-import { RequestState } from '@/Components/Molecules/RequestState'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
+import { RequestState } from '@/Components/Molecules/RequestState'
+import { EntityAvatarPreview } from '@/Components/Organisms/EntityAvatarPreview'
+import type { EntityAvatarPreviewProps } from '@/Components/Organisms/EntityAvatarPreview'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
+import { SocialAboutPanel } from '@/Components/Organisms/SocialAboutPanel'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { ROUTES } from '@/Constants/routes'
 import { Button, RichTextContent } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
-import { EntityAvatarPreview } from '@/Components/Organisms/EntityAvatarPreview'
-import type { EntityAvatarPreviewProps } from '@/Components/Organisms/EntityAvatarPreview'
-import { SocialAboutPanel } from '@/Components/Organisms/SocialAboutPanel'
-import { useProfilePage } from './useProfilePage'
 
 import './ProfilePage.style.scss'
 
@@ -43,10 +44,7 @@ export function ProfilePage() {
   if (profilePageQuery.isError) {
     return (
       <SocialPageLayout>
-        <RequestState
-          isError
-          onRetry={() => void profilePageQuery.refetch()}
-        />
+        <RequestState isError onRetry={() => void profilePageQuery.refetch()} />
       </SocialPageLayout>
     )
   }
@@ -66,7 +64,7 @@ export function ProfilePage() {
       isEmpty: profilePageQuery.isSuccess && friends.length === 0,
       emptyMessage: t('RELATIONSHIP_FRIENDS_EMPTY'),
       onRetry: () => void profilePageQuery.refetch(),
-      entries: friends.map(friend => ({
+      entries: friends.map((friend) => ({
         id: friend.id,
         name: friend.name,
         picture: friend.picture,
@@ -85,7 +83,7 @@ export function ProfilePage() {
       isEmpty: profilePageQuery.isSuccess && communities.length === 0,
       emptyMessage: t('PROFILE_COMMUNITIES_EMPTY'),
       onRetry: () => void profilePageQuery.refetch(),
-      entries: communities.map(community => ({
+      entries: communities.map((community) => ({
         id: community.id,
         name: community.name,
         picture: community.picture,
@@ -115,7 +113,9 @@ export function ProfilePage() {
     >
       <RequestState isFetching={profilePageQuery.isFetching} />
       <ProfileTypeNotice
-        isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+        isVisible={
+          !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+        }
         message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
       />
       <SocialAboutPanel
@@ -141,7 +141,10 @@ export function ProfilePage() {
         }
       >
         {profile.about ? (
-          <RichTextContent className="social-panel__body" html={profile.about} />
+          <RichTextContent
+            className="social-panel__body"
+            html={profile.about}
+          />
         ) : (
           <p className="social-panel__body">{t('PROFILE_ABOUT_EMPTY')}</p>
         )}

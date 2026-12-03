@@ -1,0 +1,11 @@
+.rich-text-format-select {
+  width: 128px;
+  min-width: 88px;
+  max-width: 128px;
+  flex: 0 0 128px;
+
+  @media (max-width: 560px) {
+    min-width: 80px;
+    flex-basis: 112px;
+  }
+}

@@ -14,20 +14,37 @@ export function normalizeEntityUrl(value: string): string {
 }
 
 export function getNewEditorImages(html: string, previousHtml: string): string {
-  const pattern = /<img\b[^>]*\bsrc=(["'])\/api\/uploads\/([0-9a-f-]{36})\/content\1/gi
-  const previousIds = new Set([...previousHtml.matchAll(pattern)].map(match => match[2]))
+  const pattern =
+    /<img\b[^>]*\bsrc=(["'])\/api\/uploads\/([0-9a-f-]{36})\/content\1/gi
+  const previousIds = new Set(
+    [...previousHtml.matchAll(pattern)].map((match) => match[2])
+  )
   const newIds = [...html.matchAll(pattern)]
-    .map(match => match[2])
-    .filter((id, index, ids) => !previousIds.has(id) && ids.indexOf(id) === index)
-  return newIds.map(id => '<img src="/api/uploads/' + id + '/content">').join('')
+    .map((match) => match[2])
+    .filter(
+      (id, index, ids) => !previousIds.has(id) && ids.indexOf(id) === index
+    )
+  return newIds
+    .map((id) => '<img src="/api/uploads/' + id + '/content">')
+    .join('')
 }
 
-export function getRemovedEditorImages(previousHtml: string, currentHtml: string): string {
-  const pattern = /<img\b[^>]*\bsrc=(["'])\/api\/uploads\/([0-9a-f-]{36})\/content\1/gi
-  const currentIds = new Set([...currentHtml.matchAll(pattern)].map(match => match[2]))
+export function getRemovedEditorImages(
+  previousHtml: string,
+  currentHtml: string
+): string {
+  const pattern =
+    /<img\b[^>]*\bsrc=(["'])\/api\/uploads\/([0-9a-f-]{36})\/content\1/gi
+  const currentIds = new Set(
+    [...currentHtml.matchAll(pattern)].map((match) => match[2])
+  )
   const removedIds = [...previousHtml.matchAll(pattern)]
-    .map(match => match[2])
-    .filter((id, index, ids) => !currentIds.has(id) && ids.indexOf(id) === index)
+    .map((match) => match[2])
+    .filter(
+      (id, index, ids) => !currentIds.has(id) && ids.indexOf(id) === index
+    )
 
-  return removedIds.map(id => '<img src="/api/uploads/' + id + '/content">').join('')
+  return removedIds
+    .map((id) => '<img src="/api/uploads/' + id + '/content">')
+    .join('')
 }

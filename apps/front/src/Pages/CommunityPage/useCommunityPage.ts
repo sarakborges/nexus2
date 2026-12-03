@@ -1,13 +1,14 @@
-import { useMemo } from 'react'
+import type { UseCommunityPageResult } from './useCommunityPage.types'
 import { useQuery } from '@tanstack/react-query'
+
+import { useMemo } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
 import { ROUTES } from '@/Constants/routes'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { getCommunityPage } from '@/Services/Community'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
 import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
-import type { UseCommunityPageResult } from './useCommunityPage.types'
 
 export function useCommunityPage(): UseCommunityPageResult {
   const { url } = useParams<{ url: string }>()
@@ -21,7 +22,11 @@ export function useCommunityPage(): UseCommunityPageResult {
   const requestedUrl = normalizeEntityUrl(url)
 
   const communityPageQuery = useQuery({
-    queryKey: queryKeys.communityPage(requestedUrl, viewerUserId, currentProfileId),
+    queryKey: queryKeys.communityPage(
+      requestedUrl,
+      viewerUserId,
+      currentProfileId
+    ),
     queryFn: () => getCommunityPage(requestedUrl),
     enabled: Boolean(requestedUrl && isAuthInitialized),
     staleTime: 30 * 1000
@@ -30,7 +35,10 @@ export function useCommunityPage(): UseCommunityPageResult {
   const community = page?.community
   const currentProfileType = page?.currentProfileType ?? null
   const isChecking = Boolean(currentProfileId && communityPageQuery.isLoading)
-  const isCompatible = !currentProfileId || (communityPageQuery.isSuccess && currentProfileType === (community?.type ?? 'social'))
+  const isCompatible =
+    !currentProfileId ||
+    (communityPageQuery.isSuccess &&
+      currentProfileType === (community?.type ?? 'social'))
   const typeCompatibility = {
     isChecking,
     isCompatible,
@@ -65,9 +73,13 @@ export function useCommunityPage(): UseCommunityPageResult {
     typeCompatibility,
     canInteract: typeCompatibility.canInteract,
     canViewMembers: page?.canViewMembers ?? false,
-    canEditCommunity: Boolean(page?.canEditCommunity && typeCompatibility.canInteract),
+    canEditCommunity: Boolean(
+      page?.canEditCommunity && typeCompatibility.canInteract
+    ),
     openEditCommunity,
-    pendingRequestCount: typeCompatibility.canInteract ? (page?.pendingRequestCount ?? 0) : 0,
+    pendingRequestCount: typeCompatibility.canInteract
+      ? (page?.pendingRequestCount ?? 0)
+      : 0,
     members,
     memberCount,
     forumTopics,

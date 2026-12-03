@@ -1,6 +1,8 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { DomainAccessService } = require('../dist/api/domain/domain-access.service.js')
+const {
+  DomainAccessService
+} = require('../dist/api/domain/domain-access.service.js')
 const { CommunityService } = require('../dist/api/domain/community.service.js')
 
 test('community ID lookups read and normalize only the requested communities', async () => {
@@ -43,7 +45,10 @@ test('community ID lookups read and normalize only the requested communities', a
   ])
 
   assert.deepEqual(calls, [{ ids: ['private-community', 'public-community'] }])
-  assert.deepEqual(result.map(community => community.id), ['public-community'])
+  assert.deepEqual(
+    result.map((community) => community.id),
+    ['public-community']
+  )
   assert.equal(result[0].privacy, 'public')
   assert.equal(result[0].createdAt, 0)
   assert.equal(result[0].lastActivity, 0)
@@ -94,23 +99,40 @@ test('empty community ID lookups do not read storage', async () => {
   assert.deepEqual(await access.readCommunitiesByIds([]), [])
 })
 
-
 test('public community listing uses a targeted page query and sanitizes returned descriptions', async () => {
   const calls = []
   const community = {
-    id: 'community-1', name: 'Community', url: 'community', picture: '',
-    about: '<p>About</p><script>unsafe()</script>', type: 'rp', privacy: 'public',
-    createdAt: 1, lastActivity: 2
+    id: 'community-1',
+    name: 'Community',
+    url: 'community',
+    picture: '',
+    about: '<p>About</p><script>unsafe()</script>',
+    type: 'rp',
+    privacy: 'public',
+    createdAt: 1,
+    lastActivity: 2
   }
   const repository = {
     async getPublicCommunities(page) {
       calls.push(page)
-      return { items: [community], page, pageSize: 20, totalItems: 1, totalPages: 1 }
+      return {
+        items: [community],
+        page,
+        pageSize: 20,
+        totalItems: 1,
+        totalPages: 1
+      }
     },
-    async transaction() { throw new Error('Public community listing must not load snapshots.') }
+    async transaction() {
+      throw new Error('Public community listing must not load snapshots.')
+    }
   }
-  const service = new CommunityService(repository, {}, new DomainAccessService(repository))
+  const service = new CommunityService(
+    repository,
+    {},
+    new DomainAccessService(repository)
+  )
   const result = await service.listCommunities({ page: 2 })
-  assert.deepEqual(calls,[2])
-  assert.equal(result.items[0].about.includes('<script>'),false)
+  assert.deepEqual(calls, [2])
+  assert.equal(result.items[0].about.includes('<script>'), false)
 })

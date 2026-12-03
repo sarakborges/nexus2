@@ -1,15 +1,3 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import type { AuthSession, ProfileSettings } from '@nexus/common'
-
-import { useAuthSessionState } from '@/Hooks/Auth'
-import { useDeleteProfileMutation } from '@/Hooks/Profile'
-import { queryKeys } from '@/Services/Query/queryKeys'
-import { ROUTES } from '@/Constants/routes'
-import { useTranslations } from '@/Hooks/Language'
-import { useToastStore } from '@/Stores/Toast.store'
-import { saveProfileSettings } from '@/Services/ProfileSettings'
 import { areProfileSettingsEquivalent } from './profileSettings.utils'
 import type {
   ProfileActivityType,
@@ -17,6 +5,19 @@ import type {
   SaveProfileSettingsVariables,
   UseProfileSettingsModalResult
 } from './useProfileSettingsModal.types'
+import type { AuthSession, ProfileSettings } from '@nexus/common'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
+
+import { ROUTES } from '@/Constants/routes'
+import { useAuthSessionState } from '@/Hooks/Auth'
+import { useTranslations } from '@/Hooks/Language'
+import { useDeleteProfileMutation } from '@/Hooks/Profile'
+import { saveProfileSettings } from '@/Services/ProfileSettings'
+import { queryKeys } from '@/Services/Query/queryKeys'
+import { useToastStore } from '@/Stores/Toast.store'
 
 const DEFAULT_SETTINGS: ProfileSettings = {
   messageAudience: 'everyone',
@@ -34,23 +35,27 @@ const DEFAULT_SETTINGS: ProfileSettings = {
   ]
 }
 
-export function useProfileSettingsModal(onClose: () => void): UseProfileSettingsModalResult {
+export function useProfileSettingsModal(
+  onClose: () => void
+): UseProfileSettingsModalResult {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const { t } = useTranslations()
-  const showToast = useToastStore(state => state.showToast)
-  const [isDeleteConfirmationOpen, setIsDeleteConfirmationOpen] = useState(false)
+  const showToast = useToastStore((state) => state.showToast)
+  const [isDeleteConfirmationOpen, setIsDeleteConfirmationOpen] =
+    useState(false)
   const deleteProfileMutation = useDeleteProfileMutation()
-  const session = useAuthSessionState(state => state.session)
+  const session = useAuthSessionState((state) => state.session)
   const profile = session?.currentProfile ?? null
   const profileId = profile?.id ?? null
   const persistedSettings = session?.currentProfileSettings ?? DEFAULT_SETTINGS
   const [draft, setDraft] = useState<ProfileSettingsDraft | null>(null)
-  const [saveSuccessProfileId, setSaveSuccessProfileId] = useState<string | null>(null)
+  const [saveSuccessProfileId, setSaveSuccessProfileId] = useState<
+    string | null
+  >(null)
 
-  const settings = draft && draft.profileId === profileId
-    ? draft.value
-    : persistedSettings
+  const settings =
+    draft && draft.profileId === profileId ? draft.value : persistedSettings
 
   const saveMutation = useMutation({
     mutationFn: ({ profileId, settings }: SaveProfileSettingsVariables) =>
@@ -77,7 +82,7 @@ export function useProfileSettingsModal(onClose: () => void): UseProfileSettings
     if (!profileId) return
     setSaveSuccessProfileId(null)
     saveMutation.reset()
-    setDraft(current => ({
+    setDraft((current) => ({
       profileId,
       value: update(
         current && current.profileId === profileId
@@ -91,10 +96,10 @@ export function useProfileSettingsModal(onClose: () => void): UseProfileSettings
     field: 'publishActivityTypes' | 'showFriendActivityTypes',
     type: ProfileActivityType
   ) => {
-    updateDraft(base => ({
+    updateDraft((base) => ({
       ...base,
       [field]: base[field].includes(type)
-        ? base[field].filter(item => item !== type)
+        ? base[field].filter((item) => item !== type)
         : [...base[field], type]
     }))
   }
@@ -102,7 +107,8 @@ export function useProfileSettingsModal(onClose: () => void): UseProfileSettings
   const isDirty = Boolean(
     profileId && !areProfileSettingsEquivalent(settings, persistedSettings)
   )
-  const isCurrentProfileMutation = saveMutation.variables?.profileId === profileId
+  const isCurrentProfileMutation =
+    saveMutation.variables?.profileId === profileId
 
   return {
     hasProfile: Boolean(profileId),
@@ -112,10 +118,11 @@ export function useProfileSettingsModal(onClose: () => void): UseProfileSettings
     isDirty,
     saveError: saveMutation.isError && isCurrentProfileMutation,
     saveSuccess: saveSuccessProfileId === profileId,
-    setMessageAudience: value => updateDraft(base => ({
-      ...base,
-      messageAudience: value
-    })),
+    setMessageAudience: (value) =>
+      updateDraft((base) => ({
+        ...base,
+        messageAudience: value
+      })),
     toggleActivityType,
     save: () => {
       if (!profileId || !isDirty || saveMutation.isPending) return
@@ -124,13 +131,19 @@ export function useProfileSettingsModal(onClose: () => void): UseProfileSettings
     isDeleteConfirmationOpen,
     isDeletingProfile: deleteProfileMutation.isPending,
     requestDeleteProfile: () => {
-      if (profileId && !deleteProfileMutation.isPending) setIsDeleteConfirmationOpen(true)
+      if (profileId && !deleteProfileMutation.isPending)
+        setIsDeleteConfirmationOpen(true)
     },
     cancelDeleteProfile: () => {
       if (!deleteProfileMutation.isPending) setIsDeleteConfirmationOpen(false)
     },
     confirmDeleteProfile: () => {
-      if (!profileId || deleteProfileMutation.isPending || saveMutation.isPending) return
+      if (
+        !profileId ||
+        deleteProfileMutation.isPending ||
+        saveMutation.isPending
+      )
+        return
       deleteProfileMutation.mutate(profileId, {
         onSuccess: () => {
           setIsDeleteConfirmationOpen(false)

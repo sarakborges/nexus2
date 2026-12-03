@@ -17,9 +17,13 @@ function loadTypeScriptModule(relativePath, stubs = {}) {
   })
 
   const errors = (compiled.diagnostics ?? []).filter(
-    diagnostic => diagnostic.category === ts.DiagnosticCategory.Error
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error
   )
-  assert.deepEqual(errors, [], 'TypeScript module should transpile without diagnostics')
+  assert.deepEqual(
+    errors,
+    [],
+    'TypeScript module should transpile without diagnostics'
+  )
 
   const loaded = new Module(filename, module)
   loaded.filename = filename
@@ -48,10 +52,14 @@ function withFetch(t, implementation) {
   })
 }
 
-test('uploadFile completes presign, direct Storage transfer and backend completion', async t => {
+test('uploadFile completes presign, direct Storage transfer and backend completion', async (t) => {
   const calls = []
-  const signedUrl = 'https://project.example.supabase.co/storage/v1/upload/sign/nexus-avatars/path?token=signed'
-  const completed = { id: 'upload-1', url: 'https://project.example/avatar.png' }
+  const signedUrl =
+    'https://project.example.supabase.co/storage/v1/upload/sign/nexus-avatars/path?token=signed'
+  const completed = {
+    id: 'upload-1',
+    url: 'https://project.example/avatar.png'
+  }
   const api = {
     async post(endpoint, body) {
       calls.push({ method: 'POST', endpoint, body })
@@ -65,9 +73,12 @@ test('uploadFile completes presign, direct Storage transfer and backend completi
       calls.push({ method: 'DELETE', endpoint })
     }
   }
-  const { uploadFile } = loadTypeScriptModule('Services/Uploads/uploads.service.ts', {
-    '../Http/api': { api }
-  })
+  const { uploadFile } = loadTypeScriptModule(
+    'Services/Uploads/uploads.service.ts',
+    {
+      '../Http/api': { api }
+    }
+  )
   const file = new File([new Uint8Array([137, 80, 78, 71])], 'avatar.png', {
     type: 'image/png'
   })
@@ -81,13 +92,21 @@ test('uploadFile completes presign, direct Storage transfer and backend completi
     return { ok: true }
   })
 
-  const result = await uploadFile(file, 'community-avatar', 'community-1', 'profile-1')
+  const result = await uploadFile(
+    file,
+    'community-avatar',
+    'community-1',
+    'profile-1'
+  )
 
   assert.deepEqual(result, completed)
-  assert.deepEqual(calls.map(call => [call.method, call.endpoint]), [
-    ['POST', '/uploads/presign'],
-    ['POST', '/uploads/upload-1/complete']
-  ])
+  assert.deepEqual(
+    calls.map((call) => [call.method, call.endpoint]),
+    [
+      ['POST', '/uploads/presign'],
+      ['POST', '/uploads/upload-1/complete']
+    ]
+  )
   assert.deepEqual(calls[0].body, {
     purpose: 'community-avatar',
     contentType: 'image/png',
@@ -100,24 +119,32 @@ test('uploadFile completes presign, direct Storage transfer and backend completi
 test('uploadFile rejects unsupported files and files above one MiB before requesting a signed URL', async () => {
   const calls = []
   const api = {
-    async post(...args) { calls.push(args); throw new Error('Should not request a signed URL') },
-    async delete(...args) { calls.push(args) }
+    async post(...args) {
+      calls.push(args)
+      throw new Error('Should not request a signed URL')
+    },
+    async delete(...args) {
+      calls.push(args)
+    }
   }
-  const { uploadFile } = loadTypeScriptModule('Services/Uploads/uploads.service.ts', {
-    '../Http/api': { api }
-  })
+  const { uploadFile } = loadTypeScriptModule(
+    'Services/Uploads/uploads.service.ts',
+    {
+      '../Http/api': { api }
+    }
+  )
 
   await assert.rejects(
     uploadFile({ type: 'image/svg+xml', size: 128 }, 'editor-image'),
-    error => error.message === 'INVALID_UPLOAD_TYPE'
+    (error) => error.message === 'INVALID_UPLOAD_TYPE'
   )
   await assert.rejects(
     uploadFile({ type: 'image/png', size: 1024 * 1024 + 1 }, 'editor-image'),
-    error => error.message === 'INVALID_UPLOAD_SIZE'
+    (error) => error.message === 'INVALID_UPLOAD_SIZE'
   )
   await assert.rejects(
     uploadFile({ type: 'image/png', size: 0 }, 'profile-avatar'),
-    error => error.message === 'INVALID_UPLOAD_SIZE'
+    (error) => error.message === 'INVALID_UPLOAD_SIZE'
   )
   assert.deepEqual(calls, [])
 })
@@ -131,20 +158,31 @@ test('uploadFile accepts the exact one-MiB limit for avatar and editor images', 
     },
     async delete() {}
   }
-  const { uploadFile } = loadTypeScriptModule('Services/Uploads/uploads.service.ts', {
-    '../Http/api': { api }
-  })
+  const { uploadFile } = loadTypeScriptModule(
+    'Services/Uploads/uploads.service.ts',
+    {
+      '../Http/api': { api }
+    }
+  )
 
-  for (const purpose of ['profile-avatar', 'community-avatar', 'editor-image']) {
+  for (const purpose of [
+    'profile-avatar',
+    'community-avatar',
+    'editor-image'
+  ]) {
     await assert.rejects(
       uploadFile({ type: 'image/png', size: 1024 * 1024 }, purpose),
-      error => error.message === 'PRESIGN_REQUESTED'
+      (error) => error.message === 'PRESIGN_REQUESTED'
     )
   }
-  assert.deepEqual(requested, ['/uploads/presign', '/uploads/presign', '/uploads/presign'])
+  assert.deepEqual(requested, [
+    '/uploads/presign',
+    '/uploads/presign',
+    '/uploads/presign'
+  ])
 })
 
-test('uploadFile removes pending metadata when backend completion fails', async t => {
+test('uploadFile removes pending metadata when backend completion fails', async (t) => {
   const calls = []
   const api = {
     async post(endpoint) {
@@ -163,16 +201,19 @@ test('uploadFile removes pending metadata when backend completion fails', async 
       calls.push(['DELETE', endpoint])
     }
   }
-  const { uploadFile } = loadTypeScriptModule('Services/Uploads/uploads.service.ts', {
-    '../Http/api': { api }
-  })
+  const { uploadFile } = loadTypeScriptModule(
+    'Services/Uploads/uploads.service.ts',
+    {
+      '../Http/api': { api }
+    }
+  )
   const file = new File(['png'], 'image.png', { type: 'image/png' })
 
   withFetch(t, async () => ({ ok: true }))
 
   await assert.rejects(
     uploadFile(file, 'editor-image'),
-    error => error.message === 'UPLOAD_COMPLETION_FAILED'
+    (error) => error.message === 'UPLOAD_COMPLETION_FAILED'
   )
   assert.deepEqual(calls, [
     ['POST', '/uploads/presign'],
@@ -201,7 +242,7 @@ test('failed avatar assignment schedules cleanup of the completed upload and pre
   const { useAvatarMutation } = loadTypeScriptModule(
     'Hooks/Uploads/useAvatarMutation.hook.ts',
     {
-      '@tanstack/react-query': { useMutation: options => options },
+      '@tanstack/react-query': { useMutation: (options) => options },
       '@/Services/Uploads': services
     }
   )
@@ -215,7 +256,7 @@ test('failed avatar assignment schedules cleanup of the completed upload and pre
       targetId: 'profile-1',
       pendingUploadId: null
     }),
-    error => error === originalError
+    (error) => error === originalError
   )
   assert.deepEqual(removed, ['upload-3'])
 })

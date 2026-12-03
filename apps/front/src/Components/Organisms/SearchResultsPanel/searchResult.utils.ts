@@ -1,4 +1,5 @@
 import type { SearchResultItem } from '@nexus/common'
+
 import { ROUTES } from '@/Constants/routes'
 
 export type SearchResultDetails = {
@@ -26,7 +27,9 @@ function getPlainText(value: string): string {
     .trim()
 }
 
-export function getSearchResultDetails(item: SearchResultItem): SearchResultDetails {
+export function getSearchResultDetails(
+  item: SearchResultItem
+): SearchResultDetails {
   if (item.kind === 'profile') {
     return {
       id: item.profile.id,

@@ -1,77 +1,116 @@
-import { lazy, Suspense } from 'react'
-
-import { Navigate, Route, Routes, useLocation } from 'react-router'
-
 import { AuthenticatedRoute } from './AuthenticatedRoute.component'
 import { GuestRoute } from './GuestRoute.component'
 import { OnboardingRoute } from './OnboardingRoute.component'
 import { ProfileRequiredRoute } from './ProfileRequiredRoute.component'
 import { RouteLoadingState } from './RouteLoadingState.component'
 
+import { Suspense, lazy } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
+
 import { ROUTES } from '@/Constants/routes'
 
 const CommunitiesPage = lazy(() =>
-  import('@/Pages/CommunitiesPage').then(module => ({ default: module.CommunitiesPage }))
+  import('@/Pages/CommunitiesPage').then((module) => ({
+    default: module.CommunitiesPage
+  }))
 )
 const CommunityForumPage = lazy(() =>
-  import('@/Pages/CommunityForumPage').then(module => ({ default: module.CommunityForumPage }))
+  import('@/Pages/CommunityForumPage').then((module) => ({
+    default: module.CommunityForumPage
+  }))
 )
 const CommunityForumTopicPage = lazy(() =>
-  import('@/Pages/CommunityForumTopicPage').then(module => ({ default: module.CommunityForumTopicPage }))
+  import('@/Pages/CommunityForumTopicPage').then((module) => ({
+    default: module.CommunityForumTopicPage
+  }))
 )
 const CommunityMembersPage = lazy(() =>
-  import('@/Pages/CommunityMembersPage').then(module => ({ default: module.CommunityMembersPage }))
+  import('@/Pages/CommunityMembersPage').then((module) => ({
+    default: module.CommunityMembersPage
+  }))
 )
 const CommunityPage = lazy(() =>
-  import('@/Pages/CommunityPage').then(module => ({ default: module.CommunityPage }))
+  import('@/Pages/CommunityPage').then((module) => ({
+    default: module.CommunityPage
+  }))
 )
 const CreateCommunityForumTopicPage = lazy(() =>
-  import('@/Pages/CreateCommunityForumTopicPage').then(module => ({ default: module.CreateCommunityForumTopicPage }))
+  import('@/Pages/CreateCommunityForumTopicPage').then((module) => ({
+    default: module.CreateCommunityForumTopicPage
+  }))
 )
 const CreateCommunityPage = lazy(() =>
-  import('@/Pages/CreateCommunityPage').then(module => ({ default: module.CreateCommunityPage }))
+  import('@/Pages/CreateCommunityPage').then((module) => ({
+    default: module.CreateCommunityPage
+  }))
 )
 const CreateProfilePage = lazy(() =>
-  import('@/Pages/CreateProfilePage').then(module => ({ default: module.CreateProfilePage }))
+  import('@/Pages/CreateProfilePage').then((module) => ({
+    default: module.CreateProfilePage
+  }))
 )
 const EditCommunityPage = lazy(() =>
-  import('@/Pages/EditCommunityPage').then(module => ({ default: module.EditCommunityPage }))
+  import('@/Pages/EditCommunityPage').then((module) => ({
+    default: module.EditCommunityPage
+  }))
 )
 const EditProfilePage = lazy(() =>
-  import('@/Pages/EditProfilePage').then(module => ({ default: module.EditProfilePage }))
+  import('@/Pages/EditProfilePage').then((module) => ({
+    default: module.EditProfilePage
+  }))
 )
 const GettingStartedPage = lazy(() =>
-  import('@/Pages/GettingStartedPage').then(module => ({ default: module.GettingStartedPage }))
+  import('@/Pages/GettingStartedPage').then((module) => ({
+    default: module.GettingStartedPage
+  }))
 )
 const HomePage = lazy(() =>
-  import('@/Pages/HomePage').then(module => ({ default: module.HomePage }))
+  import('@/Pages/HomePage').then((module) => ({ default: module.HomePage }))
 )
 const MyProfilesPage = lazy(() =>
-  import('@/Pages/MyProfilesPage').then(module => ({ default: module.MyProfilesPage }))
+  import('@/Pages/MyProfilesPage').then((module) => ({
+    default: module.MyProfilesPage
+  }))
 )
 const NotFoundPage = lazy(() =>
-  import('@/Pages/NotFoundPage').then(module => ({ default: module.NotFoundPage }))
+  import('@/Pages/NotFoundPage').then((module) => ({
+    default: module.NotFoundPage
+  }))
 )
 const ProfileCommunitiesPage = lazy(() =>
-  import('@/Pages/ProfileCommunitiesPage').then(module => ({ default: module.ProfileCommunitiesPage }))
+  import('@/Pages/ProfileCommunitiesPage').then((module) => ({
+    default: module.ProfileCommunitiesPage
+  }))
 )
 const ProfileFriendsPage = lazy(() =>
-  import('@/Pages/ProfileFriendsPage').then(module => ({ default: module.ProfileFriendsPage }))
+  import('@/Pages/ProfileFriendsPage').then((module) => ({
+    default: module.ProfileFriendsPage
+  }))
 )
 const ProfileMessagesPage = lazy(() =>
-  import('@/Pages/ProfileMessagesPage').then(module => ({ default: module.ProfileMessagesPage }))
+  import('@/Pages/ProfileMessagesPage').then((module) => ({
+    default: module.ProfileMessagesPage
+  }))
 )
 const ProfilePage = lazy(() =>
-  import('@/Pages/ProfilePage').then(module => ({ default: module.ProfilePage }))
+  import('@/Pages/ProfilePage').then((module) => ({
+    default: module.ProfilePage
+  }))
 )
 const SearchPage = lazy(() =>
-  import('@/Pages/SearchPage').then(module => ({ default: module.SearchPage }))
+  import('@/Pages/SearchPage').then((module) => ({
+    default: module.SearchPage
+  }))
 )
 const SignInPage = lazy(() =>
-  import('@/Pages/SignInPage').then(module => ({ default: module.SignInPage }))
+  import('@/Pages/SignInPage').then((module) => ({
+    default: module.SignInPage
+  }))
 )
 const SignUpPage = lazy(() =>
-  import('@/Pages/SignUpPage').then(module => ({ default: module.SignUpPage }))
+  import('@/Pages/SignUpPage').then((module) => ({
+    default: module.SignUpPage
+  }))
 )
 
 export function AppRoutes() {

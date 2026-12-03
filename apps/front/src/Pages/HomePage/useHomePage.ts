@@ -1,5 +1,6 @@
-import { useAuthSession } from '@/Hooks/Auth'
 import type { UseHomePageResult } from './useHomePage.types'
+
+import { useAuthSession } from '@/Hooks/Auth'
 
 export function useHomePage(): UseHomePageResult {
   const homeQuery = useAuthSession()

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
-
 import type { UseToastOptions, UseToastResult } from './useToast.types'
+
+import { useEffect, useState } from 'react'
 
 export function useToast({
   duration = 5000,

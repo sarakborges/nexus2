@@ -1,13 +1,14 @@
+import type { Member, MemberTab } from './CommunityMembersPage.types'
 import type {
   Community,
   CommunityMembersPageData,
   CommunityRelationship
 } from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
+
 import type { Dispatch, SetStateAction } from 'react'
 
 import type { useUrlPagination } from '@/Hooks/useUrlPagination'
-import type { Member, MemberTab } from './CommunityMembersPage.types'
 
 type PaginationSetter = ReturnType<typeof useUrlPagination>['setPage']
 

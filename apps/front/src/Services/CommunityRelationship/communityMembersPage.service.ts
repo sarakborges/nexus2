@@ -1,6 +1,5 @@
-import type { CommunityMembersPageData, PaginationParams } from '@nexus/common'
-
 import { api } from '../Http/api'
+import type { CommunityMembersPageData, PaginationParams } from '@nexus/common'
 
 export type CommunityMembersPageParams = PaginationParams & {
   tab: 'all' | 'staff' | 'banned'

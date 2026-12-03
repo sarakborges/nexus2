@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react'
 
-import type { uploadEditorImage } from '@/Services/Uploads'
 import type { ProfileMessageErrorCode } from '@/Services/ProfileMessage'
+import type { uploadEditorImage } from '@/Services/Uploads'
 
 export type ProfileMessageComposerProps = {
   hasSession: boolean

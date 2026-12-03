@@ -1,5 +1,7 @@
 import type { CommunityPrivacy } from '@nexus/common'
-import type { FormEvent, Dispatch, SetStateAction } from 'react'
+
+import type { Dispatch, FormEvent, SetStateAction } from 'react'
+
 import type { UseEntityDetailsDraftResult } from '@/Hooks/Forms'
 import type { uploadEditorImage } from '@/Services/Uploads'
 

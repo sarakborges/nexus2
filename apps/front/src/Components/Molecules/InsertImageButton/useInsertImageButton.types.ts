@@ -1,5 +1,6 @@
-import type { ChangeEvent, MouseEvent } from 'react'
 import type { InsertImageButtonProps } from './InsertImageButton.types'
+
+import type { ChangeEvent, MouseEvent } from 'react'
 
 export type UseInsertImageButtonOptions = Pick<
   InsertImageButtonProps,

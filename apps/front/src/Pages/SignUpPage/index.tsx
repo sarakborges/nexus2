@@ -1,3 +1,5 @@
+import { useSignUpPage } from './useSignUpPage'
+
 import { Link } from 'react-router'
 
 import { AuthCredentialsFields } from '@/Components/Organisms/AuthCredentialsFields'
@@ -5,7 +7,6 @@ import { AuthFormPanel } from '@/Components/Organisms/AuthFormPanel'
 import { AuthPageLayout } from '@/Components/Templates/AuthPageLayout'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import { useSignUpPage } from './useSignUpPage'
 
 export function SignUpPage() {
   const { t } = useTranslations()

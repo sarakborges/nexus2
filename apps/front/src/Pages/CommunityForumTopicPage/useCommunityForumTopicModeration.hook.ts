@@ -1,17 +1,18 @@
+import type {
+  UseCommunityForumTopicModerationOptions,
+  UseCommunityForumTopicModerationResult
+} from './useCommunityForumTopicModeration.types'
+
 import { useNavigate } from 'react-router'
 
 import { ROUTES } from '@/Constants/routes'
-import { useTranslations } from '@/Hooks/Language'
 import {
   useDeleteCommunityForumReplyMutation,
   useDeleteCommunityForumTopicMutation,
   useModerateCommunityForumTopicMutation
 } from '@/Hooks/CommunityForum'
+import { useTranslations } from '@/Hooks/Language'
 import { useToastStore } from '@/Stores/Toast.store'
-import type {
-  UseCommunityForumTopicModerationOptions,
-  UseCommunityForumTopicModerationResult
-} from './useCommunityForumTopicModeration.types'
 
 export function useCommunityForumTopicModeration({
   community,

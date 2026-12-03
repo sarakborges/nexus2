@@ -4,4 +4,13 @@
   @include formControl.base;
   @include formControl.focus;
   @include formControl.disabled;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &::placeholder {
+    color: var(--color-neutral);
+    opacity: 1;
+  }
 }

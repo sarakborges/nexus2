@@ -1,13 +1,13 @@
-import { useQuery } from '@tanstack/react-query'
-
-import { getProfilePage } from '@/Services/Profile'
-import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
 import type { HomePagePreviewItem } from './HomePageRightSidebar.types'
 import type {
   UseHomePageRightSidebarOptions,
   UseHomePageRightSidebarResult
 } from './useHomePageRightSidebar.types'
+import { useQuery } from '@tanstack/react-query'
+
+import { useAuthSessionState } from '@/Hooks/Auth'
+import { getProfilePage } from '@/Services/Profile'
+import { queryKeys } from '@/Services/Query/queryKeys'
 
 const PREVIEW_ITEMS = 16
 
@@ -15,9 +15,13 @@ export function useHomePageRightSidebar({
   currentProfile,
   suggestedCommunities
 }: UseHomePageRightSidebarOptions): UseHomePageRightSidebarResult {
-  const userId = useAuthSessionState(state => state.session?.user.id ?? null)
+  const userId = useAuthSessionState((state) => state.session?.user.id ?? null)
   const profilePageQuery = useQuery({
-    queryKey: queryKeys.profilePage(currentProfile.url, userId, currentProfile.id),
+    queryKey: queryKeys.profilePage(
+      currentProfile.url,
+      userId,
+      currentProfile.id
+    ),
     queryFn: () => getProfilePage(currentProfile.url),
     enabled: Boolean(userId && currentProfile.id),
     staleTime: 60 * 1000
@@ -42,7 +46,8 @@ export function useHomePageRightSidebar({
       isLoading: profilePageQuery.isLoading,
       isFetching: profilePageQuery.isFetching,
       isError: profilePageQuery.isError,
-      isEmpty: profilePageQuery.isSuccess && (communities?.totalItems ?? 0) === 0,
+      isEmpty:
+        profilePageQuery.isSuccess && (communities?.totalItems ?? 0) === 0,
       onRetry: () => void profilePageQuery.refetch()
     },
     suggestedCommunities: suggestedCommunities

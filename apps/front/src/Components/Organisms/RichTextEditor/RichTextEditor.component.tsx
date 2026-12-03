@@ -1,12 +1,11 @@
 import type { RichTextEditorProps } from './RichTextEditor.types'
-
+import { useRichTextEditor } from './useRichTextEditor'
 import Editor from 'react-simple-wysiwyg'
 
 import { HtmlSourceEditor } from '@/Components/Organisms/HtmlSourceEditor'
 import { RichTextToolbar } from '@/Components/Organisms/RichTextToolbar'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { useRichTextEditor } from './useRichTextEditor'
 
 import './RichTextEditor.style.scss'
 

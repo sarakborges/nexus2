@@ -1,5 +1,6 @@
-import type { FormEventHandler } from 'react'
 import type { SearchScope } from '@nexus/common'
+
+import type { FormEventHandler } from 'react'
 
 export type FloatingNavigationSearchDraft = {
   routeKey: string

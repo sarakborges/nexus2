@@ -1,12 +1,14 @@
-import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
+import { useCommunitiesPage } from './useCommunitiesPage'
+
+import { Link } from 'react-router'
+
 import { EntityDirectoryListing } from '@/Components/Organisms/EntityDirectoryListing'
 import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
+import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
-import { Link } from 'react-router'
 import { ROUTES } from '@/Constants/routes'
 import { ButtonLink, Tabs } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { useCommunitiesPage } from './useCommunitiesPage'
 
 import './CommunitiesPage.style.scss'
 
@@ -51,7 +53,9 @@ export function CommunitiesPage() {
       <EntityDirectoryListing
         header={
           <header className="communities-page__header">
-            <h1 className="communities-page__title">{t('COMMUNITIES_TITLE')}</h1>
+            <h1 className="communities-page__title">
+              {t('COMMUNITIES_TITLE')}
+            </h1>
             <ButtonLink
               className="communities-page__create-action"
               variation="primary"

@@ -1,9 +1,10 @@
+import type { HomePageRightSidebarProps } from './HomePageRightSidebar.types'
+import { useHomePageRightSidebar } from './useHomePageRightSidebar'
+
 import { EntityAvatarPreview } from '@/Components/Organisms/EntityAvatarPreview'
 import type { EntityAvatarPreviewProps } from '@/Components/Organisms/EntityAvatarPreview'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import { useHomePageRightSidebar } from './useHomePageRightSidebar'
-import type { HomePageRightSidebarProps } from './HomePageRightSidebar.types'
 
 import './HomePageRightSidebar.style.scss'
 
@@ -14,22 +15,25 @@ export function HomePageRightSidebar({
   suggestedCommunities
 }: HomePageRightSidebarProps) {
   const { t } = useTranslations()
-  const { friends, communities, suggestedCommunities: suggestions } =
-    useHomePageRightSidebar({ currentProfile, suggestedCommunities })
+  const {
+    friends,
+    communities,
+    suggestedCommunities: suggestions
+  } = useHomePageRightSidebar({ currentProfile, suggestedCommunities })
 
-  const friendEntries = friends.items.map(item => ({
+  const friendEntries = friends.items.map((item) => ({
     id: item.id,
     name: item.name,
     picture: item.picture,
     href: ROUTES.profile + '/' + item.url
   }))
-  const communityEntries = communities.items.map(item => ({
+  const communityEntries = communities.items.map((item) => ({
     id: item.id,
     name: item.name,
     picture: item.picture,
     href: ROUTES.community + '/' + item.url
   }))
-  const suggestedCommunityEntries = suggestions.map(item => ({
+  const suggestedCommunityEntries = suggestions.map((item) => ({
     id: item.id,
     name: item.name,
     picture: item.picture,

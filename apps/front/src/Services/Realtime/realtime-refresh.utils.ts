@@ -7,7 +7,7 @@ type TimeoutScheduler = {
 const browserScheduler: TimeoutScheduler = {
   now: () => Date.now(),
   setTimeout: (callback, delayMs) => window.setTimeout(callback, delayMs),
-  clearTimeout: handle => window.clearTimeout(handle)
+  clearTimeout: (handle) => window.clearTimeout(handle)
 }
 
 /**
@@ -35,12 +35,15 @@ export function createThrottledTopicRefresh(
 
     if (timeout !== undefined) return
 
-    timeout = scheduler.setTimeout(() => {
-      timeout = undefined
-      if (cancelled) return
-      lastExecutionAt = scheduler.now()
-      callback()
-    }, Math.max(0, minimumIntervalMs - elapsed))
+    timeout = scheduler.setTimeout(
+      () => {
+        timeout = undefined
+        if (cancelled) return
+        lastExecutionAt = scheduler.now()
+        callback()
+      },
+      Math.max(0, minimumIntervalMs - elapsed)
+    )
   }
 
   const cancel = () => {

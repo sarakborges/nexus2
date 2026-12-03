@@ -1,6 +1,5 @@
-import type { CommunityForumComposerPageData } from '@nexus/common'
-
 import { api } from '../Http/api'
+import type { CommunityForumComposerPageData } from '@nexus/common'
 
 export async function getCommunityForumComposerPage(
   url: string

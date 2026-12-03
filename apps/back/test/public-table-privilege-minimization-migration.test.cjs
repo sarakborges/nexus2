@@ -17,7 +17,10 @@ test('public tables revoke elevated privileges from PUBLIC and client roles', ()
 })
 
 test('table privilege minimization preserves row-level operations and service_role', () => {
-  assert.doesNotMatch(migration, /revoke\s+(?:all|select|insert|update|delete)\b/i)
+  assert.doesNotMatch(
+    migration,
+    /revoke\s+(?:all|select|insert|update|delete)\b/i
+  )
   assert.doesNotMatch(migration, /\bservice_role\b/i)
   assert.match(migration, /begin;/i)
   assert.match(migration, /commit;/i)

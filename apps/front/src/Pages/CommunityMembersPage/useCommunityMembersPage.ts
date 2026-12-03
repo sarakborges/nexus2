@@ -1,15 +1,15 @@
+import type { MemberTab } from './CommunityMembersPage.types'
+import type { UseCommunityMembersPageResult } from './useCommunityMembersPage.types'
+import { useQuery } from '@tanstack/react-query'
 
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
 
-import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useUrlPagination } from '@/Hooks/useUrlPagination'
 import { getCommunityMembersPage } from '@/Services/CommunityRelationship'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
-import type { MemberTab } from './CommunityMembersPage.types'
-import type { UseCommunityMembersPageResult } from './useCommunityMembersPage.types'
+import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 
 export function useCommunityMembersPage(): UseCommunityMembersPageResult {
   const { url } = useParams<{ url: string }>()
@@ -22,7 +22,8 @@ export function useCommunityMembersPage(): UseCommunityMembersPageResult {
   const profileIds = session?.user.profiles ?? []
   const currentProfileId = session?.user.currentProfile ?? null
   const [activeTab, setActiveTab] = useState<MemberTab>('all')
-  const { page, pageSize, setPage, query, sort, setQuery, setSort } = useUrlPagination('page')
+  const { page, pageSize, setPage, query, sort, setQuery, setSort } =
+    useUrlPagination('page')
   const {
     page: pendingPage,
     pageSize: pendingPageSize,
@@ -55,8 +56,13 @@ export function useCommunityMembersPage(): UseCommunityMembersPageResult {
   const pageData = communityMembersPageQuery.data
   const community = pageData?.community
   const currentProfileType = pageData?.currentProfileType ?? null
-  const isChecking = Boolean(currentProfileId && communityMembersPageQuery.isLoading)
-  const isCompatible = !currentProfileId || (communityMembersPageQuery.isSuccess && currentProfileType === (community?.type ?? 'social'))
+  const isChecking = Boolean(
+    currentProfileId && communityMembersPageQuery.isLoading
+  )
+  const isCompatible =
+    !currentProfileId ||
+    (communityMembersPageQuery.isSuccess &&
+      currentProfileType === (community?.type ?? 'social'))
   const typeCompatibility = {
     isChecking,
     isCompatible,

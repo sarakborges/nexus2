@@ -1,8 +1,9 @@
+import { useCreateCommunityPage } from './useCreateCommunityPage'
+
 import { CommunityPrivacySelector } from '@/Components/Organisms/CommunityPrivacySelector'
 import { EntityEditorForm } from '@/Components/Organisms/EntityEditorForm'
 import { EntityFormPageLayout } from '@/Components/Templates/EntityFormPageLayout'
 import { useTranslations } from '@/Hooks/Language'
-import { useCreateCommunityPage } from './useCreateCommunityPage'
 
 export function CreateCommunityPage() {
   const { t } = useTranslations()

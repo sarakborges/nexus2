@@ -1,7 +1,8 @@
+import type { CommunityForumAuthorAvatarProps } from './CommunityForumAuthorAvatar.types'
+
 import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
 import { IdentityAvatarLink } from '@/Components/Molecules/IdentityAvatarLink'
 import { ROUTES } from '@/Constants/routes'
-import type { CommunityForumAuthorAvatarProps } from './CommunityForumAuthorAvatar.types'
 
 export function CommunityForumAuthorAvatar({
   author,
@@ -9,13 +10,7 @@ export function CommunityForumAuthorAvatar({
   linkClassName
 }: CommunityForumAuthorAvatarProps) {
   if (!author) {
-    return (
-      <IdentityAvatar
-        className={avatarClassName}
-        name="?"
-        picture=""
-      />
-    )
+    return <IdentityAvatar className={avatarClassName} name="?" picture="" />
   }
 
   return (

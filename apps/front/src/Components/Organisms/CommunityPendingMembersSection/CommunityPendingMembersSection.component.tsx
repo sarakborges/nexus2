@@ -1,6 +1,7 @@
+import type { CommunityPendingMembersSectionProps } from './CommunityPendingMembersSection.types'
+
 import { CommunityMemberSection } from '@/Components/Organisms/CommunityMemberSection'
 import { useTranslations } from '@/Hooks/Language'
-import type { CommunityPendingMembersSectionProps } from './CommunityPendingMembersSection.types'
 
 import './CommunityPendingMembersSection.style.scss'
 

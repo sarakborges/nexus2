@@ -1,11 +1,12 @@
-import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
+import type { ProfileMessageComposerProps } from './ProfileMessageComposer.types'
+
 import { Link } from 'react-router'
 
+import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { RichTextComposerForm } from '@/Components/Organisms/RichTextComposerForm'
 import { ROUTES } from '@/Constants/routes'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import type { ProfileMessageComposerProps } from './ProfileMessageComposer.types'
 import type { ProfileMessageErrorCode } from '@/Services/ProfileMessage'
 import type { TranslationKey } from '@/Types/Translation.type'
 
@@ -68,19 +69,31 @@ export function ProfileMessageComposer({
       imageButtonLabel={t('RICH_TEXT_INSERT_IMAGE')}
       imageUploadErrorLabel={t('RICH_TEXT_IMAGE_UPLOAD_FAILED')}
       placeholder={t('RICH_TEXT_PLACEHOLDER')}
-      leadingContent={replyToName && (
-        <div className="profile-message-form__reply-context">
-          <span>{t('PROFILE_MESSAGE_REPLYING_TO', { name: replyToName })}</span>
-          <Button type="button" variation="transparent" onClick={onCancelReply}>
-            {t('PROFILE_MESSAGE_CANCEL_REPLY')}
-          </Button>
-        </div>
-      )}
-      error={hasSendMessageError && (
-        <FormErrorMessage>
-          {t(ERROR_TRANSLATIONS[sendMessageErrorCode ?? 'STORAGE_UNAVAILABLE'])}
-        </FormErrorMessage>
-      )}
+      leadingContent={
+        replyToName && (
+          <div className="profile-message-form__reply-context">
+            <span>
+              {t('PROFILE_MESSAGE_REPLYING_TO', { name: replyToName })}
+            </span>
+            <Button
+              type="button"
+              variation="transparent"
+              onClick={onCancelReply}
+            >
+              {t('PROFILE_MESSAGE_CANCEL_REPLY')}
+            </Button>
+          </div>
+        )
+      }
+      error={
+        hasSendMessageError && (
+          <FormErrorMessage>
+            {t(
+              ERROR_TRANSLATIONS[sendMessageErrorCode ?? 'STORAGE_UNAVAILABLE']
+            )}
+          </FormErrorMessage>
+        )
+      }
       canSubmit={canSubmitMessage}
       isSubmitting={isSendingMessage}
       cancelDisabled={!content || isSendingMessage}

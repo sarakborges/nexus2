@@ -1,7 +1,8 @@
+import type { CommunityForumEntryProps } from './CommunityForumEntry.types'
+
 import { CommunityForumAuthorAvatar } from '@/Components/Molecules/CommunityForumAuthorAvatar'
 import { CommunityForumAuthorName } from '@/Components/Molecules/CommunityForumAuthorName'
 import { RichTextContent } from '@/DesignSystem'
-import type { CommunityForumEntryProps } from './CommunityForumEntry.types'
 
 import './CommunityForumEntry.style.scss'
 

@@ -1,23 +1,24 @@
-import { useState } from 'react'
+import type { UseMyProfilesPageResult } from './useMyProfilesPage.types'
+import type { Profile } from '@nexus/common'
 import { useQuery } from '@tanstack/react-query'
+
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 
-import type { Profile } from '@nexus/common'
 import { ROUTES } from '@/Constants/routes'
+import { useAuthSessionState, useSetCurrentProfileMutation } from '@/Hooks/Auth'
+import { useTranslations } from '@/Hooks/Language'
 import { useDeleteProfileMutation } from '@/Hooks/Profile'
-import { useSetCurrentProfileMutation, useAuthSessionState } from '@/Hooks/Auth'
 import { useUrlPagination } from '@/Hooks/useUrlPagination'
 import { getOwnedProfiles } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useTranslations } from '@/Hooks/Language'
 import { useToastStore } from '@/Stores/Toast.store'
-import type { UseMyProfilesPageResult } from './useMyProfilesPage.types'
 
 export function useMyProfilesPage(): UseMyProfilesPageResult {
   const navigate = useNavigate()
   const { t } = useTranslations()
-  const showToast = useToastStore(state => state.showToast)
-  const { session, isAuthInitialized } = useAuthSessionState(state => ({
+  const showToast = useToastStore((state) => state.showToast)
+  const { session, isAuthInitialized } = useAuthSessionState((state) => ({
     session: state.session,
     isAuthInitialized: state.isInitialized
   }))
@@ -37,7 +38,8 @@ export function useMyProfilesPage(): UseMyProfilesPageResult {
   const profiles = profilesQuery.data?.items ?? []
 
   const selectProfile = (profileId: string) => {
-    if (selectProfileMutation.isPending || deleteProfileMutation.isPending) return
+    if (selectProfileMutation.isPending || deleteProfileMutation.isPending)
+      return
     selectProfileMutation.mutate(profileId, {
       onSuccess: () => {
         showToast(t('TOAST_PROFILE_SWITCHED'))

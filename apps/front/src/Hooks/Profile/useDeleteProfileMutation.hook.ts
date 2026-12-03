@@ -1,10 +1,10 @@
+import type { UseDeleteProfileMutationResult } from './useDeleteProfileMutation.types'
 import type { AuthSession } from '@nexus/common'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { getCurrentAuthSession } from '@/Services/Auth'
 import { deleteUserProfile } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import type { UseDeleteProfileMutationResult } from './useDeleteProfileMutation.types'
 
 export function useDeleteProfileMutation(): UseDeleteProfileMutationResult {
   const queryClient = useQueryClient()
@@ -21,17 +21,22 @@ export function useDeleteProfileMutation(): UseDeleteProfileMutationResult {
       } catch {
         if (!previousSession) return null
 
-        const activeProfileDeleted = previousSession.user.currentProfile === profileId
+        const activeProfileDeleted =
+          previousSession.user.currentProfile === profileId
         return {
           ...previousSession,
           user: {
             ...previousSession.user,
-            profiles: previousSession.user.profiles.filter(id => id !== profileId),
+            profiles: previousSession.user.profiles.filter(
+              (id) => id !== profileId
+            ),
             currentProfile: activeProfileDeleted
               ? null
               : previousSession.user.currentProfile
           },
-          currentProfile: activeProfileDeleted ? null : previousSession.currentProfile,
+          currentProfile: activeProfileDeleted
+            ? null
+            : previousSession.currentProfile,
           currentProfileSettings: activeProfileDeleted
             ? null
             : previousSession.currentProfileSettings,
@@ -39,8 +44,12 @@ export function useDeleteProfileMutation(): UseDeleteProfileMutationResult {
             ? []
             : previousSession.suggestedCommunities,
           activities: activeProfileDeleted ? [] : previousSession.activities,
-          activityCursor: activeProfileDeleted ? null : previousSession.activityCursor,
-          hasMoreActivities: activeProfileDeleted ? false : previousSession.hasMoreActivities
+          activityCursor: activeProfileDeleted
+            ? null
+            : previousSession.activityCursor,
+          hasMoreActivities: activeProfileDeleted
+            ? false
+            : previousSession.hasMoreActivities
         }
       }
     },
@@ -53,7 +62,9 @@ export function useDeleteProfileMutation(): UseDeleteProfileMutationResult {
         queryClient.invalidateQueries({ queryKey: queryKeys.auth.session }),
         queryClient.invalidateQueries({ queryKey: ['profiles'] }),
         queryClient.invalidateQueries({ queryKey: ['relationships'] }),
-        queryClient.invalidateQueries({ queryKey: ['community-relationships'] }),
+        queryClient.invalidateQueries({
+          queryKey: ['community-relationships']
+        }),
         queryClient.invalidateQueries({ queryKey: ['community-members'] }),
         queryClient.invalidateQueries({ queryKey: ['home'] }),
         queryClient.invalidateQueries({ queryKey: ['activity'] }),
@@ -62,9 +73,13 @@ export function useDeleteProfileMutation(): UseDeleteProfileMutationResult {
         queryClient.invalidateQueries({ queryKey: ['profile-directory-page'] }),
         queryClient.invalidateQueries({ queryKey: ['profile-edit-page'] }),
         queryClient.invalidateQueries({ queryKey: ['community-forum-page'] }),
-        queryClient.invalidateQueries({ queryKey: ['community-forum-composer-page'] }),
+        queryClient.invalidateQueries({
+          queryKey: ['community-forum-composer-page']
+        }),
         queryClient.invalidateQueries({ queryKey: ['community-edit-page'] }),
-        queryClient.invalidateQueries({ queryKey: ['community-forum-topic-page'] }),
+        queryClient.invalidateQueries({
+          queryKey: ['community-forum-topic-page']
+        }),
         queryClient.invalidateQueries({ queryKey: ['community-members-page'] }),
         queryClient.invalidateQueries({ queryKey: ['profile-messages-page'] })
       ])

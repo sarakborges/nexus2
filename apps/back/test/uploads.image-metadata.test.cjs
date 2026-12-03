@@ -70,9 +70,15 @@ function jpeg(width, height) {
     (width >> 8) & 0xff,
     width & 0xff,
     3,
-    1, 0x11, 0,
-    2, 0x11, 0,
-    3, 0x11, 0
+    1,
+    0x11,
+    0,
+    2,
+    0x11,
+    0,
+    3,
+    0x11,
+    0
   ])
   const segment = Buffer.alloc(4 + payload.length)
   segment[0] = 0xff
@@ -111,27 +117,46 @@ test('reads dimensions from JPEG, PNG, GIF, WebP and AVIF headers', () => {
   ]
 
   for (const [bytes, contentType] of cases) {
-    assert.deepEqual(getImageDimensions(bytes, contentType), {
-      width: 640,
-      height: 480
-    }, contentType + ' dimensions')
+    assert.deepEqual(
+      getImageDimensions(bytes, contentType),
+      {
+        width: 640,
+        height: 480
+      },
+      contentType + ' dimensions'
+    )
   }
 })
 
 test('accepts a 1024-by-1024 image at the configured boundary', () => {
-  assert.equal(isImageDimensionsWithinLimits({ width: 1024, height: 1024 }), true)
+  assert.equal(
+    isImageDimensionsWithinLimits({ width: 1024, height: 1024 }),
+    true
+  )
 })
 
 test('rejects images with either edge above 1024px', () => {
   assert.equal(isImageDimensionsWithinLimits({ width: 1025, height: 1 }), false)
-  assert.equal(isImageDimensionsWithinLimits({ width: 1024, height: 1025 }), false)
+  assert.equal(
+    isImageDimensionsWithinLimits({ width: 1024, height: 1025 }),
+    false
+  )
   assert.equal(isImageDimensionsWithinLimits({ width: 0, height: 1 }), false)
 })
 
 test('returns no dimensions for truncated or malformed image headers', () => {
   assert.equal(getImageDimensions(png(1, 1).subarray(0, 23), 'image/png'), null)
-  assert.equal(getImageDimensions(Buffer.from([0xff, 0xd8, 0xff, 0xc0]), 'image/jpeg'), null)
+  assert.equal(
+    getImageDimensions(Buffer.from([0xff, 0xd8, 0xff, 0xc0]), 'image/jpeg'),
+    null
+  )
   assert.equal(getImageDimensions(gif(1, 1).subarray(0, 9), 'image/gif'), null)
-  assert.equal(getImageDimensions(webpVp8x(1, 1).subarray(0, 29), 'image/webp'), null)
-  assert.equal(getImageDimensions(Buffer.from('not-an-avif'), 'image/avif'), null)
+  assert.equal(
+    getImageDimensions(webpVp8x(1, 1).subarray(0, 29), 'image/webp'),
+    null
+  )
+  assert.equal(
+    getImageDimensions(Buffer.from('not-an-avif'), 'image/avif'),
+    null
+  )
 })

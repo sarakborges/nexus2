@@ -1,10 +1,10 @@
+import type { NotificationActivityEntryProps } from './NotificationActivityEntry.types'
 import type { RecentActivity } from '@nexus/common'
 
 import { AccountIdentityLink } from '@/Components/Molecules/AccountIdentityLink'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
 
-import type { NotificationActivityEntryProps } from './NotificationActivityEntry.types'
 import './NotificationActivityEntry.style.scss'
 
 function getActivityHref(activity: RecentActivity): string {
@@ -62,7 +62,10 @@ export function NotificationActivityEntry({
       name={activity.profile.name}
       picture={activity.profile.picture}
       secondary={`@${activity.profile.url}`}
-      className={['notification-activity-entry', activity.isRead ? 'is-read' : 'is-unread'].join(' ')}
+      className={[
+        'notification-activity-entry',
+        activity.isRead ? 'is-read' : 'is-unread'
+      ].join(' ')}
       avatarClassName="notification-activity-entry__avatar"
       copyClassName="notification-activity-entry__copy"
       nameClassName="notification-activity-entry__name"

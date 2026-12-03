@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
-
-import { getProfileByUrl } from '@/Services/Profile'
-import { queryKeys } from '@/Services/Query/queryKeys'
 import type {
   UseProfileByUrlOptions,
   UseProfileByUrlResult
 } from './useProfileByUrl.types'
+import { useQuery } from '@tanstack/react-query'
+
+import { getProfileByUrl } from '@/Services/Profile'
+import { queryKeys } from '@/Services/Query/queryKeys'
 
 export function useProfileByUrl({
   url,

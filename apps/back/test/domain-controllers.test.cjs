@@ -5,10 +5,18 @@ const { test } = require('node:test')
 const { RequestMethod } = require('@nestjs/common')
 const { METHOD_METADATA, PATH_METADATA } = require('@nestjs/common/constants')
 const { DomainController } = require('../dist/api/domain/domain.controller.js')
-const { ProfilesController } = require('../dist/api/domain/profiles.controller.js')
-const { ProfileMessagesController } = require('../dist/api/domain/profile-messages.controller.js')
-const { CommunitiesController } = require('../dist/api/domain/communities.controller.js')
-const { RelationshipsController } = require('../dist/api/domain/relationships.controller.js')
+const {
+  ProfilesController
+} = require('../dist/api/domain/profiles.controller.js')
+const {
+  ProfileMessagesController
+} = require('../dist/api/domain/profile-messages.controller.js')
+const {
+  CommunitiesController
+} = require('../dist/api/domain/communities.controller.js')
+const {
+  RelationshipsController
+} = require('../dist/api/domain/relationships.controller.js')
 
 const controllers = [
   DomainController,
@@ -74,18 +82,22 @@ const expectedRoutes = [
 ]
 
 test('domain controllers preserve the complete HTTP route inventory', () => {
-  const routes = controllers.flatMap(ControllerClass =>
-    Object.getOwnPropertyNames(ControllerClass.prototype).flatMap(methodName => {
-      const handler = ControllerClass.prototype[methodName]
-      if (typeof handler !== 'function') return []
+  const routes = controllers.flatMap((ControllerClass) =>
+    Object.getOwnPropertyNames(ControllerClass.prototype).flatMap(
+      (methodName) => {
+        const handler = ControllerClass.prototype[methodName]
+        if (typeof handler !== 'function') return []
 
-      const path = Reflect.getMetadata(PATH_METADATA, handler)
-      const requestMethod = Reflect.getMetadata(METHOD_METADATA, handler)
-      if (path === undefined || requestMethod === undefined) return []
+        const path = Reflect.getMetadata(PATH_METADATA, handler)
+        const requestMethod = Reflect.getMetadata(METHOD_METADATA, handler)
+        if (path === undefined || requestMethod === undefined) return []
 
-      const method = RequestMethod[requestMethod]
-      return (Array.isArray(path) ? path : [path]).map(route => `${method} ${route}`)
-    })
+        const method = RequestMethod[requestMethod]
+        return (Array.isArray(path) ? path : [path]).map(
+          (route) => `${method} ${route}`
+        )
+      }
+    )
   )
 
   assert.deepEqual(routes.sort(), expectedRoutes.sort())
