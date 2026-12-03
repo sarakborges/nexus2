@@ -637,5 +637,5 @@ test('global navigation renders inside the root before route content and remains
   assert.ok(navigationPosition >= 0)
   assert.ok(routesPosition > navigationPosition)
   assert.doesNotMatch(component, /createPortal|react-dom/)
-  assert.match(styles, /\\.floating-navigation\\s*\\{\\s*position:\\s*sticky;[\\s\\S]*?top:\\s*0;/)
+  assert.match(styles, /\.floating-navigation\s*\{\s*position:\s*sticky;[\s\S]*?top:\s*0;/)
 })
