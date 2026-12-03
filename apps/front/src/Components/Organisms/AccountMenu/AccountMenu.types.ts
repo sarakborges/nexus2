@@ -7,7 +7,6 @@ export type AccountMenuProps = {
   hasProfiles: boolean
   currentProfileId: string | null
   currentProfile: Profile | null
-  editProfileRoute: string | null
   profilesLoading: boolean
   profilesError: boolean
   profilesSuccess: boolean

@@ -125,39 +125,6 @@
     }
   }
 
-  &--icon-transparent {
-    display: inline-grid;
-    place-items: center;
-    position: relative;
-    width: var(--nexus-icon-button-size, 40px);
-    min-width: var(--nexus-icon-button-size, 40px);
-    height: var(--nexus-icon-button-size, 40px);
-    min-height: var(--nexus-icon-button-size, 40px);
-    flex: 0 0 var(--nexus-icon-button-size, 40px);
-    padding: 0;
-    border-color: transparent;
-    border-radius: var(--nexus-control-radius);
-    background-color: transparent;
-    color: var(--text-color);
-
-    svg {
-      width: var(--nexus-icon-size, 20px);
-      height: var(--nexus-icon-size, 20px);
-    }
-
-    &:not(:disabled):not([aria-disabled='true']):hover,
-    &:not(:disabled):not([aria-disabled='true']):focus-visible {
-      border-color: transparent;
-      background-color: var(--color-primary);
-      color: #fff;
-    }
-
-    &:not(:disabled):active {
-      background-color: var(--color-secondary-strong);
-      color: #fff;
-    }
-  }
-
   &--menu,
   &--menu-danger {
     display: flex;

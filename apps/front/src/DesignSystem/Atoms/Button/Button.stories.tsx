@@ -10,7 +10,7 @@ const meta = {
   argTypes: {
     variation: {
       control: 'select',
-      options: ['primary', 'secondary', 'cancel', 'transparent', 'icon', 'icon-transparent']
+      options: ['primary', 'secondary', 'cancel', 'transparent']
     }
   }
 } satisfies Meta<typeof Button>
@@ -33,10 +33,6 @@ export const Cancel: Story = {
 
 export const Transparent: Story = {
   args: { variation: 'transparent' }
-}
-
-export const IconTransparent: Story = {
-  args: { variation: 'icon-transparent', children: '＋' }
 }
 
 export const Disabled: Story = {

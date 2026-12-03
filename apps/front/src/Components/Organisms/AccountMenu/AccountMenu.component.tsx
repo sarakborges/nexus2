@@ -2,24 +2,21 @@ import type { AccountMenuProps } from './AccountMenu.types'
 import type { IconType } from 'react-icons'
 import {
   FiChevronDown,
-  FiCopy,
-  FiEdit3,
   FiLogOut,
   FiPlusCircle,
   FiSettings,
   FiSliders,
   FiTrash2,
   FiUser,
-  FiUserPlus
+  FiUserPlus,
+  FiUsers
 } from 'react-icons/fi'
-
-import { Link } from 'react-router'
 
 import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
 import { FloatingNavigationMenu } from '@/Components/Molecules/FloatingNavigationMenu'
 import { ProfileSwitcher } from '@/Components/Organisms/ProfileSwitcher'
 import { ROUTES } from '@/Constants/routes'
-import { Button } from '@/DesignSystem'
+import { Button, ButtonLink } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { getProfileDuplicationLocationState } from '@/Utils/profileDuplication.utils'
 
@@ -53,7 +50,6 @@ export function AccountMenu({
   hasProfiles,
   currentProfileId,
   currentProfile,
-  editProfileRoute,
   profilesLoading,
   profilesError,
   profilesSuccess,
@@ -75,38 +71,15 @@ export function AccountMenu({
 
   const groups: AccountMenuItem[][] = [
     [
-      ...(editProfileRoute
-        ? [
-            {
-              kind: 'link' as const,
-              key: 'edit-profile',
-              to: editProfileRoute,
-              label: t('PROFILE_EDIT'),
-              Icon: FiEdit3
-            }
-          ]
-        : []),
-      ...(currentProfile
-        ? [
-            {
-              kind: 'link' as const,
-              key: 'duplicate-profile',
-              to: ROUTES.createProfile,
-              state: getProfileDuplicationLocationState(currentProfile),
-              label: t('PROFILE_DUPLICATE'),
-              Icon: FiCopy
-            }
-          ]
-        : [])
-    ],
-    [
       {
         kind: 'link',
-        key: 'create-profile',
-        to: ROUTES.createProfile,
-        label: t('HOME_CREATE_PROFILE'),
-        Icon: FiUserPlus
-      },
+        key: 'my-profiles',
+        to: ROUTES.myProfiles,
+        label: t('NAVIGATION_MY_PROFILES'),
+        Icon: FiUsers
+      }
+    ],
+    [
       {
         kind: 'link',
         key: 'create-community',
@@ -198,13 +171,13 @@ export function AccountMenu({
       }
     >
       <div
-        className="floating-navigation__menu floating-navigation__menu--account"
+        className="account-menu"
         id="floating-account-menu"
         role="menu"
         aria-label={t('NAVIGATION_ACCOUNT_MENU')}
       >
         {groups.map((group, groupIndex) => (
-          <div className="floating-navigation__menu-group" key={groupIndex}>
+          <div className="account-menu__group" key={groupIndex}>
             {groupIndex === 0 && (
               <ProfileSwitcher
                 profiles={profiles}
@@ -231,16 +204,16 @@ export function AccountMenu({
 
               if (item.kind === 'link') {
                 return (
-                  <Link
+                  <ButtonLink
                     key={item.key}
-                    className="floating-navigation__menu-item"
+                    variation="menu"
                     to={item.to}
                     state={item.state}
                     role="menuitem"
                     onClick={onClose}
                   >
                     {content}
-                  </Link>
+                  </ButtonLink>
                 )
               }
 

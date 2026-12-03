@@ -6,7 +6,6 @@ export type ButtonVariation =
   | 'cancel'
   | 'transparent'
   | 'icon'
-  | 'icon-transparent'
   | 'menu'
   | 'menu-danger'
   | 'danger-ghost'

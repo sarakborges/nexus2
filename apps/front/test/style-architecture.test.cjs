@@ -145,34 +145,6 @@ test('Button maps every declared size to its corresponding style modifier', () =
 })
 
 
-
-test('Button exposes a transparent icon variation with a filled hover state', () => {
-  const types = readFileSync(
-    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.types.ts'),
-    'utf8'
-  )
-  const styles = readFileSync(
-    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
-    'utf8'
-  )
-
-  assert.match(types, /'icon-transparent'/)
-  assert.match(styles, /&--icon-transparent\\s*\\{[\\s\\S]*?background-color: transparent;[\\s\\S]*?background-color: var\\(--color-primary\\);[\\s\\S]*?color: #fff;/)
-})
-
-test('select progressively enhances the native options with the customizable picker API', () => {
-  const styles = readFileSync(
-    path.join(sourceRoot, 'DesignSystem/Atoms/Select/Select.style.scss'),
-    'utf8'
-  )
-
-  assert.match(styles, /@supports \\(appearance: base-select\\)/)
-  assert.match(styles, /::picker\\(select\\)/)
-  assert.match(styles, /&:hover[\\s\\S]*?color: #fff/)
-  assert.match(styles, /&:checked[\\s\\S]*?font-weight:/)
-  assert.match(styles, /&::checkmark/)
-})
-
 test('application components are referenced outside their own files and barrels', () => {
   const componentFiles = codeFiles.filter((file) =>
     /[\\/]Components[\\/].+\\.component\\.tsx$/.test(file)

@@ -1,13 +1,29 @@
-.floating-navigation {
-  &__menu--account {
-    align-content: start;
-    gap: var(--nexus-space-3, 12px);
-    padding: var(--nexus-space-3, 12px);
-  }
+.account-menu {
+  position: absolute;
+  z-index: 121;
+  top: calc(100% + 10px);
+  right: 0;
+  display: grid;
+  align-content: start;
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(72vh, 560px);
+  gap: var(--nexus-space-2);
+  overflow-y: auto;
+  padding: var(--nexus-space-2);
+  border: var(--nexus-border-width, 2px) solid var(--color-border);
+  border-radius: var(--nexus-card-radius);
+  background: var(--color-surface);
+  box-shadow: var(--nexus-menu-shadow, var(--nexus-card-shadow));
+  color: var(--text-color);
 
-  &__menu-group {
+  &__group {
     display: grid;
     min-width: 0;
-    gap: var(--nexus-space-1, 4px);
+    gap: var(--nexus-space-1);
+
+    & + & {
+      padding-top: var(--nexus-space-2);
+      border-top: var(--nexus-border-width, 2px) solid var(--color-border);
+    }
   }
 }
