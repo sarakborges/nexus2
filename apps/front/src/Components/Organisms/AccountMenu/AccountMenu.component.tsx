@@ -204,8 +204,7 @@ export function AccountMenu({
             return (
               <Button
                 key={item.key}
-                variation="transparent"
-                className={className}
+                variation={item.isDanger ? 'menu-danger' : 'menu'}
                 type="button"
                 role="menuitem"
                 disabled={item.disabled}
