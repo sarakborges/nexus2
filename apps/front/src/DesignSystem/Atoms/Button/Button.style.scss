@@ -58,6 +58,11 @@
     background-color: var(--color-surface-raised);
     color: var(--text-color);
 
+    svg {
+      width: var(--nexus-icon-size, 20px);
+      height: var(--nexus-icon-size, 20px);
+    }
+
     &:not(:disabled):not([aria-disabled='true']):hover {
       border-color: var(--color-primary-weak);
       background-color: var(--color-surface);
