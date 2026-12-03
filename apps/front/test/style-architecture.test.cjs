@@ -24,6 +24,45 @@ const sourceFiles = walk(sourceRoot)
 const styleFiles = sourceFiles.filter(file => /\.(?:css|scss|sass)$/i.test(file))
 const codeFiles = sourceFiles.filter(file => /\.(?:ts|tsx|js|jsx)$/i.test(file))
 
+test('shared components are not restyled through parent component selectors', () => {
+  const forbiddenSelectors = [
+    ['Components/Molecules/ActionConfirmationModal/ActionConfirmationModal.style.scss', /\.button\b/],
+    ['Components/Molecules/AvatarUploadField/AvatarUploadField.style.scss', /\.(?:button|input)\b/],
+    ['Components/Molecules/FloatingNavigationSearch/FloatingNavigationSearch.style.scss', /\.(?:input|select)\b|\bbutton\s*\{/],
+    ['Components/Molecules/PaginatedListControls/PaginatedListControls.style.scss', /\.input\b/],
+    ['Components/Molecules/SocialPreviewPanel/SocialPreviewPanel.style.scss', /\.(?:button|social-panel)\b/],
+    ['Components/Organisms/AccountMenu/AccountMenu.style.scss', /\.button\b/],
+    ['Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss', /\.button\b/],
+    ['Components/Organisms/AuthFormPanel/AuthFormPanel.style.scss', /\.button\b/],
+    ['Components/Organisms/NotificationsMenu/NotificationsMenu.style.scss', /\.button\b/],
+    ['Components/Organisms/ProfileSettingsModal/ProfileSettingsModal.style.scss', /\.button\b/],
+    ['Components/Organisms/ProfileSwitcher/ProfileSwitcher.style.scss', /\.button\b|\.identity-avatar\b/],
+    ['Components/Organisms/RichTextEditor/RichTextEditor.style.scss', /\.input\b/],
+    ['Components/Organisms/RichTextToolbar/RichTextToolbar.style.scss', /\.select\b/],
+    ['Components/Templates/AuthenticatedPageTemplate/AuthenticatedPageTemplate.style.scss', /\.request-state\b/],
+    ['Components/Templates/EntityFormPageLayout/EntityFormPageLayout.style.scss', /\.button\b/],
+    ['Components/Templates/SocialPageLayout/SocialPageLayout.style.scss', /\.(?:account-card|social-panel|request-state|profile-message-form)\b/],
+    ['Pages/CommunityForumPage/CommunityForumPage.style.scss', /\.request-state\b/],
+    ['Pages/MyProfilesPage/MyProfilesPage.style.scss', /\.button\b/],
+    ['Components/Organisms/ToastViewport/ToastViewport.style.scss', /\.toast\b/],
+    ['Components/Molecules/ProfileMessageItem/ProfileMessageItem.style.scss', /\.account-card__link\b|\.profile-message__action\b/]
+  ]
+
+  const violations = forbiddenSelectors.flatMap(([relativePath, pattern]) => {
+    const styles = readFileSync(path.join(sourceRoot, relativePath), 'utf8')
+    return pattern.test(styles) ? [relativePath] : []
+  })
+
+  assert.deepEqual(violations, [])
+})
+
+test('global reset preserves inherited font sizes and native focus outlines', () => {
+  const reset = readFileSync(path.join(sourceRoot, 'Assets/reset.css'), 'utf8')
+
+  assert.doesNotMatch(reset, /font-size:\\s*0\\s*;/)
+  assert.doesNotMatch(reset, /outline:\\s*none\\s*;/)
+})
+
 test('frontend styles do not use !important', () => {
   const violations = styleFiles.flatMap(file => {
     const content = readFileSync(file, 'utf8')
