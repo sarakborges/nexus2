@@ -15,6 +15,7 @@ export function ToastViewport() {
       {items.map((item) => (
         <Toast
           key={item.id}
+          mobileFullWidth
           duration={4500}
           tone={item.tone}
           role={item.tone === 'error' ? 'alert' : 'status'}
