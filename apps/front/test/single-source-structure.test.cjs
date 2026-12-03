@@ -388,8 +388,17 @@ test('global navigation remains hidden until the authenticated account has a pro
 
   assert.match(app, /hasAuthenticatedSession && hasProfiles && shouldInitializeAuth/)
   assert.match(initialization, /session\?\.user\.profiles\.length/)
-  assert.match(initialization, /session\.accessTokenExpiresAt > Date\.now\(\)/)
-  assert.match(routes, /session\.accessTokenExpiresAt > Date\.now\(\)/)
+  assert.match(initialization, /session && !authQuery\.isStale/)
+  assert.match(routes, /session && !authQuery\.isStale/)
+})
+
+test('auth session query expires and revalidates at the access token expiry', () => {
+  const source = readSource('Hooks/Auth/useAuthSession.hook.ts')
+
+  assert.match(source, /staleTime:\s*\(query\)\s*=>/)
+  assert.match(source, /query\.state\.data\?\.accessTokenExpiresAt/)
+  assert.match(source, /refetchInterval:\s*\(query\)\s*=>/)
+  assert.match(source, /refetchIntervalInBackground:\s*true/)
 })
 
 test('preference option owns its styles rather than relying on the selector parent', () => {
