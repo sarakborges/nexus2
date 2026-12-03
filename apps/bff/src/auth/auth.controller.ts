@@ -1,12 +1,11 @@
-import { Body, Controller, Get, Header, HttpCode, HttpException, HttpStatus, Post, Req, Res, UnauthorizedException } from '@nestjs/common'
+import { Body, Controller, HttpCode, HttpException, HttpStatus, Post, Req, Res, UnauthorizedException } from '@nestjs/common'
 import { getClientIp } from '../client-ip.util'
 import { HttpService } from '@nestjs/axios'
 import axios from 'axios'
 import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator'
 import type { Request, Response } from 'express'
 import type { AuthTokenPair } from '@nexus/common'
-import { getAccessTokenStatus } from './access-token.util'
-import { ACCESS_COOKIE, clearAuthCookies, getCookie, REFRESH_COOKIE, writeAuthCookies } from './cookie.util'
+import { clearAuthCookies, getCookie, REFRESH_COOKIE, writeAuthCookies } from './cookie.util'
 import { getBackendUrl } from '../backend-url.util'
 import { assertSameOrigin } from '../origin.util'
 
@@ -36,37 +35,6 @@ export class AuthController {
     assertSameOrigin(req)
     return this.authenticate('sign-in', body, req, res)
   }
-  @Get('session-status')
-  @Header('Cache-Control', 'no-store')
-  async getSessionStatus(
-    @Req() req: Request
-  ): Promise<ReturnType<typeof getAccessTokenStatus>> {
-    const token = getCookie(req, ACCESS_COOKIE)
-    const status = getAccessTokenStatus(token)
-    if (!status.valid || !token) return status
-
-    try {
-      await this.http.axiosRef.get(`${this.backUrl}/auth/session-status`, {
-        headers: { Authorization: 'Bearer ' + token }
-      })
-      return status
-    } catch (error) {
-      if (axios.isAxiosError(error)) {
-        const upstreamStatus = error.response?.status
-        if (upstreamStatus === HttpStatus.UNAUTHORIZED || upstreamStatus === HttpStatus.FORBIDDEN) {
-          return { valid: false, expiresAt: null }
-        }
-
-        throw new HttpException(
-          error.response?.data ?? { message: 'BACKEND_UNAVAILABLE' },
-          upstreamStatus ?? HttpStatus.BAD_GATEWAY
-        )
-      }
-
-      throw error
-    }
-  }
-
   @Post('refresh')
   @HttpCode(200)
   async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<AuthResponse> {
