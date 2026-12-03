@@ -10,6 +10,11 @@ export function useAuthSession(): UseAuthSessionResult {
     queryKey: queryKeys.auth.session,
     queryFn: getCurrentAuthSession,
     retry: false,
-    staleTime: Infinity
+    staleTime: (query) => {
+      const expiresAt = query.state.data?.accessTokenExpiresAt
+      return typeof expiresAt === 'number'
+        ? Math.max(0, expiresAt - Date.now())
+        : 0
+    }
   })
 }
