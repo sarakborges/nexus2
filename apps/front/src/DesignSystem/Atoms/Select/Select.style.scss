@@ -7,19 +7,18 @@
 
   appearance: auto;
   -webkit-appearance: menulist;
-  background-color: var(--color-surface);
   color: var(--text-color);
   font: inherit;
-}
 
-.select option {
-  background-color: var(--color-surface);
-  color: var(--text-color);
-  font: inherit;
-}
+  option {
+    padding: var(--nexus-space-2) var(--nexus-space-3);
+    background-color: var(--color-neutral-weak);
+    color: var(--text-color);
+    font: inherit;
+    font-size: 14px;
+  }
 
-@supports (appearance: base-select) and selector(.select::picker(select)) {
-  .select {
+  @supports (appearance: base-select) and selector(.select::picker(select)) {
     appearance: base-select;
     display: flex;
     align-items: center;
@@ -54,31 +53,28 @@
       align-items: center;
       min-height: var(--nexus-control-height, 40px);
       gap: var(--nexus-space-3);
-      padding: var(--nexus-space-2) var(--nexus-space-3);
       border: 0;
       border-radius: var(--nexus-control-radius);
       background: transparent;
-      color: var(--text-color);
-      font: inherit;
       cursor: pointer;
-
-      &:hover,
-      &:focus-visible {
-        background: var(--color-primary);
-        color: #fff;
-      }
-
-      &:checked {
-        background: var(--color-primary-strong);
-        color: #fff;
-        font-weight: var(--font-weight-semibold, 600);
-      }
-
-      &::checkmark {
-        margin-inline-start: auto;
-        color: currentColor;
-      }
     }
+  }
+
+  .select option:hover,
+  .select option:focus-visible {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .select option:checked {
+    background: var(--color-primary-strong);
+    color: #fff;
+    font-weight: var(--font-weight-semibold, 600);
+  }
+
+  .select option::checkmark {
+    margin-inline-start: auto;
+    color: currentColor;
   }
 }
 

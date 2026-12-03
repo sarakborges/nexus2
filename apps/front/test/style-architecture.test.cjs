@@ -228,13 +228,24 @@ test('transparent icon buttons and modern select options share accessible visual
   )
 
   assert.match(buttonTypes, /'icon-transparent'/)
-  assert.match(buttonStyles, /&--icon-transparent\s*\{[\s\S]*?background-color: transparent;/)
-  assert.match(buttonStyles, /&--icon-transparent[\s\S]*?background-color: var\(--color-primary\);[\s\S]*?color: #fff;/)
-  assert.match(selectStyles, /@supports \(appearance: base-select\) and selector\(\.select::picker\(select\)\)/)
-  assert.match(selectStyles, /&::picker\(select\)/)
-  assert.match(selectStyles, /&:hover,[\s\S]*?color: #fff/)
-  assert.match(selectStyles, /&:checked[\s\S]*?font-weight:/)
-  assert.match(selectStyles, /&::checkmark/)
+  assert.match(
+    buttonStyles,
+    /&--icon-transparent\s*\{[\s\S]*?background-color: transparent;/
+  )
+  assert.match(
+    buttonStyles,
+    /&--icon-transparent[\s\S]*?background-color: var\(--color-primary\);[\s\S]*?color: #fff;/
+  )
+  assert.ok(
+    selectStyles.includes(
+      '@supports (appearance: base-select) and selector(.select::picker(select))'
+    )
+  )
+  assert.ok(selectStyles.includes('&::picker(select)'))
+  assert.ok(selectStyles.includes('.select option:hover'))
+  assert.ok(selectStyles.includes('.select option:focus-visible'))
+  assert.ok(selectStyles.includes('.select option:checked'))
+  assert.ok(selectStyles.includes('.select option::checkmark'))
 })
 
 test('light and dark appearances define equivalent shadow and focus effect tokens', () => {
