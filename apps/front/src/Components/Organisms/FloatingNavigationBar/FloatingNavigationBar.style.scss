@@ -22,16 +22,6 @@
     min-height: 64px;
     padding: var(--nexus-space-2) var(--nexus-space-3);
   }
-  &__account-trigger.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    border: 0;
-    background: transparent;
-    color: var(--text-color);
-    cursor: pointer;
-  }
   &__brand {
     display: inline-flex;
     align-items: center;
@@ -66,14 +56,6 @@
     gap: var(--nexus-space-2);
     flex: 0 0 auto;
   }
-  &__account-trigger.button {
-    gap: var(--nexus-space-2);
-    max-width: 240px;
-    min-height: 40px;
-    padding: var(--nexus-space-2);
-    border-radius: var(--nexus-card-radius);
-    text-align: left;
-  }
   &__account-icon {
     display: none;
     width: var(--nexus-icon-size, 20px);
@@ -91,11 +73,7 @@
     flex: 0 0 var(--nexus-icon-size, 20px);
     color: var(--color-neutral);
   }
-  &__account-trigger.button:hover {
-    background: var(--color-background);
-  }
   &__sidebar-link:focus-visible,
-  &__account-trigger.button:focus-visible,
   &__menu-item:focus-visible {
     outline: 2px solid var(--color-primary-strong);
     outline-offset: 2px;
@@ -118,28 +96,6 @@
     border: 0;
     background: transparent;
     box-shadow: none;
-  }
-  &__sidebar-toggle.button {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    width: 100%;
-    min-height: 46px;
-    flex: 0 0 auto;
-    gap: var(--nexus-space-3);
-    padding: 0 var(--nexus-space-3);
-    border: 0;
-    border-radius: var(--nexus-card-radius);
-    background: transparent;
-    color: var(--text-color);
-    font: inherit;
-    font-size: 14px;
-    text-align: left;
-    cursor: pointer;
-
-    &:hover {
-      background: var(--color-background);
-    }
   }
   &__menu {
     position: absolute;
@@ -183,10 +139,6 @@
       background: var(--color-background);
     }
 
-    &:disabled {
-      cursor: wait;
-      opacity: 0.6;
-    }
   }
   &__notification-container {
     position: relative;
@@ -213,27 +165,15 @@
       object-fit: cover;
     }
   }
-  &__sidebar-backdrop.button {
+  &__sidebar-backdrop {
     display: none;
   }
 
-  &__sidebar-toggle {
-    svg {
-      width: var(--nexus-icon-size, 20px);
-      height: var(--nexus-icon-size, 20px);
-      flex: 0 0 var(--nexus-icon-size, 20px);
-      color: var(--color-neutral);
-    }
-  }
   &.is-collapsed &__sidebar {
     width: 68px;
     padding-inline: var(--nexus-space-2);
   }
 
-  &.is-collapsed &__sidebar-toggle.button {
-    justify-content: flex-start;
-    padding-inline: var(--nexus-space-3);
-  }
 
   &.is-collapsed &__sidebar-toggle span {
     display: none;
@@ -268,34 +208,16 @@
       width: 64px;
     }
 
-    &__sidebar-backdrop.button {
+    &__sidebar-backdrop {
       position: fixed;
       z-index: 118;
       inset: 58px 0 0;
       display: block;
       box-sizing: border-box;
-      width: 100%;
       height: calc(100dvh - 58px);
-      min-height: 0;
-      padding: 0;
-      border: 0;
-      border-radius: var(--nexus-card-radius);
-      background: rgb(0 0 0 / 38%);
-      box-shadow: none;
-      cursor: default;
-
-      &.button--transparent:not(:disabled):not([aria-disabled='true']):hover {
-        border-color: transparent;
-        background: rgb(0 0 0 / 38%);
-        box-shadow: none;
-      }
-
-      &.button--transparent:active {
-        box-shadow: none;
-      }
     }
 
-    &.is-collapsed &__sidebar-backdrop.button {
+    &.is-collapsed &__sidebar-backdrop {
       display: none;
     }
 
@@ -309,14 +231,6 @@
         height: 20px;
         flex-basis: 20px;
       }
-    }
-
-    &__account-trigger.button {
-      width: 40px;
-      min-width: 40px;
-      flex: 0 0 40px;
-      gap: 0;
-      padding: var(--nexus-space-1);
     }
 
     &__account-label,
