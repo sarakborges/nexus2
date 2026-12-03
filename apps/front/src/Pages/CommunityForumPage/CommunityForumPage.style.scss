@@ -4,10 +4,6 @@
   &__replies {
     display: grid;
     gap: var(--nexus-space-3, 12px);
-
-    > .request-state {
-      width: 100%;
-    }
   }
 
   &__join {
