@@ -34,7 +34,7 @@ export function InsertImageButton({
       </ToolbarButton>
       <Input
         ref={inputRef}
-        className="rich-text-editor__file-input"
+        hidden
         type="file"
         accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
         aria-label={label}
