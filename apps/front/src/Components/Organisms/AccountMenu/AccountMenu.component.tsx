@@ -183,15 +183,6 @@ export function AccountMenu({
             />
           )}
           {group.map((item) => {
-            const className = [
-              'floating-navigation__menu-item',
-              item.kind === 'action' && item.isDanger
-                ? 'floating-navigation__menu-item--danger'
-                : null
-            ]
-              .filter(Boolean)
-              .join(' ')
-
             const content = (
               <>
                 <item.Icon aria-hidden="true" />
@@ -203,7 +194,7 @@ export function AccountMenu({
               return (
                 <Link
                   key={item.key}
-                  className={className}
+                  className="floating-navigation__menu-item"
                   to={item.to}
                   state={item.state}
                   role="menuitem"
