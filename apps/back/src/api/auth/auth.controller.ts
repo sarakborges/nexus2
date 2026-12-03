@@ -43,11 +43,11 @@ export class AuthController {
   @UseGuards(JwtAccessGuard)
   sessionStatus(
     @Req()
-    request: { accessTokenExpiresAt?: number }
+    request: { accessTokenExpiresAt: number }
   ): { valid: true; expiresAt: number } {
     return {
       valid: true,
-      expiresAt: request.accessTokenExpiresAt ?? 0
+      expiresAt: request.accessTokenExpiresAt
     }
   }
 
