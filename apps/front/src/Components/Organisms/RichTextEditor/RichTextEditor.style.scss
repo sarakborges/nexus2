@@ -5,10 +5,6 @@
   color: var(--text-color);
   font-size: 14px;
 
-  &__file-input.input {
-    display: none;
-  }
-
   &__upload-error {
     flex-basis: 100%;
     padding: var(--nexus-space-1) var(--nexus-space-2);
