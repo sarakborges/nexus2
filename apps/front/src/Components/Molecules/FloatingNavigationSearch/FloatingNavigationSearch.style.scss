@@ -1,8 +1,8 @@
 .floating-navigation {
   &__search-form {
     display: flex;
-    gap: var(--nexus-space-2);
     align-items: center;
+    gap: var(--nexus-space-2);
     box-sizing: border-box;
     width: min(100%, 420px);
     max-width: 420px;
@@ -10,49 +10,17 @@
     height: 44px;
     flex: 1 1 420px;
     margin-left: var(--nexus-space-4);
+  }
 
-    .input,
-    .select {
-      min-width: 0;
-    }
+  &__search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
 
-    .input {
-      width: auto;
-      flex: 1 1 auto;
-    }
-
-    input::placeholder {
-      color: var(--color-neutral);
-      opacity: 1;
-    }
-
-    .select {
-      width: 112px;
-      min-width: 84px;
-      flex: 0 1 112px;
-    }
-
-    option {
-      background: var(--color-surface);
-      color: var(--text-color);
-      font-size: 12px;
-    }
-
-    button {
-      display: grid;
-      place-items: center;
-      box-sizing: border-box;
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      padding: 0;
-      cursor: pointer;
-
-      svg {
-        width: var(--nexus-icon-size, 20px);
-        height: var(--nexus-icon-size, 20px);
-      }
-    }
+  &__search-scope {
+    width: 112px;
+    min-width: 84px;
+    flex: 0 1 112px;
   }
 
   &__collapsed-search {
@@ -73,11 +41,11 @@
       width: auto;
       max-width: 360px;
       flex: 1 1 300px;
+    }
 
-      .select {
-        width: 96px;
-        flex-basis: 96px;
-      }
+    &__search-scope {
+      width: 96px;
+      flex-basis: 96px;
     }
   }
 
@@ -87,36 +55,17 @@
       max-width: none;
       flex: 1 1 80px;
       margin-left: 0;
+    }
 
-      input {
-        width: 24px;
-        min-width: 0;
-        flex: 1 1 24px;
-        padding-inline: var(--nexus-space-2);
-        font-size: 11px;
-      }
-
-      .select {
-        width: 68px;
-        flex: 0 0 68px;
-      }
-
-      button {
-        width: 36px;
-        flex-basis: 36px;
-      }
+    &__search-scope {
+      width: 68px;
+      flex: 0 0 68px;
     }
   }
 
   @media (max-width: 420px) {
-    &__search-form {
-      .select {
-        display: none;
-      }
-
-      input {
-        padding-left: 7px;
-      }
+    &__search-scope {
+      display: none;
     }
   }
 }
