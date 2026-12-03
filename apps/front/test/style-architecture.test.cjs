@@ -144,6 +144,30 @@ test('Button maps every declared size to its corresponding style modifier', () =
   assert.match(styles, /&--dense\s*\{/)
 })
 
+
+test('application components are referenced outside their own files and barrels', () => {
+  const componentFiles = codeFiles.filter((file) =>
+    /[\\/]Components[\\/].+\\.component\\.tsx$/.test(file)
+  )
+  const orphanedComponents = componentFiles
+    .filter((file) => {
+      const componentName = path.basename(path.dirname(file))
+      return !codeFiles.some((candidate) => {
+        if (
+          candidate === file ||
+          ['index.ts', 'index.tsx'].includes(path.basename(candidate))
+        ) {
+          return false
+        }
+
+        return readFileSync(candidate, 'utf8').includes(componentName)
+      })
+    })
+    .map((file) => path.relative(sourceRoot, file))
+
+  assert.deepEqual(orphanedComponents, [])
+})
+
 test('component-owned style sheets are imported by their owning component', () => {
   const unimportedStyles = styleFiles
     .filter((file) => file.endsWith('.style.scss'))
