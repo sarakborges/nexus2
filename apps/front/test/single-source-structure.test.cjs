@@ -68,7 +68,7 @@ test('account menu renders one flat list without a profile switcher', () => {
   assert.doesNotMatch(source, /groups|groupIndex|account-menu__group|ProfileSwitcher/)
   assert.equal(count(source, /<ButtonLink\b/g), 1)
   assert.equal(count(source, /<Button\b/g), 2)
-  assert.ok(source.includes(\`key: 'my-profiles'\`))
+  assert.ok(source.includes(`key: 'my-profiles'`))
   assert.equal(count(source, /<item\.Icon\b/g), 1)
   assert.equal(count(source, /<span>\{item\.label\}<\/span>/g), 1)
   assert.ok(source.includes("key: 'display-settings'"))
@@ -158,6 +158,19 @@ test('profile sidebar renders friend and community previews from one configurati
   assert.match(source, /const previews:/)
   assert.match(source, /previews\.map\(/)
   assert.equal(count(source, /<EntityAvatarPreview\b/g), 1)
+})
+
+test('social sidebar profile pictures preserve their natural aspect ratio', () => {
+  const styles = readSource(
+    'Components/Organisms/SocialSidebar/SocialSidebar.style.scss'
+  )
+
+  assert.doesNotMatch(styles, /aspect-ratio:\s*1\s*;/)
+  assert.match(
+    styles,
+    /&__picture[\s\S]*?img[\s\S]*?height:\s*auto;[\s\S]*?object-fit:\s*contain;/
+  )
+  assert.doesNotMatch(styles, /height:\s*104px/)
 })
 
 test('community member sections share their card, request, list and pagination structure', () => {

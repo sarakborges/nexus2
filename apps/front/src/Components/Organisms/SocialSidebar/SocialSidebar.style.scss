@@ -32,8 +32,15 @@
     border: var(--nexus-border-width, 2px) solid var(--color-border);
     border-radius: var(--avatar-shape-radius);
     background: var(--avatar-background);
-    object-fit: cover;
-    aspect-ratio: 1;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      object-fit: contain;
+      object-position: center;
+    }
   }
 
   &__name {
@@ -74,8 +81,7 @@
 
     &__picture {
       width: 104px;
-      height: 104px;
-      aspect-ratio: 1;
+      height: auto;
     }
 
     &__name {
