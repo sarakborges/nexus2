@@ -147,3 +147,24 @@ test('BFF sign-in rejects a foreign Origin before sending credentials to the bac
     )
   })
 )
+
+
+test('allows explicitly configured local frontend alongside production origin', () => {
+  const previousOrigins = process.env.FRONTEND_ORIGINS
+  const previousOrigin = process.env.FRONTEND_ORIGIN
+  process.env.FRONTEND_ORIGINS = 'https://nexus-hope.vercel.app,http://localhost:5173'
+  process.env.FRONTEND_ORIGIN = 'https://nexus-hope.vercel.app'
+  try {
+    assert.doesNotThrow(() => assertSameOrigin(request('POST', 'http://localhost:5173')))
+    assert.doesNotThrow(() => assertSameOrigin(request('POST', 'https://nexus-hope.vercel.app')))
+    assert.throws(
+      () => assertSameOrigin(request('POST', 'https://attacker.example.com')),
+      error => error instanceof ForbiddenException && error.getStatus() === 403
+    )
+  } finally {
+    if (previousOrigins === undefined) delete process.env.FRONTEND_ORIGINS
+    else process.env.FRONTEND_ORIGINS = previousOrigins
+    if (previousOrigin === undefined) delete process.env.FRONTEND_ORIGIN
+    else process.env.FRONTEND_ORIGIN = previousOrigin
+  }
+})
