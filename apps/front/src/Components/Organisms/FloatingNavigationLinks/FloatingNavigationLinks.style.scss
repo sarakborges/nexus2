@@ -32,12 +32,12 @@
     }
   }
 
-  &.is-collapsed &__sidebar-link {
+.floating-navigation-sidebar.is-collapsed &__sidebar-link {
     justify-content: center;
     padding-inline: 0;
   }
 
-  &.is-collapsed &__sidebar-link span {
+  .floating-navigation-sidebar.is-collapsed &__sidebar-link span {
     display: none;
   }
 }
