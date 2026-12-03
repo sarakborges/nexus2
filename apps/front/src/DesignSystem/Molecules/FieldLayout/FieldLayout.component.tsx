@@ -1,5 +1,6 @@
-import { Label } from '@/DesignSystem/Atoms/Label'
 import type { FieldLayoutProps } from './FieldLayout.types'
+
+import { Label } from '@/DesignSystem/Atoms/Label'
 
 export function FieldLayout({
   id,

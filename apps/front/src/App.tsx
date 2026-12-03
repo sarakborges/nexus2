@@ -1,24 +1,24 @@
-import { lazy, Suspense, useState } from 'react'
+import { useAppInitialization } from './useAppInitialization'
+
+import { Suspense, lazy, useState } from 'react'
 
 import { ToastViewport } from '@/Components/Organisms/ToastViewport'
 import { AppRoutes } from '@/Routes'
 
-import { useAppInitialization } from './useAppInitialization'
-
 const FloatingNavigationBar = lazy(() =>
-  import('@/Components/Organisms/FloatingNavigationBar').then(module => ({
+  import('@/Components/Organisms/FloatingNavigationBar').then((module) => ({
     default: module.FloatingNavigationBar
   }))
 )
 
 const SettingsModal = lazy(() =>
-  import('@/Components/Organisms/SettingsModal').then(module => ({
+  import('@/Components/Organisms/SettingsModal').then((module) => ({
     default: module.SettingsModal
   }))
 )
 
 const ProfileSettingsModal = lazy(() =>
-  import('@/Components/Organisms/ProfileSettingsModal').then(module => ({
+  import('@/Components/Organisms/ProfileSettingsModal').then((module) => ({
     default: module.ProfileSettingsModal
   }))
 )

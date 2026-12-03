@@ -1,5 +1,6 @@
-import type { RefObject } from 'react'
 import type { ActivityFeedCursor, RecentActivity } from '@nexus/common'
+
+import type { RefObject } from 'react'
 
 export type UseHomePageActivityFeedOptions = {
   activities: RecentActivity[]

@@ -1,5 +1,6 @@
-import type { MouseEvent } from 'react'
 import type { RichTextEditorProps } from './RichTextEditor.types'
+
+import type { MouseEvent } from 'react'
 
 export type UseRichTextEditorOptions = Pick<RichTextEditorProps, 'onChange'>
 

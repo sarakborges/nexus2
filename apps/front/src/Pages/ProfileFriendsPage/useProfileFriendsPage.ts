@@ -1,7 +1,8 @@
+import type { UseProfileFriendsPageResult } from './useProfileFriendsPage.types'
+
 import { useMemo } from 'react'
 
 import { useProfileDirectoryPage } from '@/Hooks/Profile'
-import type { UseProfileFriendsPageResult } from './useProfileFriendsPage.types'
 
 export function useProfileFriendsPage(): UseProfileFriendsPageResult {
   const directory = useProfileDirectoryPage('friends')

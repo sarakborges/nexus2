@@ -1,9 +1,9 @@
 import type { LanguageFlagProps } from './LanguageFlag.types'
+
 import { LANGUAGE_FLAG_PATHS } from '@/Constants/languages'
 import { Portrait } from '@/DesignSystem'
 
 import './LanguageFlag.style.scss'
-
 
 export function LanguageFlag({ language }: LanguageFlagProps) {
   return (

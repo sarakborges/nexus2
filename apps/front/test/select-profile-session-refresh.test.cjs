@@ -20,9 +20,13 @@ function loadMutation(queryClient, services) {
     reportDiagnostics: true
   })
   const errors = (compiled.diagnostics ?? []).filter(
-    diagnostic => diagnostic.category === ts.DiagnosticCategory.Error
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error
   )
-  assert.deepEqual(errors, [], 'Profile selection hook should transpile without diagnostics')
+  assert.deepEqual(
+    errors,
+    [],
+    'Profile selection hook should transpile without diagnostics'
+  )
 
   let mutationOptions
   const loaded = new Module(filename, module)
@@ -34,7 +38,7 @@ function loadMutation(queryClient, services) {
     if (request === '@tanstack/react-query') {
       return {
         useQueryClient: () => queryClient,
-        useMutation: options => {
+        useMutation: (options) => {
           mutationOptions = options
           return options
         }
@@ -100,12 +104,12 @@ test('profile selection succeeds with the cached target profile while auth sessi
   const calls = []
   const queryClient = {
     getQueryData: () => previousSession,
-    getQueriesData: () => [[
-      ['profiles', 'owned', 'account-1', 1, 20],
-      { items: [profile] }
-    ]],
+    getQueriesData: () => [
+      [['profiles', 'owned', 'account-1', 1, 20], { items: [profile] }]
+    ],
     setQueryData(key, updater) {
-      const value = typeof updater === 'function' ? updater(previousSession) : updater
+      const value =
+        typeof updater === 'function' ? updater(previousSession) : updater
       calls.push({ type: 'setQueryData', key, value })
     },
     invalidateQueries: async ({ queryKey }) => {
@@ -128,8 +132,8 @@ test('profile selection succeeds with the cached target profile while auth sessi
   await assert.doesNotReject(options.mutationFn('profile-2'))
 
   assert.equal(refreshCalls, 1)
-  const sessionUpdate = calls.find(call =>
-    call.type === 'setQueryData' && call.key[0] === 'auth'
+  const sessionUpdate = calls.find(
+    (call) => call.type === 'setQueryData' && call.key[0] === 'auth'
   )
   assert.equal(sessionUpdate.value.user.currentProfile, 'profile-2')
   assert.deepEqual(sessionUpdate.value.currentProfile, profile)
@@ -140,11 +144,14 @@ test('profile selection succeeds with the cached target profile while auth sessi
   assert.equal(sessionUpdate.value.hasMoreActivities, false)
 
   await options.onSuccess()
-  assert.ok(calls.some(call =>
-    call.type === 'invalidateQueries' &&
-    call.key[0] === 'auth' &&
-    call.key[1] === 'session'
-  ))
+  assert.ok(
+    calls.some(
+      (call) =>
+        call.type === 'invalidateQueries' &&
+        call.key[0] === 'auth' &&
+        call.key[1] === 'session'
+    )
+  )
 })
 
 test('profile selection does not report success without a cached target profile when auth refresh fails', async () => {
@@ -180,6 +187,6 @@ test('profile selection does not report success without a cached target profile 
 
   await assert.rejects(
     getOptions().mutationFn('profile-2'),
-    error => error.message === 'CURRENT_PROFILE_UPDATE_FAILED'
+    (error) => error.message === 'CURRENT_PROFILE_UPDATE_FAILED'
   )
 })

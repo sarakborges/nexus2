@@ -1,9 +1,10 @@
+import type { UseAppInitializationResult } from './useAppInitialization.types'
+
 import { useLayoutEffect } from 'react'
 
 import { useAuthSession } from '@/Hooks/Auth'
 import { useTranslations } from '@/Hooks/Language'
 import { useThemePreference } from '@/Hooks/Theme'
-import type { UseAppInitializationResult } from './useAppInitialization.types'
 
 export function useAppInitialization(): UseAppInitializationResult {
   const { language } = useTranslations()
@@ -16,7 +17,8 @@ export function useAppInitialization(): UseAppInitializationResult {
   }, [language])
 
   return {
-    hasAuthenticatedSession: authQuery.isFetched && Boolean(authQuery.data?.user.id),
+    hasAuthenticatedSession:
+      authQuery.isFetched && Boolean(authQuery.data?.user.id),
     shouldInitializeAuth: authQuery.isFetched
   }
 }

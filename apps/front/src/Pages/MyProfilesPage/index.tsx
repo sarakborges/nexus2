@@ -1,3 +1,5 @@
+import { useMyProfilesPage } from './useMyProfilesPage'
+
 import { AccountCard } from '@/Components/Atoms/AccountCard'
 import { ActionConfirmationModal } from '@/Components/Molecules/ActionConfirmationModal'
 import { Pagination } from '@/Components/Molecules/Pagination'
@@ -5,11 +7,10 @@ import { RequestState } from '@/Components/Molecules/RequestState'
 import { EntityDirectoryGrid } from '@/Components/Organisms/EntityDirectoryGrid'
 import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { AuthenticatedPageTemplate } from '@/Components/Templates/AuthenticatedPageTemplate'
-import { Button, ButtonLink } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
+import { Button, ButtonLink } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { getProfileDuplicationLocationState } from '@/Utils/profileDuplication.utils'
-import { useMyProfilesPage } from './useMyProfilesPage'
 
 import './MyProfilesPage.style.scss'
 
@@ -79,7 +80,7 @@ export function MyProfilesPage() {
           onRetry={() => void profilesQuery.refetch()}
         >
           <EntityDirectoryGrid
-            entries={profiles.map(profile => {
+            entries={profiles.map((profile) => {
               const isCurrent = profile.id === currentProfileId
               return {
                 id: profile.id,

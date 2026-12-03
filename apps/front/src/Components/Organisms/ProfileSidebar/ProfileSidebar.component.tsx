@@ -1,9 +1,9 @@
+import type { ProfileSidebarProps } from './ProfileSidebar.types'
 
-import { SocialSidebar } from '@/Components/Organisms/SocialSidebar'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
+import { SocialSidebar } from '@/Components/Organisms/SocialSidebar'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import type { ProfileSidebarProps } from './ProfileSidebar.types'
 
 export function ProfileSidebar({
   profile,
@@ -22,17 +22,40 @@ export function ProfileSidebar({
       pictureVariant="profile"
       metadata={'@' + profile.url}
       relationshipActions={
-        showRelationshipActions
-          ? <RelationshipActions targetId={profile.id} relationship={relationship} />
-          : null
+        showRelationshipActions ? (
+          <RelationshipActions
+            targetId={profile.id}
+            relationship={relationship}
+          />
+        ) : null
       }
       navigationLabel={t('PROFILE_TITLE')}
       navigationItems={[
-        { href: ROUTES.home, label: t('HOME_TITLE'), isActive: active === 'home' },
-        { href: ROUTES.profile + '/' + profile.url, label: t('PROFILE_TITLE'), isActive: active === 'profile' },
-        { href: ROUTES.profile + '/' + profile.url + '/messages', label: t('PROFILE_MESSAGES_LINK'), isActive: active === 'messages' },
-        { href: ROUTES.profile + '/' + profile.url + '/friends', label: t('PROFILE_FRIENDS_LINK'), isActive: active === 'friends' },
-        { href: ROUTES.profile + '/' + profile.url + '/communities', label: t('PROFILE_COMMUNITIES_LINK'), isActive: active === 'communities' }
+        {
+          href: ROUTES.home,
+          label: t('HOME_TITLE'),
+          isActive: active === 'home'
+        },
+        {
+          href: ROUTES.profile + '/' + profile.url,
+          label: t('PROFILE_TITLE'),
+          isActive: active === 'profile'
+        },
+        {
+          href: ROUTES.profile + '/' + profile.url + '/messages',
+          label: t('PROFILE_MESSAGES_LINK'),
+          isActive: active === 'messages'
+        },
+        {
+          href: ROUTES.profile + '/' + profile.url + '/friends',
+          label: t('PROFILE_FRIENDS_LINK'),
+          isActive: active === 'friends'
+        },
+        {
+          href: ROUTES.profile + '/' + profile.url + '/communities',
+          label: t('PROFILE_COMMUNITIES_LINK'),
+          isActive: active === 'communities'
+        }
       ]}
     />
   )

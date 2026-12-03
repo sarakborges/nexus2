@@ -12,7 +12,9 @@ type SettingsStore = {
 }
 const defaultSettings: SettingsType = { language: 'system', theme: 'system' }
 
-function isLanguagePreference(value: unknown): value is SettingsType['language'] {
+function isLanguagePreference(
+  value: unknown
+): value is SettingsType['language'] {
   return value === 'system' || value === 'pt-BR' || value === 'en-US'
 }
 
@@ -35,8 +37,7 @@ export const useSettingsStore = create<SettingsStore>()(
       partialize: (state) => ({ settings: state.settings }),
       merge: (persistedState, currentState) => {
         const persisted = persistedState as
-          | { settings?: Partial<UserPreferences> }
-          | undefined
+          { settings?: Partial<UserPreferences> } | undefined
         const language = persisted?.settings?.language
         const theme = persisted?.settings?.theme
 
@@ -46,9 +47,7 @@ export const useSettingsStore = create<SettingsStore>()(
             language: isLanguagePreference(language)
               ? language
               : defaultSettings.language,
-            theme: isThemePreference(theme)
-              ? theme
-              : defaultSettings.theme
+            theme: isThemePreference(theme) ? theme : defaultSettings.theme
           }
         }
       }

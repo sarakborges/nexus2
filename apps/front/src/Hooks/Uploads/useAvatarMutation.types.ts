@@ -1,5 +1,6 @@
-import type { UploadPurpose } from '@/Services/Uploads'
 import type { UseMutationResult } from '@tanstack/react-query'
+
+import type { UploadPurpose } from '@/Services/Uploads'
 
 export type AvatarPurpose = Extract<
   UploadPurpose,
@@ -23,8 +24,7 @@ export type RemoveAvatarMutationVariables = AvatarMutationTarget & {
 }
 
 export type AvatarMutationVariables =
-  | UploadAvatarMutationVariables
-  | RemoveAvatarMutationVariables
+  UploadAvatarMutationVariables | RemoveAvatarMutationVariables
 
 export type AvatarMutationResult = {
   picture: string

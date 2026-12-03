@@ -5,7 +5,7 @@ services:
       dockerfile: apps/back/Dockerfile
     environment:
       NODE_ENV: production
-      BACK_PORT: "3002"
+      BACK_PORT: '3002'
       BFF_ORIGIN: http://bff:3001
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in .env}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Set JWT_REFRESH_SECRET in .env}
@@ -17,7 +17,7 @@ services:
       SUPABASE_STORAGE_SECRET_KEY: ${SUPABASE_STORAGE_SECRET_KEY:?Set SUPABASE_STORAGE_SECRET_KEY in .env}
       CRON_SECRET: ${CRON_SECRET:-}
     expose:
-      - "3002"
+      - '3002'
     restart: unless-stopped
 
   bff:
@@ -26,7 +26,7 @@ services:
       dockerfile: apps/bff/Dockerfile
     environment:
       NODE_ENV: production
-      BFF_PORT: "3001"
+      BFF_PORT: '3001'
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:8080}
       BACKEND_URL: http://back:3002/api
       JWT_ACCESS_TTL_SECONDS: ${JWT_ACCESS_TTL_SECONDS:-900}
@@ -35,7 +35,7 @@ services:
     depends_on:
       - back
     expose:
-      - "3001"
+      - '3001'
     restart: unless-stopped
 
   front:
@@ -47,5 +47,5 @@ services:
     depends_on:
       - bff
     ports:
-      - "${HTTP_PORT:-8080}:80"
+      - '${HTTP_PORT:-8080}:80'
     restart: unless-stopped

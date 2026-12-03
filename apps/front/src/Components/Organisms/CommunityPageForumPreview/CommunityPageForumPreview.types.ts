@@ -1,4 +1,8 @@
-import type { CommunityForumTopicSummary, CommunityPageData, Profile } from '@nexus/common'
+import type {
+  CommunityForumTopicSummary,
+  CommunityPageData,
+  Profile
+} from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
 
 export type CommunityPageForumPreviewProps = {

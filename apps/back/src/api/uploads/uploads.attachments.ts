@@ -1,4 +1,3 @@
-import { BadRequestException } from '@nestjs/common'
 import { UPLOAD_REFERENCE } from './uploads.constants'
 import type {
   EditorMessageParticipants,
@@ -6,6 +5,7 @@ import type {
   UploadResourceType,
   UploadedFileRecord
 } from './uploads.types'
+import { BadRequestException } from '@nestjs/common'
 
 export function attachEditorImages(
   records: UploadedFileRecord[],
@@ -21,15 +21,17 @@ export function attachEditorImages(
   const idSet = new Set(ids)
   for (const id of ids) getReadyEditorImage(records, userId, id)
 
-  return records.map(item => idSet.has(item.id)
-    ? {
-        ...item,
-        resourceType,
-        resourceId,
-        messageFromProfileId: messageParticipants?.fromProfileId ?? null,
-        messageToProfileId: messageParticipants?.toProfileId ?? null
-      }
-    : item)
+  return records.map((item) =>
+    idSet.has(item.id)
+      ? {
+          ...item,
+          resourceType,
+          resourceId,
+          messageFromProfileId: messageParticipants?.fromProfileId ?? null,
+          messageToProfileId: messageParticipants?.toProfileId ?? null
+        }
+      : item
+  )
 }
 
 export function detachEditorImages(
@@ -38,12 +40,15 @@ export function detachEditorImages(
   resourceType: UploadResourceType,
   resourceId: string
 ): UploadedFileRecord[] {
-  const ids = new Set([...html.matchAll(new RegExp(UPLOAD_REFERENCE.source, 'gi'))]
-    .map(match => match[2]))
+  const ids = new Set(
+    [...html.matchAll(new RegExp(UPLOAD_REFERENCE.source, 'gi'))].map(
+      (match) => match[2]
+    )
+  )
 
   if (!ids.size) return records
 
-  return records.map(item =>
+  return records.map((item) =>
     ids.has(item.id) &&
     item.purpose === 'editor-image' &&
     item.resourceType === resourceType &&
@@ -66,11 +71,13 @@ export function detachResourceAttachments(
 ): UploadedFileRecord[] {
   if (!resources.length) return records
 
-  const resourceKeys = new Set(resources.map(resource =>
-    JSON.stringify([resource.resourceType, resource.resourceId])
-  ))
+  const resourceKeys = new Set(
+    resources.map((resource) =>
+      JSON.stringify([resource.resourceType, resource.resourceId])
+    )
+  )
 
-  return records.map(item =>
+  return records.map((item) =>
     (!userId || item.ownerUserId === userId) &&
     resourceKeys.has(JSON.stringify([item.resourceType, item.resourceId]))
       ? {
@@ -89,21 +96,23 @@ function getReadyEditorImage(
   userId: string,
   id: string
 ): UploadedFileRecord {
-  const file = records.find(item =>
-    item.id === id &&
-    item.ownerUserId === userId &&
-    item.purpose === 'editor-image' &&
-    item.status === 'ready'
+  const file = records.find(
+    (item) =>
+      item.id === id &&
+      item.ownerUserId === userId &&
+      item.purpose === 'editor-image' &&
+      item.status === 'ready'
   )
   if (!file || (file.expiresAt !== null && file.expiresAt <= Date.now())) {
     throw new BadRequestException('INVALID_EDITOR_IMAGE')
   }
-  if (file.resourceType) throw new BadRequestException('EDITOR_IMAGE_ALREADY_ATTACHED')
+  if (file.resourceType)
+    throw new BadRequestException('EDITOR_IMAGE_ALREADY_ATTACHED')
   return file
 }
 
 export function getEditorImageIds(html: string): string[] {
   return [...html.matchAll(UPLOAD_REFERENCE)]
-    .map(match => match[2])
+    .map((match) => match[2])
     .filter((id, index, ids) => ids.indexOf(id) === index)
 }

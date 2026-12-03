@@ -1,6 +1,5 @@
-import type { ActivityFeedCursor, ActivityFeedPage } from '@nexus/common'
-
 import { api } from '../Http/api'
+import type { ActivityFeedCursor, ActivityFeedPage } from '@nexus/common'
 
 export async function getRecentActivity(
   cursor: ActivityFeedCursor | null = null,
@@ -15,7 +14,9 @@ export async function getRecentActivity(
   return data
 }
 
-export async function markActivityNotificationsRead(activityIds: readonly string[]): Promise<void> {
+export async function markActivityNotificationsRead(
+  activityIds: readonly string[]
+): Promise<void> {
   if (activityIds.length === 0) return
   await api.post('/activity/read', { activityIds })
 }

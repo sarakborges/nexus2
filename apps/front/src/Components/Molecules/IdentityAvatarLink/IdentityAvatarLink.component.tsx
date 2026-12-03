@@ -1,7 +1,8 @@
+import type { IdentityAvatarLinkProps } from './IdentityAvatarLink.types'
+
 import { Link } from 'react-router'
 
 import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
-import type { IdentityAvatarLinkProps } from './IdentityAvatarLink.types'
 
 export function IdentityAvatarLink({
   to,
@@ -18,8 +19,8 @@ export function IdentityAvatarLink({
     <Link
       className={className}
       to={to}
-      aria-label={ariaLabel === null ? undefined : ariaLabel ?? name}
-      title={title === null ? undefined : title ?? name}
+      aria-label={ariaLabel === null ? undefined : (ariaLabel ?? name)}
+      title={title === null ? undefined : (title ?? name)}
       onClick={onClick}
     >
       <IdentityAvatar

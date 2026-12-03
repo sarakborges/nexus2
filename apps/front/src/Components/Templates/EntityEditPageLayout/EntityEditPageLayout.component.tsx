@@ -1,10 +1,10 @@
+import { EntityFormPageLayout } from '../EntityFormPageLayout'
+import type { EntityEditPageLayoutProps } from './EntityEditPageLayout.types'
+
 import type { ReactNode } from 'react'
 
-import { EntityFormPageLayout } from '../EntityFormPageLayout'
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { useTranslations } from '@/Hooks/Language'
-
-import type { EntityEditPageLayoutProps } from './EntityEditPageLayout.types'
 
 export function EntityEditPageLayout({
   title,

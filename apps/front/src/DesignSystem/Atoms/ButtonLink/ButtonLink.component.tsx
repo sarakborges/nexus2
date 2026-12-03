@@ -1,7 +1,7 @@
+import type { ButtonLinkProps } from './ButtonLink.types'
+
 import type { MouseEvent } from 'react'
 import { Link } from 'react-router'
-
-import type { ButtonLinkProps } from './ButtonLink.types'
 
 import '../Button/Button.style.scss'
 

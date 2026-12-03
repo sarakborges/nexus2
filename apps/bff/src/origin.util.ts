@@ -4,11 +4,9 @@ import type { Request } from 'express'
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
 
 function configuredFrontendOrigins(): Set<string> {
-  const values = [
-    process.env.FRONTEND_ORIGINS,
-    process.env.FRONTEND_ORIGIN
-  ].filter((value): value is string => typeof value === 'string')
-    .flatMap(value => value.split(','))
+  const values = [process.env.FRONTEND_ORIGINS, process.env.FRONTEND_ORIGIN]
+    .filter((value): value is string => typeof value === 'string')
+    .flatMap((value) => value.split(','))
   const origins = new Set<string>()
 
   for (const value of values) {
@@ -18,7 +16,8 @@ function configuredFrontendOrigins(): Set<string> {
         ['http:', 'https:'].includes(parsed.protocol) &&
         parsed.username.length === 0 &&
         parsed.password.length === 0
-      ) origins.add(parsed.origin)
+      )
+        origins.add(parsed.origin)
     } catch {
       // Invalid configured origins are not allow-list entries.
     }
@@ -65,9 +64,13 @@ export function assertSameOrigin(request: Request): void {
 
   const host = request.headers.host
   const forwardedProtocol = request.headers['x-forwarded-proto']
-  const protocol = (
-    Array.isArray(forwardedProtocol) ? forwardedProtocol[0] : forwardedProtocol
-  )?.split(',')[0]?.trim() || request.protocol
+  const protocol =
+    (Array.isArray(forwardedProtocol)
+      ? forwardedProtocol[0]
+      : forwardedProtocol
+    )
+      ?.split(',')[0]
+      ?.trim() || request.protocol
 
   if (!host || !['http', 'https'].includes(protocol)) {
     throw new ForbiddenException('CSRF_ORIGIN_INVALID')

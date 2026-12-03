@@ -13,16 +13,17 @@ export function useMarkActivityNotificationsReadMutation() {
       const readIds = new Set(activityIds)
       queryClient.setQueryData<AuthSession | null>(
         queryKeys.auth.session,
-        session => session
-          ? {
-              ...session,
-              activities: session.activities.map(activity =>
-                readIds.has(activity.id)
-                  ? { ...activity, isRead: true }
-                  : activity
-              )
-            }
-          : session
+        (session) =>
+          session
+            ? {
+                ...session,
+                activities: session.activities.map((activity) =>
+                  readIds.has(activity.id)
+                    ? { ...activity, isRead: true }
+                    : activity
+                )
+              }
+            : session
       )
     }
   })

@@ -1,14 +1,15 @@
-import { useMemo } from 'react'
+import type { UseCommunityForumPageResult } from './useCommunityForumPage.types'
 import { useQuery } from '@tanstack/react-query'
+
+import { useMemo } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
 import { ROUTES } from '@/Constants/routes'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useUrlPagination } from '@/Hooks/useUrlPagination'
 import { getCommunityForumPage } from '@/Services/CommunityForum'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
 import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
-import type { UseCommunityForumPageResult } from './useCommunityForumPage.types'
 
 export function useCommunityForumPage(): UseCommunityForumPageResult {
   const { url } = useParams<{ url: string }>()
@@ -20,7 +21,8 @@ export function useCommunityForumPage(): UseCommunityForumPageResult {
   const viewerUserId = session?.user.id ?? null
   const currentProfileId = session?.user.currentProfile ?? null
   const normalized = normalizeEntityUrl(url)
-  const { page, pageSize, setPage, query, sort, setQuery, setSort } = useUrlPagination()
+  const { page, pageSize, setPage, query, sort, setQuery, setSort } =
+    useUrlPagination()
 
   const forumPageQuery = useQuery({
     queryKey: queryKeys.communityForumPage(
@@ -32,14 +34,18 @@ export function useCommunityForumPage(): UseCommunityForumPageResult {
       query,
       sort
     ),
-    queryFn: () => getCommunityForumPage(normalized, { page, pageSize, query, sort }),
+    queryFn: () =>
+      getCommunityForumPage(normalized, { page, pageSize, query, sort }),
     enabled: Boolean(normalized && isAuthInitialized),
     staleTime: 30 * 1000
   })
   const community = forumPageQuery.data?.community
   const currentProfileType = forumPageQuery.data?.currentProfileType ?? null
   const isChecking = Boolean(currentProfileId && forumPageQuery.isLoading)
-  const isCompatible = !currentProfileId || (forumPageQuery.isSuccess && currentProfileType === (community?.type ?? 'social'))
+  const isCompatible =
+    !currentProfileId ||
+    (forumPageQuery.isSuccess &&
+      currentProfileType === (community?.type ?? 'social'))
   const typeCompatibility = {
     isChecking,
     isCompatible,
@@ -79,7 +85,9 @@ export function useCommunityForumPage(): UseCommunityForumPageResult {
     viewerRelationship,
     typeCompatibility,
     canReadForum: forumPageQuery.data?.canReadForum ?? false,
-    canPublish: Boolean(forumPageQuery.data?.canPublish && typeCompatibility.canInteract),
+    canPublish: Boolean(
+      forumPageQuery.data?.canPublish && typeCompatibility.canInteract
+    ),
     openCreateTopic,
     topics,
     authorsById

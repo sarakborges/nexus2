@@ -1,12 +1,12 @@
+import type { CommunityForumTopicItemProps } from './CommunityForumTopicItem.types'
+
 import { Link } from 'react-router'
 
 import { CommunityForumAuthorAvatar } from '@/Components/Molecules/CommunityForumAuthorAvatar'
 import { CommunityForumAuthorName } from '@/Components/Molecules/CommunityForumAuthorName'
-import { Badge } from '@/DesignSystem'
 import { ROUTES } from '@/Constants/routes'
+import { Badge } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-
-import type { CommunityForumTopicItemProps } from './CommunityForumTopicItem.types'
 
 import './CommunityForumTopicItem.style.scss'
 

@@ -1,7 +1,7 @@
-import { Select } from '@/DesignSystem/Atoms/Select'
 import { FieldLayout } from '../FieldLayout'
-
 import type { SelectFieldProps } from './SelectField.types'
+
+import { Select } from '@/DesignSystem/Atoms/Select'
 
 import './SelectField.style.scss'
 

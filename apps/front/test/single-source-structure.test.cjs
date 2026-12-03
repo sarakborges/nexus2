@@ -21,8 +21,18 @@ test('floating navigation renders all destinations through one Link template', (
   assert.match(source, /const links = \[/)
   assert.match(source, /links\.map\(/)
   assert.equal(count(source, /<Link\b/g), 1)
-  for (const key of ['my-profiles', 'home', 'profile', 'friends', 'messages', 'communities']) {
-    assert.ok(source.includes(`key: '${key}'`), `missing navigation destination: ${key}`)
+  for (const key of [
+    'my-profiles',
+    'home',
+    'profile',
+    'friends',
+    'messages',
+    'communities'
+  ]) {
+    assert.ok(
+      source.includes(`key: '${key}'`),
+      `missing navigation destination: ${key}`
+    )
   }
   assert.ok(
     source.indexOf("key: 'messages'") < source.indexOf("key: 'friends'"),
@@ -177,7 +187,9 @@ test('floating navigation backdrop uses the Design System Button', () => {
   const buttonStyles = readSource('DesignSystem/Atoms/Button/Button.style.scss')
 
   assert.equal(component.includes('<button'), false)
-  assert.ok(component.includes('className="floating-navigation__sidebar-backdrop"'))
+  assert.ok(
+    component.includes('className="floating-navigation__sidebar-backdrop"')
+  )
   assert.ok(component.includes('variation="backdrop"'))
   assert.ok(styles.includes('&__sidebar-backdrop'))
   assert.ok(buttonStyles.includes('&--backdrop'))
@@ -239,17 +251,26 @@ test('FormField and SelectField share one structural field layout', () => {
   assert.match(shared, /<Label\b/)
 })
 
-
 test('home activity descriptions share one paragraph and link template', () => {
   const source = readSource(
     'Components/Molecules/HomePageActivityEntry/HomePageActivityEntry.component.tsx'
   )
 
   assert.match(source, /switch \(activity\.type\)/)
-  assert.equal(count(source, /<p className="home-page__activity-description">/g), 1)
+  assert.equal(
+    count(source, /<p className="home-page__activity-description">/g),
+    1
+  )
   assert.equal(count(source, /<Link\b/g), 1)
-  for (const type of ['friend_connected', 'community_created', 'community_membership']) {
-    assert.ok(source.includes(`case '${type}':`), `missing activity description: ${type}`)
+  for (const type of [
+    'friend_connected',
+    'community_created',
+    'community_membership'
+  ]) {
+    assert.ok(
+      source.includes(`case '${type}':`),
+      `missing activity description: ${type}`
+    )
   }
 })
 
@@ -309,7 +330,6 @@ test('profile message actions share one button template', () => {
   assert.match(source, /size="dense"/)
 })
 
-
 test('authenticated and guest routes share one session initialization error state', () => {
   const routes = [
     'Routes/AuthenticatedRoute.component.tsx',
@@ -331,9 +351,7 @@ test('modal close action uses the Design System Button', () => {
   const component = readSource(
     'DesignSystem/Organisms/Modal/Modal.component.tsx'
   )
-  const styles = readSource(
-    'DesignSystem/Organisms/Modal/Modal.style.scss'
-  )
+  const styles = readSource('DesignSystem/Organisms/Modal/Modal.style.scss')
 
   assert.equal(count(component, /<Button\b/g), 1)
   assert.equal(count(component, /<button\b/g), 0)

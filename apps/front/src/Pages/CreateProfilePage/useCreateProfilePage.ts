@@ -1,23 +1,27 @@
+import type { UseCreateProfilePageResult } from './useCreateProfilePage.types'
+import type { Profile } from '@nexus/common'
+
 import { type FormEvent, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
-import type { Profile } from '@nexus/common'
-import type { ProfileType } from '@/Models/Profile.model'
 import { ROUTES } from '@/Constants/routes'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useEntityDetailsDraft } from '@/Hooks/Forms'
-import { useCreateProfileMutation } from '@/Hooks/Profile'
 import { useTranslations } from '@/Hooks/Language'
+import { useCreateProfileMutation } from '@/Hooks/Profile'
+import type { ProfileType } from '@/Models/Profile.model'
 import { getApiErrorCode } from '@/Services/Http/api'
 import { uploadEditorImage } from '@/Services/Uploads'
-import { useAuthSessionState } from '@/Hooks/Auth'
 import { useToastStore } from '@/Stores/Toast.store'
-import type { UseCreateProfilePageResult } from './useCreateProfilePage.types'
 
 export function useCreateProfilePage(): UseCreateProfilePageResult {
   const navigate = useNavigate()
   const location = useLocation()
   const locationState = location.state as {
-    duplicateProfile?: Pick<Profile, 'name' | 'url' | 'picture' | 'about' | 'type'>
+    duplicateProfile?: Pick<
+      Profile,
+      'name' | 'url' | 'picture' | 'about' | 'type'
+    >
     duplicateMediaOmitted?: boolean
   } | null
   const duplicateProfile = locationState?.duplicateProfile
@@ -31,7 +35,9 @@ export function useCreateProfilePage(): UseCreateProfilePageResult {
   const showToast = useToastStore((state) => state.showToast)
   const { name, setName, url, setUrl, picture, setPicture, about, setAbout } =
     useEntityDetailsDraft(duplicateProfile)
-  const [type, setType] = useState<ProfileType>(duplicateProfile?.type ?? 'social')
+  const [type, setType] = useState<ProfileType>(
+    duplicateProfile?.type ?? 'social'
+  )
   const [errorMessage, setErrorMessage] = useState('')
   const createProfileMutation = useCreateProfileMutation()
 

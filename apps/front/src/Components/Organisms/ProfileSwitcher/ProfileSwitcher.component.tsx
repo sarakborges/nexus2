@@ -1,13 +1,10 @@
 import type { ProfileSwitcherProps } from './ProfileSwitcher.types'
-import {
-  FiCheck,
-  FiChevronDown,
-  FiUsers
-} from 'react-icons/fi'
+import { FiCheck, FiChevronDown, FiUsers } from 'react-icons/fi'
 
 import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
+
 import './ProfileSwitcher.style.scss'
 
 export function ProfileSwitcher({
@@ -74,11 +71,7 @@ export function ProfileSwitcher({
           {profilesError && (
             <div className="floating-navigation__profile-status" role="alert">
               <span>{t('NAVIGATION_PROFILES_ERROR')}</span>
-              <Button
-                variation="text"
-                type="button"
-                onClick={onRetry}
-              >
+              <Button variation="text" type="button" onClick={onRetry}>
                 {t('NAVIGATION_PROFILES_RETRY')}
               </Button>
             </div>

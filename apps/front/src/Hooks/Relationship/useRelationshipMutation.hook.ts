@@ -1,11 +1,11 @@
-import type { Relationship } from '@nexus/common'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { removeRelationship, setRelationship } from '@/Services/Relationship'
 import type {
   RelationshipMutationVariables,
   UseRelationshipMutationResult
 } from './useRelationshipMutation.types'
+import type { Relationship } from '@nexus/common'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+import { removeRelationship, setRelationship } from '@/Services/Relationship'
 
 export function useRelationshipMutation(): UseRelationshipMutationResult {
   const queryClient = useQueryClient()

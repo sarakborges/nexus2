@@ -20,9 +20,13 @@ function loadMutation(queryClient, services) {
     reportDiagnostics: true
   })
   const errors = (compiled.diagnostics ?? []).filter(
-    diagnostic => diagnostic.category === ts.DiagnosticCategory.Error
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error
   )
-  assert.deepEqual(errors, [], 'Profile creation hook should transpile without diagnostics')
+  assert.deepEqual(
+    errors,
+    [],
+    'Profile creation hook should transpile without diagnostics'
+  )
 
   let mutationOptions
   const loaded = new Module(filename, module)
@@ -34,7 +38,7 @@ function loadMutation(queryClient, services) {
     if (request === '@tanstack/react-query') {
       return {
         useQueryClient: () => queryClient,
-        useMutation: options => {
+        useMutation: (options) => {
           mutationOptions = options
           return options
         }
@@ -50,7 +54,7 @@ function loadMutation(queryClient, services) {
       return {
         queryKeys: {
           auth: { session: ['auth', 'session'] },
-          profiles: { byUrl: url => ['profiles', 'by-url', url] }
+          profiles: { byUrl: (url) => ['profiles', 'by-url', url] }
         }
       }
     }
@@ -108,7 +112,10 @@ test('profile creation remains successful when post-write auth session refresh i
   const queryClient = {
     getQueryData: () => previousSession,
     setQueryData(key, updater) {
-      const value = typeof updater === 'function' ? updater(this.getQueryData(key)) : updater
+      const value =
+        typeof updater === 'function'
+          ? updater(this.getQueryData(key))
+          : updater
       calls.push({ type: 'setQueryData', key, value })
     },
     invalidateQueries: async ({ queryKey }) => {
@@ -117,7 +124,9 @@ test('profile creation remains successful when post-write auth session refresh i
   }
   let refreshCalls = 0
   const { getOptions } = loadMutation(queryClient, {
-    async createUserProfile() { return result },
+    async createUserProfile() {
+      return result
+    },
     async getCurrentAuthSession() {
       refreshCalls += 1
       throw new Error('temporary /auth/me outage')
@@ -134,10 +143,11 @@ test('profile creation remains successful when post-write auth session refresh i
 
   assert.equal(refreshCalls, 1)
   assert.equal(created, result)
-  const sessionUpdate = calls.find(call =>
-    call.type === 'setQueryData' &&
-    call.key[0] === 'auth' &&
-    call.key[1] === 'session'
+  const sessionUpdate = calls.find(
+    (call) =>
+      call.type === 'setQueryData' &&
+      call.key[0] === 'auth' &&
+      call.key[1] === 'session'
   )
   assert.equal(sessionUpdate.value.user.currentProfile, 'profile-1')
   assert.deepEqual(sessionUpdate.value.user.profiles, ['profile-1'])
@@ -145,9 +155,12 @@ test('profile creation remains successful when post-write auth session refresh i
 
   await options.onSuccess(result)
 
-  assert.ok(calls.some(call =>
-    call.type === 'invalidateQueries' &&
-    call.key[0] === 'auth' &&
-    call.key[1] === 'session'
-  ))
+  assert.ok(
+    calls.some(
+      (call) =>
+        call.type === 'invalidateQueries' &&
+        call.key[0] === 'auth' &&
+        call.key[1] === 'session'
+    )
+  )
 })

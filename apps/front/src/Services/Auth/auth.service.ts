@@ -82,10 +82,13 @@ function isProfileSettings(value: unknown): value is ProfileSettings {
   const settings = value as Record<string, unknown>
   const isActivityList = (items: unknown): boolean =>
     Array.isArray(items) &&
-    items.every(item => typeof item === 'string' && PROFILE_ACTIVITY_TYPES.has(item))
+    items.every(
+      (item) => typeof item === 'string' && PROFILE_ACTIVITY_TYPES.has(item)
+    )
 
   return (
-    (settings.messageAudience === 'friends' || settings.messageAudience === 'everyone') &&
+    (settings.messageAudience === 'friends' ||
+      settings.messageAudience === 'everyone') &&
     isActivityList(settings.publishActivityTypes) &&
     isActivityList(settings.showFriendActivityTypes)
   )
@@ -97,12 +100,17 @@ function isAuthMeResponse(value: unknown): value is AuthMeResponse {
   const cursor = response.activityCursor
   const currentProfile = response.currentProfile
   const currentProfileSettings = response.currentProfileSettings
-  const validProfileSettings = currentProfileSettings === null || isProfileSettings(currentProfileSettings)
-  const validProfile = currentProfile === null ||
-    (typeof currentProfile === 'object' && currentProfile !== null &&
+  const validProfileSettings =
+    currentProfileSettings === null || isProfileSettings(currentProfileSettings)
+  const validProfile =
+    currentProfile === null ||
+    (typeof currentProfile === 'object' &&
+      currentProfile !== null &&
       typeof (currentProfile as Record<string, unknown>).id === 'string')
-  const validCursor = cursor === null ||
-    (typeof cursor === 'object' && cursor !== null &&
+  const validCursor =
+    cursor === null ||
+    (typeof cursor === 'object' &&
+      cursor !== null &&
       typeof (cursor as Record<string, unknown>).id === 'string' &&
       Number.isFinite((cursor as Record<string, unknown>).updatedAt))
   return (

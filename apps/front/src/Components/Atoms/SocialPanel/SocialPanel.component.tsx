@@ -12,7 +12,9 @@ export function SocialPanel({
     'social-panel',
     density === 'compact' ? 'social-panel--compact' : null,
     className
-  ].filter(Boolean).join(' ')
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <section className={classNames} {...props}>

@@ -1,11 +1,10 @@
-import { useEditorState } from 'react-simple-wysiwyg'
-
-import { useRef, useState } from 'react'
-
 import type {
   UseInsertImageButtonController,
   UseInsertImageButtonOptions
 } from './useInsertImageButton.types'
+import { useEditorState } from 'react-simple-wysiwyg'
+
+import { useRef, useState } from 'react'
 
 export function useInsertImageButton({
   uploadErrorLabel,
@@ -18,7 +17,9 @@ export function useInsertImageButton({
   const [error, setError] = useState('')
   const [isUploading, setIsUploading] = useState(false)
 
-  const handleMouseDown: UseInsertImageButtonController['handleMouseDown'] = event => {
+  const handleMouseDown: UseInsertImageButtonController['handleMouseDown'] = (
+    event
+  ) => {
     event.preventDefault()
     if (isUploading) return
 
@@ -32,34 +33,35 @@ export function useInsertImageButton({
     inputRef.current?.click()
   }
 
-  const handleFileChange: UseInsertImageButtonController['handleFileChange'] = async event => {
-    const file = event.currentTarget.files?.[0]
-    event.currentTarget.value = ''
-    if (!file) return
+  const handleFileChange: UseInsertImageButtonController['handleFileChange'] =
+    async (event) => {
+      const file = event.currentTarget.files?.[0]
+      event.currentTarget.value = ''
+      if (!file) return
 
-    setError('')
-    setIsUploading(true)
-    onUploadingChange(true)
+      setError('')
+      setIsUploading(true)
+      onUploadingChange(true)
 
-    try {
-      const imageUrl = await onUploadImage(file)
-      editorState.$el?.focus()
+      try {
+        const imageUrl = await onUploadImage(file)
+        editorState.$el?.focus()
 
-      const selection = window.getSelection()
-      if (selection && selectionRef.current) {
-        selection.removeAllRanges()
-        selection.addRange(selectionRef.current)
+        const selection = window.getSelection()
+        if (selection && selectionRef.current) {
+          selection.removeAllRanges()
+          selection.addRange(selectionRef.current)
+        }
+
+        document.execCommand('insertImage', false, imageUrl)
+        selectionRef.current = null
+      } catch {
+        setError(uploadErrorLabel)
+      } finally {
+        setIsUploading(false)
+        onUploadingChange(false)
       }
-
-      document.execCommand('insertImage', false, imageUrl)
-      selectionRef.current = null
-    } catch {
-      setError(uploadErrorLabel)
-    } finally {
-      setIsUploading(false)
-      onUploadingChange(false)
     }
-  }
 
   return {
     inputRef,

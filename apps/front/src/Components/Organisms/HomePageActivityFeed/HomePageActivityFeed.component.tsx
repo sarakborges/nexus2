@@ -1,9 +1,10 @@
-import { RequestState } from '@/Components/Molecules/RequestState'
+import type { HomePageActivityFeedProps } from './HomePageActivityFeed.types'
+import { useHomePageActivityFeed } from './useHomePageActivityFeed'
+
 import { HomePageActivityEntry } from '@/Components/Molecules/HomePageActivityEntry'
+import { RequestState } from '@/Components/Molecules/RequestState'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { useHomePageActivityFeed } from './useHomePageActivityFeed'
-import type { HomePageActivityFeedProps } from './HomePageActivityFeed.types'
 
 import './HomePageActivityFeed.style.scss'
 
@@ -15,20 +16,18 @@ export function HomePageActivityFeed({
   formatDate
 }: HomePageActivityFeedProps) {
   const { t } = useTranslations()
-  const {
-    loadedActivities,
-    hasMore,
-    isLoadingMore,
-    sentinelRef,
-    loadMore
-  } = useHomePageActivityFeed({
-    activities,
-    activityCursor,
-    hasMoreActivities
-  })
+  const { loadedActivities, hasMore, isLoadingMore, sentinelRef, loadMore } =
+    useHomePageActivityFeed({
+      activities,
+      activityCursor,
+      hasMoreActivities
+    })
 
   return (
-    <section className="home-page__activity" aria-labelledby="home-activity-title">
+    <section
+      className="home-page__activity"
+      aria-labelledby="home-activity-title"
+    >
       <h2 className="home-page__activity-title" id="home-activity-title">
         {t('HOME_ACTIVITY_TITLE')}
       </h2>
@@ -41,7 +40,7 @@ export function HomePageActivityFeed({
         onRetry={() => void homeQuery.refetch()}
       >
         <div className="home-page__activity-list">
-          {loadedActivities.map(activity => (
+          {loadedActivities.map((activity) => (
             <HomePageActivityEntry
               key={activity.id}
               activity={activity}

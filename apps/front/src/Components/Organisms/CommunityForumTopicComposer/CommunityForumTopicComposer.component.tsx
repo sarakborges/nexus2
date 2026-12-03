@@ -1,8 +1,10 @@
+import type { CommunityForumTopicComposerProps } from './CommunityForumTopicComposer.types'
+
 import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { RichTextComposerForm } from '@/Components/Organisms/RichTextComposerForm'
 import { FormField } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import type { CommunityForumTopicComposerProps } from './CommunityForumTopicComposer.types'
+
 import './CommunityForumTopicComposer.style.scss'
 
 export function CommunityForumTopicComposer({
@@ -41,7 +43,11 @@ export function CommunityForumTopicComposer({
           required
         />
       }
-      error={hasError && <FormErrorMessage>{t('FORUM_TOPIC_ERROR')}</FormErrorMessage>}
+      error={
+        hasError && (
+          <FormErrorMessage>{t('FORUM_TOPIC_ERROR')}</FormErrorMessage>
+        )
+      }
       canSubmit={canSubmit}
       isSubmitting={isSubmitting}
       cancelDisabled={isSubmitting || (!title && !content)}

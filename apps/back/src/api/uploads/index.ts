@@ -1,4 +1,7 @@
-export { UploadsController, UploadsInternalController } from './uploads.controller'
+export {
+  UploadsController,
+  UploadsInternalController
+} from './uploads.controller'
 export { UploadsService } from './uploads.service'
 export type {
   CreateUploadInput,

@@ -1,12 +1,13 @@
+import type { ProfileMessageItemProps } from './ProfileMessageItem.types'
+import { FiCornerUpLeft, FiStar, FiTrash2 } from 'react-icons/fi'
+
 import type { ReactNode } from 'react'
 
 import { AccountIdentityLink } from '@/Components/Molecules/AccountIdentityLink'
+import { ROUTES } from '@/Constants/routes'
 import { Button, RichTextContent } from '@/DesignSystem'
 import type { ButtonSize, ButtonVariation } from '@/DesignSystem/Atoms/Button'
-import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import { FiCornerUpLeft, FiStar, FiTrash2 } from 'react-icons/fi'
-import type { ProfileMessageItemProps } from './ProfileMessageItem.types'
 
 import './ProfileMessageItem.style.scss'
 

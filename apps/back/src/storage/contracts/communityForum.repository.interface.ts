@@ -1,4 +1,18 @@
-import type { CommunityForumPageData, CommunityForumReply, CommunityForumReplyRemoval, CommunityForumReplyWrite, CommunityForumTopic, CommunityForumTopicDetail, CommunityForumTopicModerationWrite, CommunityForumTopicPageData, CommunityForumTopicRemoval, CommunityForumTopicSummary, CommunityForumTopicWrite, ListSort, PaginatedResult } from '../repository.types'
+import type {
+  CommunityForumPageData,
+  CommunityForumReply,
+  CommunityForumReplyRemoval,
+  CommunityForumReplyWrite,
+  CommunityForumTopic,
+  CommunityForumTopicDetail,
+  CommunityForumTopicModerationWrite,
+  CommunityForumTopicPageData,
+  CommunityForumTopicRemoval,
+  CommunityForumTopicSummary,
+  CommunityForumTopicWrite,
+  ListSort,
+  PaginatedResult
+} from '../repository.types'
 
 export interface CommunityForumRepository {
   listCommunityForumTopics(
@@ -27,9 +41,15 @@ export interface CommunityForumRepository {
     query: string | undefined,
     sort: ListSort
   ): Promise<CommunityForumTopicPageData>
-  createCommunityForumTopic(change: CommunityForumTopicWrite): Promise<CommunityForumTopic>
-  createCommunityForumReply(change: CommunityForumReplyWrite): Promise<CommunityForumReply>
-  moderateCommunityForumTopic(change: CommunityForumTopicModerationWrite): Promise<CommunityForumTopic>
+  createCommunityForumTopic(
+    change: CommunityForumTopicWrite
+  ): Promise<CommunityForumTopic>
+  createCommunityForumReply(
+    change: CommunityForumReplyWrite
+  ): Promise<CommunityForumReply>
+  moderateCommunityForumTopic(
+    change: CommunityForumTopicModerationWrite
+  ): Promise<CommunityForumTopic>
   deleteCommunityForumTopic(change: CommunityForumTopicRemoval): Promise<void>
   deleteCommunityForumReply(change: CommunityForumReplyRemoval): Promise<string>
 }

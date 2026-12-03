@@ -1,7 +1,8 @@
+import type { ActionConfirmationModalProps } from './ActionConfirmationModal.types'
+
 import { createPortal } from 'react-dom'
 
 import { Button, Modal } from '@/DesignSystem'
-import type { ActionConfirmationModalProps } from './ActionConfirmationModal.types'
 
 import './ActionConfirmationModal.style.scss'
 

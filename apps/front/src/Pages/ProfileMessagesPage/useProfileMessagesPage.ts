@@ -1,27 +1,28 @@
+import type { UseProfileMessagesPageResult } from './useProfileMessagesPage.types'
 import type { Profile } from '@nexus/common'
-import { type FormEvent, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
+
+import { type FormEvent, useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 
-import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
+import type { ProfileMessageViewModel } from '@/Components/Organisms/ProfileMessageList/ProfileMessageList.types'
 import { hasRichTextContent } from '@/Components/Organisms/RichTextEditor/richText.utils'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useTranslations } from '@/Hooks/Language'
-import { uploadEditorImage } from '@/Services/Uploads'
-import { useUrlPagination } from '@/Hooks/useUrlPagination'
 import {
   useCreateProfileMessageMutation,
   useDeleteProfileMessageMutation,
   useSetProfileMessageFavoriteMutation
 } from '@/Hooks/ProfileMessage'
+import { useUrlPagination } from '@/Hooks/useUrlPagination'
 import {
   ProfileMessageError,
   getProfileMessagesPage
 } from '@/Services/ProfileMessage'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
+import { uploadEditorImage } from '@/Services/Uploads'
 import { useToastStore } from '@/Stores/Toast.store'
-import type { ProfileMessageViewModel } from '@/Components/Organisms/ProfileMessageList/ProfileMessageList.types'
-import type { UseProfileMessagesPageResult } from './useProfileMessagesPage.types'
+import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 
 export function useProfileMessagesPage(): UseProfileMessagesPageResult {
   const { t } = useTranslations()
@@ -33,9 +34,12 @@ export function useProfileMessagesPage(): UseProfileMessagesPageResult {
   }))
   const currentProfileId = session?.user.currentProfile ?? null
   const showToast = useToastStore((state) => state.showToast)
-  const { page, pageSize, setPage, query, sort, setQuery, setSort } = useUrlPagination()
+  const { page, pageSize, setPage, query, sort, setQuery, setSort } =
+    useUrlPagination()
   const [content, setContent] = useState('')
-  const [requestedMessageTab, setRequestedMessageTab] = useState<'all' | 'favorites'>('all')
+  const [requestedMessageTab, setRequestedMessageTab] = useState<
+    'all' | 'favorites'
+  >('all')
   const [replyTo, setReplyTo] = useState<Profile | null>(null)
 
   const profileMessagesPageQuery = useQuery({
@@ -50,7 +54,13 @@ export function useProfileMessagesPage(): UseProfileMessagesPageResult {
       requestedMessageTab
     ),
     queryFn: () =>
-      getProfileMessagesPage(requestedUrl, { page, pageSize, query, sort, messageTab: requestedMessageTab }),
+      getProfileMessagesPage(requestedUrl, {
+        page,
+        pageSize,
+        query,
+        sort,
+        messageTab: requestedMessageTab
+      }),
     enabled: Boolean(requestedUrl && isAuthInitialized),
     staleTime: 30 * 1000
   })
@@ -81,29 +91,34 @@ export function useProfileMessagesPage(): UseProfileMessagesPageResult {
   const sendersById = useMemo(
     () =>
       new Map(
-        (pageData?.senders ?? []).map(
-          (sender) => [sender.id, sender] as const
-        )
+        (pageData?.senders ?? []).map((sender) => [sender.id, sender] as const)
       ),
     [pageData?.senders]
   )
-  const messageItems = useMemo<ProfileMessageViewModel[]>(() =>
-    (pageData?.messages.items ?? []).map(message => {
-    const permissions = pageData?.messagePermissions[message.id]
-    return {
-      message,
-      sender: sendersById.get(message.fromProfileId),
-      canDelete: permissions?.canDelete ?? false,
-      canFavorite: permissions?.canFavorite ?? false,
-      canReply: permissions?.canReply ?? false
-    }
-  }), [pageData?.messages.items, sendersById, pageData?.messagePermissions])
+  const messageItems = useMemo<ProfileMessageViewModel[]>(
+    () =>
+      (pageData?.messages.items ?? []).map((message) => {
+        const permissions = pageData?.messagePermissions[message.id]
+        return {
+          message,
+          sender: sendersById.get(message.fromProfileId),
+          canDelete: permissions?.canDelete ?? false,
+          canFavorite: permissions?.canFavorite ?? false,
+          canReply: permissions?.canReply ?? false
+        }
+      }),
+    [pageData?.messages.items, sendersById, pageData?.messagePermissions]
+  )
   const messageSenderProfileId = replyTo
     ? currentProfileId
-    : currentProfileId ?? (isProfileOwner ? (profile?.id ?? null) : null)
+    : (currentProfileId ?? (isProfileOwner ? (profile?.id ?? null) : null))
   const messageTargetProfileId = replyTo?.id ?? profile?.id ?? null
   const canSendMessage = Boolean(
-    profile && session && messageSenderProfileId && messageTargetProfileId && canInteract
+    profile &&
+    session &&
+    messageSenderProfileId &&
+    messageTargetProfileId &&
+    canInteract
   )
   const sendMessageMutation = useCreateProfileMessageMutation()
 
@@ -115,7 +130,8 @@ export function useProfileMessagesPage(): UseProfileMessagesPageResult {
       !canSendMessage ||
       !profile ||
       !messageSenderProfileId
-    ) return
+    )
+      return
 
     await sendMessageMutation.mutateAsync(
       {
@@ -135,31 +151,43 @@ export function useProfileMessagesPage(): UseProfileMessagesPageResult {
     )
   }
 
-  const deleteMessageMutation = useDeleteProfileMessageMutation({ profileUrl: requestedUrl })
-  const favoriteMessageMutation = useSetProfileMessageFavoriteMutation({ profileUrl: requestedUrl })
+  const deleteMessageMutation = useDeleteProfileMessageMutation({
+    profileUrl: requestedUrl
+  })
+  const favoriteMessageMutation = useSetProfileMessageFavoriteMutation({
+    profileUrl: requestedUrl
+  })
   const handleDeleteMessage = (item: ProfileMessageViewModel) => {
     if (!profile || !item.canDelete) return
-    const actorProfileId = isProfileOwner ? profile.id : item.message.fromProfileId
-    deleteMessageMutation.mutate({
-      recipientProfileId: profile.id,
-      messageId: item.message.id,
-      actorProfileId
-    }, {
-      onSuccess: () => showToast(t('PROFILE_MESSAGE_DELETED')),
-      onError: () => showToast(t('TOAST_ACTION_FAILED'), 'error')
-    })
+    const actorProfileId = isProfileOwner
+      ? profile.id
+      : item.message.fromProfileId
+    deleteMessageMutation.mutate(
+      {
+        recipientProfileId: profile.id,
+        messageId: item.message.id,
+        actorProfileId
+      },
+      {
+        onSuccess: () => showToast(t('PROFILE_MESSAGE_DELETED')),
+        onError: () => showToast(t('TOAST_ACTION_FAILED'), 'error')
+      }
+    )
   }
   const handleFavoriteMessage = (item: ProfileMessageViewModel) => {
     if (!profile || !item.canFavorite) return
-    favoriteMessageMutation.mutate({
-      recipientProfileId: profile.id,
-      messageId: item.message.id,
-      actorProfileId: profile.id,
-      isFavorite: !item.message.isFavorite
-    }, {
-      onSuccess: () => showToast(t('PROFILE_MESSAGE_FAVORITE_UPDATED')),
-      onError: () => showToast(t('TOAST_ACTION_FAILED'), 'error')
-    })
+    favoriteMessageMutation.mutate(
+      {
+        recipientProfileId: profile.id,
+        messageId: item.message.id,
+        actorProfileId: profile.id,
+        isFavorite: !item.message.isFavorite
+      },
+      {
+        onSuccess: () => showToast(t('PROFILE_MESSAGE_FAVORITE_UPDATED')),
+        onError: () => showToast(t('TOAST_ACTION_FAILED'), 'error')
+      }
+    )
   }
   const handleReplyMessage = (sender: Profile) => {
     setContent('')
@@ -198,7 +226,8 @@ export function useProfileMessagesPage(): UseProfileMessagesPageResult {
     handleDeleteMessage,
     handleFavoriteMessage,
     handleReplyMessage,
-    isMessageActionPending: deleteMessageMutation.isPending || favoriteMessageMutation.isPending,
+    isMessageActionPending:
+      deleteMessageMutation.isPending || favoriteMessageMutation.isPending,
     canSendMessage,
     canSubmitMessage: hasRichTextContent(content) && content.length <= 8000,
     isSendingMessage: sendMessageMutation.isPending,

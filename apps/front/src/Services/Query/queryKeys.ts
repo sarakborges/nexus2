@@ -1,6 +1,11 @@
 export const queryKeys = {
-  search: (query: string, scope: string, sort: string, page: number, pageSize: number) =>
-    ['search', query, scope, sort, page, pageSize] as const,
+  search: (
+    query: string,
+    scope: string,
+    sort: string,
+    page: number,
+    pageSize: number
+  ) => ['search', query, scope, sort, page, pageSize] as const,
   communitiesPage: (
     userId: string,
     currentProfileId: string | null,
@@ -9,10 +14,24 @@ export const queryKeys = {
     query: string,
     sort: string,
     communityTab: 'all' | 'managed'
-  ) => ['communities-page', userId, currentProfileId, page, pageSize, query, sort, communityTab] as const,
-  profileSettings: (url: string, userId: string) => ['profile-settings', url, userId] as const,
-  profilePage: (url: string, viewerUserId: string | null, currentProfileId: string | null) =>
-    ['profile-page', url, viewerUserId, currentProfileId] as const,
+  ) =>
+    [
+      'communities-page',
+      userId,
+      currentProfileId,
+      page,
+      pageSize,
+      query,
+      sort,
+      communityTab
+    ] as const,
+  profileSettings: (url: string, userId: string) =>
+    ['profile-settings', url, userId] as const,
+  profilePage: (
+    url: string,
+    viewerUserId: string | null,
+    currentProfileId: string | null
+  ) => ['profile-page', url, viewerUserId, currentProfileId] as const,
   profileMessagesPage: (
     url: string,
     page: number,
@@ -22,7 +41,18 @@ export const queryKeys = {
     query: string,
     sort: string,
     messageTab: 'all' | 'favorites'
-  ) => ['profile-messages-page', url, page, pageSize, viewerUserId, currentProfileId, query, sort, messageTab] as const,
+  ) =>
+    [
+      'profile-messages-page',
+      url,
+      page,
+      pageSize,
+      viewerUserId,
+      currentProfileId,
+      query,
+      sort,
+      messageTab
+    ] as const,
   profileDirectoryPage: (
     url: string,
     kind: 'friends' | 'communities',
@@ -32,12 +62,29 @@ export const queryKeys = {
     currentProfileId: string | null,
     query: string,
     sort: string
-  ) => ['profile-directory-page', url, kind, page, pageSize, viewerUserId, currentProfileId, query, sort] as const,
+  ) =>
+    [
+      'profile-directory-page',
+      url,
+      kind,
+      page,
+      pageSize,
+      viewerUserId,
+      currentProfileId,
+      query,
+      sort
+    ] as const,
   communityForumComposerPage: (
     url: string,
     viewerUserId: string | null,
     currentProfileId: string | null
-  ) => ['community-forum-composer-page', url, viewerUserId, currentProfileId] as const,
+  ) =>
+    [
+      'community-forum-composer-page',
+      url,
+      viewerUserId,
+      currentProfileId
+    ] as const,
   communityEditPage: (
     url: string,
     viewerUserId: string | null,
@@ -48,8 +95,11 @@ export const queryKeys = {
     viewerUserId: string | null,
     currentProfileId: string | null
   ) => ['profile-edit-page', url, viewerUserId, currentProfileId] as const,
-  communityPage: (url: string, viewerUserId: string | null, currentProfileId: string | null) =>
-    ['community-page', url, viewerUserId, currentProfileId] as const,
+  communityPage: (
+    url: string,
+    viewerUserId: string | null,
+    currentProfileId: string | null
+  ) => ['community-page', url, viewerUserId, currentProfileId] as const,
   communityForumPage: (
     url: string,
     page: number,
@@ -59,7 +109,16 @@ export const queryKeys = {
     query: string,
     sort: string
   ) =>
-    ['community-forum-page', url, page, pageSize, viewerUserId, currentProfileId, query, sort] as const,
+    [
+      'community-forum-page',
+      url,
+      page,
+      pageSize,
+      viewerUserId,
+      currentProfileId,
+      query,
+      sort
+    ] as const,
   communityForumTopicPage: (
     url: string,
     topicId: string,
@@ -68,7 +127,15 @@ export const queryKeys = {
     viewerUserId: string | null,
     currentProfileId: string | null
   ) =>
-    ['community-forum-topic-page', url, topicId, page, pageSize, viewerUserId, currentProfileId] as const,
+    [
+      'community-forum-topic-page',
+      url,
+      topicId,
+      page,
+      pageSize,
+      viewerUserId,
+      currentProfileId
+    ] as const,
   communityMembersPage: (
     url: string,
     tab: string,
@@ -80,7 +147,18 @@ export const queryKeys = {
     query: string,
     sort: string
   ) =>
-    ['community-members-page', url, tab, page, pendingPage, viewerUserId, [...profileIds].sort(), currentProfileId, query, sort] as const,
+    [
+      'community-members-page',
+      url,
+      tab,
+      page,
+      pendingPage,
+      viewerUserId,
+      [...profileIds].sort(),
+      currentProfileId,
+      query,
+      sort
+    ] as const,
   activity: {
     recent: (userId: string) => ['activity', 'recent', userId] as const
   },
@@ -160,7 +238,14 @@ export const queryKeys = {
     pageSize: number,
     viewerUserId: string | null = null
   ) =>
-    ['community-forum', communityId, 'topics', page, pageSize, viewerUserId] as const,
+    [
+      'community-forum',
+      communityId,
+      'topics',
+      page,
+      pageSize,
+      viewerUserId
+    ] as const,
   communityForumTopic: (
     communityId: string,
     topicId: string,

@@ -1,3 +1,7 @@
+import type {
+  CreateProfileMessageMutationVariables,
+  UseCreateProfileMessageMutationResult
+} from './useCreateProfileMessageMutation.types'
 import type { ProfileMessage } from '@nexus/common'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
@@ -5,10 +9,6 @@ import {
   ProfileMessageError,
   createProfileMessage
 } from '@/Services/ProfileMessage'
-import type {
-  CreateProfileMessageMutationVariables,
-  UseCreateProfileMessageMutationResult
-} from './useCreateProfileMessageMutation.types'
 
 export function useCreateProfileMessageMutation(): UseCreateProfileMessageMutationResult {
   const queryClient = useQueryClient()

@@ -1,16 +1,17 @@
+import { useProfileMessagesPage } from './useProfileMessagesPage'
+
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
+import { PaginatedListControls } from '@/Components/Molecules/PaginatedListControls'
+import { Pagination } from '@/Components/Molecules/Pagination'
+import { RequestState } from '@/Components/Molecules/RequestState'
 import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { ProfileMessageComposer } from '@/Components/Organisms/ProfileMessageComposer'
 import { ProfileMessageList } from '@/Components/Organisms/ProfileMessageList'
 import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
-import { PaginatedListControls } from '@/Components/Molecules/PaginatedListControls'
-import { Pagination } from '@/Components/Molecules/Pagination'
-import { RequestState } from '@/Components/Molecules/RequestState'
 import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { Tabs } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { useProfileMessagesPage } from './useProfileMessagesPage'
 
 export function ProfileMessagesPage() {
   const { t } = useTranslations()
@@ -77,7 +78,9 @@ export function ProfileMessagesPage() {
     >
       <div className="social-page__content-stack">
         <ProfileTypeNotice
-          isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+          isVisible={
+            !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+          }
           message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
         />
         <header className="account-card__header">

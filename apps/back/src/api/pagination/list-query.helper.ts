@@ -26,13 +26,19 @@ export function filterAndSortList<T>(
 ): T[] {
   const normalizedQuery = plainText(query).toLocaleLowerCase()
   const filtered = normalizedQuery
-    ? items.filter(item => plainText(getSearchText(item)).toLocaleLowerCase().includes(normalizedQuery))
+    ? items.filter((item) =>
+        plainText(getSearchText(item))
+          .toLocaleLowerCase()
+          .includes(normalizedQuery)
+      )
     : [...items]
   const direction = sort ?? 'activity-desc'
 
   return filtered.sort((left, right) => {
     const comparison = direction.startsWith('name-')
-      ? getName(left).localeCompare(getName(right), undefined, { sensitivity: 'base' })
+      ? getName(left).localeCompare(getName(right), undefined, {
+          sensitivity: 'base'
+        })
       : getActivity(left) - getActivity(right)
     return direction.endsWith('-asc') ? comparison : -comparison
   })

@@ -1,12 +1,12 @@
-import type { CommunityForumTopic } from '@nexus/common'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-
-import { moderateCommunityForumTopic } from '@/Services/CommunityForum'
 import { invalidateCommunityForumQueries } from './communityForumQuery.utils'
 import type {
   ModerateCommunityForumTopicMutationVariables,
   UseModerateCommunityForumTopicMutationResult
 } from './useModerateCommunityForumTopicMutation.types'
+import type { CommunityForumTopic } from '@nexus/common'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+import { moderateCommunityForumTopic } from '@/Services/CommunityForum'
 
 export function useModerateCommunityForumTopicMutation(): UseModerateCommunityForumTopicMutationResult {
   const queryClient = useQueryClient()

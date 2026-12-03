@@ -46,7 +46,10 @@
     }
 
     &:not(:disabled):active {
-      background-color: var(--nexus-button-primary-active-background, var(--color-secondary-strong));
+      background-color: var(
+        --nexus-button-primary-active-background,
+        var(--color-secondary-strong)
+      );
     }
   }
 

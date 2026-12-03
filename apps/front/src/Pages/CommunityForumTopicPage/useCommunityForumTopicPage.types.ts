@@ -9,6 +9,7 @@ import type {
   Profile
 } from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
+
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
 
 import type { uploadEditorImage } from '@/Services/Uploads'

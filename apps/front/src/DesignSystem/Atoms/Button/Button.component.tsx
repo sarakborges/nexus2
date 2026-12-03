@@ -27,12 +27,7 @@ export function Button({
     .join(' ')
 
   return (
-    <button
-      className={classNames}
-      type={type}
-      disabled={disabled}
-      {...props}
-    >
+    <button className={classNames} type={type} disabled={disabled} {...props}>
       {children}
     </button>
   )

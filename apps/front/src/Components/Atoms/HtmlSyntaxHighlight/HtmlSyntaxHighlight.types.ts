@@ -8,7 +8,10 @@ export type HtmlSyntaxAttributePart = {
 }
 
 export type HtmlSyntaxToken =
-  | { type: 'text' | 'comment' | 'entity' | 'doctype' | 'tag-text'; value: string }
+  | {
+      type: 'text' | 'comment' | 'entity' | 'doctype' | 'tag-text'
+      value: string
+    }
   | {
       type: 'tag'
       opening: string

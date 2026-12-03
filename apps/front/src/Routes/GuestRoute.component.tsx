@@ -1,10 +1,10 @@
+import { RouteLoadingState } from './RouteLoadingState.component'
+import { RouteSessionErrorState } from './RouteSessionErrorState.component'
+
 import { Navigate, Outlet } from 'react-router'
 
 import { ROUTES } from '@/Constants/routes'
 import { useAuthSession } from '@/Hooks/Auth'
-
-import { RouteLoadingState } from './RouteLoadingState.component'
-import { RouteSessionErrorState } from './RouteSessionErrorState.component'
 
 export function GuestRoute() {
   const authQuery = useAuthSession()
@@ -22,9 +22,7 @@ export function GuestRoute() {
     return (
       <Navigate
         to={
-          session.user.profiles.length > 0
-            ? ROUTES.home
-            : ROUTES.gettingStarted
+          session.user.profiles.length > 0 ? ROUTES.home : ROUTES.gettingStarted
         }
         replace
       />

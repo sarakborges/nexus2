@@ -1,4 +1,5 @@
 import type { PaginationProps } from './Pagination.types'
+
 import { DEFAULT_PAGE_SIZE } from '@/Constants/pagination'
 import { Button } from '@/DesignSystem'
 import { getTotalPages } from '@/Helpers/Math/pagination.helper'

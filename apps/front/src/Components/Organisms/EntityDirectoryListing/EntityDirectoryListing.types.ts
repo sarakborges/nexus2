@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react'
 import type { ListSort } from '@nexus/common'
+
+import type { ReactNode } from 'react'
+
 import type { EntityDirectoryGridEntry } from '@/Components/Organisms/EntityDirectoryGrid/EntityDirectoryGrid.types'
 
 export type EntityDirectoryListingProps = {

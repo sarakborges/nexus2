@@ -1,13 +1,17 @@
-import { useEffect } from 'react'
+import type { UseProfileDirectoryPageResult } from './useProfileDirectoryPage.types'
 import { useQuery } from '@tanstack/react-query'
+
+import { useEffect } from 'react'
 import { useParams } from 'react-router'
 
-import { useUrlPagination } from '@/Hooks/useUrlPagination'
-import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
-import { getProfileDirectoryPage, type ProfileDirectoryKind } from '@/Services/Profile'
-import { queryKeys } from '@/Services/Query/queryKeys'
 import { useAuthSessionState } from '@/Hooks/Auth'
-import type { UseProfileDirectoryPageResult } from './useProfileDirectoryPage.types'
+import { useUrlPagination } from '@/Hooks/useUrlPagination'
+import {
+  type ProfileDirectoryKind,
+  getProfileDirectoryPage
+} from '@/Services/Profile'
+import { queryKeys } from '@/Services/Query/queryKeys'
+import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 
 export function useProfileDirectoryPage(
   kind: ProfileDirectoryKind

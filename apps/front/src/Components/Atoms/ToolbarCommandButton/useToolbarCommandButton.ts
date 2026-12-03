@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
-import { useEditorState } from 'react-simple-wysiwyg'
-
 import type {
   UseToolbarCommandButtonOptions,
   UseToolbarCommandButtonResult
 } from './useToolbarCommandButton.types'
+import { useEditorState } from 'react-simple-wysiwyg'
+
+import { useCallback, useEffect, useState } from 'react'
 
 export function useToolbarCommandButton({
   command
@@ -48,7 +48,9 @@ export function useToolbarCommandButton({
     }
   }, [editorState.$el, updateActiveState])
 
-  const handleMouseDown: UseToolbarCommandButtonResult['handleMouseDown'] = event => {
+  const handleMouseDown: UseToolbarCommandButtonResult['handleMouseDown'] = (
+    event
+  ) => {
     event.preventDefault()
     editorState.$el?.focus()
     document.execCommand(command)

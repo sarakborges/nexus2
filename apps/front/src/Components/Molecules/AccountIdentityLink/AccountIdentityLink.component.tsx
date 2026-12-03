@@ -1,4 +1,5 @@
 import type { AccountIdentityLinkProps } from './AccountIdentityLink.types'
+
 import { IdentityAvatarLink } from '@/Components/Molecules/IdentityAvatarLink'
 
 export function AccountIdentityLink({

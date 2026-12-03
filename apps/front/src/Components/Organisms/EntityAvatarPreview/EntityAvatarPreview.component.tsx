@@ -1,9 +1,9 @@
-import { ButtonLink } from '@/DesignSystem'
-import { IdentityAvatarGrid } from '@/Components/Organisms/IdentityAvatarGrid'
+import type { EntityAvatarPreviewProps } from './EntityAvatarPreview.types'
+
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { SocialPreviewPanel } from '@/Components/Molecules/SocialPreviewPanel'
-
-import type { EntityAvatarPreviewProps } from './EntityAvatarPreview.types'
+import { IdentityAvatarGrid } from '@/Components/Organisms/IdentityAvatarGrid'
+import { ButtonLink } from '@/DesignSystem'
 
 export function EntityAvatarPreview({
   title,

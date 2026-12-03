@@ -1,6 +1,6 @@
+import type { UseUpdateSettingsResult } from './useUpdateSettings.types'
 import type { UserPreferences } from '@nexus/common'
 
-import type { UseUpdateSettingsResult } from './useUpdateSettings.types'
 import { useSettingsStore } from '@/Stores/Settings.store'
 
 export function useUpdateSettings(): UseUpdateSettingsResult {

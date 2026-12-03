@@ -1,11 +1,11 @@
 import type { AccountRepository } from './contracts/accounts.repository.interface'
-import type { MediaRepository } from './contracts/media.repository.interface'
-import type { ProfilesRepository } from './contracts/profiles.repository.interface'
-import type { CommunitiesRepository } from './contracts/communities.repository.interface'
-import type { RelationshipsRepository } from './contracts/relationships.repository.interface'
-import type { ProfileMessagesRepository } from './contracts/profileMessages.repository.interface'
-import type { CommunityForumRepository } from './contracts/communityForum.repository.interface'
 import type { ActivityRepository } from './contracts/activity.repository.interface'
+import type { CommunitiesRepository } from './contracts/communities.repository.interface'
+import type { CommunityForumRepository } from './contracts/communityForum.repository.interface'
+import type { MediaRepository } from './contracts/media.repository.interface'
+import type { ProfileMessagesRepository } from './contracts/profileMessages.repository.interface'
+import type { ProfilesRepository } from './contracts/profiles.repository.interface'
+import type { RelationshipsRepository } from './contracts/relationships.repository.interface'
 import type { SearchRepository } from './contracts/search.repository.interface'
 
 export * from './repository.types'
@@ -21,13 +21,14 @@ export type { SearchRepository } from './contracts/search.repository.interface'
 
 export const DATA_REPOSITORY = Symbol('DATA_REPOSITORY')
 
-export interface DataRepository extends
-  AccountRepository,
-  MediaRepository,
-  ProfilesRepository,
-  CommunitiesRepository,
-  RelationshipsRepository,
-  ProfileMessagesRepository,
-  CommunityForumRepository,
-  ActivityRepository,
-  SearchRepository {}
+export interface DataRepository
+  extends
+    AccountRepository,
+    MediaRepository,
+    ProfilesRepository,
+    CommunitiesRepository,
+    RelationshipsRepository,
+    ProfileMessagesRepository,
+    CommunityForumRepository,
+    ActivityRepository,
+    SearchRepository {}

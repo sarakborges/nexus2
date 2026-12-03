@@ -1,9 +1,9 @@
 import type { CommunityMemberEntryProps } from './CommunityMemberEntry.types'
 
 import { AccountDirectoryEntry } from '@/Components/Molecules/AccountDirectoryEntry'
-import { Badge } from '@/DesignSystem'
-import { ROUTES } from '@/Constants/routes'
 import { CommunityMemberActions } from '@/Components/Molecules/CommunityMemberActions'
+import { ROUTES } from '@/Constants/routes'
+import { Badge } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 
 export function CommunityMemberEntry({
@@ -25,9 +25,8 @@ export function CommunityMemberEntry({
           : null
   const relationship =
     relationships.find(
-      record =>
-        record.profiles[0] === profile.id &&
-        record.profiles[1] === communityId
+      (record) =>
+        record.profiles[0] === profile.id && record.profiles[1] === communityId
     ) ?? null
 
   return (

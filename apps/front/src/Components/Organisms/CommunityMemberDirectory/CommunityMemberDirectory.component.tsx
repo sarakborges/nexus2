@@ -1,8 +1,9 @@
+import type { CommunityMemberDirectoryProps } from './CommunityMemberDirectory.types'
+
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
 import { CommunityMemberSection } from '@/Components/Organisms/CommunityMemberSection'
 import { Tabs } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import type { CommunityMemberDirectoryProps } from './CommunityMemberDirectory.types'
 
 import './CommunityMemberDirectory.style.scss'
 
@@ -46,15 +47,17 @@ export function CommunityMemberDirectory({
       beforeList={
         <>
           <ProfileTypeNotice
-            isVisible={!typeCompatibility.isChecking && !typeCompatibility.isCompatible}
+            isVisible={
+              !typeCompatibility.isChecking && !typeCompatibility.isCompatible
+            }
             message={t('PROFILE_TYPE_MISMATCH_NOTICE')}
           />
           <Tabs
             className="community-member-directory__tabs"
             ariaLabel={t('COMMUNITY_MEMBERS_TITLE')}
             value={visibleTab}
-            onChange={value => onSelectTab(value as typeof visibleTab)}
-            options={tabs.map(tab => ({ value: tab.id, label: tab.label }))}
+            onChange={(value) => onSelectTab(value as typeof visibleTab)}
+            options={tabs.map((tab) => ({ value: tab.id, label: tab.label }))}
           />
         </>
       }

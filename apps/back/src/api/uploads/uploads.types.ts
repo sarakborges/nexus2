@@ -1,7 +1,5 @@
 export type UploadPurpose =
-  | 'profile-avatar'
-  | 'community-avatar'
-  | 'editor-image'
+  'profile-avatar' | 'community-avatar' | 'editor-image'
 
 export type UploadResourceType =
   | 'profile'

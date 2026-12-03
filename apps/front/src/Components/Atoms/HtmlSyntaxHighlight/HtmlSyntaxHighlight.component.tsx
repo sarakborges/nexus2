@@ -1,7 +1,7 @@
-import { Fragment } from 'react'
-
 import type { HtmlSyntaxHighlightProps } from './HtmlSyntaxHighlight.types'
 import { tokenizeHtml } from './htmlSyntaxHighlight.utils'
+
+import { Fragment } from 'react'
 
 import './HtmlSyntaxHighlight.style.scss'
 
@@ -29,13 +29,17 @@ export function HtmlSyntaxHighlight({ source }: HtmlSyntaxHighlightProps) {
         if (token.type === 'tag') {
           return (
             <Fragment key={index}>
-              <span className={`rich-text-editor__token ${tokenClassNames.tag}`}>
+              <span
+                className={`rich-text-editor__token ${tokenClassNames.tag}`}
+              >
                 {token.opening}
               </span>
-              <span className={`rich-text-editor__token ${tokenClassNames.name}`}>
+              <span
+                className={`rich-text-editor__token ${tokenClassNames.name}`}
+              >
                 {token.name}
               </span>
-              {token.attributes.map((part, partIndex) => (
+              {token.attributes.map((part, partIndex) =>
                 part.type === 'text' ? (
                   <Fragment key={partIndex}>{part.value}</Fragment>
                 ) : (
@@ -46,8 +50,10 @@ export function HtmlSyntaxHighlight({ source }: HtmlSyntaxHighlightProps) {
                     {part.value}
                   </span>
                 )
-              ))}
-              <span className={`rich-text-editor__token ${tokenClassNames.tag}`}>
+              )}
+              <span
+                className={`rich-text-editor__token ${tokenClassNames.tag}`}
+              >
                 {token.closing}
               </span>
             </Fragment>

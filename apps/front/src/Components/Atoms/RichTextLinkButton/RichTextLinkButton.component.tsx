@@ -1,8 +1,12 @@
 import type { RichTextLinkButtonProps } from './RichTextLinkButton.types'
 import { useRichTextLinkButton } from './useRichTextLinkButton'
+
 import { ToolbarButton } from '@/DesignSystem'
 
-export function RichTextLinkButton({ label, promptLabel }: RichTextLinkButtonProps) {
+export function RichTextLinkButton({
+  label,
+  promptLabel
+}: RichTextLinkButtonProps) {
   const { handleMouseDown } = useRichTextLinkButton({ promptLabel })
 
   return (

@@ -1,8 +1,9 @@
+import { useEditProfilePage } from './useEditProfilePage'
+
 import { EntityEditorForm } from '@/Components/Organisms/EntityEditorForm'
+import { NotFoundState } from '@/Components/Organisms/NotFoundState'
 import { EntityEditPageLayout } from '@/Components/Templates/EntityEditPageLayout'
 import { useTranslations } from '@/Hooks/Language'
-import { NotFoundState } from '@/Components/Organisms/NotFoundState'
-import { useEditProfilePage } from './useEditProfilePage'
 
 export function EditProfilePage() {
   const { t } = useTranslations()
@@ -32,7 +33,9 @@ export function EditProfilePage() {
       isLoading={!isAuthInitialized || profileEditPageQuery.isLoading}
       isError={profileEditPageQuery.isError}
       onRetry={() => void profileEditPageQuery.refetch()}
-      isEntityAvailable={Boolean(profile && session?.user.profiles.includes(profile.id))}
+      isEntityAvailable={Boolean(
+        profile && session?.user.profiles.includes(profile.id)
+      )}
       isTypeChecking={typeCompatibility.isChecking}
       isTypeCompatible={typeCompatibility.isCompatible}
       isFormReady={Boolean(form)}

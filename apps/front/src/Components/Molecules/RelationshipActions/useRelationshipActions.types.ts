@@ -1,6 +1,6 @@
-import type { RelationshipMutationAction } from '@/Hooks/Relationship'
-
 import type { RelationshipActionsProps } from './RelationshipActions.types'
+
+import type { RelationshipMutationAction } from '@/Hooks/Relationship'
 
 export type UseRelationshipActionsOptions = RelationshipActionsProps
 

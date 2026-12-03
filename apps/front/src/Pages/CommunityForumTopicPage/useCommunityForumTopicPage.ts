@@ -1,21 +1,21 @@
-import { type FormEvent, useEffect, useMemo, useState } from 'react'
-import { useParams } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
-
-import { hasRichTextContent } from '@/Components/Organisms/RichTextEditor'
-import { useTranslations } from '@/Hooks/Language'
-import { useUrlPagination } from '@/Hooks/useUrlPagination'
-import { useCreateCommunityForumReplyMutation } from '@/Hooks/CommunityForum'
-import { getCommunityForumTopicPage } from '@/Services/CommunityForum'
-import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
-import { useToastStore } from '@/Stores/Toast.store'
-import { uploadEditorImage } from '@/Services/Uploads'
-import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
-import { subscribeToCommunityForumTopic } from '@/Services/Realtime'
-
 import { useCommunityForumTopicModeration } from './useCommunityForumTopicModeration.hook'
 import type { UseCommunityForumTopicPageResult } from './useCommunityForumTopicPage.types'
+import { useQuery } from '@tanstack/react-query'
+
+import { type FormEvent, useEffect, useMemo, useState } from 'react'
+import { useParams } from 'react-router'
+
+import { hasRichTextContent } from '@/Components/Organisms/RichTextEditor'
+import { useAuthSessionState } from '@/Hooks/Auth'
+import { useCreateCommunityForumReplyMutation } from '@/Hooks/CommunityForum'
+import { useTranslations } from '@/Hooks/Language'
+import { useUrlPagination } from '@/Hooks/useUrlPagination'
+import { getCommunityForumTopicPage } from '@/Services/CommunityForum'
+import { queryKeys } from '@/Services/Query/queryKeys'
+import { subscribeToCommunityForumTopic } from '@/Services/Realtime'
+import { uploadEditorImage } from '@/Services/Uploads'
+import { useToastStore } from '@/Stores/Toast.store'
+import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 
 export function useCommunityForumTopicPage(): UseCommunityForumTopicPageResult {
   const { url, topicId } = useParams<{ url: string; topicId: string }>()
@@ -68,7 +68,8 @@ export function useCommunityForumTopicPage(): UseCommunityForumTopicPageResult {
   const isChecking = Boolean(currentProfileId && topicPageQuery.isLoading)
   const isCompatible =
     !currentProfileId ||
-    (topicPageQuery.isSuccess && currentProfileType === (community?.type ?? 'social'))
+    (topicPageQuery.isSuccess &&
+      currentProfileType === (community?.type ?? 'social'))
   const typeCompatibility = {
     isChecking,
     isCompatible,
@@ -127,7 +128,8 @@ export function useCommunityForumTopicPage(): UseCommunityForumTopicPageResult {
       !isMember ||
       !canInteract ||
       topic?.isLocked
-    ) return
+    )
+      return
     if (!community || !topic || !forumProfileId) return
 
     try {
@@ -167,7 +169,8 @@ export function useCommunityForumTopicPage(): UseCommunityForumTopicPageResult {
     canDeleteTopic,
     replyItems,
     hasReplyError: replyMutation.isError,
-    canSubmitReply: hasRichTextContent(replyContent) && replyContent.length <= 8000,
+    canSubmitReply:
+      hasRichTextContent(replyContent) && replyContent.length <= 8000,
     isSendingReply: replyMutation.isPending,
     isUpdatingTopic,
     isDeletingTopic,

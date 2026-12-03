@@ -1,5 +1,6 @@
-import type { AvatarPurpose } from '@/Hooks/Uploads'
 import type { ChangeEvent } from 'react'
+
+import type { AvatarPurpose } from '@/Hooks/Uploads'
 
 export type UseAvatarUploadOptions = {
   purpose: AvatarPurpose

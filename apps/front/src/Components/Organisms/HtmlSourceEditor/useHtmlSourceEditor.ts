@@ -1,9 +1,9 @@
-import { useRef } from 'react'
-
 import type {
   UseHtmlSourceEditorController,
   UseHtmlSourceEditorOptions
 } from './useHtmlSourceEditor.types'
+
+import { useRef } from 'react'
 
 export function useHtmlSourceEditor({
   value
@@ -12,7 +12,7 @@ export function useHtmlSourceEditor({
   const gutterRef = useRef<HTMLDivElement>(null)
   const lineCount = Math.max(1, value.split('\n').length)
 
-  const syncScroll: UseHtmlSourceEditorController['syncScroll'] = event => {
+  const syncScroll: UseHtmlSourceEditorController['syncScroll'] = (event) => {
     const target = event.currentTarget
     if (highlightRef.current) {
       highlightRef.current.scrollTop = target.scrollTop

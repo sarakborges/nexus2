@@ -1,9 +1,10 @@
+import type { CommunityForm } from './EditCommunityPage.types'
 import type { CommunityEditPageData } from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
+
 import type { FormEvent } from 'react'
 
 import type { uploadEditorImage } from '@/Services/Uploads'
-import type { CommunityForm } from './EditCommunityPage.types'
 
 export type UseEditCommunityPageResult = {
   requestedUrl: string

@@ -1,6 +1,7 @@
+import { useToastViewport } from './useToastViewport'
+
 import { Toast } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { useToastViewport } from './useToastViewport'
 
 import './ToastViewport.style.scss'
 

@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
 import type { Profile } from '@nexus/common'
+
+import type { ReactNode } from 'react'
 
 export type CommunityForumEntryProps = {
   author: Profile | undefined

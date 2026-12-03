@@ -17,9 +17,13 @@ function loadTypeScriptModule(relativePath) {
   })
 
   const errors = (compiled.diagnostics ?? []).filter(
-    diagnostic => diagnostic.category === ts.DiagnosticCategory.Error
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error
   )
-  assert.deepEqual(errors, [], 'Realtime utility should transpile without diagnostics')
+  assert.deepEqual(
+    errors,
+    [],
+    'Realtime utility should transpile without diagnostics'
+  )
 
   const loaded = new Module(filename, module)
   loaded.filename = filename
@@ -46,8 +50,9 @@ function createFakeScheduler() {
     advanceBy(durationMs) {
       const target = now + durationMs
       while (true) {
-        const next = [...timers.entries()]
-          .sort((left, right) => left[1].dueAt - right[1].dueAt)[0]
+        const next = [...timers.entries()].sort(
+          (left, right) => left[1].dueAt - right[1].dueAt
+        )[0]
         if (!next || next[1].dueAt > target) break
         now = next[1].dueAt
         timers.delete(next[0])
@@ -68,7 +73,9 @@ test('topic refresh executes immediately and coalesces burst notifications', () 
   const scheduler = createFakeScheduler()
   let refreshCount = 0
   const refresh = createThrottledTopicRefresh(
-    () => { refreshCount += 1 },
+    () => {
+      refreshCount += 1
+    },
     1_000,
     scheduler
   )
@@ -96,7 +103,9 @@ test('topic refresh never exceeds one trailing refresh per interval during a sus
   const scheduler = createFakeScheduler()
   let refreshCount = 0
   const refresh = createThrottledTopicRefresh(
-    () => { refreshCount += 1 },
+    () => {
+      refreshCount += 1
+    },
     1_000,
     scheduler
   )
@@ -119,7 +128,9 @@ test('cancelling a topic subscription clears pending refreshes', () => {
   const scheduler = createFakeScheduler()
   let refreshCount = 0
   const refresh = createThrottledTopicRefresh(
-    () => { refreshCount += 1 },
+    () => {
+      refreshCount += 1
+    },
     1_000,
     scheduler
   )

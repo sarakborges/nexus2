@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
+import type { RichTextFormatSelectProps } from './RichTextFormatSelect.types'
 import { useEditorState } from 'react-simple-wysiwyg'
 
+import { useRef, useState } from 'react'
+
 import { Select } from '@/DesignSystem'
-import type { RichTextFormatSelectProps } from './RichTextFormatSelect.types'
 
 import './RichTextFormatSelect.style.scss'
 
@@ -54,10 +55,10 @@ export function RichTextFormatSelect({
         title={label}
         value={value}
         onMouseDown={rememberSelection}
-        onChange={event => applyFormat(event.target.value)}
+        onChange={(event) => applyFormat(event.target.value)}
       >
         <option value="">{label}</option>
-        {options.map(option => (
+        {options.map((option) => (
           <option value={option.value} key={option.value}>
             {option.label}
           </option>

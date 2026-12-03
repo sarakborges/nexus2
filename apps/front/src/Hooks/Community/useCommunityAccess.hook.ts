@@ -1,12 +1,12 @@
+import type {
+  UseCommunityAccessOptions,
+  UseCommunityAccessResult
+} from './useCommunityAccess.types'
 import type { CommunityRelationship } from '@nexus/common'
 import { useQuery } from '@tanstack/react-query'
 
 import { getCommunityRelationships } from '@/Services/CommunityRelationship'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import type {
-  UseCommunityAccessOptions,
-  UseCommunityAccessResult
-} from './useCommunityAccess.types'
 
 const EMPTY_PROFILE_IDS: string[] = []
 const EMPTY_RELATIONSHIPS: CommunityRelationship[] = []
@@ -18,10 +18,7 @@ export function useCommunityAccess({
   enabled = true
 }: UseCommunityAccessOptions): UseCommunityAccessResult {
   const relationshipsQuery = useQuery({
-    queryKey: queryKeys.communityRelationships(
-      communityId ?? '',
-      viewerUserId
-    ),
+    queryKey: queryKeys.communityRelationships(communityId ?? '', viewerUserId),
     queryFn: () => getCommunityRelationships(communityId!),
     enabled: Boolean(communityId) && enabled
   })

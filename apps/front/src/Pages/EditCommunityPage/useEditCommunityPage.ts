@@ -1,22 +1,22 @@
+import type { CommunityForm } from './EditCommunityPage.types'
+import type { UseEditCommunityPageResult } from './useEditCommunityPage.types'
 import type { Community, CommunityEditPageData } from '@nexus/common'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { type FormEvent, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
-import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 import { ROUTES } from '@/Constants/routes'
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useUpdateCommunityMutation } from '@/Hooks/Community'
 import { useEntityEditPageState } from '@/Hooks/Forms'
 import { useTranslations } from '@/Hooks/Language'
-import { uploadEditorImage } from '@/Services/Uploads'
-import { getApiErrorCode } from '@/Services/Http/api'
 import { getCommunityEditPage } from '@/Services/Community'
+import { getApiErrorCode } from '@/Services/Http/api'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
+import { uploadEditorImage } from '@/Services/Uploads'
 import { useToastStore } from '@/Stores/Toast.store'
-import type { CommunityForm } from './EditCommunityPage.types'
-import type { UseEditCommunityPageResult } from './useEditCommunityPage.types'
+import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 
 function createCommunityEditForm(community: Community): CommunityForm {
   return {
@@ -41,7 +41,11 @@ export function useEditCommunityPage(): UseEditCommunityPageResult {
   const showToast = useToastStore((state) => state.showToast)
   const requestedUrl = normalizeEntityUrl(url)
 
-  const editState = useEntityEditPageState<CommunityEditPageData, Community, CommunityForm>({
+  const editState = useEntityEditPageState<
+    CommunityEditPageData,
+    Community,
+    CommunityForm
+  >({
     queryKey: queryKeys.communityEditPage(
       requestedUrl,
       viewerUserId,
@@ -67,11 +71,7 @@ export function useEditCommunityPage(): UseEditCommunityPageResult {
   const updateCommunityPicture = (picture: string) => {
     if (!community) return
     queryClient.setQueryData(
-      queryKeys.communityEditPage(
-        requestedUrl,
-        viewerUserId,
-        currentProfileId
-      ),
+      queryKeys.communityEditPage(requestedUrl, viewerUserId, currentProfileId),
       (current: typeof communityEditPageQuery.data) =>
         current?.community
           ? { ...current, community: { ...current.community, picture } }

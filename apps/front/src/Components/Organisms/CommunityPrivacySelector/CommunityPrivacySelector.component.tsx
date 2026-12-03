@@ -30,7 +30,7 @@ export function CommunityPrivacySelector({
 
   return (
     <PreferenceSelector title={t('COMMUNITY_PRIVACY_LABEL')}>
-      {options.map(option => (
+      {options.map((option) => (
         <PreferenceOption
           key={option.value}
           label={option.label}

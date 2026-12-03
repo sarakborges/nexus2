@@ -1,9 +1,5 @@
-import type {
-  PaginationParams,
-  ProfileDirectoryPageData
-} from '@nexus/common'
-
 import { api } from '../Http/api'
+import type { PaginationParams, ProfileDirectoryPageData } from '@nexus/common'
 
 export type ProfileDirectoryKind = 'friends' | 'communities'
 

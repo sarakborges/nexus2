@@ -1,11 +1,12 @@
+import type { SearchResultsPanelProps } from './SearchResultsPanel.types'
+import { getSearchResultDetails } from './searchResult.utils'
 import type { SearchResultItem as SearchEntityResult } from '@nexus/common'
-import { RequestState } from '@/Components/Molecules/RequestState'
+
 import { ListSortSelect } from '@/Components/Molecules/ListSortSelect'
 import { Pagination } from '@/Components/Molecules/Pagination'
+import { RequestState } from '@/Components/Molecules/RequestState'
 import { SearchResultItem } from '@/Components/Molecules/SearchResultItem'
 import { useTranslations } from '@/Hooks/Language'
-import { getSearchResultDetails } from './searchResult.utils'
-import type { SearchResultsPanelProps } from './SearchResultsPanel.types'
 
 import './SearchResultsPanel.style.scss'
 
@@ -65,7 +66,11 @@ export function SearchResultsPanel({
                   address={result.address}
                   href={result.href}
                   about={result.about}
-                  kindLabel={t(result.kind === 'profile' ? 'SEARCH_PROFILE' : 'SEARCH_COMMUNITY')}
+                  kindLabel={t(
+                    result.kind === 'profile'
+                      ? 'SEARCH_PROFILE'
+                      : 'SEARCH_COMMUNITY'
+                  )}
                 />
               )
             })}

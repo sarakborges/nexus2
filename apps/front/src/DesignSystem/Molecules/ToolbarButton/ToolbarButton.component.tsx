@@ -1,5 +1,6 @@
-import { Button } from '@/DesignSystem/Atoms/Button'
 import type { ToolbarButtonProps } from './ToolbarButton.types'
+
+import { Button } from '@/DesignSystem/Atoms/Button'
 
 export function ToolbarButton({
   label,
@@ -17,7 +18,9 @@ export function ToolbarButton({
       title={label}
       aria-label={label}
       disabled={disabled}
-      data-active={isActive === undefined ? undefined : isActive ? 'true' : 'false'}
+      data-active={
+        isActive === undefined ? undefined : isActive ? 'true' : 'false'
+      }
       aria-pressed={isActive}
       onMouseDown={onMouseDown}
     >

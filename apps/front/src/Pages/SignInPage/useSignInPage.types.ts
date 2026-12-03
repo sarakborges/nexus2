@@ -1,4 +1,4 @@
-import type { FormEvent, Dispatch, SetStateAction } from 'react'
+import type { Dispatch, FormEvent, SetStateAction } from 'react'
 
 export type UseSignInPageResult = {
   email: string

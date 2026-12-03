@@ -19,9 +19,13 @@ function loadService(api) {
     reportDiagnostics: true
   })
   const errors = (compiled.diagnostics ?? []).filter(
-    diagnostic => diagnostic.category === ts.DiagnosticCategory.Error
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error
   )
-  assert.deepEqual(errors, [], 'Profile message service should transpile without diagnostics')
+  assert.deepEqual(
+    errors,
+    [],
+    'Profile message service should transpile without diagnostics'
+  )
 
   const loaded = new Module(filename, module)
   loaded.filename = filename
@@ -64,12 +68,14 @@ test('createProfileMessage preserves known domain and attachment errors', async 
 
   for (const code of codes) {
     const { createProfileMessage, ProfileMessageError } = loadService({
-      async post() { throw apiFailure(code) }
+      async post() {
+        throw apiFailure(code)
+      }
     })
 
     await assert.rejects(
       createProfileMessage('sender-1', 'recipient-1', '<p>Hello</p>'),
-      error => error instanceof ProfileMessageError && error.code === code
+      (error) => error instanceof ProfileMessageError && error.code === code
     )
   }
 })
@@ -80,12 +86,16 @@ test('createProfileMessage uses the generic error for unknown backend and transp
     new TypeError('Network request failed')
   ]) {
     const { createProfileMessage, ProfileMessageError } = loadService({
-      async post() { throw error }
+      async post() {
+        throw error
+      }
     })
 
     await assert.rejects(
       createProfileMessage('sender-1', 'recipient-1', '<p>Hello</p>'),
-      caught => caught instanceof ProfileMessageError && caught.code === 'STORAGE_UNAVAILABLE'
+      (caught) =>
+        caught instanceof ProfileMessageError &&
+        caught.code === 'STORAGE_UNAVAILABLE'
     )
   }
 })
@@ -102,7 +112,10 @@ test('createProfileMessage returns the created message unchanged on success', as
   const { createProfileMessage } = loadService({
     async post(path, body) {
       assert.equal(path, '/profiles/recipient-1/messages')
-      assert.deepEqual(body, { fromProfileId: 'sender-1', content: '<p>Hello</p>' })
+      assert.deepEqual(body, {
+        fromProfileId: 'sender-1',
+        content: '<p>Hello</p>'
+      })
       return { data: message }
     }
   })

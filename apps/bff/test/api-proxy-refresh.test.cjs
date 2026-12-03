@@ -44,16 +44,20 @@ test('parallel requests share one refresh rotation and each receive the new cook
     axiosRef: {
       async request(config) {
         apiCalls += 1
-        await new Promise(resolve => setTimeout(resolve, 0))
+        await new Promise((resolve) => setTimeout(resolve, 0))
         if (config.headers.Authorization === 'Bearer old-access') {
-          return { status: 401, headers: {}, data: { message: 'ACCESS_TOKEN_INVALID_OR_EXPIRED' } }
+          return {
+            status: 401,
+            headers: {},
+            data: { message: 'ACCESS_TOKEN_INVALID_OR_EXPIRED' }
+          }
         }
         return { status: 200, headers: {}, data: { success: true } }
       },
       async post(_url, body) {
         refreshCalls += 1
         assert.equal(body.refreshToken, 'old-refresh')
-        await new Promise(resolve => setTimeout(resolve, 5))
+        await new Promise((resolve) => setTimeout(resolve, 5))
         return {
           data: {
             accessToken: 'new-access',
@@ -97,7 +101,7 @@ test('parallel requests without an access cookie share the same refresh rotation
       async post(_url, body) {
         refreshCalls += 1
         assert.equal(body.refreshToken, 'old-refresh')
-        await new Promise(resolve => setTimeout(resolve, 5))
+        await new Promise((resolve) => setTimeout(resolve, 5))
         return {
           data: {
             accessToken: 'new-access',
@@ -136,7 +140,11 @@ test('an automatic refresh failure does not clear cookies on a potentially concu
   const http = {
     axiosRef: {
       async request() {
-        return { status: 401, headers: {}, data: { message: 'ACCESS_TOKEN_INVALID_OR_EXPIRED' } }
+        return {
+          status: 401,
+          headers: {},
+          data: { message: 'ACCESS_TOKEN_INVALID_OR_EXPIRED' }
+        }
       },
       async post() {
         throw Object.assign(new Error('REFRESH_TOKEN_REVOKED'), {
@@ -155,12 +163,15 @@ test('an automatic refresh failure does not clear cookies on a potentially concu
   assert.equal(response.headers['set-cookie'], undefined)
 })
 
-
 test('a transient refresh service failure returns 502 instead of a false 401 logout', async () => {
   const http = {
     axiosRef: {
       async request() {
-        return { status: 401, headers: {}, data: { message: 'ACCESS_TOKEN_INVALID_OR_EXPIRED' } }
+        return {
+          status: 401,
+          headers: {},
+          data: { message: 'ACCESS_TOKEN_INVALID_OR_EXPIRED' }
+        }
       },
       async post() {
         throw Object.assign(new Error('BACKEND_UNAVAILABLE'), {
@@ -180,7 +191,6 @@ test('a transient refresh service failure returns 502 instead of a false 401 log
   assert.equal(response.headers['set-cookie'], undefined)
 })
 
-
 test('proxy failure logs do not expose authorization headers or refresh-token payloads', async () => {
   const sensitiveToken = 'secret-token-that-must-not-be-logged'
   const upstreamError = Object.assign(new Error('upstream request failed'), {
@@ -193,20 +203,27 @@ test('proxy failure logs do not expose authorization headers or refresh-token pa
   })
   const controller = new ApiProxyController({
     axiosRef: {
-      async request() { throw upstreamError }
+      async request() {
+        throw upstreamError
+      }
     }
   })
   let loggedArgs
-  controller.logger.error = (...args) => { loggedArgs = args }
+  controller.logger.error = (...args) => {
+    loggedArgs = args
+  }
   const response = createResponse()
 
-  await controller.proxy({
-    path: '/api/profile-page',
-    method: 'GET',
-    headers: { cookie: 'nexus_access=' + sensitiveToken },
-    query: {},
-    body: undefined
-  }, response)
+  await controller.proxy(
+    {
+      path: '/api/profile-page',
+      method: 'GET',
+      headers: { cookie: 'nexus_access=' + sensitiveToken },
+      query: {},
+      body: undefined
+    },
+    response
+  )
 
   assert.equal(response.statusCode, 502)
   assert.equal(loggedArgs.length, 1)

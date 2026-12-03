@@ -1,19 +1,19 @@
-import { useQuery } from '@tanstack/react-query'
-
-import { useState } from 'react'
-
 import type {
   RelationshipAction,
   RelationshipActionsController,
   UseRelationshipActionsOptions
 } from './useRelationshipActions.types'
+import { useQuery } from '@tanstack/react-query'
+
+import { useState } from 'react'
+
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useCommunityRelationshipMutation } from '@/Hooks/CommunityRelationship'
-import { useRelationshipMutation } from '@/Hooks/Relationship'
 import { useTranslations } from '@/Hooks/Language'
+import { useRelationshipMutation } from '@/Hooks/Relationship'
 import { getCommunityRelationships } from '@/Services/CommunityRelationship'
 import { queryKeys } from '@/Services/Query/queryKeys'
 import { getRelationships } from '@/Services/Relationship'
-import { useAuthSessionState } from '@/Hooks/Auth'
 import { useToastStore } from '@/Stores/Toast.store'
 
 export function useRelationshipActions({
@@ -49,14 +49,15 @@ export function useRelationshipActions({
   const relationship = hasProvidedRelationship
     ? (providedRelationship ?? null)
     : isCommunity
-    ? (relationshipsQuery.data?.find(
-        (item) => item.profiles[0] === sourceId && item.profiles[1] === targetId
-      ) ?? null)
-    : (relationshipsQuery.data?.find(
-        (item) =>
-          item.profiles.includes(sourceId ?? '') &&
-          item.profiles.includes(targetId)
-      ) ?? null)
+      ? (relationshipsQuery.data?.find(
+          (item) =>
+            item.profiles[0] === sourceId && item.profiles[1] === targetId
+        ) ?? null)
+      : (relationshipsQuery.data?.find(
+          (item) =>
+            item.profiles.includes(sourceId ?? '') &&
+            item.profiles.includes(targetId)
+        ) ?? null)
 
   const [lastAction, setLastAction] = useState<RelationshipAction | null>(null)
   const relationshipMutation = useRelationshipMutation()

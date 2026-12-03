@@ -1,6 +1,11 @@
-import type { Community, CommunityPageData, CommunityForumTopicSummary, CommunityRelationship, Profile } from '@nexus/common'
+import type {
+  Community,
+  CommunityForumTopicSummary,
+  CommunityPageData,
+  CommunityRelationship,
+  Profile
+} from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
-
 
 export type UseCommunityPageResult = {
   requestedUrl: string

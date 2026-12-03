@@ -1,5 +1,7 @@
-import type { RelationshipAction, RelationshipActionsProps } from './RelationshipActions.types'
-import type { TranslationKey } from '@/Types/Translation.type'
+import type {
+  RelationshipAction,
+  RelationshipActionsProps
+} from './RelationshipActions.types'
 import { useRelationshipActions } from './useRelationshipActions'
 
 import { Link } from 'react-router'
@@ -7,6 +9,7 @@ import { Link } from 'react-router'
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
+import type { TranslationKey } from '@/Types/Translation.type'
 
 export function RelationshipActions({
   targetId,
@@ -20,7 +23,11 @@ export function RelationshipActions({
 
   if (!actions.isAuthenticated) {
     return (
-      <div className={['account-card__relationship-actions', className].filter(Boolean).join(' ')}>
+      <div
+        className={['account-card__relationship-actions', className]
+          .filter(Boolean)
+          .join(' ')}
+      >
         <p className="account-card__description">
           <Link to="/sign-in">{t('RELATIONSHIP_SIGN_IN')}</Link>
         </p>
@@ -60,7 +67,9 @@ export function RelationshipActions({
   } else if (actions.isBlockedByCurrent) {
     if (actions.isCommunity) contextMessage = 'RELATIONSHIP_LEGACY_BLOCKED'
     primaryAction = {
-      label: actions.isCommunity ? 'RELATIONSHIP_CLEAR_LEGACY' : 'RELATIONSHIP_UNBLOCK',
+      label: actions.isCommunity
+        ? 'RELATIONSHIP_CLEAR_LEGACY'
+        : 'RELATIONSHIP_UNBLOCK',
       variation: 'secondary',
       run: () => actions.run({ type: 'remove' })
     }
@@ -91,7 +100,11 @@ export function RelationshipActions({
   }
 
   return (
-    <div className={['account-card__relationship-actions', className].filter(Boolean).join(' ')}>
+    <div
+      className={['account-card__relationship-actions', className]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <RequestState isFetching={actions.isFetching} />
       {actions.isMutationError && (
         <RequestState isError onRetry={actions.retryLastAction} />

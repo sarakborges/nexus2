@@ -1,5 +1,7 @@
 import type { Profile } from '@nexus/common'
+
 import type { ProfileMessageViewModel } from '@/Components/Molecules/ProfileMessageItem/ProfileMessageItem.types'
+
 export type { ProfileMessageViewModel } from '@/Components/Molecules/ProfileMessageItem/ProfileMessageItem.types'
 
 export type ProfileMessageListProps = {

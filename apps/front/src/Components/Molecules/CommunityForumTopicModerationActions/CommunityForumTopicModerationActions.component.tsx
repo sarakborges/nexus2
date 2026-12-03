@@ -1,6 +1,7 @@
+import type { CommunityForumTopicModerationActionsProps } from './CommunityForumTopicModerationActions.types'
+
 import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import type { CommunityForumTopicModerationActionsProps } from './CommunityForumTopicModerationActions.types'
 
 export function CommunityForumTopicModerationActions({
   canDeleteTopic,

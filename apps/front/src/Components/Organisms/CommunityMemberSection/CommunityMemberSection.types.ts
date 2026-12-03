@@ -1,11 +1,15 @@
 import type { CommunityMembersPageData } from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
+
 import type { ReactNode } from 'react'
 
 import type { CommunityMemberListProps } from '@/Components/Molecules/CommunityMemberList'
 import type { CommunityMember } from '@/Models/CommunityMember.model'
 
-export type CommunityMemberSectionProps = Omit<CommunityMemberListProps, 'members'> & {
+export type CommunityMemberSectionProps = Omit<
+  CommunityMemberListProps,
+  'members'
+> & {
   className?: string
   title: string
   description: string

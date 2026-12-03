@@ -10,17 +10,12 @@ export function InsertImageButton({
   onUploadImage,
   onUploadingChange
 }: InsertImageButtonProps) {
-  const {
-    inputRef,
-    error,
-    isDisabled,
-    handleMouseDown,
-    handleFileChange
-  } = useInsertImageButton({
-    uploadErrorLabel,
-    onUploadImage,
-    onUploadingChange
-  })
+  const { inputRef, error, isDisabled, handleMouseDown, handleFileChange } =
+    useInsertImageButton({
+      uploadErrorLabel,
+      onUploadImage,
+      onUploadingChange
+    })
 
   return (
     <>

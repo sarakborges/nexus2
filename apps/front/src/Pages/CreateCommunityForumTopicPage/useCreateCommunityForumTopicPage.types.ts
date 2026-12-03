@@ -4,8 +4,10 @@ import type {
   CommunityForumComposerPageData
 } from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
-import type { UseCreateCommunityForumTopicMutationResult } from '@/Hooks/CommunityForum'
+
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
+
+import type { UseCreateCommunityForumTopicMutationResult } from '@/Hooks/CommunityForum'
 import type { uploadEditorImage } from '@/Services/Uploads'
 
 export type UseCreateCommunityForumTopicPageResult = {

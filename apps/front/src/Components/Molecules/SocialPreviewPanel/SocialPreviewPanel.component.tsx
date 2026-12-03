@@ -1,5 +1,6 @@
-import { SocialPanel } from '@/Components/Atoms/SocialPanel'
 import type { SocialPreviewPanelProps } from './SocialPreviewPanel.types'
+
+import { SocialPanel } from '@/Components/Atoms/SocialPanel'
 
 import './SocialPreviewPanel.style.scss'
 
@@ -11,7 +12,10 @@ export function SocialPreviewPanel({
   className
 }: SocialPreviewPanelProps) {
   return (
-    <SocialPanel density="compact" className={['social-preview-panel', className].filter(Boolean).join(' ')}>
+    <SocialPanel
+      density="compact"
+      className={['social-preview-panel', className].filter(Boolean).join(' ')}
+    >
       <header className="social-preview-panel__header">
         <h2>
           {title}

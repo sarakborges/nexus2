@@ -1,4 +1,3 @@
-import { ProfileSwitcher } from '@/Components/Organisms/ProfileSwitcher'
 import type { AccountMenuProps } from './AccountMenu.types'
 import type { IconType } from 'react-icons'
 import {
@@ -13,10 +12,12 @@ import {
 
 import { Link } from 'react-router'
 
-import { Button } from '@/DesignSystem'
+import { ProfileSwitcher } from '@/Components/Organisms/ProfileSwitcher'
 import { ROUTES } from '@/Constants/routes'
+import { Button } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 import { getProfileDuplicationLocationState } from '@/Utils/profileDuplication.utils'
+
 import './AccountMenu.style.scss'
 
 type AccountMenuLinkItem = {
@@ -120,7 +121,7 @@ export function AccountMenu({
               }
             }
           ]
-        : []),
+        : [])
     ],
     [
       {
@@ -169,7 +170,7 @@ export function AccountMenu({
               onSelect={onSelectProfile}
             />
           )}
-          {group.map(item => {
+          {group.map((item) => {
             const className = [
               'floating-navigation__menu-item',
               item.kind === 'action' && item.isDanger

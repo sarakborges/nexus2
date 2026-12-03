@@ -60,7 +60,11 @@ export function RequestState({
   return (
     <>
       {isFetching && (
-        <div className="request-state request-state--inline" role="status" aria-live="polite">
+        <div
+          className="request-state request-state--inline"
+          role="status"
+          aria-live="polite"
+        >
           <LoadingIndicator size="small" />
           <span>{t('REQUEST_LOADING')}</span>
         </div>

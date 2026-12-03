@@ -1,9 +1,12 @@
+import type { FloatingNavigationBarProps } from './FloatingNavigationBar.types'
 import type { Profile } from '@nexus/common'
+
 import type { RefObject } from 'react'
 
-import type { FloatingNavigationBarProps } from './FloatingNavigationBar.types'
-
-export type UseFloatingNavigationBarOptions = Pick<FloatingNavigationBarProps, 'onOpenSettings'>
+export type UseFloatingNavigationBarOptions = Pick<
+  FloatingNavigationBarProps,
+  'onOpenSettings'
+>
 
 export type NavigationPanel = 'account' | 'notifications'
 

@@ -1,6 +1,7 @@
-import type { ProfileType } from '@/Models/Profile.model'
-import type { FormEvent, Dispatch, SetStateAction } from 'react'
+import type { Dispatch, FormEvent, SetStateAction } from 'react'
+
 import type { UseEntityDetailsDraftResult } from '@/Hooks/Forms'
+import type { ProfileType } from '@/Models/Profile.model'
 import type { uploadEditorImage } from '@/Services/Uploads'
 
 export type UseCreateProfilePageResult = UseEntityDetailsDraftResult & {

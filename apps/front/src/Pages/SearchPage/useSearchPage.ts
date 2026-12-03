@@ -1,11 +1,12 @@
-import { useSearchParams } from 'react-router'
+import type { UseSearchPageResult } from './useSearchPage.types'
+import type { SearchScope } from '@nexus/common'
 import { useQuery } from '@tanstack/react-query'
 
-import type { SearchScope } from '@nexus/common'
+import { useSearchParams } from 'react-router'
+
 import { useUrlPagination } from '@/Hooks/useUrlPagination'
 import { queryKeys } from '@/Services/Query/queryKeys'
 import { searchEntities } from '@/Services/Search/search.service'
-import type { UseSearchPageResult } from './useSearchPage.types'
 
 export function useSearchPage(): UseSearchPageResult {
   const [searchParams] = useSearchParams()

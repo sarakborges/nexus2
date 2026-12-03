@@ -42,22 +42,34 @@ test('me response includes the active owned profile, settings and first relation
   }
   const calls = []
   const service = new AuthMeService(
-    { async getUser(userId) { calls.push(['user', userId]); return user } },
-    { async getRecentActivityPage(userId, limit) {
-      calls.push(['feed', userId, limit])
-      return feedPage
-    } },
-    { async readProfilesByIds(ids) {
-      calls.push(['profiles', ids])
-      return [profile]
-    }, async readSuggestedCommunities(profileId) {
-      calls.push(['suggestions', profileId])
-      return [{ id: 'community-1', name: 'Suggested' }]
-    } },
-    { async getSettings(accountId, profileId) {
-      calls.push(['settings', accountId, profileId])
-      return defaultProfileSettings
-    } }
+    {
+      async getUser(userId) {
+        calls.push(['user', userId])
+        return user
+      }
+    },
+    {
+      async getRecentActivityPage(userId, limit) {
+        calls.push(['feed', userId, limit])
+        return feedPage
+      }
+    },
+    {
+      async readProfilesByIds(ids) {
+        calls.push(['profiles', ids])
+        return [profile]
+      },
+      async readSuggestedCommunities(profileId) {
+        calls.push(['suggestions', profileId])
+        return [{ id: 'community-1', name: 'Suggested' }]
+      }
+    },
+    {
+      async getSettings(accountId, profileId) {
+        calls.push(['settings', accountId, profileId])
+        return defaultProfileSettings
+      }
+    }
   )
 
   const result = await service.getMe('account-1')
@@ -90,20 +102,39 @@ test('me does not silently select a profile when the account has no active selec
   const feedPage = { items: [], nextCursor: null, hasMore: false }
   const calls = []
   const service = new AuthMeService(
-    { async getUser() { calls.push(['user']); return user }, async updateCurrentProfile() {
-      assert.fail('The session must not choose a profile automatically')
-    } },
-    { async getRecentActivityPage() {
-      assert.fail('The profile-scoped feed must not be fetched without an active profile')
-    } },
-    { async readProfilesByIds() {
-      assert.fail('No profile should be resolved without an explicit selection')
-    }, async readSuggestedCommunities() {
-      assert.fail('Suggestions should not be fetched without an active profile')
-    } },
-    { async getSettings() {
-      assert.fail('Settings should not be fetched without an active profile')
-    } }
+    {
+      async getUser() {
+        calls.push(['user'])
+        return user
+      },
+      async updateCurrentProfile() {
+        assert.fail('The session must not choose a profile automatically')
+      }
+    },
+    {
+      async getRecentActivityPage() {
+        assert.fail(
+          'The profile-scoped feed must not be fetched without an active profile'
+        )
+      }
+    },
+    {
+      async readProfilesByIds() {
+        assert.fail(
+          'No profile should be resolved without an explicit selection'
+        )
+      },
+      async readSuggestedCommunities() {
+        assert.fail(
+          'Suggestions should not be fetched without an active profile'
+        )
+      }
+    },
+    {
+      async getSettings() {
+        assert.fail('Settings should not be fetched without an active profile')
+      }
+    }
   )
 
   const result = await service.getMe('account-2')
@@ -128,20 +159,32 @@ test('me also refuses a stale current-profile id that is not owned by the accoun
     currentProfile: 'profile-not-owned'
   }
   const service = new AuthMeService(
-    { async getUser() { return user }, async updateCurrentProfile() {
-      assert.fail('A stale selection must not be replaced automatically')
-    } },
-    { async getRecentActivityPage() {
-      return { items: [], nextCursor: null, hasMore: false }
-    } },
-    { async readProfilesByIds() {
-      assert.fail('A stale profile must not be loaded')
-    }, async readSuggestedCommunities() {
-      assert.fail('Suggestions require a selected owned profile')
-    } },
-    { async getSettings() {
-      assert.fail('Settings require a selected owned profile')
-    } }
+    {
+      async getUser() {
+        return user
+      },
+      async updateCurrentProfile() {
+        assert.fail('A stale selection must not be replaced automatically')
+      }
+    },
+    {
+      async getRecentActivityPage() {
+        return { items: [], nextCursor: null, hasMore: false }
+      }
+    },
+    {
+      async readProfilesByIds() {
+        assert.fail('A stale profile must not be loaded')
+      },
+      async readSuggestedCommunities() {
+        assert.fail('Suggestions require a selected owned profile')
+      }
+    },
+    {
+      async getSettings() {
+        assert.fail('Settings require a selected owned profile')
+      }
+    }
   )
 
   const result = await service.getMe('account-3')

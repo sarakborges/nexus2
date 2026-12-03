@@ -1,8 +1,9 @@
-import { Button, Input } from '@/DesignSystem'
-import { ListSortSelect } from '@/Components/Molecules/ListSortSelect'
-import { useTranslations } from '@/Hooks/Language'
-import { usePaginatedListControls } from './usePaginatedListControls'
 import type { PaginatedListControlsProps } from './PaginatedListControls.types'
+import { usePaginatedListControls } from './usePaginatedListControls'
+
+import { ListSortSelect } from '@/Components/Molecules/ListSortSelect'
+import { Button, Input } from '@/DesignSystem'
+import { useTranslations } from '@/Hooks/Language'
 
 import './PaginatedListControls.style.scss'
 
@@ -32,14 +33,10 @@ export function PaginatedListControls({
             value={value}
             placeholder={t('LIST_FILTER_PLACEHOLDER')}
             aria-label={t('LIST_FILTER_PLACEHOLDER')}
-            onChange={event => setValue(event.target.value)}
+            onChange={(event) => setValue(event.target.value)}
           />
         </div>
-        <Button
-          type="submit"
-          variation="secondary"
-          disabled={isUnchanged}
-        >
+        <Button type="submit" variation="secondary" disabled={isUnchanged}>
           {t('LIST_FILTER_SUBMIT')}
         </Button>
       </form>

@@ -6,6 +6,4 @@ export type AuthSessionState = {
   initializationError: boolean
 }
 
-export type UseAuthSessionStateSelector<T> = (
-  state: AuthSessionState
-) => T
+export type UseAuthSessionStateSelector<T> = (state: AuthSessionState) => T

@@ -65,7 +65,7 @@ No Supabase development branches currently exist for this project. Creating one 
 
 This is a reviewed proposal, **not an applied migration**. Generate the eventual migration with the Supabase CLI and verify it on a development database before applying it to production.
 
-~~~sql
+```sql
 begin;
 
 -- Nexus does not use Supabase Auth's authenticated role.
@@ -105,7 +105,7 @@ alter default privileges for role postgres
   revoke execute on functions from public;
 
 commit;
-~~~
+```
 
 Important consequences:
 

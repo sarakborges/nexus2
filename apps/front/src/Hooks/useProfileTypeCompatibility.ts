@@ -1,10 +1,10 @@
+import type { UseProfileTypeCompatibilityResult } from './useProfileTypeCompatibility.types'
 import type { ProfileType } from '@nexus/common'
 import { useQuery } from '@tanstack/react-query'
 
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { getProfilesByIds } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
-import type { UseProfileTypeCompatibilityResult } from './useProfileTypeCompatibility.types'
 
 export function useProfileTypeCompatibility(
   targetType: ProfileType
@@ -24,8 +24,7 @@ export function useProfileTypeCompatibility(
   const isCompatible =
     !currentProfileId ||
     (currentProfileQuery.isSuccess && currentType === targetType)
-  const canInteract =
-    !hasSession || (isCompatible && !isChecking)
+  const canInteract = !hasSession || (isCompatible && !isChecking)
 
   return {
     isCompatible,

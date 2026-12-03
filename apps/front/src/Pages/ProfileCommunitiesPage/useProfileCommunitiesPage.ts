@@ -1,5 +1,6 @@
-import { useProfileDirectoryPage } from '@/Hooks/Profile'
 import type { UseProfileCommunitiesPageResult } from './useProfileCommunitiesPage.types'
+
+import { useProfileDirectoryPage } from '@/Hooks/Profile'
 
 export function useProfileCommunitiesPage(): UseProfileCommunitiesPageResult {
   const directory = useProfileDirectoryPage('communities')

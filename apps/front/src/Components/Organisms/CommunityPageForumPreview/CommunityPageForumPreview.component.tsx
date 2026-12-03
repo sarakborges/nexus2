@@ -1,10 +1,12 @@
+import type { CommunityPageForumPreviewProps } from './CommunityPageForumPreview.types'
+
 import { Link } from 'react-router'
 
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { CommunityForumTopicList } from '@/Components/Organisms/CommunityForumTopicList'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import type { CommunityPageForumPreviewProps } from './CommunityPageForumPreview.types'
+
 import './CommunityPageForumPreview.style.scss'
 
 export function CommunityPageForumPreview({
@@ -30,9 +32,7 @@ export function CommunityPageForumPreview({
         isError={communityPageQuery.isError}
         isEmpty={communityPageQuery.isSuccess && topics.length === 0}
         emptyMessage={
-          canViewMembers
-            ? t('FORUM_EMPTY')
-            : t('COMMUNITY_PRIVATE_RESTRICTED')
+          canViewMembers ? t('FORUM_EMPTY') : t('COMMUNITY_PRIVATE_RESTRICTED')
         }
         onRetry={() => void communityPageQuery.refetch()}
       >

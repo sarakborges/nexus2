@@ -1,4 +1,10 @@
-import type { ListSort, PaginatedResult, SearchResultItem, SearchScope } from '@nexus/common'
+import type {
+  ListSort,
+  PaginatedResult,
+  SearchResultItem,
+  SearchScope
+} from '@nexus/common'
+
 import { api } from '@/Services/Http/api'
 
 export type SearchParams = {

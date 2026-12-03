@@ -1,6 +1,6 @@
-import { Checkbox } from '@/DesignSystem'
-
 import type { ProfileActivityTypeRowProps } from './ProfileActivityTypeRow.types'
+
+import { Checkbox } from '@/DesignSystem'
 
 import './ProfileActivityTypeRow.style.scss'
 

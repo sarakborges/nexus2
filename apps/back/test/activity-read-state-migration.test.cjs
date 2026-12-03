@@ -9,20 +9,35 @@ const migration = readFileSync(
 )
 
 function functionBody(schema, name) {
-  const start = migration.indexOf(`create or replace function ${schema}.${name}(`)
+  const start = migration.indexOf(
+    `create or replace function ${schema}.${name}(`
+  )
   assert.notEqual(start, -1, `migration must redefine ${schema}.${name}`)
   const end = migration.indexOf('$function$;', start)
-  assert.notEqual(end, -1, `${schema}.${name} must have a complete function body`)
+  assert.notEqual(
+    end,
+    -1,
+    `${schema}.${name} must have a complete function body`
+  )
   return migration.slice(start, end)
 }
 
-const visibility = functionBody('private', 'nexus_visible_activity_ids_for_account')
+const visibility = functionBody(
+  'private',
+  'nexus_visible_activity_ids_for_account'
+)
 const markRead = functionBody('public', 'nexus_mark_activities_read')
 
 test('notification read validation is scoped to the requested IDs, not a paginated feed window', () => {
-  assert.match(visibility, /activity\.id = any\(coalesce\(p_activity_ids, array\[\]::text\[\]\)\)/i)
+  assert.match(
+    visibility,
+    /activity\.id = any\(coalesce\(p_activity_ids, array\[\]::text\[\]\)\)/i
+  )
   assert.doesNotMatch(visibility, /\blimit\b/i)
-  assert.match(markRead, /from private\.nexus_visible_activity_ids_for_account\(p_user_id, p_activity_ids\)/i)
+  assert.match(
+    markRead,
+    /from private\.nexus_visible_activity_ids_for_account\(p_user_id, p_activity_ids\)/i
+  )
   assert.doesNotMatch(markRead, /nexus_get_activity_feed_page/i)
 })
 
@@ -48,7 +63,10 @@ test('notification read visibility preserves community privacy and post existenc
   assert.match(visibility, /community\.type = actor\.type/i)
   assert.match(visibility, /community\.privacy = 'public'/i)
   assert.match(visibility, /post\.id is not null/i)
-  assert.match(visibility, /event\.type not in \('community_created', 'community_membership'\)/i)
+  assert.match(
+    visibility,
+    /event\.type not in \('community_created', 'community_membership'\)/i
+  )
 })
 
 test('notification read RPC remains server-authorized, active-account-only and capped at 50 IDs', () => {
@@ -60,8 +78,20 @@ test('notification read RPC remains server-authorized, active-account-only and c
 })
 
 test('notification visibility helper is server-only and its EXECUTE grant is explicit', () => {
-  assert.match(migration, /revoke all on function private\.nexus_visible_activity_ids_for_account\(uuid, text\[\]\)\s+from public, authenticated/i)
-  assert.match(migration, /grant execute on function private\.nexus_visible_activity_ids_for_account\(uuid, text\[\]\)\s+to anon/i)
-  assert.match(migration, /revoke all on function public\.nexus_mark_activities_read\(uuid, text\[\], bigint\)\s+from public, authenticated/i)
-  assert.match(migration, /grant execute on function public\.nexus_mark_activities_read\(uuid, text\[\], bigint\)\s+to anon/i)
+  assert.match(
+    migration,
+    /revoke all on function private\.nexus_visible_activity_ids_for_account\(uuid, text\[\]\)\s+from public, authenticated/i
+  )
+  assert.match(
+    migration,
+    /grant execute on function private\.nexus_visible_activity_ids_for_account\(uuid, text\[\]\)\s+to anon/i
+  )
+  assert.match(
+    migration,
+    /revoke all on function public\.nexus_mark_activities_read\(uuid, text\[\], bigint\)\s+from public, authenticated/i
+  )
+  assert.match(
+    migration,
+    /grant execute on function public\.nexus_mark_activities_read\(uuid, text\[\], bigint\)\s+to anon/i
+  )
 })

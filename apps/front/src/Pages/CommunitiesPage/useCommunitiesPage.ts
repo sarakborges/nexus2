@@ -1,12 +1,13 @@
-import { useEffect } from 'react'
-import { useSearchParams } from 'react-router'
+import type { UseCommunitiesPageResult } from './useCommunitiesPage.types'
 import { useQuery } from '@tanstack/react-query'
 
+import { useEffect } from 'react'
+import { useSearchParams } from 'react-router'
+
+import { useAuthSessionState } from '@/Hooks/Auth'
 import { useUrlPagination } from '@/Hooks/useUrlPagination'
 import { getCommunitiesPage } from '@/Services/Community'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import { useAuthSessionState } from '@/Hooks/Auth'
-import type { UseCommunitiesPageResult } from './useCommunitiesPage.types'
 
 export function useCommunitiesPage(): UseCommunitiesPageResult {
   const { session, isAuthInitialized } = useAuthSessionState((state) => ({
@@ -15,9 +16,11 @@ export function useCommunitiesPage(): UseCommunitiesPageResult {
   }))
   const userId = session?.user.id ?? null
   const currentProfileId = session?.user.currentProfile ?? null
-  const { page, pageSize, setPage, query, sort, setQuery, setSort } = useUrlPagination()
+  const { page, pageSize, setPage, query, sort, setQuery, setSort } =
+    useUrlPagination()
   const [searchParams, setSearchParams] = useSearchParams()
-  const requestedCommunityTab = searchParams.get('tab') === 'managed' ? 'managed' : 'all'
+  const requestedCommunityTab =
+    searchParams.get('tab') === 'managed' ? 'managed' : 'all'
 
   const communitiesPageQuery = useQuery({
     queryKey: queryKeys.communitiesPage(
@@ -29,7 +32,14 @@ export function useCommunitiesPage(): UseCommunitiesPageResult {
       sort,
       requestedCommunityTab
     ),
-    queryFn: () => getCommunitiesPage({ page, pageSize, query, sort, communityTab: requestedCommunityTab }),
+    queryFn: () =>
+      getCommunitiesPage({
+        page,
+        pageSize,
+        query,
+        sort,
+        communityTab: requestedCommunityTab
+      }),
     enabled: Boolean(isAuthInitialized && userId),
     staleTime: 30 * 1000
   })

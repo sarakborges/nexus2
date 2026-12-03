@@ -1,5 +1,6 @@
-import type { UIEvent } from 'react'
 import type { HtmlSourceEditorProps } from './HtmlSourceEditor.types'
+
+import type { UIEvent } from 'react'
 
 export type UseHtmlSourceEditorOptions = Pick<HtmlSourceEditorProps, 'value'>
 

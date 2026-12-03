@@ -1,8 +1,9 @@
+import type { EntityEditorFormProps } from './EntityEditorForm.types'
+
 import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { EntityDetailsFields } from '@/Components/Organisms/EntityDetailsFields'
 import { Button } from '@/DesignSystem/Atoms/Button'
 import { useTranslations } from '@/Hooks/Language'
-import type { EntityEditorFormProps } from './EntityEditorForm.types'
 
 export function EntityEditorForm(props: EntityEditorFormProps) {
   const { t } = useTranslations()
@@ -19,15 +20,16 @@ export function EntityEditorForm(props: EntityEditorFormProps) {
     onUploadImage: props.onUploadImage
   }
 
-  const detailsFields = props.entity === 'community'
-    ? (
-        <EntityDetailsFields
-          {...sharedFields}
-          entity="community"
-          actorProfileId={props.actorProfileId}
-        />
-      )
-    : <EntityDetailsFields {...sharedFields} entity="profile" />
+  const detailsFields =
+    props.entity === 'community' ? (
+      <EntityDetailsFields
+        {...sharedFields}
+        entity="community"
+        actorProfileId={props.actorProfileId}
+      />
+    ) : (
+      <EntityDetailsFields {...sharedFields} entity="profile" />
+    )
 
   return (
     <form className="entity-form-page__form" onSubmit={props.onSubmit}>

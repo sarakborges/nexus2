@@ -1,7 +1,6 @@
-import type { PaginatedResult } from '@nexus/common'
-
 import { FIXED_PAGE_SIZE } from './pagination.constants'
 import type { PaginationDto } from './pagination.dto'
+import type { PaginatedResult } from '@nexus/common'
 
 export function paginate<T>(
   items: T[],

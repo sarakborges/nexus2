@@ -58,7 +58,7 @@ export async function createProfileMessage(
     ])
     throw new ProfileMessageError(
       knownCodes.has(code as ProfileMessageErrorCode)
-        ? code as ProfileMessageErrorCode
+        ? (code as ProfileMessageErrorCode)
         : 'STORAGE_UNAVAILABLE'
     )
   }

@@ -6,7 +6,7 @@ function haveSameValues<T>(left: readonly T[], right: readonly T[]): boolean {
 
   return (
     leftValues.size === rightValues.size &&
-    [...leftValues].every(value => rightValues.has(value))
+    [...leftValues].every((value) => rightValues.has(value))
   )
 }
 

@@ -49,7 +49,11 @@ export function RichTextComposerForm({
         >
           {cancelLabel}
         </Button>
-        <Button type="submit" variation="primary" disabled={!canSubmit || isSubmitting}>
+        <Button
+          type="submit"
+          variation="primary"
+          disabled={!canSubmit || isSubmitting}
+        >
           {isSubmitting ? (submittingLabel ?? submitLabel) : submitLabel}
         </Button>
       </ComposerActions>

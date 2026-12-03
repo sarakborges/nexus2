@@ -1,6 +1,6 @@
-import type { LinkProps } from 'react-router'
-
 import type { ButtonVariation } from '../Button/Button.types'
+
+import type { LinkProps } from 'react-router'
 
 export type ButtonLinkProps = LinkProps & {
   variation?: ButtonVariation

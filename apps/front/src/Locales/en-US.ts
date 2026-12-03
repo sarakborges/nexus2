@@ -1,5 +1,5 @@
 export const enUSTranslations = {
-COMMON_VIEW_ALL: 'View all',
+  COMMON_VIEW_ALL: 'View all',
   COMMUNITIES_TABS_LABEL: 'Community filters',
   COMMUNITIES_TAB_ALL: 'All communities',
   COMMUNITIES_TAB_MANAGED: 'Communities I manage',
@@ -38,15 +38,18 @@ COMMON_VIEW_ALL: 'View all',
   NOTIFICATION_COMMUNITY_CREATED: 'created the community',
   NOTIFICATION_COMMUNITY_JOINED: 'joined the community',
   PROFILE_SETTINGS_TITLE: 'Profile settings',
-  PROFILE_SETTINGS_DESCRIPTION: 'Choose who can message you and customize feed updates.',
+  PROFILE_SETTINGS_DESCRIPTION:
+    'Choose who can message you and customize feed updates.',
   PROFILE_SETTINGS_LOADING: 'Loading settings...',
   PROFILE_SETTINGS_LOAD_ERROR: 'Could not load this profile’s settings.',
   PROFILE_SETTINGS_MESSAGES: 'Who can send messages',
-  PROFILE_SETTINGS_MESSAGES_DESCRIPTION: 'Choose who can write on this profile’s message wall.',
+  PROFILE_SETTINGS_MESSAGES_DESCRIPTION:
+    'Choose who can write on this profile’s message wall.',
   PROFILE_SETTINGS_FRIENDS_ONLY: 'Friends only',
   PROFILE_SETTINGS_EVERYONE: 'Everyone',
   PROFILE_SETTINGS_FEED_TITLE: 'Feed updates',
-  PROFILE_SETTINGS_FEED_DESCRIPTION: 'Choose what you publish and which updates from your friends you want to see.',
+  PROFILE_SETTINGS_FEED_DESCRIPTION:
+    'Choose what you publish and which updates from your friends you want to see.',
   PROFILE_SETTINGS_ACTIVITY_TYPE: 'Update type',
   PROFILE_SETTINGS_YOUR_POSTS: 'Your posts',
   PROFILE_SETTINGS_FRIENDS_POSTS: 'Friends’ posts',
@@ -105,8 +108,7 @@ COMMON_VIEW_ALL: 'View all',
   HOME_ACTIVITY_CREATED_COMMUNITY: 'Created the community',
   HOME_ACTIVITY_DESCRIPTION:
     'The 10 latest updates from your friends, communities, and posts.',
-  HOME_ACTIVITY_EMPTY:
-    'There are no recent posts or activity yet.',
+  HOME_ACTIVITY_EMPTY: 'There are no recent posts or activity yet.',
   HOME_ACTIVITY_PROFILE_PREFIX: 'Profile',
   HOME_ACTIVITY_FRIEND_LABEL: 'Friendship',
   HOME_ACTIVITY_COMMUNITY_LABEL: 'Community',
@@ -247,8 +249,7 @@ COMMON_VIEW_ALL: 'View all',
   UPLOAD_FAILED: 'The image could not be uploaded.',
   UPLOAD_EMPTY: 'No image selected',
   PROFILE_ABOUT_EMPTY: 'This profile has not added an introduction yet.',
-  PROFILE_ABOUT_MAX_LENGTH:
-    'Up to 8,000 HTML characters.',
+  PROFILE_ABOUT_MAX_LENGTH: 'Up to 8,000 HTML characters.',
   PROFILE_PICTURE_ALT: '{{name}} profile picture',
   PROFILE_ERROR_URL_TAKEN: 'This profile address is already in use.',
   PROFILE_ERROR_INVALID:
@@ -261,8 +262,10 @@ COMMON_VIEW_ALL: 'View all',
   HOME_TITLE: 'Home',
   HOME_WELCOME: 'Welcome, {{name}}.',
   HOME_PROFILES_TITLE: 'Your profiles',
-  MY_PROFILES_DESCRIPTION: 'Manage the profiles linked to your account. Select, duplicate, or delete your profiles.',
-  MY_PROFILES_NO_CURRENT_PROFILE: 'For the best Nexus experience, select a profile to access your home page and social features.',
+  MY_PROFILES_DESCRIPTION:
+    'Manage the profiles linked to your account. Select, duplicate, or delete your profiles.',
+  MY_PROFILES_NO_CURRENT_PROFILE:
+    'For the best Nexus experience, select a profile to access your home page and social features.',
   HOME_PROFILES_EMPTY: 'You have not created any profiles yet.',
   HOME_PROFILE_LINK: 'View profile',
   HOME_CREATE_PROFILE: 'Create another profile',
@@ -320,8 +323,7 @@ COMMON_VIEW_ALL: 'View all',
   COMMUNITY_PICTURE_LABEL: 'Community image (optional)',
   COMMUNITY_ABOUT_LABEL: 'About this community',
   COMMUNITY_ABOUT_EMPTY: 'This community has not added a description yet.',
-  COMMUNITY_ABOUT_MAX_LENGTH:
-    'Up to 8,000 HTML characters.',
+  COMMUNITY_ABOUT_MAX_LENGTH: 'Up to 8,000 HTML characters.',
   COMMUNITY_MEMBER_COUNT: 'Members',
   COMMUNITY_ERROR_URL_TAKEN: 'This community address is already in use.',
   COMMUNITY_ERROR_INVALID:
@@ -393,16 +395,22 @@ COMMON_VIEW_ALL: 'View all',
   PROFILE_MESSAGES_VISITOR_DESCRIPTION:
     'You can only see messages you sent to this profile.',
   PROFILE_MESSAGES_COMPOSE_LABEL: 'Write a message',
-  PROFILE_MESSAGES_MAX_LENGTH:
-    'Maximum 8,000 HTML characters.',
+  PROFILE_MESSAGES_MAX_LENGTH: 'Maximum 8,000 HTML characters.',
   PROFILE_MESSAGES_SEND: 'Send message',
-  PROFILE_MESSAGES_ERROR_INVALID: 'Write a message of up to 8,000 HTML characters.',
-  PROFILE_MESSAGES_ERROR_ACCOUNT: 'Your session is no longer valid. Sign in again to send the message.',
-  PROFILE_MESSAGES_ERROR_FRIENDS_ONLY: 'This profile only accepts messages from connected profiles.',
-  PROFILE_MESSAGES_ERROR_PROFILE_TYPE: 'Your active profile is not compatible with this profile.',
-  PROFILE_MESSAGES_ERROR_PROFILE_ACCESS: 'The selected profile is no longer linked to your account. Refresh your session and try again.',
-  PROFILE_MESSAGES_ERROR_PROFILE_NOT_FOUND: 'This profile is no longer available.',
-  PROFILE_MESSAGES_ERROR_IMAGE: 'An attached image has expired or is already linked to other content. Remove it and upload it again.',
+  PROFILE_MESSAGES_ERROR_INVALID:
+    'Write a message of up to 8,000 HTML characters.',
+  PROFILE_MESSAGES_ERROR_ACCOUNT:
+    'Your session is no longer valid. Sign in again to send the message.',
+  PROFILE_MESSAGES_ERROR_FRIENDS_ONLY:
+    'This profile only accepts messages from connected profiles.',
+  PROFILE_MESSAGES_ERROR_PROFILE_TYPE:
+    'Your active profile is not compatible with this profile.',
+  PROFILE_MESSAGES_ERROR_PROFILE_ACCESS:
+    'The selected profile is no longer linked to your account. Refresh your session and try again.',
+  PROFILE_MESSAGES_ERROR_PROFILE_NOT_FOUND:
+    'This profile is no longer available.',
+  PROFILE_MESSAGES_ERROR_IMAGE:
+    'An attached image has expired or is already linked to other content. Remove it and upload it again.',
   PROFILE_MESSAGES_ERROR_STORAGE: 'The message could not be saved.',
   PROFILE_MESSAGES_NEED_PROFILE:
     'Select one of your profiles to send a message.',
@@ -473,17 +481,21 @@ COMMON_VIEW_ALL: 'View all',
   PAGINATION_NEXT: 'Next',
   PAGINATION_PAGE_OF: 'Page {{page}} of {{totalPages}}',
   PROFILE_DUPLICATE: 'Duplicate profile',
-  PROFILE_DUPLICATE_MEDIA_NOTE: 'Images uploaded to Nexus are not copied automatically. Add them again to the new profile.',
+  PROFILE_DUPLICATE_MEDIA_NOTE:
+    'Images uploaded to Nexus are not copied automatically. Add them again to the new profile.',
   PROFILE_DELETE: 'Delete profile',
-  PROFILE_DELETE_DESCRIPTION: 'Remove this profile, its content and communities it owns.',
+  PROFILE_DELETE_DESCRIPTION:
+    'Remove this profile, its content and communities it owns.',
   PROFILE_DELETE_CONFIRM_TITLE: 'Delete this profile?',
-  PROFILE_DELETE_CONFIRM_DESCRIPTION: 'This permanently deletes the profile, its posts, messages, connections and communities it owns. This action cannot be undone.',
+  PROFILE_DELETE_CONFIRM_DESCRIPTION:
+    'This permanently deletes the profile, its posts, messages, connections and communities it owns. This action cannot be undone.',
   PROFILE_DELETE_CONFIRM_ACTION: 'Delete profile',
   PROFILE_DELETE_SUCCESS: 'Profile deleted.',
   PROFILE_DELETE_ERROR: 'Could not delete the profile. Try again.',
   ACCOUNT_DELETE: 'Delete account',
   ACCOUNT_DELETE_CONFIRM_TITLE: 'Delete your account?',
-  ACCOUNT_DELETE_CONFIRM_DESCRIPTION: 'This permanently deletes your account, its profiles, content and communities owned exclusively by those profiles. Remaining account data and active sessions will be removed. This action cannot be undone.',
+  ACCOUNT_DELETE_CONFIRM_DESCRIPTION:
+    'This permanently deletes your account, its profiles, content and communities owned exclusively by those profiles. Remaining account data and active sessions will be removed. This action cannot be undone.',
   ACCOUNT_DELETE_CONFIRM_ACTION: 'Delete account',
   ACCOUNT_DELETE_SUCCESS: 'Account deleted.',
   ACCOUNT_DELETE_ERROR: 'Could not delete the account. Try again.'

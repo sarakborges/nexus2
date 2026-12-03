@@ -1,18 +1,21 @@
-import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import type {
+  FloatingNavigationSearchDraft,
+  UseFloatingNavigationSearchResult
+} from './useFloatingNavigationSearch.types'
 import type { SearchScope } from '@nexus/common'
 
+import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
+
 import { ROUTES } from '@/Constants/routes'
-import type { FloatingNavigationSearchDraft, UseFloatingNavigationSearchResult } from './useFloatingNavigationSearch.types'
 
 export function useFloatingNavigationSearch(): UseFloatingNavigationSearchResult {
   const navigate = useNavigate()
   const location = useLocation()
   const routeKey = location.pathname + location.search
   const routeParams = new URLSearchParams(location.search)
-  const routeQuery = location.pathname === ROUTES.search
-    ? routeParams.get('query') ?? ''
-    : ''
+  const routeQuery =
+    location.pathname === ROUTES.search ? (routeParams.get('query') ?? '') : ''
   const requestedScope = routeParams.get('scope')
   const routeScope: SearchScope =
     location.pathname === ROUTES.search &&
@@ -26,9 +29,9 @@ export function useFloatingNavigationSearch(): UseFloatingNavigationSearchResult
   return {
     searchText,
     searchScope,
-    setSearchText: text => setDraft({ routeKey, text, scope: searchScope }),
-    setSearchScope: scope => setDraft({ routeKey, text: searchText, scope }),
-    handleSearch: event => {
+    setSearchText: (text) => setDraft({ routeKey, text, scope: searchScope }),
+    setSearchScope: (scope) => setDraft({ routeKey, text: searchText, scope }),
+    handleSearch: (event) => {
       event.preventDefault()
       const query = searchText.trim()
       const params = new URLSearchParams({ scope: searchScope })

@@ -1,8 +1,10 @@
-import './HtmlSourceEditor.style.scss'
 import type { HtmlSourceEditorProps } from './HtmlSourceEditor.types'
+import { useHtmlSourceEditor } from './useHtmlSourceEditor'
+
 import { HtmlSyntaxHighlight } from '@/Components/Atoms/HtmlSyntaxHighlight'
 import { LineNumberGutter } from '@/Components/Atoms/LineNumberGutter'
-import { useHtmlSourceEditor } from './useHtmlSourceEditor'
+
+import './HtmlSourceEditor.style.scss'
 
 export function HtmlSourceEditor({
   id,
@@ -11,7 +13,8 @@ export function HtmlSourceEditor({
   onChange,
   disabled
 }: HtmlSourceEditorProps) {
-  const { highlightRef, gutterRef, lineCount, syncScroll } = useHtmlSourceEditor({ value })
+  const { highlightRef, gutterRef, lineCount, syncScroll } =
+    useHtmlSourceEditor({ value })
 
   return (
     <div className="rich-text-editor__html-editor">

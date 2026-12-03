@@ -1,19 +1,20 @@
-import { type FormEvent, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import type { UseCreateCommunityForumTopicPageResult } from './useCreateCommunityForumTopicPage.types'
 import { useQuery } from '@tanstack/react-query'
 
-import { useCreateCommunityForumTopicMutation } from '@/Hooks/CommunityForum'
-import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
+import { type FormEvent, useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
+
 import { hasRichTextContent } from '@/Components/Organisms/RichTextEditor/richText.utils'
 import { ROUTES } from '@/Constants/routes'
+import { useAuthSessionState } from '@/Hooks/Auth'
+import { useCreateCommunityForumTopicMutation } from '@/Hooks/CommunityForum'
 import { useTranslations } from '@/Hooks/Language'
 import { getCommunityForumComposerPage } from '@/Services/Community'
+import { getApiErrorCode } from '@/Services/Http/api'
 import { queryKeys } from '@/Services/Query/queryKeys'
 import { uploadEditorImage } from '@/Services/Uploads'
-import { useAuthSessionState } from '@/Hooks/Auth'
 import { useToastStore } from '@/Stores/Toast.store'
-import { getApiErrorCode } from '@/Services/Http/api'
-import type { UseCreateCommunityForumTopicPageResult } from './useCreateCommunityForumTopicPage.types'
+import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 
 export function useCreateCommunityForumTopicPage(): UseCreateCommunityForumTopicPageResult {
   const { t } = useTranslations()
@@ -47,13 +48,16 @@ export function useCreateCommunityForumTopicPage(): UseCreateCommunityForumTopic
   const isChecking = Boolean(currentProfileId && composerPageQuery.isLoading)
   const isCompatible =
     !currentProfileId ||
-    (composerPageQuery.isSuccess && currentProfileType === (community?.type ?? 'social'))
+    (composerPageQuery.isSuccess &&
+      currentProfileType === (community?.type ?? 'social'))
   const typeCompatibility = {
     isChecking,
     isCompatible,
     canInteract: !session || (isCompatible && !isChecking)
   }
-  const canPublish = Boolean(forumProfile && typeCompatibility.canInteract && !isChecking)
+  const canPublish = Boolean(
+    forumProfile && typeCompatibility.canInteract && !isChecking
+  )
   const createMutation = useCreateCommunityForumTopicMutation()
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -65,7 +69,8 @@ export function useCreateCommunityForumTopicPage(): UseCreateCommunityForumTopic
       content.length > 8000 ||
       !community ||
       !forumProfile
-    ) return
+    )
+      return
 
     try {
       const topic = await createMutation.mutateAsync({
@@ -105,7 +110,12 @@ export function useCreateCommunityForumTopicPage(): UseCreateCommunityForumTopic
     setContent,
     createMutation,
     submit,
-    canSubmit: Boolean(canPublish && title.trim() && hasRichTextContent(content) && content.length <= 8000),
+    canSubmit: Boolean(
+      canPublish &&
+      title.trim() &&
+      hasRichTextContent(content) &&
+      content.length <= 8000
+    ),
     uploadEditorImage
   }
 }

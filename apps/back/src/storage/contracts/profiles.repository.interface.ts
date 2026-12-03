@@ -1,4 +1,16 @@
-import type { AuthenticatedUser, ListSort, PaginatedResult, Profile, ProfileCreateWrite, ProfileDirectoryPageData, ProfileEditPageData, ProfilePageData, ProfilePost, ProfileSettings, ProfileUpdateWrite } from '../repository.types'
+import type {
+  AuthenticatedUser,
+  ListSort,
+  PaginatedResult,
+  Profile,
+  ProfileCreateWrite,
+  ProfileDirectoryPageData,
+  ProfileEditPageData,
+  ProfilePageData,
+  ProfilePost,
+  ProfileSettings,
+  ProfileUpdateWrite
+} from '../repository.types'
 
 export interface ProfilesRepository {
   getProfilesByIds(ids: readonly string[]): Promise<Profile[]>
@@ -12,7 +24,10 @@ export interface ProfilesRepository {
     post: ProfilePost,
     imageIds: readonly string[]
   ): Promise<ProfilePost>
-  getProfileSettings(userId: string, profileId: string): Promise<ProfileSettings>
+  getProfileSettings(
+    userId: string,
+    profileId: string
+  ): Promise<ProfileSettings>
   updateProfileSettings(
     userId: string,
     profileId: string,
@@ -20,9 +35,18 @@ export interface ProfilesRepository {
   ): Promise<ProfileSettings>
   getProfilesPage(page: number): Promise<PaginatedResult<Profile>>
   getProfileByUrl(url: string): Promise<Profile>
-  getOwnedProfiles(userId: string, page: number): Promise<PaginatedResult<Profile>>
-  getProfileFriends(profileId: string, page: number): Promise<PaginatedResult<Profile>>
-  getProfileEditPage(url: string, userId: string | null): Promise<ProfileEditPageData>
+  getOwnedProfiles(
+    userId: string,
+    page: number
+  ): Promise<PaginatedResult<Profile>>
+  getProfileFriends(
+    profileId: string,
+    page: number
+  ): Promise<PaginatedResult<Profile>>
+  getProfileEditPage(
+    url: string,
+    userId: string | null
+  ): Promise<ProfileEditPageData>
   getProfileDirectoryPage(
     url: string,
     kind: 'friends' | 'communities',

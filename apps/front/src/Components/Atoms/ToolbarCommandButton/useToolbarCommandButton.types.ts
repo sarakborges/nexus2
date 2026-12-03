@@ -1,5 +1,6 @@
-import type { MouseEvent } from 'react'
 import type { ToolbarCommandButtonProps } from './ToolbarCommandButton.types'
+
+import type { MouseEvent } from 'react'
 
 export type UseToolbarCommandButtonOptions = Pick<
   ToolbarCommandButtonProps,

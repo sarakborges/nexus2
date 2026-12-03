@@ -1,3 +1,4 @@
+import type { UseCreateProfileMutationResult } from './useCreateProfileMutation.types'
 import type {
   AuthSession,
   CreateProfileInput,
@@ -8,7 +9,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { getCurrentAuthSession } from '@/Services/Auth'
 import { createUserProfile } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
-import type { UseCreateProfileMutationResult } from './useCreateProfileMutation.types'
 
 export function useCreateProfileMutation(): UseCreateProfileMutationResult {
   const queryClient = useQueryClient()
@@ -76,7 +76,9 @@ export function useCreateProfileMutation(): UseCreateProfileMutationResult {
         queryClient.invalidateQueries({ queryKey: queryKeys.auth.session }),
         queryClient.invalidateQueries({ queryKey: ['profiles'] }),
         queryClient.invalidateQueries({ queryKey: ['activity'] }),
-        queryClient.invalidateQueries({ queryKey: ['community-forum-topic-page'] }),
+        queryClient.invalidateQueries({
+          queryKey: ['community-forum-topic-page']
+        }),
         queryClient.invalidateQueries({ queryKey: ['community-members-page'] })
       ])
     }

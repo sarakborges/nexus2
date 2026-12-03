@@ -6,7 +6,10 @@ const test = require('node:test')
 const ts = require('typescript')
 
 function loadQueryClient() {
-  const filename = path.resolve(__dirname, '../src/Services/Query/queryClient.ts')
+  const filename = path.resolve(
+    __dirname,
+    '../src/Services/Query/queryClient.ts'
+  )
   const source = fs.readFileSync(filename, 'utf8')
   const compiled = ts.transpileModule(source, {
     compilerOptions: {
@@ -17,9 +20,13 @@ function loadQueryClient() {
     reportDiagnostics: true
   })
   const errors = (compiled.diagnostics ?? []).filter(
-    diagnostic => diagnostic.category === ts.DiagnosticCategory.Error
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error
   )
-  assert.deepEqual(errors, [], 'Query client should transpile without diagnostics')
+  assert.deepEqual(
+    errors,
+    [],
+    'Query client should transpile without diagnostics'
+  )
 
   class QueryClient {
     constructor(options) {
@@ -36,8 +43,8 @@ function loadQueryClient() {
     if (request === '@tanstack/react-query') return { QueryClient }
     if (request === 'axios') {
       return {
-        isAxiosError: error => Boolean(error?.isAxiosError),
-        isCancel: error => error?.code === 'ERR_CANCELED'
+        isAxiosError: (error) => Boolean(error?.isAxiosError),
+        isCancel: (error) => error?.code === 'ERR_CANCELED'
       }
     }
     return originalLoad.call(this, request, parent, isMain)

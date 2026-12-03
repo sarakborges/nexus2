@@ -43,21 +43,23 @@ export function AuthCredentialsFields({
       minLength: passwordMinLength
     },
     ...(passwordConfirmation
-      ? [{
-          id: 'password-confirmation',
-          label: t('AUTH_CONFIRM_PASSWORD_LABEL'),
-          type: 'password' as const,
-          autoComplete: passwordAutoComplete,
-          value: passwordConfirmation.value,
-          onChange: passwordConfirmation.onChange,
-          minLength: passwordMinLength
-        }]
+      ? [
+          {
+            id: 'password-confirmation',
+            label: t('AUTH_CONFIRM_PASSWORD_LABEL'),
+            type: 'password' as const,
+            autoComplete: passwordAutoComplete,
+            value: passwordConfirmation.value,
+            onChange: passwordConfirmation.onChange,
+            minLength: passwordMinLength
+          }
+        ]
       : [])
   ]
 
   return (
     <>
-      {fields.map(field => (
+      {fields.map((field) => (
         <FormField
           key={field.id}
           id={field.id}
@@ -65,7 +67,7 @@ export function AuthCredentialsFields({
           type={field.type}
           autoComplete={field.autoComplete}
           value={field.value}
-          onChange={event => field.onChange(event.target.value)}
+          onChange={(event) => field.onChange(event.target.value)}
           minLength={field.minLength}
           required
         />

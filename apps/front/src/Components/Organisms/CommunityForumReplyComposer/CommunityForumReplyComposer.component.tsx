@@ -1,12 +1,13 @@
-import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
+import type { CommunityForumReplyComposerProps } from './CommunityForumReplyComposer.types'
 
+import { FormErrorMessage } from '@/Components/Atoms/FormErrorMessage'
 import { CommunityForumAccessNotice } from '@/Components/Molecules/CommunityForumAccessNotice'
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { RichTextComposerForm } from '@/Components/Organisms/RichTextComposerForm'
 import { ROUTES } from '@/Constants/routes'
 import { useTranslations } from '@/Hooks/Language'
-import type { CommunityForumReplyComposerProps } from './CommunityForumReplyComposer.types'
+
 import './CommunityForumReplyComposer.style.scss'
 
 export function CommunityForumReplyComposer({
@@ -48,7 +49,11 @@ export function CommunityForumReplyComposer({
           imageButtonLabel={t('RICH_TEXT_INSERT_IMAGE')}
           imageUploadErrorLabel={t('RICH_TEXT_IMAGE_UPLOAD_FAILED')}
           placeholder={t('RICH_TEXT_PLACEHOLDER')}
-          error={hasError && <FormErrorMessage>{t('FORUM_TOPIC_ERROR')}</FormErrorMessage>}
+          error={
+            hasError && (
+              <FormErrorMessage>{t('FORUM_TOPIC_ERROR')}</FormErrorMessage>
+            )
+          }
           canSubmit={canSubmit}
           isSubmitting={isSending}
           cancelDisabled={!value || isSending}

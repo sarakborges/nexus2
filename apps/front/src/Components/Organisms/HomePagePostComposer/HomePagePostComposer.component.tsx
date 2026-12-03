@@ -1,10 +1,14 @@
-import { RichTextComposerForm } from '@/Components/Organisms/RichTextComposerForm'
-import { useTranslations } from '@/Hooks/Language'
-import { useHomePagePostComposer } from '@/Hooks/Home/useHomePagePostComposer.hook'
 import type { HomePagePostComposerProps } from './HomePagePostComposer.types'
+
+import { RichTextComposerForm } from '@/Components/Organisms/RichTextComposerForm'
+import { useHomePagePostComposer } from '@/Hooks/Home/useHomePagePostComposer.hook'
+import { useTranslations } from '@/Hooks/Language'
+
 import './HomePagePostComposer.style.scss'
 
-export function HomePagePostComposer({ currentProfile }: HomePagePostComposerProps) {
+export function HomePagePostComposer({
+  currentProfile
+}: HomePagePostComposerProps) {
   const { t } = useTranslations()
   const {
     content,
@@ -27,11 +31,13 @@ export function HomePagePostComposer({ currentProfile }: HomePagePostComposerPro
       imageButtonLabel={t('RICH_TEXT_INSERT_IMAGE')}
       imageUploadErrorLabel={t('RICH_TEXT_IMAGE_UPLOAD_FAILED')}
       placeholder={t('RICH_TEXT_PLACEHOLDER')}
-      error={hasError && (
-        <p className="home-page__post-error" role="alert">
-          {t('HOME_POST_FAILED')}
-        </p>
-      )}
+      error={
+        hasError && (
+          <p className="home-page__post-error" role="alert">
+            {t('HOME_POST_FAILED')}
+          </p>
+        )
+      }
       canSubmit={canSubmit}
       isSubmitting={isSubmitting}
       cancelDisabled={!content || isSubmitting}

@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-
-import { getRecentActivity } from '@/Services/Activity/activity.service'
 import type {
   UseHomePageActivityFeedOptions,
   UseHomePageActivityFeedResult
 } from './useHomePageActivityFeed.types'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+import { getRecentActivity } from '@/Services/Activity/activity.service'
 
 export function useHomePageActivityFeed({
   activities,
@@ -25,11 +26,11 @@ export function useHomePageActivityFeed({
     setLoadMoreError(false)
     try {
       const page = await getRecentActivity(cursor)
-      setLoadedActivities(current => {
-        const existingIds = new Set(current.map(activity => activity.id))
+      setLoadedActivities((current) => {
+        const existingIds = new Set(current.map((activity) => activity.id))
         return [
           ...current,
-          ...page.items.filter(activity => !existingIds.has(activity.id))
+          ...page.items.filter((activity) => !existingIds.has(activity.id))
         ]
       })
       setCursor(page.nextCursor)
@@ -45,11 +46,14 @@ export function useHomePageActivityFeed({
     const sentinel = sentinelRef.current
     if (!sentinel || !hasMore || !cursor || loadMoreError) return
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        void loadMore()
-      }
-    }, { rootMargin: '240px' })
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          void loadMore()
+        }
+      },
+      { rootMargin: '240px' }
+    )
 
     observer.observe(sentinel)
     return () => observer.disconnect()

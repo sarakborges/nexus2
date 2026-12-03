@@ -1,4 +1,7 @@
-import type { CommunityMembersPageData, CommunityRelationship } from '@nexus/common'
+import type {
+  CommunityMembersPageData,
+  CommunityRelationship
+} from '@nexus/common'
 import type { UseQueryResult } from '@tanstack/react-query'
 
 import type { useUrlPagination } from '@/Hooks/useUrlPagination'

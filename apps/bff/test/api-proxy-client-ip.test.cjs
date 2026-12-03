@@ -7,10 +7,21 @@ function createResponse() {
   return {
     statusCode: 200,
     body: undefined,
-    status(code) { this.statusCode = code; return this },
-    send(value) { this.body = value; return this },
-    json(value) { this.body = value; return this },
-    setHeader() { return this }
+    status(code) {
+      this.statusCode = code
+      return this
+    },
+    send(value) {
+      this.body = value
+      return this
+    },
+    json(value) {
+      this.body = value
+      return this
+    },
+    setHeader() {
+      return this
+    }
   }
 }
 
@@ -52,7 +63,10 @@ test('API proxy forwards a server-derived client IP only to the Realtime verific
 
     assert.equal(response.statusCode, 200)
     assert.equal(forwardedConfig.headers['x-nexus-client-ip'], '203.0.113.42')
-    assert.equal(forwardedConfig.headers['x-nexus-client-ip'], request.headers['x-vercel-forwarded-for'])
+    assert.equal(
+      forwardedConfig.headers['x-nexus-client-ip'],
+      request.headers['x-vercel-forwarded-for']
+    )
   } finally {
     if (previousOrigin === undefined) delete process.env.FRONTEND_ORIGIN
     else process.env.FRONTEND_ORIGIN = previousOrigin
@@ -68,13 +82,16 @@ test('API proxy does not add client IP metadata to unrelated routes', async () =
       }
     }
   })
-  await controller.proxy({
-    path: '/api/realtime/config',
-    method: 'GET',
-    headers: {},
-    query: {},
-    body: undefined
-  }, createResponse())
+  await controller.proxy(
+    {
+      path: '/api/realtime/config',
+      method: 'GET',
+      headers: {},
+      query: {},
+      body: undefined
+    },
+    createResponse()
+  )
 })
 
 test('API proxy forwards private community avatar images as binary and preserves no-store headers', async () => {
@@ -99,17 +116,26 @@ test('API proxy forwards private community avatar images as binary and preserves
     }
   })
   const response = createResponse()
-  response.setHeader = function (name, value) { forwardedHeaders[name] = value; return this }
-  await controller.proxy({
-    path: '/api/uploads/community-avatars/123e4567-e89b-42d3-a456-426614174000/content',
-    method: 'GET',
-    headers: {},
-    query: {},
-    body: undefined
-  }, response)
+  response.setHeader = function (name, value) {
+    forwardedHeaders[name] = value
+    return this
+  }
+  await controller.proxy(
+    {
+      path: '/api/uploads/community-avatars/123e4567-e89b-42d3-a456-426614174000/content',
+      method: 'GET',
+      headers: {},
+      query: {},
+      body: undefined
+    },
+    response
+  )
 
   assert.equal(forwardedConfig.responseType, 'arraybuffer')
   assert.deepEqual(response.body, body)
-  assert.equal(forwardedHeaders['cache-control'], 'private, no-store, max-age=0')
+  assert.equal(
+    forwardedHeaders['cache-control'],
+    'private, no-store, max-age=0'
+  )
   assert.equal(forwardedHeaders['x-content-type-options'], 'nosniff')
 })

@@ -1,7 +1,7 @@
+import type { RichTextComposerFieldProps } from './RichTextComposerField.types'
+
 import { RichTextEditor } from '@/Components/Organisms/RichTextEditor'
 import { Label } from '@/DesignSystem'
-
-import type { RichTextComposerFieldProps } from './RichTextComposerField.types'
 
 export function RichTextComposerField({
   id,
