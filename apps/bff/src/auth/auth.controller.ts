@@ -1,11 +1,12 @@
-import { Body, Controller, HttpCode, HttpException, HttpStatus, Post, Req, Res, UnauthorizedException } from '@nestjs/common'
+import { Body, Controller, Get, Header, HttpCode, HttpException, HttpStatus, Post, Req, Res, UnauthorizedException } from '@nestjs/common'
 import { getClientIp } from '../client-ip.util'
 import { HttpService } from '@nestjs/axios'
 import axios from 'axios'
 import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator'
 import type { Request, Response } from 'express'
 import type { AuthTokenPair } from '@nexus/common'
-import { clearAuthCookies, getCookie, REFRESH_COOKIE, writeAuthCookies } from './cookie.util'
+import { getAccessTokenStatus } from './access-token.util'
+import { ACCESS_COOKIE, clearAuthCookies, getCookie, REFRESH_COOKIE, writeAuthCookies } from './cookie.util'
 import { getBackendUrl } from '../backend-url.util'
 import { assertSameOrigin } from '../origin.util'
 
@@ -35,6 +36,12 @@ export class AuthController {
     assertSameOrigin(req)
     return this.authenticate('sign-in', body, req, res)
   }
+  @Get('session-status')
+  @Header('Cache-Control', 'no-store')
+  getSessionStatus(@Req() req: Request): ReturnType<typeof getAccessTokenStatus> {
+    return getAccessTokenStatus(getCookie(req, ACCESS_COOKIE))
+  }
+
   @Post('refresh')
   @HttpCode(200)
   async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<AuthResponse> {
