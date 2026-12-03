@@ -38,19 +38,6 @@
     min-width: 0;
   }
 
-  &__main-column > .account-card,
-  &__main-column > .social-panel {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-  }
-
-  &__main-column > .request-state,
-  &__left-column > .request-state {
-    width: 100%;
-  }
-
   &__content-stack {
     display: grid;
     align-content: start;
@@ -58,13 +45,6 @@
     width: 100%;
     min-width: 0;
 
-    > .account-card,
-    > .social-panel,
-    > .profile-message-form {
-      width: 100%;
-      min-width: 0;
-      margin: 0;
-    }
   }
 
   @media (max-width: 1100px) {
