@@ -371,18 +371,23 @@ test('sign-in and sign-up share the email and password field structure', () => {
   assert.match(credentialsFields, /AUTH_CONFIRM_PASSWORD_LABEL/)
 })
 
-test('modal close control has a single component-scoped size definition', () => {
+test('modal close control uses the shared icon button variant', () => {
   const modal = readFileSync(
     path.join(sourceRoot, 'DesignSystem/Organisms/Modal/Modal.style.scss'),
     'utf8'
   )
+  const button = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
+    'utf8'
+  )
 
-  assert.equal(modal.split('&__close.button {').length - 1, 2)
-  assert.equal(modal.includes('.modal__close {'), false)
-  assert.ok(modal.includes('width: var(--nexus-icon-button-size, 40px)'))
-  assert.ok(modal.includes('height: var(--nexus-icon-button-size, 40px)'))
+  assert.equal(modal.split('&__close {').length - 1, 2)
+  assert.doesNotMatch(modal, /&__close\\.button/)
+  assert.ok(modal.includes('position: absolute'))
+  assert.ok(button.includes('&--icon'))
+  assert.ok(button.includes('width: var(--nexus-icon-button-size, 40px)'))
+  assert.ok(button.includes('height: var(--nexus-icon-button-size, 40px)'))
 })
-
 
 test('shared form error atom replaces legacy auth-specific error classes', () => {
   const obsoleteClasses = ['auth-card__error', 'form-field__error']
