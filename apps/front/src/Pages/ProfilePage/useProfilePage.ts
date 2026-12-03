@@ -44,7 +44,7 @@ export function useProfilePage(): UseProfilePageResult {
   const friends = profilePageQuery.data?.friends.items ?? []
   const communities = profilePageQuery.data?.communities.items ?? []
 
-  const isOwner = Boolean(profile && currentProfileId === profile.id)
+  const isOwner = Boolean(profile && session?.user.profiles.includes(profile.id))
 
   return {
     requestedUrl,
