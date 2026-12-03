@@ -403,6 +403,7 @@ test('account and notification menus share one trigger and container structure',
   assert.match(account, /trigger=\{[\s\S]*?<Button/)
   assert.match(notifications, /trigger=\{[\s\S]*?<Button/)
 })
+
 test('global navigation remains hidden until the authenticated account has a profile', () => {
   const app = readSource('App.tsx')
   const initialization = readSource('useAppInitialization.ts')
