@@ -121,6 +121,38 @@ test('global reset preserves inherited font sizes and native focus outlines', ()
   assert.doesNotMatch(reset, /outline:\s*none\s*;/)
 })
 
+
+test('component-owned style sheets are imported by their owning component', () => {
+  const unimportedStyles = styleFiles
+    .filter((file) => file.endsWith('.style.scss'))
+    .filter((file) => {
+      const componentDirectory = path.dirname(file)
+      const componentName = path.basename(componentDirectory)
+      const componentPath = path.join(
+        componentDirectory,
+        componentName + '.component.tsx'
+      )
+
+      if (!existsSync(componentPath)) return false
+
+      const component = readFileSync(componentPath, 'utf8')
+      return !component.includes(path.basename(file))
+    })
+    .map((file) => path.relative(sourceRoot, file))
+
+  assert.deepEqual(unimportedStyles, [])
+})
+
+test('removed navigation selectors have no remaining stylesheet definitions', () => {
+  const styles = styleFiles
+    .map((file) => readFileSync(file, 'utf8'))
+    .join('\n')
+
+  assert.doesNotMatch(styles, /&__collapsed-search\s*\{/)
+  assert.doesNotMatch(styles, /&__account-label\s*\{/)
+  assert.doesNotMatch(styles, /floating-navigation__menu-item--danger/)
+})
+
 test('frontend styles do not use !important', () => {
   const violations = styleFiles.flatMap((file) => {
     const content = readFileSync(file, 'utf8')
