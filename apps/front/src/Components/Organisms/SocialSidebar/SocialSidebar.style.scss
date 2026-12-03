@@ -115,8 +115,14 @@
     text-decoration: none;
 
     svg {
+      display: block;
+      box-sizing: border-box;
       width: var(--nexus-icon-size, 20px);
+      min-width: var(--nexus-icon-size, 20px);
+      max-width: var(--nexus-icon-size, 20px);
       height: var(--nexus-icon-size, 20px);
+      min-height: var(--nexus-icon-size, 20px);
+      max-height: var(--nexus-icon-size, 20px);
       flex: 0 0 var(--nexus-icon-size, 20px);
       color: var(--color-neutral);
     }
