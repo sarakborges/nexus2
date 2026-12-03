@@ -174,13 +174,12 @@ test('every component and page style sheet is imported by its owner', () => {
     .filter((file) => {
       const componentDirectory = path.dirname(file)
       const componentName = path.basename(componentDirectory)
+      const styleName = path.basename(file).replace('.style.scss', '')
       const ownerCandidates = [
-        path.join(
-          componentDirectory,
-          componentName + '.component.tsx'
-        ),
+        path.join(componentDirectory, styleName + '.component.tsx'),
         path.join(componentDirectory, 'index.tsx'),
-        path.join(componentDirectory, componentName + '.tsx')
+        path.join(componentDirectory, styleName + '.tsx'),
+        path.join(componentDirectory, componentName + '.component.tsx')
       ]
       const ownerPath = ownerCandidates.find((candidate) =>
         existsSync(candidate)
