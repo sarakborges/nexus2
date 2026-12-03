@@ -16,9 +16,17 @@ export function useAppInitialization(): UseAppInitializationResult {
     document.documentElement.lang = language
   }, [language])
 
+  const session = authQuery.data
+  const hasValidAccessToken = Boolean(
+    session && session.accessTokenExpiresAt > Date.now()
+  )
+
   return {
-    hasAuthenticatedSession:
-      authQuery.isFetched && Boolean(authQuery.data?.user.id),
+    hasAuthenticatedSession: authQuery.isFetched && hasValidAccessToken,
+    hasProfiles:
+      authQuery.isFetched &&
+      hasValidAccessToken &&
+      (session?.user.profiles.length ?? 0) > 0,
     shouldInitializeAuth: authQuery.isFetched
   }
 }
