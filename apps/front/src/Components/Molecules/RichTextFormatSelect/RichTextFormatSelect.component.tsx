@@ -4,6 +4,8 @@ import { useEditorState } from 'react-simple-wysiwyg'
 import { Select } from '@/DesignSystem'
 import type { RichTextFormatSelectProps } from './RichTextFormatSelect.types'
 
+import './RichTextFormatSelect.style.scss'
+
 export function RichTextFormatSelect({ command, label, options }: RichTextFormatSelectProps) {
   const editorState = useEditorState()
   const savedRange = useRef<Range | null>(null)
@@ -34,8 +36,10 @@ export function RichTextFormatSelect({ command, label, options }: RichTextFormat
   }
 
   return (
-    <Select
-      className="rsw-dd rich-text-editor__format-select"
+    <div className="rich-text-format-select">
+      <Select
+        className="rsw-dd"
+
       aria-label={label}
       title={label}
       value={value}
@@ -48,6 +52,7 @@ export function RichTextFormatSelect({ command, label, options }: RichTextFormat
           {option.label}
         </option>
       ))}
-    </Select>
+      </Select>
+    </div>
   )
 }
