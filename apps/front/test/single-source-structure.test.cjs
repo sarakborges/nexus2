@@ -81,6 +81,18 @@ test('home sidebar renders previews from one configuration list', () => {
   assert.equal(count(source, /<EntityAvatarPreview\b/g), 1)
 })
 
+test('empty friend and community search actions are shown only to the profile owner', () => {
+  const friends = readSource(
+    'Pages/ProfileFriendsPage/ProfileFriendsPage.component.tsx'
+  )
+  const communities = readSource(
+    'Pages/ProfileCommunitiesPage/ProfileCommunitiesPage.component.tsx'
+  )
+
+  assert.match(friends, /currentProfileId === profile\.id \?[\s\S]*?RELATIONSHIP_FRIENDS_EMPTY_SEARCH/)
+  assert.match(communities, /currentProfileId === profile\.id \?[\s\S]*?PROFILE_COMMUNITIES_DISCOVER/)
+})
+
 test('profile sidebar renders friend and community previews from one configuration list', () => {
   const source = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
 

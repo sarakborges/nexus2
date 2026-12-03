@@ -18,6 +18,7 @@ export function ProfileCommunitiesPage() {
     isAuthInitialized,
     profileDirectoryQuery,
     profile,
+    currentProfileId,
     viewerRelationship,
     typeCompatibility,
     page,
@@ -85,9 +86,11 @@ export function ProfileCommunitiesPage() {
         isSuccess={profileDirectoryQuery.isSuccess}
         emptyMessage={t('PROFILE_COMMUNITIES_EMPTY')}
         emptyAction={
-          <Link to={`${ROUTES.search}?scope=communities`}>
-            {t('PROFILE_COMMUNITIES_DISCOVER')}
-          </Link>
+          currentProfileId === profile.id ? (
+            <Link to={`${ROUTES.search}?scope=communities`}>
+              {t('PROFILE_COMMUNITIES_DISCOVER')}
+            </Link>
+          ) : undefined
         }
         onRetry={() => void profileDirectoryQuery.refetch()}
         entries={communities.map((community) => ({

@@ -19,6 +19,7 @@ export function ProfileFriendsPage() {
     isAuthInitialized,
     profileDirectoryQuery,
     profile,
+    currentProfileId,
     viewerRelationship,
     friendRelationshipsByProfileId,
     typeCompatibility,
@@ -88,9 +89,11 @@ export function ProfileFriendsPage() {
         isSuccess={profileDirectoryQuery.isSuccess}
         emptyMessage={t('RELATIONSHIP_FRIENDS_EMPTY')}
         emptyAction={
-          <Link to={`${ROUTES.search}?scope=profiles`}>
-            {t('RELATIONSHIP_FRIENDS_EMPTY_SEARCH')}
-          </Link>
+          currentProfileId === profile.id ? (
+            <Link to={`${ROUTES.search}?scope=profiles`}>
+              {t('RELATIONSHIP_FRIENDS_EMPTY_SEARCH')}
+            </Link>
+          ) : undefined
         }
         onRetry={() => void profileDirectoryQuery.refetch()}
         entries={friends.map((friend) => ({
