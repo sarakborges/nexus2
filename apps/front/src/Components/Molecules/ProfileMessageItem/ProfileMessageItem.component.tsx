@@ -94,7 +94,11 @@ export function ProfileMessageItem({
             <ProfileMessageActionButton
               icon={<FiStar aria-hidden="true" />}
               size="dense"
-              label={t(message.isFavorite ? 'PROFILE_MESSAGE_UNFAVORITE' : 'PROFILE_MESSAGE_FAVORITE')}
+              label={t(
+                message.isFavorite
+                  ? 'PROFILE_MESSAGE_UNFAVORITE'
+                  : 'PROFILE_MESSAGE_FAVORITE'
+              )}
               disabled={isActionPending}
               ariaPressed={Boolean(message.isFavorite)}
               onClick={() => onFavorite(item)}
