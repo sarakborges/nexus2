@@ -17,9 +17,7 @@ export function useAppInitialization(): UseAppInitializationResult {
   }, [language])
 
   const session = authQuery.data
-  const hasValidAccessToken = Boolean(
-    session && session.accessTokenExpiresAt > Date.now()
-  )
+  const hasValidAccessToken = Boolean(session && !authQuery.isStale)
 
   return {
     hasAuthenticatedSession: authQuery.isFetched && hasValidAccessToken,
