@@ -14,6 +14,7 @@ export type JwtPayload = {
   email: string
   type: 'access' | 'refresh'
   jti?: string
+  exp?: number
 }
 
 export type RefreshRotation = {
