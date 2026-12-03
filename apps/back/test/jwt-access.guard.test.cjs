@@ -87,13 +87,14 @@ test('access guard rejects tokens without an expiry claim', async () => {
 })
 
 test('access guard attaches only the authenticated public identity', async () => {
+  const expiresAt = Math.floor(Date.now() / 1000) + 60
   const guard = new JwtAccessGuard(
     jwtReturning({
       sub: 'user-1',
       email: 'user@example.com',
       type: 'access',
       jti: 'must-not-leak',
-      exp: Math.floor(Date.now() / 1000) + 60
+      exp: expiresAt
     })
   )
   const request = { headers: { authorization: 'Bearer signed-token' } }
@@ -108,7 +109,7 @@ test('access guard attaches only the authenticated public identity', async () =>
   assert.equal(Object.hasOwn(request.user, 'jti'), false)
   assert.equal(
     request.accessTokenExpiresAt,
-    Math.floor(Date.now() / 1000 + 60) * 1000
+    expiresAt * 1000
   )
 })
 
