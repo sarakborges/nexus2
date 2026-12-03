@@ -4,7 +4,7 @@ const path = require('node:path')
 const { test } = require('node:test')
 const ts = require('typescript')
 
-const routesPath = path.resolve(__dirname, '../src/Routes/index.tsx')
+const routesPath = path.resolve(__dirname, '../src/Routes/AppRoutes.component.tsx')
 const source = fs.readFileSync(routesPath, 'utf8')
 const sourceFile = ts.createSourceFile(
   routesPath,
