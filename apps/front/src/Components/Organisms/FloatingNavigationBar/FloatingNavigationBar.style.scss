@@ -135,12 +135,6 @@
       background: var(--color-background);
     }
   }
-  &__notification-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex: 0 0 40px;
-  }
   &__sidebar-backdrop {
     display: none;
   }

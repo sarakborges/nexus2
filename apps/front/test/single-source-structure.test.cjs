@@ -373,10 +373,33 @@ test('account navigation is aligned beside notifications and contains display se
 
   assert.ok(actionsStart >= 0)
   assert.ok(headerEnd > actionsStart)
-  assert.ok(actions.indexOf('<NotificationsMenu') < actions.indexOf('floating-navigation__account-trigger'))
+  assert.ok(actions.indexOf('<NotificationsMenu') < actions.indexOf('<AccountMenu'))
+  assert.match(actions, /<AccountMenu[\\s\\S]*?isOpen=\\{activePanel === 'account'\\}/)
+  assert.equal(source.includes('floating-navigation__account-trigger'), false)
   assert.equal(source.includes('FiSettings'), false)
   assert.match(source, /onOpenSettings=\{handleOpenSettings\}/)
   assert.match(source, /if \(!isAuthenticated \|\| !hasProfiles\) return null/)
+})
+
+
+test('account and notification menus share one trigger and container structure', () => {
+  const shared = readSource(
+    'Components/Molecules/FloatingNavigationMenu/FloatingNavigationMenu.component.tsx'
+  )
+  const account = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+  const notifications = readSource(
+    'Components/Organisms/NotificationsMenu/NotificationsMenu.component.tsx'
+  )
+
+  assert.match(shared, /<div[\\s\\S]*?className=\\{\`floating-navigation-menu/)
+  assert.match(shared, /{trigger}/)
+  assert.match(shared, /{isOpen && children}/)
+  assert.match(account, /<FloatingNavigationMenu[\\s\\S]*?variant="account"/)
+  assert.match(notifications, /<FloatingNavigationMenu[\\s\\S]*?variant="notifications"/)
+  assert.match(account, /trigger=\\{[\\s\\S]*?<Button/)
+  assert.match(notifications, /trigger=\\{[\\s\\S]*?<Button/)
 })
 
 test('global navigation remains hidden until the authenticated account has a profile', () => {

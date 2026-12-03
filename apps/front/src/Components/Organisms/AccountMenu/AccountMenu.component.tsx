@@ -1,6 +1,7 @@
 import type { AccountMenuProps } from './AccountMenu.types'
 import type { IconType } from 'react-icons'
 import {
+  FiChevronDown,
   FiCopy,
   FiEdit3,
   FiLogOut,
@@ -8,11 +9,14 @@ import {
   FiSettings,
   FiSliders,
   FiTrash2,
+  FiUser,
   FiUserPlus
 } from 'react-icons/fi'
 
 import { Link } from 'react-router'
 
+import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
+import { FloatingNavigationMenu } from '@/Components/Molecules/FloatingNavigationMenu'
 import { ProfileSwitcher } from '@/Components/Organisms/ProfileSwitcher'
 import { ROUTES } from '@/Constants/routes'
 import { Button } from '@/DesignSystem'
@@ -43,6 +47,8 @@ type AccountMenuActionItem = {
 type AccountMenuItem = AccountMenuLinkItem | AccountMenuActionItem
 
 export function AccountMenu({
+  isOpen,
+  onToggle,
   profiles,
   hasProfiles,
   currentProfileId,
@@ -158,68 +164,102 @@ export function AccountMenu({
   ]
 
   return (
-    <div
-      className="floating-navigation__menu floating-navigation__menu--account"
-      id="floating-account-menu"
-      role="menu"
-      aria-label={t('NAVIGATION_ACCOUNT_MENU')}
-    >
-      {groups.map((group, groupIndex) => (
-        <div className="floating-navigation__menu-group" key={groupIndex}>
-          {groupIndex === 0 && (
-            <ProfileSwitcher
-              profiles={profiles}
-              hasProfiles={hasProfiles}
-              currentProfileId={currentProfileId}
-              isOpen={isProfileSwitcherOpen}
-              isSelectionPending={isSelectionPending}
-              isSelectionError={isSelectionError}
-              profilesLoading={profilesLoading}
-              profilesError={profilesError}
-              profilesSuccess={profilesSuccess}
-              onToggle={onToggleProfileSwitcher}
-              onRetry={onRetryProfiles}
-              onSelect={onSelectProfile}
+    <FloatingNavigationMenu
+      variant="account"
+      isOpen={isOpen}
+      trigger={
+        <Button
+          className="floating-navigation__account-trigger"
+          variation="toolbar"
+          mobileIconOnly
+          type="button"
+          aria-label={t('NAVIGATION_ACCOUNT_MENU')}
+          aria-expanded={isOpen}
+          aria-controls="floating-account-menu"
+          onClick={onToggle}
+        >
+          {currentProfile ? (
+            <IdentityAvatar
+              size="navigation"
+              name={currentProfile.name}
+              picture={currentProfile.picture}
+            />
+          ) : (
+            <FiUser
+              className="floating-navigation__account-icon"
+              aria-hidden="true"
             />
           )}
-          {group.map((item) => {
-            const content = (
-              <>
-                <item.Icon aria-hidden="true" />
-                <span>{item.label}</span>
-              </>
-            )
-
-            if (item.kind === 'link') {
+          <FiChevronDown
+            className="floating-navigation__account-chevron"
+            aria-hidden="true"
+          />
+        </Button>
+      }
+    >
+      <div
+        className="floating-navigation__menu floating-navigation__menu--account"
+        id="floating-account-menu"
+        role="menu"
+        aria-label={t('NAVIGATION_ACCOUNT_MENU')}
+      >
+        {groups.map((group, groupIndex) => (
+          <div className="floating-navigation__menu-group" key={groupIndex}>
+            {groupIndex === 0 && (
+              <ProfileSwitcher
+                profiles={profiles}
+                hasProfiles={hasProfiles}
+                currentProfileId={currentProfileId}
+                isOpen={isProfileSwitcherOpen}
+                isSelectionPending={isSelectionPending}
+                isSelectionError={isSelectionError}
+                profilesLoading={profilesLoading}
+                profilesError={profilesError}
+                profilesSuccess={profilesSuccess}
+                onToggle={onToggleProfileSwitcher}
+                onRetry={onRetryProfiles}
+                onSelect={onSelectProfile}
+              />
+            )}
+            {group.map((item) => {
+              const content = (
+                <>
+                  <item.Icon aria-hidden="true" />
+                  <span>{item.label}</span>
+                </>
+              )
+  
+              if (item.kind === 'link') {
+                return (
+                  <Link
+                    key={item.key}
+                    className="floating-navigation__menu-item"
+                    to={item.to}
+                    state={item.state}
+                    role="menuitem"
+                    onClick={onClose}
+                  >
+                    {content}
+                  </Link>
+                )
+              }
+  
               return (
-                <Link
+                <Button
                   key={item.key}
-                  className="floating-navigation__menu-item"
-                  to={item.to}
-                  state={item.state}
+                  variation={item.isDanger ? 'menu-danger' : 'menu'}
+                  type="button"
                   role="menuitem"
-                  onClick={onClose}
+                  disabled={item.disabled}
+                  onClick={item.onSelect}
                 >
                   {content}
-                </Link>
+                </Button>
               )
-            }
-
-            return (
-              <Button
-                key={item.key}
-                variation={item.isDanger ? 'menu-danger' : 'menu'}
-                type="button"
-                role="menuitem"
-                disabled={item.disabled}
-                onClick={item.onSelect}
-              >
-                {content}
-              </Button>
-            )
-          })}
-        </div>
-      ))}
-    </div>
+            })}
+          </div>
+        ))}
+      </div>
+    </FloatingNavigationMenu>
   )
 }

@@ -1,6 +1,8 @@
 import type { Profile } from '@nexus/common'
 
 export type AccountMenuProps = {
+  isOpen: boolean
+  onToggle: () => void
   profiles: Profile[]
   hasProfiles: boolean
   currentProfileId: string | null

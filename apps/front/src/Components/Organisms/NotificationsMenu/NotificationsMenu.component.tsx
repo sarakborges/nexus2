@@ -4,6 +4,7 @@ import { FiBell } from 'react-icons/fi'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 
+import { FloatingNavigationMenu } from '@/Components/Molecules/FloatingNavigationMenu'
 import { NotificationActivityEntry } from '@/Components/Molecules/NotificationActivityEntry'
 import { ROUTES } from '@/Constants/routes'
 import { Button } from '@/DesignSystem'
@@ -37,8 +38,11 @@ export function NotificationsMenu({
   }, [isOpen, sessionActivities, markNotificationsRead])
 
   return (
-    <>
-      <Button
+    <FloatingNavigationMenu
+      variant="notifications"
+      isOpen={isOpen}
+      trigger={
+        <Button
         variation="icon"
         type="button"
         aria-label={t('NOTIFICATIONS_BUTTON')}
@@ -52,10 +56,10 @@ export function NotificationsMenu({
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
-      </Button>
-
-      {isOpen && (
-        <section
+        </Button>
+      }
+    >
+      <section
           className="floating-navigation__menu floating-navigation__menu--notifications"
           id="floating-notifications-menu"
           aria-label={t('NOTIFICATIONS_TITLE')}
@@ -83,8 +87,7 @@ export function NotificationsMenu({
           >
             {t('NOTIFICATIONS_VIEW_FEED')}
           </Link>
-        </section>
-      )}
-    </>
+      </section>
+    </FloatingNavigationMenu>
   )
 }

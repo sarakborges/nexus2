@@ -1,10 +1,9 @@
 import type { FloatingNavigationBarProps } from './FloatingNavigationBar.types'
 import { useFloatingNavigationBar } from './useFloatingNavigationBar'
-import { FiChevronDown, FiMenu, FiUser } from 'react-icons/fi'
+import { FiMenu } from 'react-icons/fi'
 
 import { Link, useLocation } from 'react-router'
 
-import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
 import { ActionConfirmationModal } from '@/Components/Molecules/ActionConfirmationModal'
 import { FloatingNavigationSearch } from '@/Components/Molecules/FloatingNavigationSearch'
 import { AccountMenu } from '@/Components/Organisms/AccountMenu'
@@ -78,40 +77,36 @@ export function FloatingNavigationBar({
           />
           <span className="floating-navigation__spacer" />
           <div className="floating-navigation__actions">
-            <div className="floating-navigation__notification-container">
-              <NotificationsMenu
-                isOpen={activePanel === 'notifications'}
-                onToggle={() => togglePanel('notifications')}
-                onClose={closePanels}
-              />
-            </div>
-            <Button
-              className="floating-navigation__account-trigger"
-              variation="toolbar"
-              mobileIconOnly
-              type="button"
-              aria-label={t('NAVIGATION_ACCOUNT_MENU')}
-              aria-expanded={activePanel === 'account'}
-              aria-controls="floating-account-menu"
-              onClick={() => togglePanel('account')}
-            >
-              {currentProfile ? (
-                <IdentityAvatar
-                  size="navigation"
-                  name={currentProfile.name}
-                  picture={currentProfile.picture}
-                />
-              ) : (
-                <FiUser
-                  className="floating-navigation__account-icon"
-                  aria-hidden="true"
-                />
-              )}
-              <FiChevronDown
-                className="floating-navigation__account-chevron"
-                aria-hidden="true"
-              />
-            </Button>
+            <NotificationsMenu
+              isOpen={activePanel === 'notifications'}
+              onToggle={() => togglePanel('notifications')}
+              onClose={closePanels}
+            />
+            <AccountMenu
+              isOpen={activePanel === 'account'}
+              onToggle={() => togglePanel('account')}
+              profiles={profiles}
+              hasProfiles={hasProfiles}
+              currentProfileId={currentProfileId}
+              currentProfile={currentProfile ?? null}
+              editProfileRoute={editProfileRoute}
+              profilesLoading={profilesLoading}
+              profilesError={profilesError}
+              profilesSuccess={profilesSuccess}
+              isProfileSwitcherOpen={isProfileSwitcherOpen}
+              isSelectionPending={isSelectionPending}
+              isSelectionError={isSelectionError}
+              isSigningOut={isSigningOut}
+              isDeletingAccount={isDeletingAccount}
+              onRequestDeleteAccount={requestDeleteAccount}
+              onToggleProfileSwitcher={toggleProfileSwitcher}
+              onRetryProfiles={retryProfiles}
+              onSelectProfile={selectProfile}
+              onOpenSettings={handleOpenSettings}
+              onOpenProfileSettings={onOpenProfileSettings}
+              onSignOut={handleSignOut}
+              onClose={closePanels}
+            />
           </div>
         </div>
       </header>
@@ -161,31 +156,6 @@ export function FloatingNavigationBar({
           </span>
         </Button>
       </aside>
-      {activePanel === 'account' && (
-        <AccountMenu
-          profiles={profiles}
-          hasProfiles={hasProfiles}
-          currentProfileId={currentProfileId}
-          currentProfile={currentProfile ?? null}
-          editProfileRoute={editProfileRoute}
-          profilesLoading={profilesLoading}
-          profilesError={profilesError}
-          profilesSuccess={profilesSuccess}
-          isProfileSwitcherOpen={isProfileSwitcherOpen}
-          isSelectionPending={isSelectionPending}
-          isSelectionError={isSelectionError}
-          isSigningOut={isSigningOut}
-          isDeletingAccount={isDeletingAccount}
-          onRequestDeleteAccount={requestDeleteAccount}
-          onToggleProfileSwitcher={toggleProfileSwitcher}
-          onRetryProfiles={retryProfiles}
-          onSelectProfile={selectProfile}
-          onOpenSettings={handleOpenSettings}
-          onOpenProfileSettings={onOpenProfileSettings}
-          onSignOut={handleSignOut}
-          onClose={closePanels}
-        />
-      )}
       <ActionConfirmationModal
         open={isDeleteAccountConfirmationOpen}
         title={t('ACCOUNT_DELETE_CONFIRM_TITLE')}
