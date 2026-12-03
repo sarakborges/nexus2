@@ -24,14 +24,14 @@
 
 .request-state--empty,
 .directory-empty-state {
-  display: grid;
+  display: flex;
   align-content: start;
   justify-items: start;
   gap: var(--nexus-space-3);
   width: 100%;
   min-width: 0;
   margin-inline: auto;
-  padding: var(--nexus-space-5) 0;
+  padding: 0;
   text-align: left;
 }
 

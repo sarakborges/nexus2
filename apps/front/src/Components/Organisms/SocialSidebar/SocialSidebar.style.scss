@@ -109,7 +109,7 @@
 
     &:hover,
     &[aria-current='page'] {
-      background: var(--color-surface-raised);
+      background: var(--color-surface);
       color: var(--color-primary-weak);
       text-decoration: none;
     }

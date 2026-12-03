@@ -6,7 +6,7 @@
 
   border: var(--nexus-border-width, 2px) solid var(--color-border);
 
-  background-color: var(--color-surface-raised);
+  background-color: var(--color-surface);
   color: var(--text-color);
 
   &[data-tone='success'] {
