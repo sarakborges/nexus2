@@ -20,4 +20,5 @@ export type ButtonProps = {
   size?: ButtonSize
   fullWidth?: boolean
   mobileFullWidth?: boolean
+  mobileIconOnly?: boolean
 } & ButtonHTMLAttributes<HTMLButtonElement>
