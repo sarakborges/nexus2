@@ -46,8 +46,9 @@ export function MyProfilesPage() {
   }
 
   const totalItems = profilesQuery.data?.totalItems ?? 0
+  const activeProfileId = currentProfile?.id ?? currentProfileId
   const otherProfiles = profiles.filter(
-    (profile) => profile.id !== currentProfileId
+    (profile) => profile.id !== activeProfileId
   )
 
   return (

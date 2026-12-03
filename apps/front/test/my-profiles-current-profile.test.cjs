@@ -16,9 +16,10 @@ test('active profiles are excluded from other profiles and can be activated ther
     'Components/Molecules/ProfileListEntry/ProfileListEntry.component.tsx'
   )
 
+  assert.match(page, /const activeProfileId = currentProfile\?\.id \?\? currentProfileId/)
   assert.match(
     page,
-    /profiles\.filter\(\s*\(profile\)\s*=>\s*profile\.id\s*!==\s*currentProfileId\s*\)/
+    /profiles\.filter\(\s*\(profile\)\s*=>\s*profile\.id\s*!==\s*activeProfileId\s*\)/
   )
   assert.match(
     hook,
