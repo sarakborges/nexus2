@@ -1,7 +1,8 @@
 .floating-navigation {
-  position: fixed;
+  position: sticky;
   z-index: 120;
-  inset: 0 auto auto 0;
+  top: 0;
+  left: 0;
   width: 100%;
   &__bar {
     display: flex;
