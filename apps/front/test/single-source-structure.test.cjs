@@ -102,7 +102,7 @@ test('preference options use data-driven rendering', () => {
   ]
 
   for (const file of files) {
-    assert.match(readSource(file), /\.map\(option =>/)
+    assert.match(readSource(file), /\.map\(\s*\(?option\)?\s*=>/)
   }
 
   assert.match(
