@@ -39,6 +39,12 @@ export class AuthController {
   }
   @Post('refresh') refresh(@Body() body: RefreshDto): Promise<AuthTokenPair> { return this.auth.refresh(body.refreshToken) }
   @Post('sign-out') async signOut(@Body() body: RefreshDto): Promise<{ success: true }> { await this.auth.signOut(body.refreshToken); return { success: true } }
+  @Get('session-status')
+  @UseGuards(JwtAccessGuard)
+  sessionStatus(): { valid: true } {
+    return { valid: true }
+  }
+
   @Get('me') @UseGuards(JwtAccessGuard)
   me(@CurrentUser() user: AuthenticatedUserContext) {
     return this.meService.getMe(user.id)
