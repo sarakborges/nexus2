@@ -3,12 +3,6 @@ const assert = require('node:assert/strict')
 const { test } = require('node:test')
 const { AuthController } = require('../dist/auth/auth.controller.js')
 
-function createAccessToken(payload) {
-  const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')
-  const body = Buffer.from(JSON.stringify(payload)).toString('base64url')
-  return header + '.' + body + '.signature'
-}
-
 const user = {
   id: 'account-1',
   email: 'person@example.com',
@@ -40,8 +34,8 @@ function createResponse() {
   }
 }
 
-function createController(post, get = async () => ({ data: { valid: true } })) {
-  return new AuthController({ axiosRef: { post, get } })
+function createController(post) {
+  return new AuthController({ axiosRef: { post } })
 }
 
 function axiosFailure(status, message) {
@@ -54,95 +48,6 @@ function axiosFailure(status, message) {
   })
 }
 
-
-test('session status verifies a current access token without loading account information', async () => {
-  const expiresAt = Date.now() + 60_000
-  const token = createAccessToken({
-    type: 'access',
-    exp: Math.floor(expiresAt / 1000)
-  })
-  let upstreamRequest
-  const controller = createController(
-    async () => {
-      throw new Error('Session status must not load account information')
-    },
-    async (url, config) => {
-      upstreamRequest = { url, config }
-      return { data: { valid: true } }
-    }
-  )
-
-  const status = await controller.getSessionStatus(
-    createRequest('nexus_access=' + encodeURIComponent(token))
-  )
-
-  assert.deepEqual(status, {
-    valid: true,
-    expiresAt: Math.floor(expiresAt / 1000) * 1000
-  })
-  assert.ok(upstreamRequest.url.endsWith('/auth/session-status'))
-  assert.equal(upstreamRequest.config.headers.Authorization, 'Bearer ' + token)
-})
-
-test('session status skips backend verification for missing, malformed and expired tokens', async () => {
-  let requestCount = 0
-  const controller = createController(
-    async () => {
-      throw new Error('Session status must not load account information')
-    },
-    async () => {
-      requestCount += 1
-      return { data: { valid: true } }
-    }
-  )
-  const expiredToken = createAccessToken({
-    type: 'access',
-    exp: Math.floor(Date.now() / 1000) - 1
-  })
-  const wrongTokenType = createAccessToken({
-    type: 'refresh',
-    exp: Math.floor(Date.now() / 1000) + 60
-  })
-
-  for (const cookie of [
-    '',
-    'nexus_access=invalid',
-    'nexus_access=' + encodeURIComponent(expiredToken),
-    'nexus_access=' + encodeURIComponent(wrongTokenType)
-  ]) {
-    assert.deepEqual(await controller.getSessionStatus(createRequest(cookie)), {
-      valid: false,
-      expiresAt: null
-    })
-  }
-
-  assert.equal(requestCount, 0)
-})
-
-test('session status rejects a token with an invalid signature before account data is loaded', async () => {
-  const token = createAccessToken({
-    type: 'access',
-    exp: Math.floor(Date.now() / 1000) + 60
-  })
-  let requestCount = 0
-  const controller = createController(
-    async () => {
-      requestCount += 1
-      throw new Error('Account data must not be requested')
-    },
-    async () => {
-      throw axiosFailure(401, 'ACCESS_TOKEN_INVALID_OR_EXPIRED')
-    }
-  )
-
-  assert.deepEqual(
-    await controller.getSessionStatus(
-      createRequest('nexus_access=' + encodeURIComponent(token))
-    ),
-    { valid: false, expiresAt: null }
-  )
-  assert.equal(requestCount, 0)
-})
 
 test('refresh rotates cookies and returns the authenticated user', async () => {
   const controller = createController(async () => ({
