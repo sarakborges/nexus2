@@ -36,7 +36,6 @@ export function NotificationsMenu({
     <>
       <Button
         variation="icon"
-        className="floating-navigation__notification-trigger"
         type="button"
         aria-label={t('NOTIFICATIONS_BUTTON')}
         aria-expanded={isOpen}
