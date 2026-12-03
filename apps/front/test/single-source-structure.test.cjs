@@ -216,6 +216,16 @@ test('rich text toolbar consumers use the shared Design System button', () => {
   assert.equal(count(shared, /<Button\b/g), 1)
 })
 
+
+test('topbar search keeps the icon button variant', () => {
+  const source = readSource(
+    'Components/Molecules/FloatingNavigationSearch/FloatingNavigationSearch.component.tsx'
+  )
+
+  assert.match(source, /<Button variation="icon"/)
+  assert.doesNotMatch(source, /<Button variation="transparent"/)
+})
+
 test('search results delegate loading, error and empty states to RequestState', () => {
   const source = readSource(
     'Components/Organisms/SearchResultsPanel/SearchResultsPanel.component.tsx'
