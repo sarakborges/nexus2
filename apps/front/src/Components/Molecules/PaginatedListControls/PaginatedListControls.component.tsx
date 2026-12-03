@@ -25,14 +25,16 @@ export function PaginatedListControls({
         role="search"
         onSubmit={submit}
       >
-        <Input
-          type="search"
-          maxLength={120}
-          value={value}
-          placeholder={t('LIST_FILTER_PLACEHOLDER')}
-          aria-label={t('LIST_FILTER_PLACEHOLDER')}
-          onChange={event => setValue(event.target.value)}
-        />
+        <div className="paginated-list-controls__search-input">
+          <Input
+            type="search"
+            maxLength={120}
+            value={value}
+            placeholder={t('LIST_FILTER_PLACEHOLDER')}
+            aria-label={t('LIST_FILTER_PLACEHOLDER')}
+            onChange={event => setValue(event.target.value)}
+          />
+        </div>
         <Button
           type="submit"
           variation="secondary"
