@@ -28,7 +28,7 @@ export function AuthFormPanel({
       <form className="auth-form-panel__form" onSubmit={onSubmit}>
         {children}
         {errorMessage && <FormErrorMessage>{errorMessage}</FormErrorMessage>}
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" fullWidth disabled={isSubmitting}>
           {isSubmitting ? submittingLabel : submitLabel}
         </Button>
       </form>
