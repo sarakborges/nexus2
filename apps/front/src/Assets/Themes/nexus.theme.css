@@ -12,6 +12,9 @@
   --nexus-control-radius: 4px;
   --nexus-control-focus-border: var(--color-primary-weak);
   --nexus-control-focus-shadow: 0 0 0 2px var(--nexus-accent-glow);
+  --nexus-card-shadow: 0 8px 18px rgb(0 0 0 / 32%);
+  --nexus-menu-shadow: 0 16px 34px rgb(0 0 0 / 42%);
+  --nexus-navigation-shadow: 0 2px 12px rgb(0 0 0 / 32%);
   --nexus-button-font-size: 15px;
   --nexus-button-font-weight: 500;
   --nexus-button-primary-active-background: var(--color-secondary-strong);
