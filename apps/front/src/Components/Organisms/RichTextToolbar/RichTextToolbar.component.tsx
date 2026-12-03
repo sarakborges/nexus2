@@ -10,6 +10,22 @@ import { useTranslations } from '@/Hooks/Language'
 
 import './RichTextToolbar.style.scss'
 
+const CSS_GENERIC_FONT_FAMILIES = [
+  'serif',
+  'sans-serif',
+  'monospace',
+  'cursive',
+  'fantasy',
+  'system-ui',
+  'ui-serif',
+  'ui-sans-serif',
+  'ui-monospace',
+  'ui-rounded',
+  'emoji',
+  'math',
+  'fangsong'
+] as const
+
 export function RichTextToolbar({
   imageButtonLabel,
   imageUploadErrorLabel,
@@ -50,14 +66,10 @@ export function RichTextToolbar({
       <RichTextFormatSelect
         command="fontName"
         label={t('RICH_TEXT_FONT_FAMILY')}
-        options={[
-          { value: 'Arial', label: 'Arial' },
-          { value: 'Verdana', label: 'Verdana' },
-          { value: 'Georgia', label: 'Georgia' },
-          { value: 'Times New Roman', label: 'Times New Roman' },
-          { value: 'Courier New', label: 'Courier New' },
-          { value: 'Trebuchet MS', label: 'Trebuchet MS' }
-        ]}
+        options={CSS_GENERIC_FONT_FAMILIES.map((family) => ({
+          value: family,
+          label: family
+        }))}
       />
       <RichTextFormatSelect
         command="fontSize"
