@@ -60,6 +60,12 @@
   &__spacer {
     flex: 1;
   }
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--nexus-space-2);
+    flex: 0 0 auto;
+  }
   &__account-trigger.button {
     gap: var(--nexus-space-2);
     max-width: 240px;
