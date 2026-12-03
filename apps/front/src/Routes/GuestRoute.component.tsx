@@ -10,9 +10,11 @@ export function GuestRoute() {
   const authQuery = useAuthSession()
   const session = authQuery.data ?? null
   const isInitialized = authQuery.isFetched
-  const initializationError = authQuery.isError && !authQuery.data
+  const initializationError = authQuery.isError && (!authQuery.data || authQuery.isStale)
 
-  if (!isInitialized) return <RouteLoadingState />
+  if (!isInitialized || (authQuery.isFetching && authQuery.isStale)) {
+    return <RouteLoadingState />
+  }
 
   if (initializationError) {
     return <RouteSessionErrorState onRetry={() => void authQuery.refetch()} />
