@@ -91,6 +91,7 @@ export function MyProfilesPage() {
                   <div className="my-profiles-page__actions">
                     <Button
                       type="button"
+                      mobileFullWidth
                       variation={isCurrent ? 'secondary' : 'primary'}
                       disabled={isCurrent || actionsDisabled}
                       onClick={() => selectProfile(profile.id)}
@@ -100,6 +101,7 @@ export function MyProfilesPage() {
                         : t('HOME_USE_PROFILE')}
                     </Button>
                     <ButtonLink
+                      mobileFullWidth
                       to={ROUTES.createProfile}
                       state={getProfileDuplicationLocationState(profile)}
                       variation="secondary"
@@ -109,6 +111,7 @@ export function MyProfilesPage() {
                     </ButtonLink>
                     <Button
                       type="button"
+                      mobileFullWidth
                       variation="cancel"
                       disabled={actionsDisabled}
                       onClick={() => requestDeleteProfile(profile)}
