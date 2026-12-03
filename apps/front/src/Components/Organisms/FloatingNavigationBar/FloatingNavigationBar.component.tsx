@@ -61,7 +61,7 @@ export function FloatingNavigationBar({
     handleSignOut
   } = useFloatingNavigationBar({ onOpenSettings })
 
-  if (!isAuthenticated) return null
+  if (!isAuthenticated || !hasProfiles) return null
 
   return createPortal(
     <div
