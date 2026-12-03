@@ -1,6 +1,6 @@
 import type { FloatingNavigationBarProps } from './FloatingNavigationBar.types'
 import { useFloatingNavigationBar } from './useFloatingNavigationBar'
-import { FiChevronDown, FiMenu, FiUser } from 'react-icons/fi'
+import { FiChevronDown, FiMenu, FiSettings, FiUser } from 'react-icons/fi'
 
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
@@ -78,12 +78,23 @@ export function FloatingNavigationBar({
             key={location.pathname + ':' + location.search}
           />
           <span className="floating-navigation__spacer" />
-          <div className="floating-navigation__notification-container">
-            <NotificationsMenu
-              isOpen={activePanel === 'notifications'}
-              onToggle={() => togglePanel('notifications')}
-              onClose={closePanels}
-            />
+          <div className="floating-navigation__actions">
+            <div className="floating-navigation__notification-container">
+              <NotificationsMenu
+                isOpen={activePanel === 'notifications'}
+                onToggle={() => togglePanel('notifications')}
+                onClose={closePanels}
+              />
+            </div>
+            <Button
+              variation="icon"
+              type="button"
+              aria-label={t('DISPLAY_SETTINGS_TITLE')}
+              aria-haspopup="dialog"
+              onClick={handleOpenSettings}
+            >
+              <FiSettings aria-hidden="true" />
+            </Button>
           </div>
           <Button
             variation="transparent"
@@ -178,7 +189,6 @@ export function FloatingNavigationBar({
           onToggleProfileSwitcher={toggleProfileSwitcher}
           onRetryProfiles={retryProfiles}
           onSelectProfile={selectProfile}
-          onOpenSettings={handleOpenSettings}
           onOpenProfileSettings={onOpenProfileSettings}
           onSignOut={handleSignOut}
           onClose={closePanels}
