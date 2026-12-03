@@ -183,3 +183,77 @@ test('sign-in and sign-up trim whitespace around the submitted email', async () 
     ['/auth/sign-in', '/auth/sign-up']
   )
 })
+
+
+test('getCurrentAuthSession skips account loading when the access token is missing or expired', async () => {
+  const requests = []
+  const auth = loadAuthService({
+    async get(endpoint) {
+      requests.push(endpoint)
+      return {
+        data: {
+          valid: false,
+          expiresAt: null
+        }
+      }
+    }
+  })
+
+  assert.equal(await auth.getCurrentAuthSession(), null)
+  assert.deepEqual(requests, ['/auth/session-status'])
+})
+
+test('getCurrentAuthSession loads account information only after a valid access token check', async () => {
+  const requests = []
+  const expiresAt = Date.now() + 60_000
+  const meResponse = {
+    user: {
+      id: 'account-1',
+      email: 'person@example.com',
+      profiles: ['profile-1'],
+      currentProfile: 'profile-1'
+    },
+    currentProfile: null,
+    currentProfileSettings: null,
+    suggestedCommunities: [],
+    activities: [],
+    activityCursor: null,
+    hasMoreActivities: false
+  }
+  const auth = loadAuthService({
+    async get(endpoint) {
+      requests.push(endpoint)
+      return {
+        data:
+          endpoint === '/auth/session-status'
+            ? { valid: true, expiresAt }
+            : meResponse
+      }
+    }
+  })
+
+  const session = await auth.getCurrentAuthSession()
+
+  assert.deepEqual(requests, ['/auth/session-status', '/auth/me'])
+  assert.equal(session?.user.id, 'account-1')
+  assert.equal(session?.accessTokenExpiresAt, expiresAt)
+})
+
+test('getCurrentAuthSession rejects an access token whose expiry passed before use', async () => {
+  const requests = []
+  const auth = loadAuthService({
+    async get(endpoint) {
+      requests.push(endpoint)
+      return {
+        data: {
+          valid: true,
+          expiresAt: Date.now() - 1
+        }
+      }
+    }
+  })
+
+  assert.equal(await auth.getCurrentAuthSession(), null)
+  assert.deepEqual(requests, ['/auth/session-status'])
+})
+
