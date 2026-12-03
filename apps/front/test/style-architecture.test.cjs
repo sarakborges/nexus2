@@ -59,8 +59,8 @@ test('shared components are not restyled through parent component selectors', ()
 test('global reset preserves inherited font sizes and native focus outlines', () => {
   const reset = readFileSync(path.join(sourceRoot, 'Assets/reset.css'), 'utf8')
 
-  assert.doesNotMatch(reset, /font-size:\\s*0\\s*;/)
-  assert.doesNotMatch(reset, /outline:\\s*none\\s*;/)
+  assert.doesNotMatch(reset, /font-size:\s*0\s*;/)
+  assert.doesNotMatch(reset, /outline:\s*none\s*;/)
 })
 
 test('frontend styles do not use !important', () => {
@@ -112,7 +112,7 @@ test('brand and status palette tokens have one source of truth', () => {
   ]
 
   for (const token of tokens) {
-    const declaration = new RegExp('^\\s*' + token + '\\s*:', 'm')
+    const declaration = new RegExp('^\s*' + token + '\s*:', 'm')
     assert.match(sourceOfTruth.content, declaration, token + ' must be declared in main.theme.css')
 
     for (const appearance of palette.slice(1)) {
@@ -382,7 +382,7 @@ test('modal close control uses the shared icon button variant', () => {
   )
 
   assert.equal(modal.split('&__close {').length - 1, 2)
-  assert.doesNotMatch(modal, /&__close\\.button/)
+  assert.doesNotMatch(modal, /&__close\.button/)
   assert.ok(modal.includes('position: absolute'))
   assert.ok(button.includes('&--icon'))
   assert.ok(button.includes('width: var(--nexus-icon-button-size, 40px)'))
