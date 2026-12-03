@@ -513,7 +513,7 @@ test('rich-text post composers share one form and action structure', () => {
   assert.match(sharedForm, /<form className=\{className\}/)
   assert.match(sharedForm, /<RichTextComposerField/)
   assert.match(sharedForm, /<ComposerActions/)
-  assert.match(sharedForm, /<Button\\b[\\s\\S]*?type="submit"/)
+  assert.match(sharedForm, /<Button\b[\s\S]*?type="submit"/)
 })
 
 test('sign-in and sign-up share the email and password field structure', () => {
