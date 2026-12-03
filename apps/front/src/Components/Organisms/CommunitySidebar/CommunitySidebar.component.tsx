@@ -1,4 +1,5 @@
 import type { CommunitySidebarProps } from './CommunitySidebar.types'
+import { FiHome, FiMessageCircle, FiUsers } from 'react-icons/fi'
 
 import { RelationshipActions } from '@/Components/Molecules/RelationshipActions'
 import { SocialSidebar } from '@/Components/Organisms/SocialSidebar'
@@ -33,20 +34,23 @@ export function CommunitySidebar({
       navigationItems={[
         {
           href: ROUTES.community + '/' + community.url,
-          label: t('COMMUNITY_ABOUT_LABEL'),
+          label: t('HOME_TITLE'),
+          Icon: FiHome,
           isActive: active === 'about'
         },
         {
           href: ROUTES.community + '/' + community.url + '/members',
           label: t('COMMUNITY_MEMBERS_LINK'),
+          Icon: FiUsers,
           isActive: active === 'members'
         },
         {
           href: ROUTES.community + '/' + community.url + '/forum',
           label: t('FORUM_TITLE'),
+          Icon: FiMessageCircle,
           isActive: active === 'forum'
         }
-      ]}
+      ]}}
     />
   )
 }
