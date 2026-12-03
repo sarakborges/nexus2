@@ -2,9 +2,20 @@ import type { SocialPanelProps } from './SocialPanel.types'
 
 import './SocialPanel.style.scss'
 
-export function SocialPanel({ children, className, ...props }: SocialPanelProps) {
+export function SocialPanel({
+  children,
+  className,
+  density = 'default',
+  ...props
+}: SocialPanelProps) {
+  const classNames = [
+    'social-panel',
+    density === 'compact' ? 'social-panel--compact' : null,
+    className
+  ].filter(Boolean).join(' ')
+
   return (
-    <section className={['social-panel', className].filter(Boolean).join(' ')} {...props}>
+    <section className={classNames} {...props}>
       {children}
     </section>
   )
