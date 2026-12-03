@@ -222,7 +222,10 @@ export const enUSTranslations = {
     `The profile was created, but the session could not be refreshed. Reload the page to synchronize your account.`,
   HOME_TITLE: `Home`,
   HOME_PROFILES_TITLE: `Your profiles`,
-  MY_PROFILES_DESCRIPTION:
+  MY_PROFILES_DESCRIPTION: `Manage the profiles linked to your account. Create, edit, duplicate and delete your profiles.`,
+  MY_PROFILES_OTHER_PROFILES: `Other profiles`,
+  MY_PROFILES_CREATED_AT: `Created on {{date}}`,
+  MY_PROFILES_DESCRIPTION_UNUSED:
     `Manage the profiles linked to your account. Select, duplicate, or delete your profiles.`,
   MY_PROFILES_NO_CURRENT_PROFILE:
     `For the best Nexus experience, select a profile to access your home page and social features.`,

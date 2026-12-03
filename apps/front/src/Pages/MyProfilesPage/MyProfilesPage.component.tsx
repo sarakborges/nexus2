@@ -2,15 +2,14 @@ import { useMyProfilesPage } from './useMyProfilesPage'
 
 import { AccountCard } from '@/Components/Atoms/AccountCard'
 import { ActionConfirmationModal } from '@/Components/Molecules/ActionConfirmationModal'
+import { ProfileListEntry } from '@/Components/Molecules/ProfileListEntry'
 import { Pagination } from '@/Components/Molecules/Pagination'
 import { RequestState } from '@/Components/Molecules/RequestState'
-import { EntityDirectoryGrid } from '@/Components/Organisms/EntityDirectoryGrid'
 import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { AuthenticatedPageTemplate } from '@/Components/Templates/AuthenticatedPageTemplate'
 import { ROUTES } from '@/Constants/routes'
-import { Button, ButtonLink } from '@/DesignSystem'
+import { ButtonLink } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { getProfileDuplicationLocationState } from '@/Utils/profileDuplication.utils'
 
 import './MyProfilesPage.style.scss'
 
@@ -19,15 +18,14 @@ export function MyProfilesPage() {
   const {
     isAuthInitialized,
     currentProfileId,
+    currentProfile,
     profilesQuery,
     profiles,
     page,
     pageSize,
     setPage,
-    isSelectingProfile,
     isDeletingProfile,
     profileToDelete,
-    selectProfile,
     requestDeleteProfile,
     cancelDeleteProfile,
     confirmDeleteProfile
@@ -46,7 +44,9 @@ export function MyProfilesPage() {
   }
 
   const totalItems = profilesQuery.data?.totalItems ?? 0
-  const actionsDisabled = isSelectingProfile || isDeletingProfile
+  const otherProfiles = currentProfile
+    ? profiles.filter((profile) => profile.id !== currentProfile.id)
+    : profiles
 
   return (
     <AuthenticatedPageTemplate>
@@ -70,60 +70,45 @@ export function MyProfilesPage() {
         )}
 
         <RequestState
-          isEmpty={profilesQuery.isSuccess && profiles.length === 0}
-          emptyMessage={t('HOME_PROFILES_EMPTY')}
-          emptyAction={
-            <ButtonLink to={ROUTES.createProfile} variation="primary">
-              {t('CREATE_PROFILE_ACTION')}
-            </ButtonLink>
+          isEmpty={
+            profilesQuery.isSuccess && !currentProfile && profiles.length === 0
           }
+          emptyMessage={t('HOME_PROFILES_EMPTY')}
           onRetry={() => void profilesQuery.refetch()}
         >
-          <EntityDirectoryGrid
-            entries={profiles.map((profile) => {
-              const isCurrent = profile.id === currentProfileId
-              return {
-                id: profile.id,
-                name: profile.name,
-                picture: profile.picture,
-                href: ROUTES.profile + '/' + profile.url,
-                secondaryText: '@' + profile.url,
-                actions: (
-                  <div className="my-profiles-page__actions">
-                    <Button
-                      type="button"
-                      mobileFullWidth
-                      variation={isCurrent ? 'secondary' : 'primary'}
-                      disabled={isCurrent || actionsDisabled}
-                      onClick={() => selectProfile(profile.id)}
-                    >
-                      {isCurrent
-                        ? t('HOME_CURRENT_PROFILE')
-                        : t('HOME_USE_PROFILE')}
-                    </Button>
-                    <ButtonLink
-                      mobileFullWidth
-                      to={ROUTES.createProfile}
-                      state={getProfileDuplicationLocationState(profile)}
-                      variation="primary"
-                      disabled={actionsDisabled}
-                    >
-                      {t('PROFILE_DUPLICATE')}
-                    </ButtonLink>
-                    <Button
-                      type="button"
-                      mobileFullWidth
-                      variation="cancel"
-                      disabled={actionsDisabled}
-                      onClick={() => requestDeleteProfile(profile)}
-                    >
-                      {t('PROFILE_DELETE')}
-                    </Button>
-                  </div>
-                )
-              }
-            })}
-          />
+          <div className="my-profiles-page__list">
+            {currentProfile && (
+              <section className="my-profiles-page__section my-profiles-page__section--current">
+                <h2 className="my-profiles-page__section-title">
+                  {t('HOME_CURRENT_PROFILE')}
+                </h2>
+                <ProfileListEntry
+                  profile={currentProfile}
+                  isCurrent
+                  isDeleting={isDeletingProfile}
+                  onDelete={requestDeleteProfile}
+                />
+              </section>
+            )}
+
+            {otherProfiles.length > 0 && (
+              <section className="my-profiles-page__section">
+                <h2 className="my-profiles-page__section-title">
+                  {t('MY_PROFILES_OTHER_PROFILES')}
+                </h2>
+                <div className="my-profiles-page__entries">
+                  {otherProfiles.map((profile) => (
+                    <ProfileListEntry
+                      key={profile.id}
+                      profile={profile}
+                      isDeleting={isDeletingProfile}
+                      onDelete={requestDeleteProfile}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
         </RequestState>
 
         {totalItems > 0 && (
