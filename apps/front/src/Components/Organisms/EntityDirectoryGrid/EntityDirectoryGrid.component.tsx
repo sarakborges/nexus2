@@ -1,8 +1,6 @@
 import { AccountDirectoryEntry } from '@/Components/Molecules/AccountDirectoryEntry'
 import type { EntityDirectoryGridProps } from './EntityDirectoryGrid.types'
 
-import './EntityDirectoryGrid.style.scss'
-
 export function EntityDirectoryGrid({ entries }: EntityDirectoryGridProps) {
   return (
     <div className="account-card__profile-list account-card__profile-list--grid">
