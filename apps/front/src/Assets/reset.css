@@ -127,12 +127,10 @@ textarea,
 select {
   font-family: inherit;
   font-size: inherit;
-  outline: none;
   margin: 0;
 }
 * {
   box-sizing: border-box;
-  font-size: 0;
   scrollbar-width: thin;
 }
 body {
