@@ -97,7 +97,6 @@ export function FloatingNavigationBar({
             </Button>
           </div>
           <Button
-            variation="transparent"
             className="floating-navigation__account-trigger"
             variation="toolbar"
             mobileIconOnly
@@ -128,7 +127,6 @@ export function FloatingNavigationBar({
       </header>
       {!isSidebarCollapsed && (
         <Button
-          variation="transparent"
           className="floating-navigation__sidebar-backdrop"
           variation="backdrop"
           type="button"
@@ -153,7 +151,6 @@ export function FloatingNavigationBar({
           onNavigate={closeNavigationAfterNavigate}
         />
         <Button
-          variation="transparent"
           className="floating-navigation__sidebar-toggle"
           variation="navigation"
           type="button"
