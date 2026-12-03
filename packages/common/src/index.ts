@@ -29,6 +29,18 @@ export type Profile = {
   createdAt: number
   lastActivity: number
 }
+export type OwnedProfileSummary = Profile & {
+  friendsCount: number
+  communitiesCount: number
+  notificationsCount: number
+}
+export type OwnedProfilesPage = Omit<
+  PaginatedResult<OwnedProfileSummary>,
+  'items'
+> & {
+  items: OwnedProfileSummary[]
+  currentProfile: OwnedProfileSummary | null
+}
 export type CreateProfileInput = Omit<
   Profile,
   'id' | 'url' | 'createdAt' | 'lastActivity'
