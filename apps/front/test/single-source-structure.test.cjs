@@ -621,3 +621,16 @@ test('direct string constants use template strings', () => {
 
   assert.deepEqual(violations, [])
 })
+
+
+test('global navigation stays fixed above the page content', () => {
+  const navigation = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss'
+  )
+  const authenticatedPage = readSource(
+    'Components/Templates/AuthenticatedPageTemplate/AuthenticatedPageTemplate.style.scss'
+  )
+
+  assert.match(navigation, /position:\\s*fixed;[\\s\\S]*?top:\\s*0;/)
+  assert.match(authenticatedPage, /padding:\\s*88px/)
+})
