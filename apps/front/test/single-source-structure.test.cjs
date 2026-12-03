@@ -483,8 +483,8 @@ test('topbar search prompt is action-oriented in both supported languages', () =
   const portuguese = readSource('Locales/pt-BR.ts')
   const english = readSource('Locales/en-US.ts')
 
-  assert.ok(portuguese.includes("SEARCH_PLACEHOLDER: 'Insira sua busca'"))
-  assert.ok(english.includes("SEARCH_PLACEHOLDER: 'Enter your search'"))
+  assert.ok(portuguese.includes('SEARCH_PLACEHOLDER: `Insira sua busca`'))
+  assert.ok(english.includes('SEARCH_PLACEHOLDER: `Enter your search`'))
 })
 
 test('modal close action uses the Design System Button', () => {
@@ -582,7 +582,6 @@ test('localized text is used and stored as template strings', () => {
 })
 
 test('direct string constants use template strings', () => {
-  const typescript = require('typescript')
   const violations = []
 
   for (const filePath of listSourceFiles(sourceRoot)) {
