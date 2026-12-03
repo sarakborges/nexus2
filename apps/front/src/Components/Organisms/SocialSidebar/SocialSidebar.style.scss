@@ -100,6 +100,7 @@
     display: flex;
     align-items: center;
     min-height: 44px;
+    gap: var(--nexus-space-3, 12px);
     padding: var(--nexus-space-2, 8px) var(--nexus-space-3, 12px);
     border: 0;
     border-radius: var(--nexus-control-radius);
@@ -107,11 +108,21 @@
     font-size: 14px;
     text-decoration: none;
 
+    svg {
+      width: var(--nexus-icon-size, 20px);
+      height: var(--nexus-icon-size, 20px);
+      flex: 0 0 var(--nexus-icon-size, 20px);
+    }
+
     &:hover,
     &[aria-current='page'] {
       background: var(--color-surface);
-      color: var(--color-primary-weak);
+      color: #fff;
       text-decoration: none;
+
+      svg {
+        color: inherit;
+      }
     }
 
     &:focus-visible {

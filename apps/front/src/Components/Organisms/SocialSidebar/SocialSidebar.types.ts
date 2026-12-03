@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
+import type { IconType } from 'react-icons'
 
 export type SocialSidebarNavigationItem = {
   href: string
   label: string
   isActive: boolean
+  Icon: IconType
 }
 
 export type SocialSidebarProps = {
