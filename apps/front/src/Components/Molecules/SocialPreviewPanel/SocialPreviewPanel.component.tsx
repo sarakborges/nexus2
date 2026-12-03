@@ -11,7 +11,7 @@ export function SocialPreviewPanel({
   className
 }: SocialPreviewPanelProps) {
   return (
-    <SocialPanel className={['social-preview-panel', className].filter(Boolean).join(' ')}>
+    <SocialPanel density="compact" className={['social-preview-panel', className].filter(Boolean).join(' ')}>
       <header className="social-preview-panel__header">
         <h2>
           {title}
