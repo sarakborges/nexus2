@@ -10,48 +10,4 @@
     min-width: 0;
     gap: var(--nexus-space-1, 4px);
   }
-
-  &__menu-item {
-    box-sizing: border-box;
-    min-width: 0;
-    line-height: 1.4;
-
-    svg {
-      display: block;
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
-      color: var(--color-neutral);
-    }
-
-    &.button--transparent {
-      height: auto;
-      min-height: 44px;
-      justify-content: flex-start;
-      box-shadow: none;
-
-      &:hover:not(:disabled) {
-        border: 0;
-        background: var(--color-background);
-      }
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary-strong);
-      outline-offset: -2px;
-    }
-
-    &:disabled {
-      cursor: wait;
-      opacity: .6;
-    }
-
-    &--danger {
-      color: var(--color-error-text, var(--color-error-strong, #bd2121));
-
-      svg {
-        color: inherit;
-      }
-    }
-  }
 }
