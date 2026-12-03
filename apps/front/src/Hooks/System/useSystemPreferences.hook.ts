@@ -6,7 +6,7 @@ import { SUPPORTED_LANGUAGES } from '@/Constants/languages'
 import type { Language } from '@/Constants/languages'
 import type { Theme } from '@/Constants/themes'
 
-const COLOR_SCHEME_QUERY = '(prefers-color-scheme: dark)'
+const COLOR_SCHEME_QUERY = `(prefers-color-scheme: dark)`
 const DEFAULT_LANGUAGE: Language = SUPPORTED_LANGUAGES[0]
 
 function getSystemLanguage(): Language {
