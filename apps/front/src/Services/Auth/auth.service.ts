@@ -25,10 +25,28 @@ export class AuthError extends Error {
   }
 }
 type AuthResponse = { user: AuthenticatedUser; authenticated: true }
-const toSession = (response: AuthMeResponse): AuthSession => ({
+const toSession = (
+  response: AuthMeResponse,
+  accessTokenExpiresAt: number
+): AuthSession => ({
   ...response,
-  authenticatedAt: Date.now()
+  authenticatedAt: Date.now(),
+  accessTokenExpiresAt
 })
+
+function isValidAccessTokenStatus(
+  value: unknown
+): value is { valid: true; expiresAt: number } {
+  if (typeof value !== 'object' || value === null) return false
+
+  const status = value as Record<string, unknown>
+  return (
+    status.valid === true &&
+    typeof status.expiresAt === 'number' &&
+    Number.isSafeInteger(status.expiresAt) &&
+    status.expiresAt > Date.now()
+  )
+}
 const AUTH_CODES = [
   'EMAIL_ALREADY_EXISTS',
   'INVALID_CREDENTIALS',
@@ -165,14 +183,20 @@ export async function signUpUser(
 }
 export async function getCurrentAuthSession(): Promise<AuthSession | null> {
   try {
+    const { data: status } = await api.get<unknown>('/auth/session-status')
+    if (!isValidAccessTokenStatus(status)) return null
+
     const { data } = await api.get<unknown>('/auth/me')
-    return isAuthMeResponse(data) ? toSession(data) : null
+    return isAuthMeResponse(data)
+      ? toSession(data, status.expiresAt)
+      : null
   } catch (error) {
     if (
       axios.isAxiosError(error) &&
       [401, 403].includes(error.response?.status ?? 0)
-    )
+    ) {
       return null
+    }
     throw error
   }
 }
