@@ -18,7 +18,6 @@ export type AccountMenuProps = {
   onToggleProfileSwitcher: () => void
   onRetryProfiles: () => void
   onSelectProfile: (profileId: string) => void
-  onOpenSettings: () => void
   onOpenProfileSettings: () => void
   onSignOut: () => void
   onClose: () => void
