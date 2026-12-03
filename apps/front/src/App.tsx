@@ -24,14 +24,17 @@ const ProfileSettingsModal = lazy(() =>
 )
 
 export function App() {
-  const { hasAuthenticatedSession, shouldInitializeAuth } =
-    useAppInitialization()
+  const {
+    hasAuthenticatedSession,
+    hasProfiles,
+    shouldInitializeAuth
+  } = useAppInitialization()
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
   const [isProfileSettingsOpen, setIsProfileSettingsOpen] = useState(false)
 
   return (
     <>
-      {hasAuthenticatedSession && shouldInitializeAuth && (
+      {hasAuthenticatedSession && hasProfiles && shouldInitializeAuth && (
         <Suspense fallback={null}>
           <FloatingNavigationBar
             onOpenSettings={() => setIsSettingsOpen(true)}
