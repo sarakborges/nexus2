@@ -152,6 +152,7 @@
   }
 
   &--danger-ghost {
+    gap: var(--nexus-space-2);
     border-color: transparent;
     background: transparent;
     color: var(--color-danger, var(--color-error-strong, #bd2121));
@@ -253,6 +254,7 @@
   }
 
   &--compact {
+    gap: var(--nexus-space-2);
     height: auto;
     min-height: var(--nexus-control-height, 40px);
     padding: var(--nexus-space-2) var(--nexus-space-3);
@@ -266,8 +268,9 @@
   }
 
   &--dense {
+    gap: var(--nexus-space-2);
     height: auto;
-    min-height: 32px;
+    min-height: 36px;
     padding: var(--nexus-space-1) var(--nexus-space-2);
     font-size: 12px;
 
