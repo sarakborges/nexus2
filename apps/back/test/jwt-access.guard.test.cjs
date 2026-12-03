@@ -51,7 +51,8 @@ test('access guard rejects refresh tokens presented as access tokens', async () 
       sub: 'user',
       email: 'user@example.com',
       type: 'refresh',
-      jti: 'refresh-id'
+      jti: 'refresh-id',
+      exp: Math.floor(Date.now() / 1000) + 60
     })
   )
   await assert.rejects(
@@ -72,13 +73,27 @@ test('access guard rejects invalid and expired tokens', async () => {
   )
 })
 
+
+test('access guard rejects tokens without an expiry claim', async () => {
+  const guard = new JwtAccessGuard(
+    jwtReturning({ sub: 'user', email: 'user@example.com', type: 'access' })
+  )
+  await assert.rejects(
+    guard.canActivate(
+      contextFor({ headers: { authorization: 'Bearer signed-token' } })
+    ),
+    (error) => unauthorized(error, 'ACCESS_TOKEN_INVALID_OR_EXPIRED')
+  )
+})
+
 test('access guard attaches only the authenticated public identity', async () => {
   const guard = new JwtAccessGuard(
     jwtReturning({
       sub: 'user-1',
       email: 'user@example.com',
       type: 'access',
-      jti: 'must-not-leak'
+      jti: 'must-not-leak',
+      exp: Math.floor(Date.now() / 1000) + 60
     })
   )
   const request = { headers: { authorization: 'Bearer signed-token' } }
@@ -91,6 +106,10 @@ test('access guard attaches only the authenticated public identity', async () =>
     currentProfile: null
   })
   assert.equal(Object.hasOwn(request.user, 'jti'), false)
+  assert.equal(
+    request.accessTokenExpiresAt,
+    Math.floor(Date.now() / 1000 + 60) * 1000
+  )
 })
 
 test('optional guard permits anonymous requests without an authorization header', async () => {
