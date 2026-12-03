@@ -623,14 +623,19 @@ test('direct string constants use template strings', () => {
 })
 
 
-test('global navigation stays fixed above the page content', () => {
-  const navigation = readSource(
+test('global navigation renders inside the root before route content and remains sticky', () => {
+  const app = readSource('App.tsx')
+  const component = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.component.tsx'
+  )
+  const styles = readSource(
     'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss'
   )
-  const authenticatedPage = readSource(
-    'Components/Templates/AuthenticatedPageTemplate/AuthenticatedPageTemplate.style.scss'
-  )
+  const navigationPosition = app.indexOf('<FloatingNavigationBar')
+  const routesPosition = app.indexOf('<AppRoutes')
 
-  assert.match(navigation, /position:\\s*fixed;[\\s\\S]*?top:\\s*0;/)
-  assert.match(authenticatedPage, /padding:\\s*88px/)
+  assert.ok(navigationPosition >= 0)
+  assert.ok(routesPosition > navigationPosition)
+  assert.doesNotMatch(component, /createPortal|react-dom/)
+  assert.match(styles, /\\.floating-navigation\\s*\\{\\s*position:\\s*sticky;[\\s\\S]*?top:\\s*0;/)
 })

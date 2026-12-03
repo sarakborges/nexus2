@@ -2,7 +2,6 @@ import type { FloatingNavigationBarProps } from './FloatingNavigationBar.types'
 import { useFloatingNavigationBar } from './useFloatingNavigationBar'
 import { FiChevronDown, FiMenu, FiUser } from 'react-icons/fi'
 
-import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
 
 import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
@@ -63,7 +62,7 @@ export function FloatingNavigationBar({
 
   if (!isAuthenticated || !hasProfiles) return null
 
-  return createPortal(
+  return (
     <div
       className={`floating-navigation ${isSidebarCollapsed ? 'is-collapsed' : ''}`}
       ref={navigationRef}
@@ -198,7 +197,6 @@ export function FloatingNavigationBar({
         onConfirm={confirmDeleteAccount}
         onClose={cancelDeleteAccount}
       />
-    </div>,
-    document.body
+    </div>
   )
 }

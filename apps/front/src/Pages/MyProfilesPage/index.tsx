@@ -105,7 +105,7 @@ export function MyProfilesPage() {
                       mobileFullWidth
                       to={ROUTES.createProfile}
                       state={getProfileDuplicationLocationState(profile)}
-                      variation="secondary"
+                      variation="primary"
                       disabled={actionsDisabled}
                     >
                       {t('PROFILE_DUPLICATE')}
