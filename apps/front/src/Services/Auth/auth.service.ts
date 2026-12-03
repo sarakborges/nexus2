@@ -200,6 +200,23 @@ export async function getCurrentAuthSession(): Promise<AuthSession | null> {
     throw error
   }
 }
+
+export async function getCurrentAuthSessionWithRefreshFallback(
+  previousSession: AuthSession | null
+): Promise<AuthSession | null> {
+  const session = await getCurrentAuthSession()
+  if (session || !previousSession) return session
+
+  try {
+    await refreshAuthSession()
+    return await getCurrentAuthSession()
+  } catch (error) {
+    if (error instanceof AuthError && error.code === 'INVALID_CREDENTIALS') {
+      return null
+    }
+    throw error
+  }
+}
 export async function refreshAuthSession(): Promise<AuthenticatedUser> {
   try {
     const { data } = await api.post<AuthResponse>('/auth/refresh')

@@ -1,14 +1,20 @@
 import type { UseAuthSessionResult } from './useAuthSession.types'
 import type { AuthSession } from '@nexus/common'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { getCurrentAuthSession } from '@/Services/Auth'
+import { getCurrentAuthSessionWithRefreshFallback } from '@/Services/Auth'
 import { queryKeys } from '@/Services/Query/queryKeys'
 
 export function useAuthSession(): UseAuthSessionResult {
+  const queryClient = useQueryClient()
+
   return useQuery<AuthSession | null, Error>({
     queryKey: queryKeys.auth.session,
-    queryFn: getCurrentAuthSession,
+    queryFn: () =>
+      getCurrentAuthSessionWithRefreshFallback(
+        queryClient.getQueryData<AuthSession | null>(queryKeys.auth.session) ??
+          null
+      ),
     retry: false,
     staleTime: (query) => {
       const expiresAt = query.state.data?.accessTokenExpiresAt
