@@ -70,7 +70,7 @@ test('home sidebar renders previews from one configuration list', () => {
 })
 
 test('profile sidebar renders friend and community previews from one configuration list', () => {
-  const source = readSource('Pages/ProfilePage/index.tsx')
+  const source = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
 
   assert.match(source, /const previews:/)
   assert.match(source, /previews\.map\(/)
@@ -99,7 +99,7 @@ test('preference options use data-driven rendering', () => {
   const files = [
     'Components/Organisms/CommunityPrivacySelector/CommunityPrivacySelector.component.tsx',
     'Components/Organisms/ProfileSettingsMessageAudience/ProfileSettingsMessageAudience.component.tsx',
-    'Pages/CreateProfilePage/index.tsx'
+    'Pages/CreateProfilePage/CreateProfilePage.component.tsx'
   ]
 
   for (const file of files) {
@@ -107,7 +107,7 @@ test('preference options use data-driven rendering', () => {
   }
 
   assert.match(
-    readSource('Pages/CreateProfilePage/index.tsx'),
+    readSource('Pages/CreateProfilePage/CreateProfilePage.component.tsx'),
     /const profileTypes = \[[\s\S]*?\] as const/
   )
 })
@@ -116,7 +116,7 @@ test('profile and community about panels use one shared panel structure', () => 
   const shared = readSource(
     'Components/Organisms/SocialAboutPanel/SocialAboutPanel.component.tsx'
   )
-  const profile = readSource('Pages/ProfilePage/index.tsx')
+  const profile = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
   const community = readSource(
     'Components/Organisms/CommunityPageAboutPreview/CommunityPageAboutPreview.component.tsx'
   )
@@ -129,8 +129,8 @@ test('profile and community about panels use one shared panel structure', () => 
 
 test('forum access notices share one structure while allowing contextual actions', () => {
   const consumers = [
-    'Pages/CommunityForumPage/index.tsx',
-    'Pages/CreateCommunityForumTopicPage/index.tsx',
+    'Pages/CommunityForumPage/CommunityForumPage.component.tsx',
+    'Pages/CreateCommunityForumTopicPage/CreateCommunityForumTopicPage.component.tsx',
     'Components/Organisms/CommunityForumReplyComposer/CommunityForumReplyComposer.component.tsx'
   ]
 

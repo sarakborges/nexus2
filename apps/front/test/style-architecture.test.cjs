@@ -406,11 +406,11 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
 
 test('sign-in and sign-up share one auth form implementation', () => {
   const signIn = readFileSync(
-    path.join(sourceRoot, 'Pages/SignInPage/index.tsx'),
+    path.join(sourceRoot, 'Pages/SignInPage/SignInPage.component.tsx'),
     'utf8'
   )
   const signUp = readFileSync(
-    path.join(sourceRoot, 'Pages/SignUpPage/index.tsx'),
+    path.join(sourceRoot, 'Pages/SignUpPage/SignUpPage.component.tsx'),
     'utf8'
   )
   const authFormPanel = readFileSync(
@@ -477,10 +477,10 @@ test('auth story features are configured as data and rendered from one template'
 
 test('profile and community create/edit pages share one entity form structure', () => {
   const pagePaths = [
-    'Pages/CreateProfilePage/index.tsx',
-    'Pages/EditProfilePage/index.tsx',
-    'Pages/CreateCommunityPage/index.tsx',
-    'Pages/EditCommunityPage/index.tsx'
+    'Pages/CreateProfilePage/CreateProfilePage.component.tsx',
+    'Pages/EditProfilePage/EditProfilePage.component.tsx',
+    'Pages/CreateCommunityPage/CreateCommunityPage.component.tsx',
+    'Pages/EditCommunityPage/EditCommunityPage.component.tsx'
   ]
   const entityEditorForm = readFileSync(
     path.join(
@@ -509,9 +509,9 @@ test('profile and community create/edit pages share one entity form structure', 
 
 test('community and profile directories share one listing structure', () => {
   const pagePaths = [
-    'Pages/CommunitiesPage/index.tsx',
-    'Pages/ProfileCommunitiesPage/index.tsx',
-    'Pages/ProfileFriendsPage/index.tsx'
+    'Pages/CommunitiesPage/CommunitiesPage.component.tsx',
+    'Pages/ProfileCommunitiesPage/ProfileCommunitiesPage.component.tsx',
+    'Pages/ProfileFriendsPage/ProfileFriendsPage.component.tsx'
   ]
   const listing = readFileSync(
     path.join(
@@ -569,7 +569,7 @@ test('rich-text post composers share one form and action structure', () => {
 })
 
 test('sign-in and sign-up share the email and password field structure', () => {
-  const pagePaths = ['Pages/SignInPage/index.tsx', 'Pages/SignUpPage/index.tsx']
+  const pagePaths = ['Pages/SignInPage/SignInPage.component.tsx', 'Pages/SignUpPage/SignUpPage.component.tsx']
   const credentialsFields = readFileSync(
     path.join(
       sourceRoot,
