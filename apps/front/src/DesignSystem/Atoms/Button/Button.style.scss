@@ -151,9 +151,19 @@
       flex: 0 0 18px;
     }
 
-    &:not(:disabled):not([aria-disabled='true']):hover {
+    color: var(--text-color);
+
+    svg {
+      color: inherit;
+    }
+
+    &:not(:disabled):not([aria-disabled='true']):hover,
+    &:not(:disabled):not([aria-disabled='true']):focus-visible,
+    &[aria-current='page'],
+    &[aria-checked='true'] {
       border-color: transparent;
       background: var(--color-primary);
+      color: #fff;
     }
   }
 
@@ -162,6 +172,13 @@
 
     svg {
       color: inherit;
+    }
+
+    &:not(:disabled):not([aria-disabled='true']):hover,
+    &:not(:disabled):not([aria-disabled='true']):focus-visible {
+      border-color: transparent;
+      background: var(--color-error-strong);
+      color: #fff;
     }
   }
 

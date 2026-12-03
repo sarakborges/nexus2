@@ -36,7 +36,7 @@ export function ProfileSwitcher({
   return (
     <div className="floating-navigation__profile-switcher">
       <Button
-        variation="navigation"
+        variation="menu"
         className="floating-navigation__profile-toggle"
         type="button"
         role="menuitem"

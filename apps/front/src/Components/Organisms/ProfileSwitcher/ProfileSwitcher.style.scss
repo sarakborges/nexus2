@@ -30,9 +30,7 @@
     max-height: 260px;
     gap: var(--nexus-space-1);
     overflow-y: auto;
-    margin-left: var(--nexus-space-5);
-    padding: var(--nexus-space-1) var(--nexus-space-1) var(--nexus-space-1)
-      var(--nexus-space-3);
+    padding-left: var(--nexus-space-3);
     border-left: var(--nexus-border-width, 2px) solid var(--color-border);
   }
 
