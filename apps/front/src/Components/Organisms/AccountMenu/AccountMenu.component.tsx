@@ -228,7 +228,7 @@ export function AccountMenu({
                   <span>{item.label}</span>
                 </>
               )
-  
+
               if (item.kind === 'link') {
                 return (
                   <Link
@@ -243,7 +243,7 @@ export function AccountMenu({
                   </Link>
                 )
               }
-  
+
               return (
                 <Button
                   key={item.key}

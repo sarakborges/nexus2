@@ -43,50 +43,50 @@ export function NotificationsMenu({
       isOpen={isOpen}
       trigger={
         <Button
-        variation="icon"
-        type="button"
-        aria-label={t('NOTIFICATIONS_BUTTON')}
-        aria-expanded={isOpen}
-        aria-controls="floating-notifications-menu"
-        onClick={onToggle}
-      >
-        <FiBell aria-hidden="true" />
-        {unreadCount > 0 && (
-          <span className="floating-navigation__notification-count">
-            {unreadCount > 9 ? '9+' : unreadCount}
-          </span>
-        )}
+          variation="icon"
+          type="button"
+          aria-label={t('NOTIFICATIONS_BUTTON')}
+          aria-expanded={isOpen}
+          aria-controls="floating-notifications-menu"
+          onClick={onToggle}
+        >
+          <FiBell aria-hidden="true" />
+          {unreadCount > 0 && (
+            <span className="floating-navigation__notification-count">
+              {unreadCount > 9 ? '9+' : unreadCount}
+            </span>
+          )}
         </Button>
       }
     >
       <section
-          className="floating-navigation__menu floating-navigation__menu--notifications"
-          id="floating-notifications-menu"
-          aria-label={t('NOTIFICATIONS_TITLE')}
-        >
-          <header className="floating-navigation__notifications-heading">
-            <strong>{t('NOTIFICATIONS_TITLE')}</strong>
-            <span>{t('NOTIFICATIONS_RECENT')}</span>
-          </header>
-          {activities.length === 0 && (
-            <p className="floating-navigation__notifications-state">
-              {t('NOTIFICATIONS_EMPTY')}
-            </p>
-          )}
-          {activities.map((activity) => (
-            <NotificationActivityEntry
-              key={activity.id}
-              activity={activity}
-              onClick={onClose}
-            />
-          ))}
-          <Link
-            className="floating-navigation__notifications-all"
-            to={ROUTES.home}
+        className="floating-navigation__menu floating-navigation__menu--notifications"
+        id="floating-notifications-menu"
+        aria-label={t('NOTIFICATIONS_TITLE')}
+      >
+        <header className="floating-navigation__notifications-heading">
+          <strong>{t('NOTIFICATIONS_TITLE')}</strong>
+          <span>{t('NOTIFICATIONS_RECENT')}</span>
+        </header>
+        {activities.length === 0 && (
+          <p className="floating-navigation__notifications-state">
+            {t('NOTIFICATIONS_EMPTY')}
+          </p>
+        )}
+        {activities.map((activity) => (
+          <NotificationActivityEntry
+            key={activity.id}
+            activity={activity}
             onClick={onClose}
-          >
-            {t('NOTIFICATIONS_VIEW_FEED')}
-          </Link>
+          />
+        ))}
+        <Link
+          className="floating-navigation__notifications-all"
+          to={ROUTES.home}
+          onClick={onClose}
+        >
+          {t('NOTIFICATIONS_VIEW_FEED')}
+        </Link>
       </section>
     </FloatingNavigationMenu>
   )
