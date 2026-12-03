@@ -4,8 +4,7 @@ import {
   FiHome,
   FiMessageCircle,
   FiUser,
-  FiUserCheck,
-  FiUsers
+  FiUserCheck
 } from 'react-icons/fi'
 
 import { Link } from 'react-router'
@@ -26,12 +25,6 @@ export function FloatingNavigationLinks({
   const { t } = useTranslations()
 
   const links = [
-    {
-      key: 'my-profiles',
-      to: ROUTES.myProfiles,
-      label: t('NAVIGATION_MY_PROFILES'),
-      Icon: FiUsers
-    },
     ...(hasCurrentProfile
       ? [
           {

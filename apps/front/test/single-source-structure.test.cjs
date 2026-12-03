@@ -23,7 +23,6 @@ test('floating navigation renders all destinations through one Link template', (
   assert.match(source, /links\.map\(/)
   assert.equal(count(source, /<Link\b/g), 1)
   for (const key of [
-    'my-profiles',
     'home',
     'profile',
     'friends',
@@ -41,6 +40,18 @@ test('floating navigation renders all destinations through one Link template', (
   )
 })
 
+test('my profiles is accessed from the account menu, not the global sidebar', () => {
+  const sidebar = readSource(
+    'Components/Organisms/FloatingNavigationLinks/FloatingNavigationLinks.component.tsx'
+  )
+  const account = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+
+  assert.doesNotMatch(sidebar, /my-profiles|ROUTES\.myProfiles/)
+  assert.match(account, /key: 'my-profiles'[\s\S]*?to: ROUTES\.myProfiles/)
+})
+
 test('account menu renders link and action entries through shared templates', () => {
   const source = readSource(
     'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
@@ -49,8 +60,9 @@ test('account menu renders link and action entries through shared templates', ()
   assert.match(source, /const groups: AccountMenuItem\[\]\[\]/)
   assert.match(source, /groups\.map\(/)
   assert.match(source, /group\.map\(/)
-  assert.equal(count(source, /<Link\b/g), 1)
+  assert.equal(count(source, /<ButtonLink\b/g), 1)
   assert.equal(count(source, /<Button\b/g), 1)
+  assert.ok(source.includes(\"key: 'my-profiles'\"))
   assert.equal(count(source, /<item\.Icon\b/g), 1)
   assert.equal(count(source, /<span>\{item\.label\}<\/span>/g), 1)
   assert.match(source, /groupIndex === 0[\s\S]*?<ProfileSwitcher/)
@@ -180,21 +192,21 @@ test('forum entry and topic item share author avatar and unknown-author fallback
   assert.ok(shared.includes('name="?"'))
 })
 
-test('floating navigation backdrop uses the Design System Button', () => {
+test('floating navigation sidebar backdrop uses the Design System Button', () => {
   const component = readSource(
-    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.component.tsx'
+    'Components/Organisms/FloatingNavigationSidebar/FloatingNavigationSidebar.component.tsx'
   )
   const styles = readSource(
-    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss'
+    'Components/Organisms/FloatingNavigationSidebar/FloatingNavigationSidebar.style.scss'
   )
   const buttonStyles = readSource('DesignSystem/Atoms/Button/Button.style.scss')
 
   assert.equal(component.includes('<button'), false)
   assert.ok(
-    component.includes('className="floating-navigation__sidebar-backdrop"')
+    component.includes('className="floating-navigation-sidebar__backdrop"')
   )
   assert.ok(component.includes('variation="backdrop"'))
-  assert.ok(styles.includes('&__sidebar-backdrop'))
+  assert.ok(styles.includes('&__backdrop'))
   assert.ok(buttonStyles.includes('&--backdrop'))
 })
 
@@ -492,16 +504,33 @@ test('rich text editing surface has contrast and uses CSS generic font families'
   }
 })
 
-test('sidebar links and navigation buttons share the same hover treatment', () => {
-  const links = readSource(
-    'Components/Organisms/FloatingNavigationLinks/FloatingNavigationLinks.style.scss'
+test('floating navigation and sidebar render as independent sibling components', () => {
+  const navigation = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.component.tsx'
   )
-  const button = readSource('DesignSystem/Atoms/Button/Button.style.scss')
+  const sidebar = readSource(
+    'Components/Organisms/FloatingNavigationSidebar/FloatingNavigationSidebar.component.tsx'
+  )
 
-  assert.match(links, /&:hover,[\s\S]*?&\[aria-current='page'\]/)
-  assert.match(links, /background:\s*var\(--color-background\)/)
-  assert.match(button, /&--navigation\s*\{[\s\S]*?background:\s*var\(--color-background\)/)
-  assert.match(button, /&:not\(:disabled\):not\(\[aria-disabled='true'\]\):hover/)
+  assert.match(navigation, /<div className="floating-navigation"[\s\S]*?<\/div>[\s\S]*?<FloatingNavigationSidebar/)
+  assert.doesNotMatch(navigation, /<aside\b/)
+  assert.match(sidebar, /<aside/)
+  assert.match(sidebar, /<FloatingNavigationLinks/)
+})
+
+test('account menu items share identical hover and focus styles', () => {
+  const button = readSource('DesignSystem/Atoms/Button/Button.style.scss')
+  const account = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+  const switcher = readSource(
+    'Components/Organisms/ProfileSwitcher/ProfileSwitcher.component.tsx'
+  )
+
+  assert.match(button, /&--menu[\s\S]*?background: var\(--color-primary\);[\s\S]*?color: #fff;/)
+  assert.match(button, /&--menu-danger[\s\S]*?background: var\(--color-error-strong\);[\s\S]*?color: #fff;/)
+  assert.match(account, /<ButtonLink[\s\S]*?variation="menu"/)
+  assert.match(switcher, /variation="menu"/)
 })
 
 test('topbar search prompt is action-oriented in both supported languages', () => {

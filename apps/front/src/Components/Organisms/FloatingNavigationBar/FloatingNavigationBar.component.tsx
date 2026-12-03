@@ -9,6 +9,7 @@ import { AccountMenu } from '@/Components/Organisms/AccountMenu'
 import { FloatingNavigationSidebar } from '@/Components/Organisms/FloatingNavigationSidebar'
 import { NotificationsMenu } from '@/Components/Organisms/NotificationsMenu'
 import { ROUTES } from '@/Constants/routes'
+import { useTranslations } from '@/Hooks/Language'
 
 import './FloatingNavigationBar.style.scss'
 
@@ -17,6 +18,7 @@ export function FloatingNavigationBar({
   onOpenProfileSettings
 }: FloatingNavigationBarProps) {
   const location = useLocation()
+  const { t } = useTranslations()
   const {
     isAuthenticated,
     navigationRef,
