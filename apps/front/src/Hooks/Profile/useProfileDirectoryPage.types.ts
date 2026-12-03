@@ -11,6 +11,7 @@ export type UseProfileDirectoryPageResult = UseUrlPaginationResult & {
   normalized: string
   isAuthInitialized: boolean
   currentProfileId: string | null
+  isOwner: boolean
   profileDirectoryQuery: UseQueryResult<ProfileDirectoryPageData>
   profile: Profile | null | undefined
   viewerRelationship: Relationship | null

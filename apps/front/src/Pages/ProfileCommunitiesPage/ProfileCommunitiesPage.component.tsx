@@ -18,7 +18,7 @@ export function ProfileCommunitiesPage() {
     isAuthInitialized,
     profileDirectoryQuery,
     profile,
-    currentProfileId,
+    isOwner,
     viewerRelationship,
     typeCompatibility,
     page,
@@ -86,7 +86,7 @@ export function ProfileCommunitiesPage() {
         isSuccess={profileDirectoryQuery.isSuccess}
         emptyMessage={t('PROFILE_COMMUNITIES_EMPTY')}
         emptyAction={
-          currentProfileId === profile.id ? (
+          isOwner ? (
             <Link to={`${ROUTES.search}?scope=communities`}>
               {t('PROFILE_COMMUNITIES_DISCOVER')}
             </Link>

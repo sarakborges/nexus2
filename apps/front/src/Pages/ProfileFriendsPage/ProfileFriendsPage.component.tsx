@@ -19,7 +19,7 @@ export function ProfileFriendsPage() {
     isAuthInitialized,
     profileDirectoryQuery,
     profile,
-    currentProfileId,
+    isOwner,
     viewerRelationship,
     friendRelationshipsByProfileId,
     typeCompatibility,
@@ -89,7 +89,7 @@ export function ProfileFriendsPage() {
         isSuccess={profileDirectoryQuery.isSuccess}
         emptyMessage={t('RELATIONSHIP_FRIENDS_EMPTY')}
         emptyAction={
-          currentProfileId === profile.id ? (
+          isOwner ? (
             <Link to={`${ROUTES.search}?scope=profiles`}>
               {t('RELATIONSHIP_FRIENDS_EMPTY_SEARCH')}
             </Link>
