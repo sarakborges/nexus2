@@ -8,6 +8,7 @@ export type ButtonVariation =
   | 'icon'
   | 'menu'
   | 'menu-danger'
+  | 'danger-ghost'
   | 'navigation'
   | 'toolbar'
   | 'backdrop'
