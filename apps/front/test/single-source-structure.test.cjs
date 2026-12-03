@@ -174,11 +174,13 @@ test('floating navigation backdrop uses the Design System Button', () => {
   const styles = readSource(
     'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss'
   )
+  const buttonStyles = readSource('DesignSystem/Atoms/Button/Button.style.scss')
 
   assert.equal(component.includes('<button'), false)
   assert.ok(component.includes('className="floating-navigation__sidebar-backdrop"'))
-  assert.ok(styles.includes('&__sidebar-backdrop.button'))
-  assert.ok(styles.includes('&.button--transparent:active'))
+  assert.ok(component.includes('variation="backdrop"'))
+  assert.ok(styles.includes('&__sidebar-backdrop'))
+  assert.ok(buttonStyles.includes('&--backdrop'))
 })
 
 test('rich text toolbar consumers use the shared Design System button', () => {
@@ -303,7 +305,8 @@ test('profile message actions share one button template', () => {
   assert.equal(count(source, /<Button\b/g), 1)
   assert.equal(count(source, /<ProfileMessageActionButton\b/g), 3)
   assert.match(source, /ariaPressed=\{Boolean\(message\.isFavorite\)\}/)
-  assert.match(source, /profile-message__action--danger/)
+  assert.match(source, /variation="danger-ghost"/)
+  assert.match(source, /size="dense"/)
 })
 
 
@@ -334,5 +337,6 @@ test('modal close action uses the Design System Button', () => {
 
   assert.equal(count(component, /<Button\b/g), 1)
   assert.equal(count(component, /<button\b/g), 0)
-  assert.ok(styles.includes('&__close.button'))
+  assert.ok(component.includes('variation="icon"'))
+  assert.ok(styles.includes('&__close {'))
 })
