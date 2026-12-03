@@ -114,6 +114,7 @@ export function FloatingNavigationBar({
               />
             </Button>
           </div>
+        </div>
       </header>
       {!isSidebarCollapsed && (
         <Button
