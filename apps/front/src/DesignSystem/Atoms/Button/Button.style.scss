@@ -83,6 +83,27 @@
     }
   }
 
+  &--icon {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    width: var(--nexus-icon-button-size, 40px);
+    min-width: var(--nexus-icon-button-size, 40px);
+    height: var(--nexus-icon-button-size, 40px);
+    min-height: var(--nexus-icon-button-size, 40px);
+    flex: 0 0 var(--nexus-icon-button-size, 40px);
+    padding: 0;
+    border-color: transparent;
+    border-radius: var(--nexus-control-radius);
+    background-color: transparent;
+    color: var(--text-color);
+
+    &:not(:disabled):not([aria-disabled='true']):hover {
+      border-color: transparent;
+      background-color: var(--color-background);
+    }
+  }
+
   &:active {
     transform: none;
     scale: none;
