@@ -122,6 +122,28 @@ test('global reset preserves inherited font sizes and native focus outlines', ()
 })
 
 
+
+test('Button maps every declared size to its corresponding style modifier', () => {
+  const component = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.component.tsx'),
+    'utf8'
+  )
+  const types = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.types.ts'),
+    'utf8'
+  )
+  const styles = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
+    'utf8'
+  )
+
+  assert.match(types, /ButtonSize = 'default' \| 'compact' \| 'dense'/)
+  assert.match(component, /size === 'compact' \? 'button--compact'/)
+  assert.match(component, /size === 'dense' \? 'button--dense'/)
+  assert.match(styles, /&--compact\s*\{/)
+  assert.match(styles, /&--dense\s*\{/)
+})
+
 test('component-owned style sheets are imported by their owning component', () => {
   const unimportedStyles = styleFiles
     .filter((file) => file.endsWith('.style.scss'))
