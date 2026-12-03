@@ -38,7 +38,8 @@ export function ProfileSwitcher({
 
   return (
     <div className="floating-navigation__profile-switcher">
-      <Button variation="navigation"
+      <Button
+        variation="navigation"
         className="floating-navigation__profile-toggle"
         type="button"
         role="menuitem"
@@ -73,7 +74,8 @@ export function ProfileSwitcher({
           {profilesError && (
             <div className="floating-navigation__profile-status" role="alert">
               <span>{t('NAVIGATION_PROFILES_ERROR')}</span>
-              <Button variation="text"
+              <Button
+                variation="text"
                 type="button"
                 onClick={onRetry}
               >
@@ -89,7 +91,8 @@ export function ProfileSwitcher({
           {profiles.map((profile) => {
             const isCurrent = profile.id === currentProfileId
             return (
-              <Button variation="menu"
+              <Button
+                variation="menu"
                 key={profile.id}
                 type="button"
                 role="menuitemradio"
@@ -106,7 +109,10 @@ export function ProfileSwitcher({
                   {profile.name}
                 </span>
                 {isCurrent && (
-                  <FiCheck className="floating-navigation__profile-current-check" aria-label={t('HOME_CURRENT_PROFILE')} />
+                  <FiCheck
+                    className="floating-navigation__profile-current-check"
+                    aria-label={t('HOME_CURRENT_PROFILE')}
+                  />
                 )}
               </Button>
             )
