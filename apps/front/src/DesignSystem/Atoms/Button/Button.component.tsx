@@ -10,6 +10,7 @@ export function Button({
   size = 'default',
   fullWidth = false,
   mobileFullWidth = false,
+  mobileIconOnly = false,
   type = 'button',
   ...props
 }: ButtonProps) {
@@ -19,6 +20,7 @@ export function Button({
     size === 'compact' ? 'button--compact' : null,
     fullWidth ? 'button--full-width' : null,
     mobileFullWidth ? 'button--mobile-full-width' : null,
+    mobileIconOnly ? 'button--mobile-icon-only' : null,
     className
   ]
     .filter(Boolean)
