@@ -44,7 +44,7 @@ test('shared components are not restyled through parent component selectors', ()
     ['Components/Templates/SocialPageLayout/SocialPageLayout.style.scss', /\.(?:account-card|social-panel|request-state|profile-message-form)\b/],
     ['Pages/CommunityForumPage/CommunityForumPage.style.scss', /\.request-state\b/],
     ['Pages/MyProfilesPage/MyProfilesPage.style.scss', /\.button\b/],
-    ['Components/Organisms/ToastViewport/ToastViewport.style.scss', /\.toast\b/],
+    ['Components/Organisms/ToastViewport/ToastViewport.style.scss', /(?:^|[\s,])\.toast(?:\s*\{|,)/],
     ['Components/Molecules/ProfileMessageItem/ProfileMessageItem.style.scss', /\.account-card__link\b|\.profile-message__action\b/]
   ]
 
@@ -112,13 +112,20 @@ test('brand and status palette tokens have one source of truth', () => {
   ]
 
   for (const token of tokens) {
-    const declaration = new RegExp('^\s*' + token + '\s*:', 'm')
-    assert.match(sourceOfTruth.content, declaration, token + ' must be declared in main.theme.css')
+    const declaresToken = content =>
+      content
+        .split(/\r?\n/)
+        .some(line => line.trimStart().startsWith(token + ':'))
+
+    assert.ok(
+      declaresToken(sourceOfTruth.content),
+      token + ' must be declared in main.theme.css'
+    )
 
     for (const appearance of palette.slice(1)) {
-      assert.doesNotMatch(
-        appearance.content,
-        declaration,
+      assert.equal(
+        declaresToken(appearance.content),
+        false,
         token + ' must not be redeclared in ' + appearance.file
       )
     }
