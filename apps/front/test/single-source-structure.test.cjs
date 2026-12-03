@@ -53,6 +53,8 @@ test('account menu renders link and action entries through shared templates', ()
   assert.equal(count(source, /<item\.Icon\b/g), 1)
   assert.equal(count(source, /<span>\{item\.label\}<\/span>/g), 1)
   assert.match(source, /groupIndex === 0[\s\S]*?<ProfileSwitcher/)
+  assert.ok(source.includes("key: 'display-settings'"))
+  assert.match(source, /onOpenSettings\(\)/)
   assert.doesNotMatch(source, /filter\(group => group\.length > 0\)/)
 })
 
@@ -345,6 +347,124 @@ test('authenticated and guest routes share one session initialization error stat
   const shared = readSource('Routes/RouteSessionErrorState.component.tsx')
   assert.equal(count(shared, /<RequestState\b/g), 1)
   assert.match(shared, /onRetry/)
+})
+
+
+test('account navigation is aligned beside notifications and contains display settings', () => {
+  const source = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.component.tsx'
+  )
+  const actionsStart = source.indexOf(
+    '<div className="floating-navigation__actions">'
+  )
+  const headerEnd = source.indexOf('</header>', actionsStart)
+  const actions = source.slice(actionsStart, headerEnd)
+
+  assert.ok(actionsStart >= 0)
+  assert.ok(headerEnd > actionsStart)
+  assert.ok(actions.indexOf('<NotificationsMenu') < actions.indexOf('floating-navigation__account-trigger'))
+  assert.equal(source.includes('FiSettings'), false)
+  assert.match(source, /onOpenSettings=\{handleOpenSettings\}/)
+  assert.match(source, /if \(!isAuthenticated \|\| !hasProfiles\) return null/)
+})
+
+test('global navigation remains hidden until the authenticated account has a profile', () => {
+  const app = readSource('App.tsx')
+  const initialization = readSource('useAppInitialization.ts')
+  const routes = [
+    readSource('Routes/GuestRoute.component.tsx'),
+    readSource('Routes/AuthenticatedRoute.component.tsx')
+  ].join('\n')
+
+  assert.match(app, /hasAuthenticatedSession && hasProfiles && shouldInitializeAuth/)
+  assert.match(initialization, /session\?\.user\.profiles\.length/)
+  assert.match(initialization, /session\.accessTokenExpiresAt > Date\.now\(\)/)
+  assert.match(routes, /session\.accessTokenExpiresAt > Date\.now\(\)/)
+})
+
+test('preference option owns its styles rather than relying on the selector parent', () => {
+  const component = readSource(
+    'Components/Molecules/PreferenceOption/PreferenceOption.component.tsx'
+  )
+  const parentStyles = readSource(
+    'Components/Organisms/PreferenceSelector/PreferenceSelector.style.scss'
+  )
+  const optionStyles = readSource(
+    'Components/Molecules/PreferenceOption/PreferenceOption.style.scss'
+  )
+
+  assert.match(component, /import '\.\/PreferenceOption\.style\.scss'/)
+  assert.doesNotMatch(parentStyles, /\.preference-option/)
+  assert.match(optionStyles, /&__content/)
+  assert.match(optionStyles, /&--selected/)
+  assert.match(optionStyles, /:hover/)
+})
+
+test('hidden file inputs remain hidden despite the shared input base style', () => {
+  const inputStyles = readSource('DesignSystem/Atoms/Input/Input.style.scss')
+  const upload = readSource(
+    'Components/Molecules/AvatarUploadField/AvatarUploadField.component.tsx'
+  )
+  const richTextUpload = readSource(
+    'Components/Molecules/InsertImageButton/InsertImageButton.component.tsx'
+  )
+
+  assert.match(inputStyles, /&\[hidden\]\s*\{\s*display:\s*none/)
+  assert.match(upload, /<Input[\s\S]*?hidden[\s\S]*?type="file"/)
+  assert.match(richTextUpload, /<Input[\s\S]*?hidden[\s\S]*?type="file"/)
+})
+
+test('rich text editing surface has contrast and uses CSS generic font families', () => {
+  const editorStyles = readSource(
+    'Components/Organisms/RichTextEditor/RichTextEditor.style.scss'
+  )
+  const toolbar = readSource(
+    'Components/Organisms/RichTextToolbar/RichTextToolbar.component.tsx'
+  )
+  const sanitizer = fs.readFileSync(
+    path.resolve(__dirname, '../../back/src/api/domain/rich-text-sanitizer.ts'),
+    'utf8'
+  )
+
+  assert.match(editorStyles, /\.rsw-ce\s*\{[\s\S]*?background:\s*var\(--color-surface-inset/)
+  for (const family of [
+    'serif',
+    'sans-serif',
+    'monospace',
+    'cursive',
+    'fantasy',
+    'system-ui',
+    'ui-serif',
+    'ui-sans-serif',
+    'ui-monospace',
+    'ui-rounded',
+    'emoji',
+    'math',
+    'fangsong'
+  ]) {
+    assert.ok(toolbar.includes("'" + family + "'"), family)
+    assert.ok(sanitizer.includes("'" + family + "'"), family)
+  }
+})
+
+test('sidebar links and navigation buttons share the same hover treatment', () => {
+  const links = readSource(
+    'Components/Organisms/FloatingNavigationLinks/FloatingNavigationLinks.style.scss'
+  )
+  const button = readSource('DesignSystem/Atoms/Button/Button.style.scss')
+
+  assert.match(links, /&:hover,[\s\S]*?&\[aria-current='page'\]/)
+  assert.match(links, /background:\s*var\(--color-background\)/)
+  assert.match(button, /&--navigation\s*\{[\s\S]*?background:\s*var\(--color-background\)/)
+  assert.match(button, /&:not\(:disabled\):not\(\[aria-disabled='true'\]\):hover/)
+})
+
+test('topbar search prompt is action-oriented in both supported languages', () => {
+  const portuguese = readSource('Locales/pt-BR.ts')
+  const english = readSource('Locales/en-US.ts')
+
+  assert.ok(portuguese.includes("SEARCH_PLACEHOLDER: 'Insira sua busca'"))
+  assert.ok(english.includes("SEARCH_PLACEHOLDER: 'Enter your search'"))
 })
 
 test('modal close action uses the Design System Button', () => {
