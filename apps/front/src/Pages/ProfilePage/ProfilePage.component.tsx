@@ -10,7 +10,7 @@ import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
 import { SocialAboutPanel } from '@/Components/Organisms/SocialAboutPanel'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { ROUTES } from '@/Constants/routes'
-import { Button, RichTextContent } from '@/DesignSystem'
+import { RichTextContent } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 
 import './ProfilePage.style.scss'
@@ -24,11 +24,9 @@ export function ProfilePage() {
     profile,
     viewerRelationship,
     typeCompatibility,
-    canInteract,
     friends,
     communities,
-    isOwner,
-    openEditProfile
+    isOwner
   } = useProfilePage()
 
   if (!requestedUrl) return <NotFoundState />
@@ -121,16 +119,7 @@ export function ProfilePage() {
       <SocialAboutPanel
         title={t('PROFILE_ABOUT_LABEL')}
         actions={
-          isOwner && canInteract ? (
-            <Button
-              type="button"
-              variation="primary"
-              className="profile-page__action"
-              onClick={openEditProfile}
-            >
-              {t('PROFILE_EDIT')}
-            </Button>
-          ) : (
+          isOwner ? null : (
             <RelationshipActions
               targetId={profile.id}
               relationship={viewerRelationship}

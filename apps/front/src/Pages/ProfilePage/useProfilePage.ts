@@ -1,9 +1,8 @@
 import type { UseProfilePageResult } from './useProfilePage.types'
 import { useQuery } from '@tanstack/react-query'
 
-import { useNavigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
 
-import { ROUTES } from '@/Constants/routes'
 import { useAuthSessionState } from '@/Hooks/Auth'
 import { getProfilePage } from '@/Services/Profile'
 import { queryKeys } from '@/Services/Query/queryKeys'
@@ -11,7 +10,6 @@ import { normalizeEntityUrl } from '@/Utils/entityUrl.utils'
 
 export function useProfilePage(): UseProfilePageResult {
   const { url } = useParams<{ url: string }>()
-  const navigate = useNavigate()
   const { session, isAuthInitialized } = useAuthSessionState((state) => ({
     session: state.session,
     isAuthInitialized: state.isInitialized
@@ -48,10 +46,6 @@ export function useProfilePage(): UseProfilePageResult {
 
   const isOwner = Boolean(profile && currentProfileId === profile.id)
 
-  const openEditProfile = () => {
-    if (profile) navigate(ROUTES.profile + '/' + profile.url + '/edit')
-  }
-
   return {
     requestedUrl,
     isAuthInitialized,
@@ -59,10 +53,8 @@ export function useProfilePage(): UseProfilePageResult {
     profile,
     viewerRelationship,
     typeCompatibility,
-    canInteract: typeCompatibility.canInteract,
     friends,
     communities,
-    isOwner,
-    openEditProfile
+    isOwner
   }
 }
