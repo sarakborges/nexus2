@@ -11,6 +11,8 @@
     gap: var(--nexus-space-3);
     min-height: 46px;
     padding: 0 var(--nexus-space-3);
+    border-radius: var(--nexus-card-radius);
+    background: transparent;
     color: var(--text-color);
     font-size: 14px;
     text-decoration: none;
