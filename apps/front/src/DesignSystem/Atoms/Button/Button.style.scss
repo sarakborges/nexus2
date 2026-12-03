@@ -154,6 +154,18 @@
     }
   }
 
+  &--danger-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--color-danger, var(--color-error-strong, #bd2121));
+
+    &:not(:disabled):not([aria-disabled='true']):hover {
+      border-color: transparent;
+      background: var(--color-background);
+      color: var(--color-danger, var(--color-error-strong, #bd2121));
+    }
+  }
+
   &--navigation {
     display: flex;
     align-items: center;
