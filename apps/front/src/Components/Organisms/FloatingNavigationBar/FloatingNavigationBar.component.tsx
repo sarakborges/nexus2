@@ -1,6 +1,6 @@
 import type { FloatingNavigationBarProps } from './FloatingNavigationBar.types'
 import { useFloatingNavigationBar } from './useFloatingNavigationBar'
-import { FiChevronDown, FiMenu, FiSettings, FiUser } from 'react-icons/fi'
+import { FiChevronDown, FiMenu, FiUser } from 'react-icons/fi'
 
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
@@ -86,16 +86,6 @@ export function FloatingNavigationBar({
                 onClose={closePanels}
               />
             </div>
-            <Button
-              variation="icon"
-              type="button"
-              aria-label={t('DISPLAY_SETTINGS_TITLE')}
-              aria-haspopup="dialog"
-              onClick={handleOpenSettings}
-            >
-              <FiSettings aria-hidden="true" />
-            </Button>
-          </div>
           <Button
             className="floating-navigation__account-trigger"
             variation="toolbar"
@@ -190,6 +180,7 @@ export function FloatingNavigationBar({
           onToggleProfileSwitcher={toggleProfileSwitcher}
           onRetryProfiles={retryProfiles}
           onSelectProfile={selectProfile}
+          onOpenSettings={handleOpenSettings}
           onOpenProfileSettings={onOpenProfileSettings}
           onSignOut={handleSignOut}
           onClose={closePanels}
