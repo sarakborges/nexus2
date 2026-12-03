@@ -1,5 +1,6 @@
 import { useProfileCommunitiesPage } from './useProfileCommunitiesPage'
 
+import { FiPlusCircle } from 'react-icons/fi'
 import { Link } from 'react-router'
 
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
@@ -9,6 +10,7 @@ import { ProfileSidebar } from '@/Components/Organisms/ProfileSidebar'
 import { AuthenticatedPageState } from '@/Components/Templates/AuthenticatedPageState'
 import { SocialPageLayout } from '@/Components/Templates/SocialPageLayout'
 import { ROUTES } from '@/Constants/routes'
+import { ButtonLink } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 
 export function ProfileCommunitiesPage() {
@@ -62,6 +64,12 @@ export function ProfileCommunitiesPage() {
             <h1 className="account-card__title">
               {t('PROFILE_COMMUNITIES_TITLE')}
             </h1>
+            {isOwner && (
+              <ButtonLink to={ROUTES.createCommunity} variation="primary">
+                <FiPlusCircle aria-hidden="true" />
+                {t('COMMUNITIES_CREATE')}
+              </ButtonLink>
+            )}
           </header>
         }
         query={query}

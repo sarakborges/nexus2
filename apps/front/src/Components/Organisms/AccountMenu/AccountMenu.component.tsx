@@ -3,7 +3,6 @@ import type { IconType } from 'react-icons'
 import {
   FiChevronDown,
   FiLogOut,
-  FiPlusCircle,
   FiSettings,
   FiSliders,
   FiTrash2,
@@ -62,13 +61,6 @@ export function AccountMenu({
       to: ROUTES.myProfiles,
       label: t('NAVIGATION_MY_PROFILES'),
       Icon: FiUsers
-    },
-    {
-      kind: 'link',
-      key: 'create-community',
-      to: ROUTES.createCommunity,
-      label: t('COMMUNITIES_CREATE'),
-      Icon: FiPlusCircle
     },
     ...(currentProfile
       ? [
