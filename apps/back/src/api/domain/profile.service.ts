@@ -12,6 +12,7 @@ import { randomUUID } from 'node:crypto'
 import type {
   CreateProfileInput,
   CreateProfileResult,
+  OwnedProfilesPage,
   PaginatedResult,
   Profile,
   Relationship,
@@ -49,7 +50,7 @@ export class ProfileService {
     }
   }
 
-  async listOwnedProfiles(userId: string, q: PaginationDto): Promise<PaginatedResult<Profile>> {
+  async listOwnedProfiles(userId: string, q: PaginationDto): Promise<OwnedProfilesPage> {
     try {
       const page = await this.data.getOwnedProfiles(userId, q.page)
       return {
