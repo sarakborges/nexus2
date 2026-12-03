@@ -16,7 +16,7 @@ const allowedStyles: NonNullable<sanitizeHtml.IOptions['allowedStyles']> = {
     ],
     'font-weight': [/^(?:normal|bold|bolder|lighter|[1-9]00)$/i],
     'font-family': [
-      /^(?:Arial|Verdana|Georgia|Times New Roman|Courier New|Trebuchet MS|sans-serif|serif|monospace)$/i
+      /^(?:serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-serif|ui-sans-serif|ui-monospace|ui-rounded|emoji|math|fangsong|Arial|Verdana|Georgia|Times New Roman|Courier New|Trebuchet MS)$/i
     ],
     'font-style': [/^(?:normal|italic|oblique)$/i],
     'text-decoration': [/^(?:none|underline|line-through|overline)$/i],
@@ -46,7 +46,20 @@ const allowedFontFamilies = new Map([
   ['georgia', 'Georgia'],
   ['times new roman', 'Times New Roman'],
   ['courier new', 'Courier New'],
-  ['trebuchet ms', 'Trebuchet MS']
+  ['trebuchet ms', 'Trebuchet MS'],
+  ['serif', 'serif'],
+  ['sans-serif', 'sans-serif'],
+  ['monospace', 'monospace'],
+  ['cursive', 'cursive'],
+  ['fantasy', 'fantasy'],
+  ['system-ui', 'system-ui'],
+  ['ui-serif', 'ui-serif'],
+  ['ui-sans-serif', 'ui-sans-serif'],
+  ['ui-monospace', 'ui-monospace'],
+  ['ui-rounded', 'ui-rounded'],
+  ['emoji', 'emoji'],
+  ['math', 'math'],
+  ['fangsong', 'fangsong']
 ])
 
 const sanitizerOptions: sanitizeHtml.IOptions = {
