@@ -14,7 +14,7 @@ export type ButtonVariation =
   | 'backdrop'
   | 'text'
 
-export type ButtonSize = 'default' | 'compact'
+export type ButtonSize = 'default' | 'compact' | 'dense'
 
 export type ButtonProps = {
   variation?: ButtonVariation
