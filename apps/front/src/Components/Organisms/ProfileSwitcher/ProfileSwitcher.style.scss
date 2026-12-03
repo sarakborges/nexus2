@@ -30,7 +30,8 @@
     gap: var(--nexus-space-1);
     overflow-y: auto;
     margin-left: var(--nexus-space-5);
-    padding: var(--nexus-space-1) var(--nexus-space-1) var(--nexus-space-1) var(--nexus-space-3);
+    padding: var(--nexus-space-1) var(--nexus-space-1) var(--nexus-space-1)
+      var(--nexus-space-3);
     border-left: var(--nexus-border-width, 2px) solid var(--color-border);
   }
 
@@ -43,7 +44,7 @@
     gap: var(--nexus-space-2);
     padding: var(--nexus-space-2);
     border: 0;
-    border-radius: 0;
+    border-radius: var(--nexus-card-radius);
     background: transparent;
     color: var(--text-color);
     font: inherit;
@@ -58,7 +59,7 @@
 
     &:disabled {
       cursor: wait;
-      opacity: .6;
+      opacity: 0.6;
     }
 
     > svg {

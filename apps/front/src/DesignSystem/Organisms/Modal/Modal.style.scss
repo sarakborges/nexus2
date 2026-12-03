@@ -7,7 +7,7 @@
   overflow: auto;
 
   border: var(--nexus-border-width, 2px) solid var(--color-border);
-  border-radius: var(--nexus-card-radius, 0);
+  border-radius: var(--nexus-card-radius);
 
   background-color: var(--color-surface);
   color: var(--text-color);
@@ -48,7 +48,7 @@
     height: var(--nexus-icon-button-size, 40px);
     padding: 0;
     border: 0;
-    border-radius: var(--nexus-control-radius, 0);
+    border-radius: var(--nexus-control-radius);
     background: transparent;
     color: var(--color-neutral);
     cursor: pointer;

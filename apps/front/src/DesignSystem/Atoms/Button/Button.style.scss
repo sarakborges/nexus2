@@ -8,7 +8,7 @@
   min-height: var(--nexus-control-height, 40px);
   padding: var(--nexus-space-2) var(--nexus-space-4);
   border: var(--nexus-border-width, 2px) solid transparent;
-  border-radius: var(--nexus-control-radius, 0);
+  border-radius: var(--nexus-control-radius);
   color: var(--text-color);
   font-size: var(--nexus-button-font-size, 14px);
   line-height: 1.2;
@@ -19,12 +19,9 @@
   &:not(:disabled):not([aria-disabled='true']) {
     cursor: pointer;
 
-    &:hover {
-      box-shadow: var(--nexus-control-shadow-hover);
-    }
-
+    &:hover,
     &:active {
-      box-shadow: var(--nexus-control-shadow-pressed);
+      background-color: var(--color-primary-weak);
     }
   }
 
@@ -49,7 +46,10 @@
     }
 
     &:not(:disabled):active {
-      background-color: var(--nexus-button-primary-active-background, var(--color-secondary-strong));
+      background-color: var(
+        --nexus-button-primary-active-background,
+        var(--color-secondary-strong)
+      );
     }
   }
 

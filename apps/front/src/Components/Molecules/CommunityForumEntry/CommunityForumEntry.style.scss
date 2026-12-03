@@ -5,7 +5,7 @@
   gap: var(--nexus-space-4);
   min-width: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--nexus-card-radius);
   background: transparent;
   box-shadow: none;
 
@@ -83,8 +83,12 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 
-    p:first-child { margin-top: 0; }
-    p:last-child { margin-bottom: 0; }
+    p:first-child {
+      margin-top: 0;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
 
     img {
       max-width: 100%;

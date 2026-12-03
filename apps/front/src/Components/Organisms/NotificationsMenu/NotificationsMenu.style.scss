@@ -8,7 +8,7 @@
     flex: 0 0 40px;
     padding: 0;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--nexus-card-radius);
     background: transparent;
     color: var(--text-color);
     cursor: pointer;
@@ -47,7 +47,8 @@
   &__notifications-heading {
     display: grid;
     gap: var(--nexus-space-1, 4px);
-    padding: var(--nexus-space-2, 8px) var(--nexus-space-3, 12px) var(--nexus-space-3, 12px);
+    padding: var(--nexus-space-2, 8px) var(--nexus-space-3, 12px)
+      var(--nexus-space-3, 12px);
 
     span {
       color: var(--color-neutral);

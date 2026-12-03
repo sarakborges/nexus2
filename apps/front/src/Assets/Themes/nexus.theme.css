@@ -1,6 +1,6 @@
 :root {
-  --nexus-border-width: 2px;
-  --nexus-card-radius: 0;
+  --nexus-border-width: 0;
+  --nexus-card-radius: 4px;
   --nexus-card-background:
     linear-gradient(
       to bottom,
@@ -9,7 +9,7 @@
       rgb(0 0 0 / 2%) 100%
     ),
     var(--color-surface);
-  --nexus-control-radius: 0;
+  --nexus-control-radius: 4px;
   --nexus-control-focus-border: var(--color-primary-weak);
   --nexus-control-focus-shadow: 0 0 0 2px var(--nexus-accent-glow);
   --nexus-button-font-size: 15px;

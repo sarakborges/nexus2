@@ -4,7 +4,7 @@
   min-width: 0;
   padding: var(--nexus-space-4, 16px);
   border: var(--nexus-border-width, 2px) solid var(--color-border);
-  border-radius: var(--nexus-card-radius, 0);
+  border-radius: var(--nexus-card-radius);
   background: var(--color-surface);
   box-shadow: 0 8px 24px rgb(0 0 0 / 7%);
 

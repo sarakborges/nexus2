@@ -1,7 +1,7 @@
 import type { enUSTranslations } from './en-US'
 
 export const ptBRTranslations = {
-COMMON_VIEW_ALL: 'Ver todos',
+  COMMON_VIEW_ALL: 'Ver todos',
   COMMUNITIES_TABS_LABEL: 'Filtros de comunidades',
   COMMUNITIES_TAB_ALL: 'Todas as comunidades',
   COMMUNITIES_TAB_MANAGED: 'Comunidades que administro',
@@ -41,15 +41,19 @@ COMMON_VIEW_ALL: 'Ver todos',
   NOTIFICATION_COMMUNITY_CREATED: 'criou a comunidade',
   NOTIFICATION_COMMUNITY_JOINED: 'participou da comunidade',
   PROFILE_SETTINGS_TITLE: 'Configurações do perfil',
-  PROFILE_SETTINGS_DESCRIPTION: 'Defina quem pode enviar mensagens e personalize as atualizações do feed.',
+  PROFILE_SETTINGS_DESCRIPTION:
+    'Defina quem pode enviar mensagens e personalize as atualizações do feed.',
   PROFILE_SETTINGS_LOADING: 'Carregando configurações...',
-  PROFILE_SETTINGS_LOAD_ERROR: 'Não foi possível carregar as configurações deste perfil.',
+  PROFILE_SETTINGS_LOAD_ERROR:
+    'Não foi possível carregar as configurações deste perfil.',
   PROFILE_SETTINGS_MESSAGES: 'Quem pode enviar mensagens',
-  PROFILE_SETTINGS_MESSAGES_DESCRIPTION: 'Escolha quem pode escrever no mural de mensagens deste perfil.',
+  PROFILE_SETTINGS_MESSAGES_DESCRIPTION:
+    'Escolha quem pode escrever no mural de mensagens deste perfil.',
   PROFILE_SETTINGS_FRIENDS_ONLY: 'Apenas amigos',
   PROFILE_SETTINGS_EVERYONE: 'Todo mundo',
   PROFILE_SETTINGS_FEED_TITLE: 'Atualizações no feed',
-  PROFILE_SETTINGS_FEED_DESCRIPTION: 'Selecione o que deseja publicar e quais atualizações dos seus amigos deseja visualizar.',
+  PROFILE_SETTINGS_FEED_DESCRIPTION:
+    'Selecione o que deseja publicar e quais atualizações dos seus amigos deseja visualizar.',
   PROFILE_SETTINGS_ACTIVITY_TYPE: 'Tipo de atualização',
   PROFILE_SETTINGS_YOUR_POSTS: 'Suas publicações',
   PROFILE_SETTINGS_FRIENDS_POSTS: 'Publicações de amigos',
@@ -127,7 +131,7 @@ COMMON_VIEW_ALL: 'Ver todos',
   LANDING_SUMMARY_DESCRIPTION:
     'Separe seus contextos em perfis, encontre pessoas com interesses em comum e participe das comunidades que fazem sentido para você.',
   LANDING_FEATURES_TITLE: 'Um espaço que se organiza ao seu redor',
-  LANDING_FEATURE_PROFILES_TITLE: 'Perfis independentes',
+  LANDING_FEATURE_PROFILES_TITLE: 'Múltiplos perfis',
   LANDING_FEATURE_PROFILES_DESCRIPTION:
     'Tenha mais de um perfil na mesma conta e escolha qual deles representa você em cada contexto.',
   LANDING_FEATURE_COMMUNITIES_TITLE: 'Comunidades próprias',
@@ -158,7 +162,7 @@ COMMON_VIEW_ALL: 'Ver todos',
   AUTH_STORY_TITLE: 'Sua presença digital, do seu jeito.',
   AUTH_STORY_DESCRIPTION:
     'Organize seus perfis, encontre comunidades e mantenha suas conexões em um único espaço. Você decide como participar de cada contexto.',
-  AUTH_STORY_PROFILES_TITLE: 'Perfis independentes',
+  AUTH_STORY_PROFILES_TITLE: 'Múltiplos perfis',
   AUTH_STORY_PROFILES_DESCRIPTION:
     'Separe identidades, interesses e formas de participar usando a mesma conta.',
   AUTH_STORY_COMMUNITIES_TITLE: 'Comunidades',
@@ -176,7 +180,8 @@ COMMON_VIEW_ALL: 'Ver todos',
   AUTH_ERROR_EMAIL_EXISTS:
     'Já existe uma conta com este e-mail neste navegador.',
   AUTH_ERROR_INVALID_CREDENTIALS: 'O e-mail ou a senha estão incorretos.',
-  AUTH_ERROR_RATE_LIMIT: 'Muitas tentativas. Aguarde antes de tentar novamente.',
+  AUTH_ERROR_RATE_LIMIT:
+    'Muitas tentativas. Aguarde antes de tentar novamente.',
   AUTH_ERROR_STORAGE:
     'O armazenamento do navegador está indisponível. Verifique as configurações e tente novamente.',
   AUTH_ERROR_CRYPTO:
@@ -249,8 +254,7 @@ COMMON_VIEW_ALL: 'Ver todos',
   UPLOAD_FAILED: 'Não foi possível enviar a imagem.',
   UPLOAD_EMPTY: 'Nenhuma imagem selecionada',
   PROFILE_ABOUT_EMPTY: 'Este perfil ainda não adicionou uma apresentação.',
-  PROFILE_ABOUT_MAX_LENGTH:
-    'Até 8.000 caracteres HTML.',
+  PROFILE_ABOUT_MAX_LENGTH: 'Até 8.000 caracteres HTML.',
   PROFILE_PICTURE_ALT: 'Foto de perfil de {{name}}',
   PROFILE_ERROR_URL_TAKEN: 'Este endereço de perfil já está em uso.',
   PROFILE_ERROR_INVALID:
@@ -264,11 +268,13 @@ COMMON_VIEW_ALL: 'Ver todos',
   HOME_TITLE: 'Início',
   HOME_WELCOME: 'Boas-vindas, {{name}}.',
   HOME_PROFILES_TITLE: 'Seus perfis',
-  MY_PROFILES_DESCRIPTION: 'Gerencie os perfis vinculados à sua conta. Selecione, duplique ou exclua seus perfis.',
-  MY_PROFILES_NO_CURRENT_PROFILE: 'Para aproveitar melhor o Nexus, selecione um perfil para acessar a página inicial e usar os recursos sociais.',
+  MY_PROFILES_DESCRIPTION:
+    'Gerencie os perfis vinculados à sua conta. Selecione, duplique ou exclua seus perfis.',
+  MY_PROFILES_NO_CURRENT_PROFILE:
+    'Para aproveitar melhor o Nexus, selecione um perfil para acessar a página inicial e usar os recursos sociais.',
   HOME_PROFILES_EMPTY: 'Você ainda não criou nenhum perfil.',
   HOME_PROFILE_LINK: 'Ver perfil',
-  HOME_CREATE_PROFILE: 'Criar outro perfil',
+  HOME_CREATE_PROFILE: 'Criar perfil',
   HOME_CURRENT_PROFILE: 'Perfil atual',
   HOME_USE_PROFILE: 'Usar este perfil',
   PROFILE_TITLE: 'Perfil',
@@ -323,8 +329,7 @@ COMMON_VIEW_ALL: 'Ver todos',
   COMMUNITY_PICTURE_LABEL: 'Imagem da comunidade (opcional)',
   COMMUNITY_ABOUT_LABEL: 'Sobre a comunidade',
   COMMUNITY_ABOUT_EMPTY: 'Esta comunidade ainda não adicionou uma descrição.',
-  COMMUNITY_ABOUT_MAX_LENGTH:
-    'Até 8.000 caracteres HTML.',
+  COMMUNITY_ABOUT_MAX_LENGTH: 'Até 8.000 caracteres HTML.',
   COMMUNITY_MEMBER_COUNT: 'Membros',
   COMMUNITY_ERROR_URL_TAKEN: 'Este endereço de comunidade já está em uso.',
   COMMUNITY_ERROR_INVALID:
@@ -396,8 +401,7 @@ COMMON_VIEW_ALL: 'Ver todos',
   PROFILE_MESSAGES_VISITOR_DESCRIPTION:
     'Você pode ver apenas as mensagens que enviou para este perfil.',
   PROFILE_MESSAGES_COMPOSE_LABEL: 'Escreva uma mensagem',
-  PROFILE_MESSAGES_MAX_LENGTH:
-    'Máximo de 8.000 caracteres HTML.',
+  PROFILE_MESSAGES_MAX_LENGTH: 'Máximo de 8.000 caracteres HTML.',
   PROFILE_MESSAGES_SEND: 'Enviar mensagem',
   PROFILE_MESSAGES_ERROR_INVALID:
     'Escreva uma mensagem com até 8.000 caracteres HTML.',
@@ -486,17 +490,21 @@ COMMON_VIEW_ALL: 'Ver todos',
   PAGINATION_NEXT: 'Próxima',
   PAGINATION_PAGE_OF: 'Página {{page}} de {{totalPages}}',
   PROFILE_DUPLICATE: 'Duplicar perfil',
-  PROFILE_DUPLICATE_MEDIA_NOTE: 'Imagens enviadas ao Nexus não são copiadas automaticamente. Adicione-as novamente no novo perfil.',
+  PROFILE_DUPLICATE_MEDIA_NOTE:
+    'Imagens enviadas ao Nexus não são copiadas automaticamente. Adicione-as novamente no novo perfil.',
   PROFILE_DELETE: 'Excluir perfil',
-  PROFILE_DELETE_DESCRIPTION: 'Remova este perfil, seu conteúdo e as comunidades sob sua propriedade.',
+  PROFILE_DELETE_DESCRIPTION:
+    'Remova este perfil, seu conteúdo e as comunidades sob sua propriedade.',
   PROFILE_DELETE_CONFIRM_TITLE: 'Excluir este perfil?',
-  PROFILE_DELETE_CONFIRM_DESCRIPTION: 'Esta ação exclui permanentemente o perfil, suas publicações, mensagens, conexões e as comunidades sob sua propriedade. Não é possível desfazer.',
+  PROFILE_DELETE_CONFIRM_DESCRIPTION:
+    'Esta ação exclui permanentemente o perfil, suas publicações, mensagens, conexões e as comunidades sob sua propriedade. Não é possível desfazer.',
   PROFILE_DELETE_CONFIRM_ACTION: 'Excluir perfil',
   PROFILE_DELETE_SUCCESS: 'Perfil excluído.',
   PROFILE_DELETE_ERROR: 'Não foi possível excluir o perfil. Tente novamente.',
   ACCOUNT_DELETE: 'Excluir conta',
   ACCOUNT_DELETE_CONFIRM_TITLE: 'Excluir sua conta?',
-  ACCOUNT_DELETE_CONFIRM_DESCRIPTION: 'Esta ação exclui permanentemente sua conta, seus perfis, conteúdos e comunidades que pertencem exclusivamente a esses perfis. Os dados restantes da conta e as sessões ativas serão removidos. Não é possível desfazer.',
+  ACCOUNT_DELETE_CONFIRM_DESCRIPTION:
+    'Esta ação exclui permanentemente sua conta, seus perfis, conteúdos e comunidades que pertencem exclusivamente a esses perfis. Os dados restantes da conta e as sessões ativas serão removidos. Não é possível desfazer.',
   ACCOUNT_DELETE_CONFIRM_ACTION: 'Excluir conta',
   ACCOUNT_DELETE_SUCCESS: 'Conta excluída.',
   ACCOUNT_DELETE_ERROR: 'Não foi possível excluir a conta. Tente novamente.'

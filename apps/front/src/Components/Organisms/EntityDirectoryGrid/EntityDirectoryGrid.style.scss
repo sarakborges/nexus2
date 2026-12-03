@@ -12,7 +12,7 @@
       min-height: 88px;
       padding: var(--nexus-space-3, 12px);
       border: var(--nexus-border-width, 2px) solid var(--color-border);
-      border-radius: var(--nexus-card-radius, 0);
+      border-radius: var(--nexus-card-radius);
       background: var(--color-surface-raised);
     }
   }

@@ -8,7 +8,7 @@
   margin-inline: auto;
   padding: var(--nexus-space-6, 24px);
   border: var(--nexus-border-width, 2px) solid var(--color-border);
-  border-radius: var(--nexus-card-radius, 0);
+  border-radius: var(--nexus-card-radius);
   background: var(--nexus-card-background, var(--color-surface));
   box-shadow: var(--nexus-card-shadow);
   color: var(--text-color);
@@ -48,7 +48,7 @@
     justify-content: center;
     min-height: 40px;
     padding: var(--nexus-space-2, 8px) var(--nexus-space-4, 16px);
-    border-radius: var(--nexus-control-radius, 0);
+    border-radius: var(--nexus-control-radius);
     background: var(--color-primary-strong);
     color: #fff;
     font-size: 14px;

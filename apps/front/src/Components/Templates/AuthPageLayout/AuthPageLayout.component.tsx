@@ -1,22 +1,22 @@
-import { useTranslations } from '@/Hooks/Language'
-
 import type { AuthPageLayoutProps } from './AuthPageLayout.types'
+
+import { useTranslations } from '@/Hooks/Language'
 
 import './AuthPageLayout.style.scss'
 
 const AUTH_STORY_FEATURES = [
   {
-    number: '01',
+    number: '1.',
     title: 'AUTH_STORY_PROFILES_TITLE',
     description: 'AUTH_STORY_PROFILES_DESCRIPTION'
   },
   {
-    number: '02',
+    number: '2.',
     title: 'AUTH_STORY_COMMUNITIES_TITLE',
     description: 'AUTH_STORY_COMMUNITIES_DESCRIPTION'
   },
   {
-    number: '03',
+    number: '3.',
     title: 'AUTH_STORY_CONNECTIONS_TITLE',
     description: 'AUTH_STORY_CONNECTIONS_DESCRIPTION'
   }
@@ -42,9 +42,11 @@ export function AuthPageLayout({ children }: AuthPageLayoutProps) {
         <div className="auth-split-page__features">
           {AUTH_STORY_FEATURES.map(({ number, title, description }) => (
             <article key={number} className="auth-split-page__feature">
-              <span aria-hidden="true">{number}</span>
               <div>
-                <h2>{t(title)}</h2>
+                <h2>
+                  <span aria-hidden="true">{number}</span>
+                  {t(title)}
+                </h2>
                 <p>{t(description)}</p>
               </div>
             </article>

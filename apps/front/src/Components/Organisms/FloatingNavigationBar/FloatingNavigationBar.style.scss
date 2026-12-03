@@ -1,11 +1,9 @@
 .floating-navigation {
-
   position: fixed;
   z-index: 120;
   inset: 0 auto auto 0;
   width: 100%;
   &__bar {
-
     display: flex;
     align-items: center;
     width: 100%;
@@ -14,10 +12,8 @@
     box-shadow: 0 8px 28px rgb(0 0 0 / 12%);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
   }
   &__content {
-
     display: flex;
     align-items: center;
     gap: var(--nexus-space-4);
@@ -25,10 +21,8 @@
     width: 100%;
     min-height: 64px;
     padding: var(--nexus-space-2) var(--nexus-space-3);
-
   }
   &__account-trigger.button {
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -37,10 +31,8 @@
     background: transparent;
     color: var(--text-color);
     cursor: pointer;
-
   }
   &__brand {
-
     display: inline-flex;
     align-items: center;
     gap: var(--nexus-space-2);
@@ -49,7 +41,7 @@
     color: var(--text-color);
     font-size: 18px;
     font-weight: var(--font-weight-bold);
-    letter-spacing: .14em;
+    letter-spacing: 0.14em;
     text-decoration: none;
     white-space: nowrap;
 
@@ -66,58 +58,43 @@
     }
   }
   &__spacer {
-
     flex: 1;
-
   }
   &__account-trigger.button {
-
     gap: var(--nexus-space-2);
     max-width: 240px;
     min-height: 40px;
     padding: var(--nexus-space-2);
-    border-radius: 0;
+    border-radius: var(--nexus-card-radius);
     text-align: left;
-
   }
   &__account-icon {
-
     display: none;
     width: var(--nexus-icon-size, 20px);
     height: var(--nexus-icon-size, 20px);
     flex: 0 0 var(--nexus-icon-size, 20px);
-
   }
   &__account-label {
-
     display: grid;
     min-width: 0;
     gap: var(--nexus-space-1);
-
   }
   &__account-chevron {
-
     width: var(--nexus-icon-size, 20px);
     height: var(--nexus-icon-size, 20px);
     flex: 0 0 var(--nexus-icon-size, 20px);
     color: var(--color-neutral);
-
   }
   &__account-trigger.button:hover {
-
     background: var(--color-background);
-
   }
   &__sidebar-link:focus-visible,
   &__account-trigger.button:focus-visible,
   &__menu-item:focus-visible {
-
     outline: 2px solid var(--color-primary-strong);
     outline-offset: 2px;
-
   }
   &__sidebar {
-
     position: fixed;
     z-index: 119;
     top: 64px;
@@ -135,10 +112,8 @@
     border: 0;
     background: transparent;
     box-shadow: none;
-
   }
   &__sidebar-toggle.button {
-
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -148,7 +123,7 @@
     gap: var(--nexus-space-3);
     padding: 0 var(--nexus-space-3);
     border: 0;
-    border-radius: 0;
+    border-radius: var(--nexus-card-radius);
     background: transparent;
     color: var(--text-color);
     font: inherit;
@@ -161,24 +136,20 @@
     }
   }
   &__menu {
-
     position: absolute;
     z-index: 121;
     top: calc(100% + 10px);
-    right: 16px;
+    right: 0;
     display: grid;
     width: min(320px, calc(100vw - 32px));
     max-height: min(72vh, 560px);
     gap: var(--nexus-space-1);
     overflow-y: auto;
     padding: var(--nexus-space-2);
-    border: var(--nexus-border-width, 2px) solid var(--color-border);
     background: var(--color-surface);
-    box-shadow: 0 16px 42px rgb(0 0 0 / 16%);
-
+    box-shadow: 0 24px 42px rgb(0 0 0 / 50%);
   }
   &__menu-item {
-
     display: flex;
     align-items: center;
     width: 100%;
@@ -186,7 +157,7 @@
     gap: var(--nexus-space-3);
     padding: var(--nexus-space-2) var(--nexus-space-3);
     border: 0;
-    border-radius: 0;
+    border-radius: var(--nexus-card-radius);
     background: transparent;
     color: var(--text-color);
     font: inherit;
@@ -208,19 +179,16 @@
 
     &:disabled {
       cursor: wait;
-      opacity: .6;
+      opacity: 0.6;
     }
   }
   &__notification-container {
-
     position: relative;
     display: flex;
     align-items: center;
     flex: 0 0 40px;
-
   }
   &__topbar-avatar {
-
     display: grid;
     place-items: center;
     width: 32px;
@@ -229,7 +197,7 @@
     overflow: hidden;
     aspect-ratio: 1;
     border: var(--nexus-border-width, 2px) solid var(--color-border);
-    border-radius: 0;
+    border-radius: var(--nexus-card-radius);
     background: var(--avatar-background);
 
     img {
@@ -240,9 +208,7 @@
     }
   }
   &__sidebar-backdrop.button {
-
     display: none;
-
   }
 
   &__sidebar-toggle {
@@ -307,7 +273,7 @@
       min-height: 0;
       padding: 0;
       border: 0;
-      border-radius: 0;
+      border-radius: var(--nexus-card-radius);
       background: rgb(0 0 0 / 38%);
       box-shadow: none;
       cursor: default;
@@ -330,7 +296,7 @@
     &__brand {
       gap: var(--nexus-space-2);
       font-size: 14px;
-      letter-spacing: .1em;
+      letter-spacing: 0.1em;
 
       img {
         width: 20px;

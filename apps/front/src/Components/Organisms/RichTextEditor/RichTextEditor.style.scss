@@ -23,7 +23,7 @@
   min-width: 0;
   overflow: hidden;
   border: var(--nexus-border-width, 2px) solid var(--color-border);
-  border-radius: 0;
+  border-radius: var(--nexus-card-radius);
   background: var(--color-surface);
   color: var(--text-color);
   font-family: var(--font-family);

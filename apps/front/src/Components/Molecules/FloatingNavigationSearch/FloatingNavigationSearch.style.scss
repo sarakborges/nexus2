@@ -1,6 +1,7 @@
 .floating-navigation {
   &__search-form {
     display: flex;
+    gap: var(--nexus-space-2);
     align-items: center;
     box-sizing: border-box;
     width: min(100%, 420px);
@@ -8,9 +9,7 @@
     min-width: 0;
     height: 44px;
     flex: 1 1 420px;
-    margin-left: var(--nexus-space-1);
-    border: var(--nexus-border-width, 2px) solid var(--color-border);
-    background: var(--color-background);
+    margin-left: var(--nexus-space-4);
 
     .input,
     .select {
@@ -47,21 +46,12 @@
       height: 40px;
       flex: 0 0 40px;
       padding: 0;
-      border: 0;
-      border-left: var(--nexus-border-width, 2px) solid var(--color-border);
-      background: transparent;
-      color: var(--text-color);
       cursor: pointer;
 
       svg {
         width: var(--nexus-icon-size, 20px);
         height: var(--nexus-icon-size, 20px);
       }
-    }
-
-    &:focus-within {
-      border-color: var(--color-primary-strong);
-      box-shadow: 0 0 0 1px var(--color-primary-strong);
     }
   }
 

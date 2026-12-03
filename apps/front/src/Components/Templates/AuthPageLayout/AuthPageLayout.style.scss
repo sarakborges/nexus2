@@ -107,14 +107,16 @@
   border-top: var(--nexus-border-width, 2px) solid var(--color-border);
 }
 
-.auth-split-page__feature > span {
+.auth-split-page__feature h2 > span {
   color: var(--color-primary-weak);
-  font-size: 12px;
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.12em;
 }
 
 .auth-split-page__feature h2 {
+  display: flex;
+  place-items: center;
+  gap: var(--nexus-space-1, 2px);
   color: var(--text-color);
   font-size: 16px;
   font-weight: var(--font-weight-bold);

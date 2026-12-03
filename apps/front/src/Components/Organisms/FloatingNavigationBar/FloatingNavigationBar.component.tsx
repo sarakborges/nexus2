@@ -1,18 +1,19 @@
-import { createPortal } from 'react-dom'
-import { Link, useLocation } from 'react-router'
-import { FiChevronDown, FiMenu, FiUser } from 'react-icons/fi'
-
-import { Button } from '@/DesignSystem'
-import { ROUTES } from '@/Constants/routes'
-import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
-import { useTranslations } from '@/Hooks/Language'
-import { AccountMenu } from '@/Components/Organisms/AccountMenu'
-import { NotificationsMenu } from '@/Components/Organisms/NotificationsMenu'
-import { FloatingNavigationSearch } from '@/Components/Molecules/FloatingNavigationSearch'
-import { ActionConfirmationModal } from '@/Components/Molecules/ActionConfirmationModal'
-import { FloatingNavigationLinks } from '@/Components/Organisms/FloatingNavigationLinks'
 import type { FloatingNavigationBarProps } from './FloatingNavigationBar.types'
 import { useFloatingNavigationBar } from './useFloatingNavigationBar'
+import { FiChevronDown, FiMenu, FiUser } from 'react-icons/fi'
+
+import { createPortal } from 'react-dom'
+import { Link, useLocation } from 'react-router'
+
+import { IdentityAvatar } from '@/Components/Atoms/IdentityAvatar'
+import { ActionConfirmationModal } from '@/Components/Molecules/ActionConfirmationModal'
+import { FloatingNavigationSearch } from '@/Components/Molecules/FloatingNavigationSearch'
+import { AccountMenu } from '@/Components/Organisms/AccountMenu'
+import { FloatingNavigationLinks } from '@/Components/Organisms/FloatingNavigationLinks'
+import { NotificationsMenu } from '@/Components/Organisms/NotificationsMenu'
+import { ROUTES } from '@/Constants/routes'
+import { Button } from '@/DesignSystem'
+import { useTranslations } from '@/Hooks/Language'
 
 import './FloatingNavigationBar.style.scss'
 
@@ -70,11 +71,7 @@ export function FloatingNavigationBar({
       <header className="floating-navigation__bar">
         <div className="floating-navigation__content">
           <Link className="floating-navigation__brand" to={ROUTES.home}>
-            <img
-              src="/nexus-logo.png"
-              alt=""
-              aria-hidden="true"
-            />
+            <img src="/nexus-logo.png" alt="" aria-hidden="true" />
             <span>NEXUS</span>
           </Link>
           <FloatingNavigationSearch
@@ -104,7 +101,10 @@ export function FloatingNavigationBar({
                 picture={currentProfile.picture}
               />
             ) : (
-              <FiUser className="floating-navigation__account-icon" aria-hidden="true" />
+              <FiUser
+                className="floating-navigation__account-icon"
+                aria-hidden="true"
+              />
             )}
             <FiChevronDown
               className="floating-navigation__account-chevron"
@@ -142,13 +142,21 @@ export function FloatingNavigationBar({
           variation="transparent"
           className="floating-navigation__sidebar-toggle"
           type="button"
-          aria-label={isSidebarCollapsed ? t('NAVIGATION_EXPAND_MENU') : t('NAVIGATION_COLLAPSE_MENU')}
+          aria-label={
+            isSidebarCollapsed
+              ? t('NAVIGATION_EXPAND_MENU')
+              : t('NAVIGATION_COLLAPSE_MENU')
+          }
           aria-expanded={!isSidebarCollapsed}
           aria-controls="floating-navigation-sidebar"
           onClick={toggleSidebar}
         >
           <FiMenu aria-hidden="true" />
-          <span>{isSidebarCollapsed ? t('NAVIGATION_EXPAND_MENU') : t('NAVIGATION_COLLAPSE_MENU')}</span>
+          <span>
+            {isSidebarCollapsed
+              ? t('NAVIGATION_EXPAND_MENU')
+              : t('NAVIGATION_COLLAPSE_MENU')}
+          </span>
         </Button>
       </aside>
       {activePanel === 'account' && (
