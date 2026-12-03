@@ -71,7 +71,7 @@ export const enUSTranslations = {
   THEME_DARK: 'Dark',
   NAVIGATION_LABEL: 'Main navigation',
   NAVIGATION_MY_PROFILES: 'My profiles',
-  SEARCH_PLACEHOLDER: 'Search profiles and communities',
+  SEARCH_PLACEHOLDER: 'Enter your search',
   SEARCH_SCOPE_LABEL: 'Search in',
   SEARCH_SCOPE_ALL: 'All',
   SEARCH_SCOPE_PROFILES: 'Profiles',
