@@ -158,6 +158,20 @@
     }
   }
 
+  &--primary,
+  &--secondary,
+  &--cancel,
+  &--transparent,
+  &--icon,
+  &--icon-transparent {
+    &:not(:disabled):not([aria-disabled='true']):hover {
+      box-shadow: var(--nexus-control-shadow-hover);
+    }
+
+    &:not(:disabled):active {
+      box-shadow: var(--nexus-control-shadow-pressed);
+    }
+  }
   &--menu,
   &--menu-danger {
     display: flex;
