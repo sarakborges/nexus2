@@ -62,11 +62,6 @@
     height: var(--nexus-icon-size, 20px);
     flex: 0 0 var(--nexus-icon-size, 20px);
   }
-  &__account-label {
-    display: grid;
-    min-width: 0;
-    gap: var(--nexus-space-1);
-  }
   &__account-chevron {
     width: var(--nexus-icon-size, 20px);
     height: var(--nexus-icon-size, 20px);
@@ -212,7 +207,6 @@
       }
     }
 
-    &__account-label,
     &__account-chevron {
       display: none;
     }
