@@ -100,6 +100,7 @@ export function FloatingNavigationBar({
             variation="transparent"
             className="floating-navigation__account-trigger"
             variation="toolbar"
+            mobileIconOnly
             type="button"
             aria-label={t('NAVIGATION_ACCOUNT_MENU')}
             aria-expanded={activePanel === 'account'}
