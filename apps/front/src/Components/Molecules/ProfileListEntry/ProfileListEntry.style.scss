@@ -19,9 +19,9 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    width: 76px;
-    height: 76px;
-    overflow: hidden;
+    width: max-content;
+    max-width: 76px;
+    max-height: 76px;
     border: var(--nexus-border-width, 2px) solid var(--color-border);
     border-radius: var(--avatar-shape-radius);
     background: var(--avatar-background);
@@ -31,10 +31,19 @@
 
     img {
       display: block;
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: auto;
+      max-width: 76px;
+      max-height: 76px;
       object-fit: contain;
       object-position: center;
+    }
+
+    > span {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
     }
   }
 
@@ -129,8 +138,18 @@
     grid-template-columns: 68px minmax(140px, 1fr) auto;
 
     &__avatar {
-      width: 68px;
-      height: 68px;
+      max-width: 68px;
+      max-height: 68px;
+
+      img {
+        max-width: 68px;
+        max-height: 68px;
+      }
+
+      > span {
+        width: 68px;
+        height: 68px;
+      }
     }
 
     &__statistics {
@@ -151,8 +170,18 @@
 
     &__avatar {
       grid-row: 1;
-      width: 56px;
-      height: 56px;
+      max-width: 56px;
+      max-height: 56px;
+
+      img {
+        max-width: 56px;
+        max-height: 56px;
+      }
+
+      > span {
+        width: 56px;
+        height: 56px;
+      }
     }
 
     &__identity {
