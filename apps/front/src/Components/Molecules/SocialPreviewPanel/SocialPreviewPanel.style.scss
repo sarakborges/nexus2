@@ -1,0 +1,27 @@
+.social-preview-panel {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nexus-space-2, 8px);
+
+    h2 {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--nexus-space-2, 8px);
+      min-width: 0;
+      color: var(--text-color);
+      font-size: 15px;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.35;
+    }
+  }
+
+  &__count {
+    color: var(--color-neutral);
+    font-size: 12px;
+    font-weight: var(--font-weight-regular);
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,17 @@
+.community-forum-reply-composer {
+  display: grid;
+  gap: var(--nexus-space-3, 12px);
+  width: 100%;
+
+  .rich-text-editor {
+    width: 100%;
+  }
+
+  &__card {
+    width: 100%;
+
+    > .community-forum__join {
+      width: 100%;
+    }
+  }
+}

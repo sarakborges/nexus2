@@ -1,0 +1,50 @@
+.identity-avatar {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+  container-name: identity-avatar;
+  line-height: 1;
+  text-align: center;
+
+  &--small,
+  &--navigation {
+    aspect-ratio: 1;
+    border: var(--nexus-border-width, 2px) solid var(--color-border);
+    border-radius: var(--nexus-card-radius);
+    background: var(--avatar-background);
+  }
+
+  &--small {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+  }
+
+  &--navigation {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
+
+  &__initial {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    font-size: clamp(8px, 42cqi, 96px);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    text-align: center;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}

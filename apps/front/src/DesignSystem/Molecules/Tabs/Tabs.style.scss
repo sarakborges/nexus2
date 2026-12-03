@@ -1,0 +1,17 @@
+.ds-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ds-tabs__tab {
+  white-space: nowrap;
+}
+
+.ds-tabs__tab:disabled,
+.ds-tabs__tab[aria-selected='true'] {
+  opacity: 1;
+  cursor: default;
+}

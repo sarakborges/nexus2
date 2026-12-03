@@ -1,0 +1,15 @@
+.search-page {
+  display: grid;
+  align-content: start;
+  justify-items: stretch;
+  box-sizing: border-box;
+  width: min(100%, 900px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 104px var(--main-content-gutter) 40px;
+  color: var(--text-color);
+
+  @media (max-width: 600px) {
+    padding-top: 88px;
+  }
+}

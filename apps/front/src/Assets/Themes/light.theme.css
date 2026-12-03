@@ -1,0 +1,20 @@
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-neutral-weak: #f0edf7;
+  --color-neutral: #837b96;
+  --color-neutral-strong: #201a31;
+  --text-color: #17212f;
+
+  --color-background: #f7f4fb;
+  --color-surface: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: rgb(99 72 134 / 44%);
+
+  --nexus-card-shadow: 0 5px 14px rgb(19 13 31 / 8%);
+  --nexus-menu-shadow: 0 12px 28px rgb(19 13 31 / 16%);
+  --nexus-navigation-shadow: 0 2px 12px rgb(19 13 31 / 12%);
+  --nexus-control-shadow-hover: 0 2px 0 rgb(19 13 31 / 12%);
+  --nexus-control-shadow-pressed: 0 1px 0 rgb(19 13 31 / 12%);
+  --nexus-accent-glow: rgb(103 90 218 / 18%);
+}

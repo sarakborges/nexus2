@@ -1,0 +1,49 @@
+.profile-settings-activity-matrix__matrix {
+  display: grid;
+  min-width: 0;
+  margin-top: var(--nexus-space-2, 8px);
+  overflow-x: auto;
+  border: var(--nexus-border-width, 2px) solid var(--color-border);
+}
+
+.profile-settings-activity-matrix__header {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(120px, 1fr) minmax(
+      120px,
+      1fr
+    );
+  min-width: 0;
+  background: var(--color-surface);
+}
+
+.profile-settings-activity-matrix__header > * {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--nexus-space-2, 8px) var(--nexus-space-3, 12px);
+  border-left: var(--nexus-border-width, 2px) solid var(--color-border);
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-settings-activity-matrix__header > :first-child {
+  border-left: 0;
+}
+
+@media (max-width: 560px) {
+  .profile-settings-activity-matrix__matrix {
+    gap: var(--nexus-space-2, 8px);
+    overflow: visible;
+    border: 0;
+  }
+
+  .profile-settings-activity-matrix__header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

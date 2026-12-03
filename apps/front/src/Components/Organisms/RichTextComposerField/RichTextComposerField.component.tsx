@@ -1,0 +1,19 @@
+import type { RichTextComposerFieldProps } from './RichTextComposerField.types'
+
+import { RichTextEditor } from '@/Components/Organisms/RichTextEditor'
+import { Label } from '@/DesignSystem'
+
+export function RichTextComposerField({
+  id,
+  label,
+  ...editorProps
+}: RichTextComposerFieldProps) {
+  return (
+    <div className="form-field">
+      <Label id={`${id}-label`} htmlFor={id}>
+        {label}
+      </Label>
+      <RichTextEditor id={id} {...editorProps} />
+    </div>
+  )
+}

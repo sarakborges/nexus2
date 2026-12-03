@@ -1,0 +1,47 @@
+.my-profiles-page {
+  display: grid;
+  align-content: start;
+  gap: var(--nexus-space-5, 20px);
+
+  &__notice {
+    margin: 0;
+    padding: var(--nexus-space-3, 12px);
+    border-radius: var(--nexus-control-radius);
+    background: var(--color-background);
+    color: var(--color-neutral);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--nexus-space-5);
+    min-width: 0;
+  }
+
+  &__section {
+    display: grid;
+    gap: var(--nexus-space-3);
+    min-width: 0;
+
+    &--current {
+      padding: var(--nexus-space-3);
+      border: var(--nexus-border-width, 2px) solid var(--color-primary-weak);
+      border-radius: var(--nexus-card-radius);
+      background: color-mix(in srgb, var(--color-primary) 5%, var(--color-surface));
+    }
+  }
+
+  &__section-title {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+  }
+
+  &__entries {
+    display: grid;
+    gap: var(--nexus-space-3);
+    min-width: 0;
+  }
+}
