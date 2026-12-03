@@ -86,34 +86,34 @@ export function FloatingNavigationBar({
                 onClose={closePanels}
               />
             </div>
-          <Button
-            className="floating-navigation__account-trigger"
-            variation="toolbar"
-            mobileIconOnly
-            type="button"
-            aria-label={t('NAVIGATION_ACCOUNT_MENU')}
-            aria-expanded={activePanel === 'account'}
-            aria-controls="floating-account-menu"
-            onClick={() => togglePanel('account')}
-          >
-            {currentProfile ? (
-              <IdentityAvatar
-                size="navigation"
-                name={currentProfile.name}
-                picture={currentProfile.picture}
-              />
-            ) : (
-              <FiUser
-                className="floating-navigation__account-icon"
+            <Button
+              className="floating-navigation__account-trigger"
+              variation="toolbar"
+              mobileIconOnly
+              type="button"
+              aria-label={t('NAVIGATION_ACCOUNT_MENU')}
+              aria-expanded={activePanel === 'account'}
+              aria-controls="floating-account-menu"
+              onClick={() => togglePanel('account')}
+            >
+              {currentProfile ? (
+                <IdentityAvatar
+                  size="navigation"
+                  name={currentProfile.name}
+                  picture={currentProfile.picture}
+                />
+              ) : (
+                <FiUser
+                  className="floating-navigation__account-icon"
+                  aria-hidden="true"
+                />
+              )}
+              <FiChevronDown
+                className="floating-navigation__account-chevron"
                 aria-hidden="true"
               />
-            )}
-            <FiChevronDown
-              className="floating-navigation__account-chevron"
-              aria-hidden="true"
-            />
-          </Button>
-        </div>
+            </Button>
+          </div>
       </header>
       {!isSidebarCollapsed && (
         <Button
