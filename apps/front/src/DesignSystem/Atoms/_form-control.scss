@@ -2,6 +2,7 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   height: var(--nexus-control-height, 40px);
   min-height: var(--nexus-control-height, 40px);
   padding: var(--nexus-space-2) var(--nexus-space-3);
