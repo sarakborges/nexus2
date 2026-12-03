@@ -68,6 +68,7 @@ export function ProfileSettingsModal({ open, onClose }: ProfileSettingsModalProp
               </div>
               <Button
                 variation="cancel"
+                mobileFullWidth
                 type="button"
                 disabled={isSaving || isDeletingProfile}
                 onClick={requestDeleteProfile}
