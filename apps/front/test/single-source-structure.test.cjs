@@ -113,7 +113,7 @@ test('owned profiles render as vertical rows with four columns and the current p
   assert.match(entry, /profile\.communitiesCount/)
   assert.match(entry, /profile\.notificationsCount/)
   assert.equal(count(entry, /<ButtonLink\b/g), 2)
-  assert.equal(count(entry, /<Button\b/g), 1)
+  assert.equal(count(entry, /<Button\b/g), 2)
   assert.match(entry, /variation="icon-transparent"/)
   assert.match(styles, /grid-template-columns: 76px minmax\(150px, 1fr\) minmax\(240px, 1\.2fr\) auto/)
   assert.match(styles, /object-fit: contain/)

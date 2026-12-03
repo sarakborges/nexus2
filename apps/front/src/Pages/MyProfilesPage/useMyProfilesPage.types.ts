@@ -15,4 +15,6 @@ export type UseMyProfilesPageResult = {
   requestDeleteProfile: (profile: OwnedProfileSummary) => void
   cancelDeleteProfile: () => void
   confirmDeleteProfile: () => void
+  setCurrentProfile: (profileId: string) => void
+  isSettingCurrentProfile: boolean
 }

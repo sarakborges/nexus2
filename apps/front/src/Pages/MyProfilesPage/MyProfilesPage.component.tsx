@@ -28,7 +28,9 @@ export function MyProfilesPage() {
     profileToDelete,
     requestDeleteProfile,
     cancelDeleteProfile,
-    confirmDeleteProfile
+    confirmDeleteProfile,
+    setCurrentProfile,
+    isSettingCurrentProfile
   } = useMyProfilesPage()
 
   if (!isAuthInitialized || profilesQuery.isLoading) {
@@ -44,9 +46,9 @@ export function MyProfilesPage() {
   }
 
   const totalItems = profilesQuery.data?.totalItems ?? 0
-  const otherProfiles = currentProfile
-    ? profiles.filter((profile) => profile.id !== currentProfile.id)
-    : profiles
+  const otherProfiles = profiles.filter(
+    (profile) => profile.id !== currentProfileId
+  )
 
   return (
     <AuthenticatedPageTemplate>
@@ -102,6 +104,8 @@ export function MyProfilesPage() {
                       key={profile.id}
                       profile={profile}
                       isDeleting={isDeletingProfile}
+                      isSettingCurrent={isSettingCurrentProfile}
+                      onSetCurrent={() => setCurrentProfile(profile.id)}
                       onDelete={requestDeleteProfile}
                     />
                   ))}

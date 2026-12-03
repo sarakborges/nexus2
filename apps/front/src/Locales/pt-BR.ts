@@ -202,6 +202,7 @@ export const ptBRTranslations = {
   HOME_PROFILES_TITLE: `Seus perfis`,
   MY_PROFILES_DESCRIPTION: `Gerencie os perfis vinculados à sua conta. Crie, edite, duplique e exclua seus perfis.`,
   MY_PROFILES_OTHER_PROFILES: `Outros perfis`,
+  MY_PROFILES_SET_CURRENT: `Tornar ativo`,
   MY_PROFILES_CREATED_AT: `Criado em {{date}}`,
   MY_PROFILES_NO_CURRENT_PROFILE: `Para aproveitar melhor o Nexus, selecione um perfil para acessar a página inicial e usar os recursos sociais.`,
   HOME_PROFILES_EMPTY: `Você ainda não criou nenhum perfil.`,

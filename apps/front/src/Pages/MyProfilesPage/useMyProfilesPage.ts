@@ -4,7 +4,10 @@ import { useQuery } from '@tanstack/react-query'
 
 import { useState } from 'react'
 
-import { useAuthSessionState } from '@/Hooks/Auth'
+import {
+  useAuthSessionState,
+  useSetCurrentProfileMutation
+} from '@/Hooks/Auth'
 import { useTranslations } from '@/Hooks/Language'
 import { useDeleteProfileMutation } from '@/Hooks/Profile'
 import { useUrlPagination } from '@/Hooks/useUrlPagination'
@@ -31,8 +34,24 @@ export function useMyProfilesPage(): UseMyProfilesPageResult {
     staleTime: 30_000
   })
   const deleteProfileMutation = useDeleteProfileMutation()
+  const setCurrentProfileMutation = useSetCurrentProfileMutation()
   const profiles = profilesQuery.data?.items ?? []
-  const currentProfile = profilesQuery.data?.currentProfile ?? null
+  const currentProfile =
+    profilesQuery.data?.currentProfile ??
+    profiles.find((profile) => profile.id === currentProfileId) ??
+    null
+
+  const setCurrentProfile = (profileId: string) => {
+    if (setCurrentProfileMutation.isPending || profileId === currentProfileId) {
+      return
+    }
+
+    setCurrentProfileMutation.mutate(profileId, {
+      onSuccess: () => showToast(t('TOAST_PROFILE_SWITCHED')),
+      onError: () =>
+        showToast(t('NAVIGATION_PROFILE_UPDATE_ERROR'), 'error')
+    })
+  }
 
   const requestDeleteProfile = (profile: OwnedProfileSummary) => {
     if (!deleteProfileMutation.isPending) setProfileToDelete(profile)
@@ -69,6 +88,8 @@ export function useMyProfilesPage(): UseMyProfilesPageResult {
     profileToDelete,
     requestDeleteProfile,
     cancelDeleteProfile,
-    confirmDeleteProfile
+    confirmDeleteProfile,
+    setCurrentProfile,
+    isSettingCurrentProfile: setCurrentProfileMutation.isPending
   }
 }

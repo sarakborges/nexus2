@@ -21,6 +21,8 @@ export function ProfileListEntry({
   profile,
   isCurrent = false,
   isDeleting = false,
+  isSettingCurrent = false,
+  onSetCurrent,
   onDelete
 }: ProfileListEntryProps) {
   const { language, t } = useTranslations()
@@ -92,6 +94,17 @@ export function ProfileListEntry({
       </dl>
 
       <div className="profile-list-entry__actions">
+        {onSetCurrent && (
+          <Button
+            variation="secondary"
+            size="compact"
+            type="button"
+            disabled={isSettingCurrent || isDeleting}
+            onClick={onSetCurrent}
+          >
+            {t('MY_PROFILES_SET_CURRENT')}
+          </Button>
+        )}
         <ButtonLink
           variation="icon-transparent"
           to={ROUTES.createProfile}

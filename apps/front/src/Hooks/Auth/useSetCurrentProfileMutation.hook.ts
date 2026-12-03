@@ -73,6 +73,7 @@ export function useSetCurrentProfileMutation(): UseSetCurrentProfileMutationResu
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.auth.session }),
+        queryClient.invalidateQueries({ queryKey: ['profiles', 'owned'] }),
         queryClient.invalidateQueries({ queryKey: ['community-forum-page'] }),
         queryClient.invalidateQueries({
           queryKey: ['community-forum-topic-page']
