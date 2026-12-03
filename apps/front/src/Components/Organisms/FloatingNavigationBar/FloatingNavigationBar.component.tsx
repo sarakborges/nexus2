@@ -109,7 +109,7 @@ export function FloatingNavigationBar({
           >
             {currentProfile ? (
               <IdentityAvatar
-                className="floating-navigation__topbar-avatar"
+                size="navigation"
                 name={currentProfile.name}
                 picture={currentProfile.picture}
               />
