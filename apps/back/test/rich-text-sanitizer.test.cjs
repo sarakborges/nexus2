@@ -92,3 +92,31 @@ test('preserves internal Nexus upload references in image src attributes', () =>
   assert.ok(clean.includes('src="' + reference + '"'))
   assert.match(clean, /alt="Uploaded"/)
 })
+
+
+test('preserves the generic CSS font family keywords offered by the editor', () => {
+  const families = [
+    'serif',
+    'sans-serif',
+    'monospace',
+    'cursive',
+    'fantasy',
+    'system-ui',
+    'ui-serif',
+    'ui-sans-serif',
+    'ui-monospace',
+    'ui-rounded',
+    'emoji',
+    'math',
+    'fangsong'
+  ]
+  const clean = sanitizeRichText(
+    families
+      .map((family) => '<span style="font-family:' + family + '">' + family + '</span>')
+      .join('')
+  )
+
+  for (const family of families) {
+    assert.ok(clean.includes('font-family:' + family), family)
+  }
+})
