@@ -9,10 +9,6 @@
   max-width: calc(100vw - 32px);
   pointer-events: none;
 
-  .toast {
-    pointer-events: auto;
-  }
-
   @media (max-width: 600px) {
     top: 76px;
     right: 16px;
@@ -20,8 +16,5 @@
     width: auto;
     max-width: none;
 
-    .toast {
-      width: 100%;
-    }
   }
 }
