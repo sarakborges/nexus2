@@ -4,4 +4,9 @@
   @include formControl.base;
   @include formControl.focus;
   @include formControl.disabled;
+
+  &::placeholder {
+    color: var(--color-neutral);
+    opacity: 1;
+  }
 }
