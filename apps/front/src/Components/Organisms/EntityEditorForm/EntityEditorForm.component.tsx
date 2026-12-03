@@ -41,12 +41,14 @@ export function EntityEditorForm(props: EntityEditorFormProps) {
         <Button
           type="button"
           variation="secondary"
+          mobileFullWidth
           onClick={props.onCancel}
         >
           {t('ACTION_CANCEL')}
         </Button>
         <Button
           type="submit"
+          mobileFullWidth
           disabled={props.isSubmitting || props.about.length > 8000}
         >
           {props.isSubmitting ? t('AUTH_SUBMITTING') : props.submitLabel}
