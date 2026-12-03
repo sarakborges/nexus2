@@ -2,6 +2,7 @@ import type { ProfilesRepository } from '../contracts/profiles.repository.interf
 import type {
   AuthenticatedUser,
   ListSort,
+  OwnedProfilesPage,
   PaginatedResult,
   Profile,
   ProfileCreateWrite,
@@ -258,7 +259,7 @@ export class SupabaseProfilesRepository
   async getOwnedProfiles(
     userId: string,
     page: number
-  ): Promise<PaginatedResult<Profile>> {
+  ): Promise<OwnedProfilesPage> {
     const response = await this.fetchWithTimeout(
       this.baseUrl + '/rest/v1/rpc/nexus_get_owned_profiles',
       {
@@ -272,17 +273,30 @@ export class SupabaseProfilesRepository
     if (typeof result !== 'object' || result === null)
       throw new Error('Supabase owned profiles returned an invalid result.')
     const record = result as Record<string, unknown>
+    const hasValidSummaryCounts = (value: unknown): boolean => {
+      if (typeof value !== 'object' || value === null) return false
+      const summary = value as Record<string, unknown>
+      return (
+        Number.isSafeInteger(summary.friendsCount) &&
+        Number.isSafeInteger(summary.communitiesCount) &&
+        Number.isSafeInteger(summary.notificationsCount)
+      )
+    }
     if (
       !Array.isArray(record.items) ||
+      !record.items.every(hasValidSummaryCounts) ||
+      (record.currentProfile !== null &&
+        !hasValidSummaryCounts(record.currentProfile)) ||
+      !('currentProfile' in record) ||
       record.pageSize !== 20 ||
       !Number.isSafeInteger(record.totalItems) ||
       !Number.isSafeInteger(record.totalPages)
     ) {
       throw new Error(
-        'Supabase owned profiles returned invalid pagination data.'
+        'Supabase owned profiles returned invalid summary or pagination data.'
       )
     }
-    return result as PaginatedResult<Profile>
+    return result as OwnedProfilesPage
   }
 
   async getProfileFriends(
