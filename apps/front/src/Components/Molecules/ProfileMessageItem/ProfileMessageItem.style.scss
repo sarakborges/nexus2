@@ -48,7 +48,7 @@
     gap: var(--nexus-space-1, 4px);
     min-width: 0;
 
-    > .account-card__link {
+    > .profile-message__sender-name {
       overflow-wrap: anywhere;
       font-weight: var(--font-weight-bold);
       text-decoration: none;
@@ -100,25 +100,6 @@
     border-top: var(--nexus-border-width, 2px) solid var(--color-border);
   }
 
-  &__action {
-    display: inline-flex;
-    flex-direction: row;
-    gap: var(--nexus-space-2, 8px);
-    min-height: 36px;
-    padding: var(--nexus-space-2, 8px);
-    font-size: 13px;
-
-    svg {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
-    }
-
-    &--danger {
-      color: var(--color-error-strong);
-    }
-  }
-
   &__header-actions {
     display: flex;
     align-items: center;
@@ -127,10 +108,6 @@
     gap: var(--nexus-space-2, 8px);
     margin-left: auto;
 
-    .profile-message__action {
-      min-height: 32px;
-      padding: var(--nexus-space-1, 4px) var(--nexus-space-2, 8px);
-    }
   }
 
   @media (max-width: 680px) {
@@ -144,9 +121,6 @@
       margin-left: 0;
     }
 
-    &__action {
-      min-height: 40px;
-    }
   }
 
   @media (max-width: 420px) {
