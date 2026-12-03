@@ -38,8 +38,33 @@ export class AuthController {
   }
   @Get('session-status')
   @Header('Cache-Control', 'no-store')
-  getSessionStatus(@Req() req: Request): ReturnType<typeof getAccessTokenStatus> {
-    return getAccessTokenStatus(getCookie(req, ACCESS_COOKIE))
+  async getSessionStatus(
+    @Req() req: Request
+  ): Promise<ReturnType<typeof getAccessTokenStatus>> {
+    const token = getCookie(req, ACCESS_COOKIE)
+    const status = getAccessTokenStatus(token)
+    if (!status.valid || !token) return status
+
+    try {
+      await this.http.axiosRef.get(`${this.backUrl}/auth/session-status`, {
+        headers: { Authorization: 'Bearer ' + token }
+      })
+      return status
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const upstreamStatus = error.response?.status
+        if (upstreamStatus === HttpStatus.UNAUTHORIZED || upstreamStatus === HttpStatus.FORBIDDEN) {
+          return { valid: false, expiresAt: null }
+        }
+
+        throw new HttpException(
+          error.response?.data ?? { message: 'BACKEND_UNAVAILABLE' },
+          upstreamStatus ?? HttpStatus.BAD_GATEWAY
+        )
+      }
+
+      throw error
+    }
   }
 
   @Post('refresh')
