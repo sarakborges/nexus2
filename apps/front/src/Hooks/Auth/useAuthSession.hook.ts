@@ -15,6 +15,14 @@ export function useAuthSession(): UseAuthSessionResult {
       return typeof expiresAt === 'number'
         ? Math.max(0, expiresAt - Date.now())
         : 0
-    }
+    },
+    refetchInterval: (query) => {
+      const expiresAt = query.state.data?.accessTokenExpiresAt
+      if (typeof expiresAt !== 'number') return false
+
+      const remaining = expiresAt - Date.now()
+      return remaining > 0 ? remaining : 30_000
+    },
+    refetchIntervalInBackground: true
   })
 }
