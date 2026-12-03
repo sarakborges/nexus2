@@ -89,10 +89,63 @@ test('empty friend and community search actions are shown only to the profile ow
     'Pages/ProfileCommunitiesPage/ProfileCommunitiesPage.component.tsx'
   )
 
-  assert.match(friends, /currentProfileId === profile\.id \?[\s\S]*?RELATIONSHIP_FRIENDS_EMPTY_SEARCH/)
-  assert.match(communities, /currentProfileId === profile\.id \?[\s\S]*?PROFILE_COMMUNITIES_DISCOVER/)
+  assert.match(friends, /isOwner \?[\s\S]*?RELATIONSHIP_FRIENDS_EMPTY_SEARCH/)
+  assert.match(communities, /isOwner \?[\s\S]*?PROFILE_COMMUNITIES_DISCOVER/)
 })
 
+test('owned profiles render as vertical rows with four columns and the current profile first', () => {
+  const page = readSource(
+    'Pages/MyProfilesPage/MyProfilesPage.component.tsx'
+  )
+  const entry = readSource(
+    'Components/Molecules/ProfileListEntry/ProfileListEntry.component.tsx'
+  )
+  const styles = readSource(
+    'Components/Molecules/ProfileListEntry/ProfileListEntry.style.scss'
+  )
+
+  assert.match(page, /profile=\{currentProfile\}[\s\S]*?isCurrent/)
+  assert.ok(
+    page.indexOf('profile={currentProfile}') < page.indexOf('otherProfiles.map')
+  )
+  assert.match(page, /otherProfiles\.map\(/)
+  assert.match(entry, /profile\.friendsCount/)
+  assert.match(entry, /profile\.communitiesCount/)
+  assert.match(entry, /profile\.notificationsCount/)
+  assert.equal(count(entry, /<ButtonLink\b/g), 2)
+  assert.equal(count(entry, /<Button\b/g), 1)
+  assert.match(entry, /variation="icon-transparent"/)
+  assert.match(styles, /grid-template-columns: 76px minmax\(150px, 1fr\) minmax\(240px, 1\.2fr\) auto/)
+  assert.match(styles, /object-fit: contain/)
+})
+
+test('profile edit, duplicate and create actions are confined to the owned profile list', () => {
+  const page = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
+  const account = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+  const profileList = readSource(
+    'Components/Molecules/ProfileListEntry/ProfileListEntry.component.tsx'
+  )
+
+  assert.doesNotMatch(page, /PROFILE_EDIT|openEditProfile/)
+  assert.doesNotMatch(account, /key: '(?:create-profile|edit-profile|duplicate-profile)'/)
+  assert.match(profileList, /PROFILE_DUPLICATE/)
+  assert.match(profileList, /PROFILE_EDIT/)
+  assert.match(profileList, /PROFILE_DELETE/)
+})
+
+test('profile and community home links return to their own entity root and reuse sidebar icons', () => {
+  const profile = readSource(
+    'Components/Organisms/ProfileSidebar/ProfileSidebar.component.tsx'
+  )
+  const community = readSource(
+    'Components/Organisms/CommunitySidebar/CommunitySidebar.component.tsx'
+  )
+
+  assert.match(profile, /href: ROUTES\.profile \+ '\/' \+ profile\.url,[\s\S]*?label: t\('HOME_TITLE'\)[\s\S]*?Icon: FiHome/)
+  assert.match(community, /href: ROUTES\.community \+ '\/' \+ community\.url,[\s\S]*?label: t\('HOME_TITLE'\)[\s\S]*?Icon: FiHome/)
+})
 test('profile sidebar renders friend and community previews from one configuration list', () => {
   const source = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
 
