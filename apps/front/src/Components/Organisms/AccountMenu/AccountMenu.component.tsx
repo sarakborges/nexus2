@@ -6,7 +6,6 @@ import {
   FiEdit3,
   FiLogOut,
   FiPlusCircle,
-  FiSettings,
   FiSliders,
   FiTrash2,
   FiUserPlus
@@ -59,7 +58,6 @@ export function AccountMenu({
   onToggleProfileSwitcher,
   onRetryProfiles,
   onSelectProfile,
-  onOpenSettings,
   onOpenProfileSettings,
   onSignOut,
   onClose
@@ -123,16 +121,6 @@ export function AccountMenu({
             }
           ]
         : []),
-      {
-        kind: 'action',
-        key: 'display-settings',
-        label: t('DISPLAY_SETTINGS_TITLE'),
-        Icon: FiSettings,
-        onSelect: () => {
-          onClose()
-          onOpenSettings()
-        }
-      }
     ],
     [
       {
