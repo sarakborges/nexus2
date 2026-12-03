@@ -39,7 +39,7 @@ export function Modal({
           </Text>
           <Button
             className="modal__close"
-            variation="transparent"
+            variation="icon"
             onClick={onClose}
             aria-label={closeLabel}
           >
