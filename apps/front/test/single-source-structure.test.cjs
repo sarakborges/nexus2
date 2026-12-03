@@ -257,7 +257,7 @@ test('account identity links compose the shared avatar link instead of duplicati
   assert.equal(count(account, /<IdentityAvatar\b/g), 0)
 })
 
-test('forum entry and topic item share author avatar and unknown-author fallback', () => {
+test('forum topic list omits author avatars while forum entries retain them', () => {
   const entry = readSource(
     'Components/Molecules/CommunityForumEntry/CommunityForumEntry.component.tsx'
   )
@@ -267,13 +267,17 @@ test('forum entry and topic item share author avatar and unknown-author fallback
   const shared = readSource(
     'Components/Molecules/CommunityForumAuthorAvatar/CommunityForumAuthorAvatar.component.tsx'
   )
+  const topicStyles = readSource(
+    'Components/Molecules/CommunityForumTopicItem/CommunityForumTopicItem.style.scss'
+  )
 
   assert.equal(entry.split('<CommunityForumAuthorAvatar').length - 1, 1)
-  assert.equal(topic.split('<CommunityForumAuthorAvatar').length - 1, 1)
+  assert.equal(topic.split('<CommunityForumAuthorAvatar').length - 1, 0)
+  assert.ok(topic.includes('<CommunityForumAuthorName'))
   assert.ok(shared.includes('<IdentityAvatarLink'))
   assert.ok(shared.includes('<IdentityAvatar'))
   assert.ok(shared.includes("to={ROUTES.profile + '/' + author.url}"))
-  assert.ok(shared.includes('name="?"'))
+  assert.doesNotMatch(topicStyles, /__author|__avatar/)
 })
 
 test('floating navigation sidebar backdrop uses the Design System Button', () => {

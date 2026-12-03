@@ -2,7 +2,6 @@ import type { CommunityForumTopicItemProps } from './CommunityForumTopicItem.typ
 
 import { Link } from 'react-router'
 
-import { CommunityForumAuthorAvatar } from '@/Components/Molecules/CommunityForumAuthorAvatar'
 import { CommunityForumAuthorName } from '@/Components/Molecules/CommunityForumAuthorName'
 import { ROUTES } from '@/Constants/routes'
 import { Badge } from '@/DesignSystem'
@@ -19,12 +18,6 @@ export function CommunityForumTopicItem({
 
   return (
     <article className="community-forum-topic-item">
-      <div className="community-forum-topic-item__author">
-        <CommunityForumAuthorAvatar
-          author={author}
-          avatarClassName="community-forum-topic-item__avatar"
-        />
-      </div>
       <div className="community-forum-topic-item__main">
         <div className="community-forum-topic-item__labels">
           {topic.isLocked && <Badge tone="warning">{t('FORUM_LOCKED')}</Badge>}
