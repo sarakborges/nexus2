@@ -7,7 +7,7 @@
   align-content: start;
   width: min(320px, calc(100vw - 32px));
   max-height: min(72vh, 560px);
-  gap: var(--nexus-space-2);
+  gap: var(--nexus-space-1);
   overflow-y: auto;
   padding: var(--nexus-space-2);
   border: var(--nexus-border-width, 2px) solid var(--color-border);
@@ -15,15 +15,4 @@
   background: var(--color-surface);
   box-shadow: var(--nexus-menu-shadow, var(--nexus-card-shadow));
   color: var(--text-color);
-
-  &__group {
-    display: grid;
-    min-width: 0;
-    gap: var(--nexus-space-1);
-
-    & + & {
-      padding-top: var(--nexus-space-2);
-      border-top: var(--nexus-border-width, 2px) solid var(--color-border);
-    }
-  }
 }

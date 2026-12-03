@@ -87,10 +87,6 @@ export const enUSTranslations = {
   NAVIGATION_PROFILE: `My profile`,
   NAVIGATION_MESSAGES: `Messages`,
   NAVIGATION_SIGNING_OUT: `Signing out…`,
-  NAVIGATION_SWITCH_PROFILE: `Switch profile`,
-  NAVIGATION_PROFILES_LOADING: `Loading profiles…`,
-  NAVIGATION_PROFILES_ERROR: `Profiles could not be loaded.`,
-  NAVIGATION_PROFILES_RETRY: `Try again`,
   NAVIGATION_PROFILE_UPDATE_ERROR: `The profile could not be switched.`,
   HOME_SUGGESTED_COMMUNITIES: `Suggested communities`,
   HOME_SUGGESTED_COMMUNITIES_EMPTY:

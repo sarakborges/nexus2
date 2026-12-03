@@ -68,10 +68,6 @@ test('shared components are not restyled through parent component selectors', ()
       /\.button\b/
     ],
     [
-      'Components/Organisms/ProfileSwitcher/ProfileSwitcher.style.scss',
-      /\.button\b|\.identity-avatar\b/
-    ],
-    [
       'Components/Organisms/RichTextEditor/RichTextEditor.style.scss',
       /\.input\b/
     ],

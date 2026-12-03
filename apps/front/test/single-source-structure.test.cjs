@@ -52,23 +52,29 @@ test('my profiles is accessed from the account menu, not the global sidebar', ()
   assert.match(account, /key: 'my-profiles'[\s\S]*?to: ROUTES\.myProfiles/)
 })
 
-test('account menu renders link and action entries through shared templates', () => {
+test('account menu renders one flat list without a profile switcher', () => {
   const source = readSource(
     'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
   )
+  const styles = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.style.scss'
+  )
+  const types = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.types.ts'
+  )
 
-  assert.match(source, /const groups: AccountMenuItem\[\]\[\]/)
-  assert.match(source, /groups\.map\(/)
-  assert.match(source, /group\.map\(/)
+  assert.match(source, /const items: AccountMenuItem\[\] = \[/)
+  assert.match(source, /items\.map\(/)
+  assert.doesNotMatch(source, /groups|groupIndex|account-menu__group|ProfileSwitcher/)
   assert.equal(count(source, /<ButtonLink\b/g), 1)
   assert.equal(count(source, /<Button\b/g), 2)
-  assert.ok(source.includes(`key: 'my-profiles'`))
+  assert.ok(source.includes(\`key: 'my-profiles'\`))
   assert.equal(count(source, /<item\.Icon\b/g), 1)
   assert.equal(count(source, /<span>\{item\.label\}<\/span>/g), 1)
-  assert.match(source, /groupIndex === 0[\s\S]*?<ProfileSwitcher/)
   assert.ok(source.includes("key: 'display-settings'"))
   assert.match(source, /onOpenSettings\(\)/)
-  assert.doesNotMatch(source, /filter\(group => group\.length > 0\)/)
+  assert.doesNotMatch(styles, /__group/)
+  assert.doesNotMatch(types, /ProfileSwitcher|profilesLoading|onSelectProfile/)
 })
 
 test('home sidebar renders previews from one configuration list', () => {
@@ -583,19 +589,17 @@ test('floating navigation and sidebar render as independent sibling components',
   assert.match(sidebar, /<FloatingNavigationLinks/)
 })
 
-test('account menu items share identical hover and focus styles', () => {
+test('account menu actions use the shared menu button variants', () => {
   const button = readSource('DesignSystem/Atoms/Button/Button.style.scss')
   const account = readSource(
     'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
-  )
-  const switcher = readSource(
-    'Components/Organisms/ProfileSwitcher/ProfileSwitcher.component.tsx'
   )
 
   assert.match(button, /&--menu[\s\S]*?background: var\(--color-primary\);[\s\S]*?color: #fff;/)
   assert.match(button, /&--menu-danger[\s\S]*?background: var\(--color-error-strong\);[\s\S]*?color: #fff;/)
   assert.match(account, /<ButtonLink[\s\S]*?variation="menu"/)
-  assert.match(switcher, /variation="menu"/)
+  assert.match(account, /variation=\{item\.isDanger \? 'menu-danger' : 'menu'\}/)
+  assert.doesNotMatch(account, /ProfileSwitcher/)
 })
 
 test('topbar search prompt is action-oriented in both supported languages', () => {

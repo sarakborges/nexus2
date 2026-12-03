@@ -34,24 +34,13 @@ export function FloatingNavigationBar({
     collapseSidebar,
     toggleSidebar,
     togglePanel,
-    toggleProfileSwitcher,
-    profiles,
     hasProfiles,
-    currentProfileId,
-    isProfileSwitcherOpen,
-    profilesLoading,
-    profilesError,
-    profilesSuccess,
-    isSelectionPending,
-    isSelectionError,
     isSigningOut,
     isDeletingAccount,
     isDeleteAccountConfirmationOpen,
     requestDeleteAccount,
     cancelDeleteAccount,
     confirmDeleteAccount,
-    retryProfiles,
-    selectProfile,
     handleOpenSettings,
     handleSignOut
   } = useFloatingNavigationBar({ onOpenSettings })
@@ -80,22 +69,10 @@ export function FloatingNavigationBar({
               <AccountMenu
                 isOpen={activePanel === 'account'}
                 onToggle={() => togglePanel('account')}
-                profiles={profiles}
-                hasProfiles={hasProfiles}
-                currentProfileId={currentProfileId}
                 currentProfile={currentProfile ?? null}
-                profilesLoading={profilesLoading}
-                profilesError={profilesError}
-                profilesSuccess={profilesSuccess}
-                isProfileSwitcherOpen={isProfileSwitcherOpen}
-                isSelectionPending={isSelectionPending}
-                isSelectionError={isSelectionError}
                 isSigningOut={isSigningOut}
                 isDeletingAccount={isDeletingAccount}
                 onRequestDeleteAccount={requestDeleteAccount}
-                onToggleProfileSwitcher={toggleProfileSwitcher}
-                onRetryProfiles={retryProfiles}
-                onSelectProfile={selectProfile}
                 onOpenSettings={handleOpenSettings}
                 onOpenProfileSettings={onOpenProfileSettings}
                 onSignOut={handleSignOut}
