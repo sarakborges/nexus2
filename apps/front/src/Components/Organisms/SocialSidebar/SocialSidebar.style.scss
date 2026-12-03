@@ -118,12 +118,13 @@
       width: var(--nexus-icon-size, 20px);
       height: var(--nexus-icon-size, 20px);
       flex: 0 0 var(--nexus-icon-size, 20px);
+      color: var(--color-neutral);
     }
 
     &:hover,
     &[aria-current='page'] {
-      background: var(--color-surface);
-      color: #fff;
+      background: var(--color-background);
+      color: var(--color-primary-weak);
       text-decoration: none;
 
       svg {
