@@ -497,3 +497,127 @@ test('modal close action uses the Design System Button', () => {
   assert.ok(component.includes('variation="icon"'))
   assert.ok(styles.includes('&__close {'))
 })
+
+
+function listSourceFiles(directory) {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(directory, entry.name)
+
+    if (entry.isDirectory()) {
+      return listSourceFiles(entryPath)
+    }
+
+    return /\\.tsx?$/.test(entry.name) ? [entryPath] : []
+  })
+}
+
+test('localized text is used and stored as template strings', () => {
+  const portuguese = readSource('Locales/pt-BR.ts')
+  const english = readSource('Locales/en-US.ts')
+  const translationKeys = [
+    ...portuguese.matchAll(/^\\s{2}([A-Z][A-Z0-9_]*):/gm)
+  ].map((match) => match[1])
+  const englishKeys = [
+    ...english.matchAll(/^\\s{2}([A-Z][A-Z0-9_]*):/gm)
+  ].map((match) => match[1])
+
+  assert.deepEqual(englishKeys, translationKeys)
+
+  for (const locale of [portuguese, english]) {
+    const templateEntries = [
+      ...locale.matchAll(/^\\s{2}[A-Z][A-Z0-9_]*:\\s*(?:\\r?\\n\\s*)?`/gm)
+    ]
+
+    assert.equal(templateEntries.length, translationKeys.length)
+    assert.doesNotMatch(
+      locale,
+      /^\\s{2}[A-Z][A-Z0-9_]*:\\s*(?:\\r?\\n\\s*)?['"]/m
+    )
+  }
+
+  const sourceFiles = listSourceFiles(sourceRoot).filter(
+    (filePath) =>
+      !filePath.includes(`${path.sep}Locales${path.sep}`) &&
+      !filePath.endsWith('.stories.tsx')
+  )
+  const knownKeys = new Set(translationKeys)
+  const usedKeys = new Set()
+
+  for (const filePath of sourceFiles) {
+    const source = fs.readFileSync(filePath, 'utf8')
+    const scriptKind = filePath.endsWith('.tsx')
+      ? require('typescript').ScriptKind.TSX
+      : require('typescript').ScriptKind.TS
+    const sourceFile = require('typescript').createSourceFile(
+      filePath,
+      source,
+      require('typescript').ScriptTarget.Latest,
+      true,
+      scriptKind
+    )
+
+    function visit(node) {
+      if (
+        (require('typescript').isIdentifier(node) ||
+          require('typescript').isStringLiteralLike(node)) &&
+        knownKeys.has(node.text)
+      ) {
+        usedKeys.add(node.text)
+      }
+
+      require('typescript').forEachChild(node, visit)
+    }
+
+    visit(sourceFile)
+  }
+
+  const unusedKeys = translationKeys.filter((key) => !usedKeys.has(key))
+
+  assert.deepEqual(
+    unusedKeys,
+    [],
+    `Unused localized text: ${unusedKeys.join(', ')}`
+  )
+})
+
+test('direct string constants use template strings', () => {
+  const typescript = require('typescript')
+  const violations = []
+
+  for (const filePath of listSourceFiles(sourceRoot)) {
+    const source = fs.readFileSync(filePath, 'utf8')
+    const scriptKind = filePath.endsWith('.tsx')
+      ? typescript.ScriptKind.TSX
+      : typescript.ScriptKind.TS
+    const sourceFile = typescript.createSourceFile(
+      filePath,
+      source,
+      typescript.ScriptTarget.Latest,
+      true,
+      scriptKind
+    )
+
+    function visit(node) {
+      if (
+        typescript.isVariableDeclaration(node) &&
+        node.initializer &&
+        typescript.isStringLiteral(node.initializer) &&
+        typescript.isVariableDeclarationList(node.parent) &&
+        (node.parent.flags & typescript.NodeFlags.Const) !== 0
+      ) {
+        const position = sourceFile.getLineAndCharacterOfPosition(
+          node.initializer.getStart(sourceFile)
+        )
+        violations.push(
+          `${path.relative(sourceRoot, filePath)}:${position.line + 1}`
+        )
+      }
+
+      typescript.forEachChild(node, visit)
+    }
+
+    visit(sourceFile)
+  }
+
+  assert.deepEqual(violations, [])
+})
