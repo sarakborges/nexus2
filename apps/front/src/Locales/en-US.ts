@@ -228,9 +228,7 @@ export const enUSTranslations = {
   MY_PROFILES_NO_CURRENT_PROFILE:
     `For the best Nexus experience, select a profile to access your home page and social features.`,
   HOME_PROFILES_EMPTY: `You have not created any profiles yet.`,
-  HOME_CREATE_PROFILE: `Create another profile`,
   HOME_CURRENT_PROFILE: `Current profile`,
-  HOME_USE_PROFILE: `Use this profile`,
   PROFILE_TITLE: `Profile`,
   REQUEST_LOADING: `Loading information...`,
   REQUEST_FAILED: `These details could not be loaded.`,
