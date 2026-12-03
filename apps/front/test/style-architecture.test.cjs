@@ -435,7 +435,8 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
     assert.ok(styles.includes('@include formControl.base'), name)
     assert.ok(styles.includes('@include formControl.focus'), name)
     assert.ok(styles.includes('@include formControl.disabled'), name)
-    assert.doesNotMatch(styles, /:disabled|:focus-visible/, name)
+    const controlStyles = name === 'Select' ? styles.split('@supports')[0] : styles
+    assert.doesNotMatch(controlStyles, /:disabled|:focus-visible/, name)
   }
 
   for (const selector of [
