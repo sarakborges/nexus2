@@ -146,25 +146,6 @@
     align-items: center;
     flex: 0 0 40px;
   }
-  &__topbar-avatar {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
-    overflow: hidden;
-    aspect-ratio: 1;
-    border: var(--nexus-border-width, 2px) solid var(--color-border);
-    border-radius: var(--nexus-card-radius);
-    background: var(--avatar-background);
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
   &__sidebar-backdrop {
     display: none;
   }
