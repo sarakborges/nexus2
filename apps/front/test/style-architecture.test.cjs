@@ -217,6 +217,55 @@ test('frontend styles do not use !important', () => {
   assert.deepEqual(violations, [])
 })
 
+test('transparent icon buttons and modern select options share accessible visual states', () => {
+  const buttonTypes = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.types.ts'),
+    'utf8'
+  )
+  const buttonStyles = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
+    'utf8'
+  )
+  const selectStyles = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Select/Select.style.scss'),
+    'utf8'
+  )
+
+  assert.match(buttonTypes, /'icon-transparent'/)
+  assert.match(buttonStyles, /&--icon-transparent\s*\{[\s\S]*?background-color: transparent;/)
+  assert.match(buttonStyles, /&--icon-transparent[\s\S]*?background-color: var\(--color-primary\);[\s\S]*?color: #fff;/)
+  assert.match(selectStyles, /@supports \(appearance: base-select\) and selector\(\.select::picker\(select\)\)/)
+  assert.match(selectStyles, /&::picker\(select\)/)
+  assert.match(selectStyles, /&:hover,[\s\S]*?color: #fff/)
+  assert.match(selectStyles, /&:checked[\s\S]*?font-weight:/)
+  assert.match(selectStyles, /&::checkmark/)
+})
+
+test('light and dark appearances define equivalent shadow and focus effect tokens', () => {
+  const sharedTokens = readFileSync(
+    path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'),
+    'utf8'
+  )
+  const appearances = ['light.theme.css', 'dark.theme.css'].map((file) =>
+    readFileSync(path.join(sourceRoot, 'Assets/Themes', file), 'utf8')
+  )
+  const tokens = [
+    '--nexus-card-shadow',
+    '--nexus-menu-shadow',
+    '--nexus-navigation-shadow',
+    '--nexus-control-shadow-hover',
+    '--nexus-control-shadow-pressed',
+    '--nexus-accent-glow'
+  ]
+
+  for (const token of tokens) {
+    assert.match(sharedTokens, new RegExp(token + ':'))
+    for (const appearance of appearances) {
+      assert.match(appearance, new RegExp(token + ':'))
+    }
+  }
+})
+
 test('brand and status palette tokens have one source of truth', () => {
   const paletteFiles = [
     'Assets/Themes/main.theme.css',
