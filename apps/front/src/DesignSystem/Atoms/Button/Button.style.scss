@@ -260,6 +260,12 @@
     min-height: var(--nexus-control-height, 40px);
     padding: var(--nexus-space-2) var(--nexus-space-3);
     font-size: 12px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
   }
 
   &--dense {
