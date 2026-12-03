@@ -11,10 +11,18 @@ export function ButtonLink({
   variation = 'primary',
   onClick,
   disabled = false,
+  fullWidth = false,
+  mobileFullWidth = false,
   tabIndex,
   ...props
 }: ButtonLinkProps) {
-  const classNames = ['button', `button--${variation}`, className]
+  const classNames = [
+    'button',
+    `button--${variation}`,
+    fullWidth ? 'button--full-width' : null,
+    mobileFullWidth ? 'button--mobile-full-width' : null,
+    className
+  ]
     .filter(Boolean)
     .join(' ')
 
