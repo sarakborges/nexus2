@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { test } = require('node:test')
+const typescript = require('typescript')
 
 const sourceRoot = path.resolve(__dirname, '../src')
 
@@ -507,7 +508,7 @@ function listSourceFiles(directory) {
       return listSourceFiles(entryPath)
     }
 
-    return /\\.tsx?$/.test(entry.name) ? [entryPath] : []
+    return /\.tsx?$/.test(entry.name) ? [entryPath] : []
   })
 }
 
@@ -515,23 +516,23 @@ test('localized text is used and stored as template strings', () => {
   const portuguese = readSource('Locales/pt-BR.ts')
   const english = readSource('Locales/en-US.ts')
   const translationKeys = [
-    ...portuguese.matchAll(/^\\s{2}([A-Z][A-Z0-9_]*):/gm)
+    ...portuguese.matchAll(/^\s{2}([A-Z][A-Z0-9_]*):/gm)
   ].map((match) => match[1])
   const englishKeys = [
-    ...english.matchAll(/^\\s{2}([A-Z][A-Z0-9_]*):/gm)
+    ...english.matchAll(/^\s{2}([A-Z][A-Z0-9_]*):/gm)
   ].map((match) => match[1])
 
   assert.deepEqual(englishKeys, translationKeys)
 
   for (const locale of [portuguese, english]) {
     const templateEntries = [
-      ...locale.matchAll(/^\\s{2}[A-Z][A-Z0-9_]*:\\s*(?:\\r?\\n\\s*)?`/gm)
+      ...locale.matchAll(/^\s{2}[A-Z][A-Z0-9_]*:\s*(?:\r?\n\s*)?`/gm)
     ]
 
     assert.equal(templateEntries.length, translationKeys.length)
     assert.doesNotMatch(
       locale,
-      /^\\s{2}[A-Z][A-Z0-9_]*:\\s*(?:\\r?\\n\\s*)?['"]/m
+      /^\s{2}[A-Z][A-Z0-9_]*:\s*(?:\r?\n\s*)?['"]/m
     )
   }
 
@@ -546,26 +547,26 @@ test('localized text is used and stored as template strings', () => {
   for (const filePath of sourceFiles) {
     const source = fs.readFileSync(filePath, 'utf8')
     const scriptKind = filePath.endsWith('.tsx')
-      ? require('typescript').ScriptKind.TSX
-      : require('typescript').ScriptKind.TS
-    const sourceFile = require('typescript').createSourceFile(
+      ? typescript.ScriptKind.TSX
+      : typescript.ScriptKind.TS
+    const sourceFile = typescript.createSourceFile(
       filePath,
       source,
-      require('typescript').ScriptTarget.Latest,
+      typescript.ScriptTarget.Latest,
       true,
       scriptKind
     )
 
     function visit(node) {
       if (
-        (require('typescript').isIdentifier(node) ||
-          require('typescript').isStringLiteralLike(node)) &&
+        (typescript.isIdentifier(node) ||
+          typescript.isStringLiteralLike(node)) &&
         knownKeys.has(node.text)
       ) {
         usedKeys.add(node.text)
       }
 
-      require('typescript').forEachChild(node, visit)
+      typescript.forEachChild(node, visit)
     }
 
     visit(sourceFile)
