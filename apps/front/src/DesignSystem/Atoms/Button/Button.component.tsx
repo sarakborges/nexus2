@@ -18,6 +18,7 @@ export function Button({
     'button',
     `button--${variation}`,
     size === 'compact' ? 'button--compact' : null,
+    size === 'dense' ? 'button--dense' : null,
     fullWidth ? 'button--full-width' : null,
     mobileFullWidth ? 'button--mobile-full-width' : null,
     mobileIconOnly ? 'button--mobile-icon-only' : null,
