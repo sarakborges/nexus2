@@ -25,15 +25,10 @@ export const ptBRTranslations = {
   SETTINGS_DESCRIPTION:
     `Gerencie o idioma, a aparência e os atalhos da sua conta.`,
   APPEARANCE_TITLE: `Aparência`,
-  APPEARANCE_DESCRIPTION:
-    `Escolha entre acompanhar as preferências do sistema ou definir um tema.`,
-  SETTINGS_TITLE: `Configurações`,
   DISPLAY_SETTINGS_TITLE: `Configurações de exibição`,
   NOTIFICATIONS_BUTTON: `Notificações`,
   NOTIFICATIONS_TITLE: `Notificações`,
   NOTIFICATIONS_RECENT: `Atividades recentes`,
-  NOTIFICATIONS_LOADING: `Carregando notificações...`,
-  NOTIFICATIONS_LOAD_ERROR: `Não foi possível carregar as notificações.`,
   NOTIFICATIONS_EMPTY: `Nenhuma atividade recente.`,
   NOTIFICATIONS_VIEW_FEED: `Ver feed`,
   NOTIFICATION_FRIEND_CONNECTED: `fez amizade com`,
@@ -44,8 +39,6 @@ export const ptBRTranslations = {
   PROFILE_SETTINGS_DESCRIPTION:
     `Defina quem pode enviar mensagens e personalize as atualizações do feed.`,
   PROFILE_SETTINGS_LOADING: `Carregando configurações...`,
-  PROFILE_SETTINGS_LOAD_ERROR:
-    `Não foi possível carregar as configurações deste perfil.`,
   PROFILE_SETTINGS_MESSAGES: `Quem pode enviar mensagens`,
   PROFILE_SETTINGS_MESSAGES_DESCRIPTION:
     `Escolha quem pode escrever no mural de mensagens deste perfil.`,
@@ -83,7 +76,6 @@ export const ptBRTranslations = {
   SEARCH_SUBMIT: `Buscar`,
   SEARCH_TITLE: `Busca`,
   SEARCH_QUERY_LABEL: `Resultados para “{{query}}”`,
-  SEARCH_EMPTY_QUERY: `Digite um termo no campo de busca da barra superior.`,
   SEARCH_LOADING: `Buscando...`,
   SEARCH_FAILED: `Não foi possível realizar a busca.`,
   SEARCH_RETRY: `Tentar novamente`,
@@ -91,11 +83,9 @@ export const ptBRTranslations = {
   SEARCH_RESULTS_COUNT: `{{count}} resultados`,
   SEARCH_PROFILE: `Perfil`,
   SEARCH_COMMUNITY: `Comunidade`,
-  NAVIGATION_MENU: `Abrir menu de navegação`,
   NAVIGATION_COLLAPSE_MENU: `Recolher menu`,
   NAVIGATION_EXPAND_MENU: `Expandir menu`,
   NAVIGATION_ACCOUNT_MENU: `Abrir menu da conta`,
-  NAVIGATION_ACCOUNT: `Conta`,
   NAVIGATION_PROFILE: `Meu perfil`,
   NAVIGATION_MESSAGES: `Mensagens`,
   NAVIGATION_SIGNING_OUT: `Saindo…`,
@@ -110,39 +100,11 @@ export const ptBRTranslations = {
   HOME_ACTIVITY_TITLE: `Atualizações recentes`,
   HOME_ACTIVITY_LOAD_MORE: `Ver mais`,
   HOME_ACTIVITY_CREATED_COMMUNITY: `Criou a comunidade`,
-  HOME_ACTIVITY_DESCRIPTION:
-    `As 10 atualizações mais recentes das suas amizades, comunidades e publicações.`,
   HOME_ACTIVITY_EMPTY: `Ainda não há publicações ou atividades recentes.`,
-  HOME_ACTIVITY_PROFILE_PREFIX: `O perfil`,
-  HOME_ACTIVITY_FRIEND_LABEL: `Amizade`,
-  HOME_ACTIVITY_COMMUNITY_LABEL: `Comunidade`,
   HOME_ACTIVITY_FRIEND_CONNECTOR: `Conectou-se com`,
   HOME_ACTIVITY_COMMUNITY_OWNER: `É proprietário da comunidade`,
   HOME_ACTIVITY_COMMUNITY_MODERATOR: `É moderador na comunidade`,
   HOME_ACTIVITY_COMMUNITY_MEMBER: `Participa da comunidade`,
-  LANDING_NAVIGATION: `Navegação principal`,
-  LANDING_EYEBROW: `Seu espaço no Nexus`,
-  LANDING_TITLE: `Perfis, comunidades e conexões em um só lugar.`,
-  LANDING_DESCRIPTION:
-    `Crie diferentes perfis para representar quem você é, participe de comunidades e construa conexões em um espaço organizado por você.`,
-  LANDING_SIGNUP_CTA: `Criar minha conta`,
-  LANDING_SUMMARY_LABEL: `Uma conta. Várias possibilidades.`,
-  LANDING_SUMMARY_TITLE: `Você escolhe como quer estar presente.`,
-  LANDING_SUMMARY_DESCRIPTION:
-    `Separe seus contextos em perfis, encontre pessoas com interesses em comum e participe das comunidades que fazem sentido para você.`,
-  LANDING_FEATURES_TITLE: `Um espaço que se organiza ao seu redor`,
-  LANDING_FEATURE_PROFILES_TITLE: `Múltiplos perfis`,
-  LANDING_FEATURE_PROFILES_DESCRIPTION:
-    `Tenha mais de um perfil na mesma conta e escolha qual deles representa você em cada contexto.`,
-  LANDING_FEATURE_COMMUNITIES_TITLE: `Comunidades próprias`,
-  LANDING_FEATURE_COMMUNITIES_DESCRIPTION:
-    `Crie comunidades, participe de outras e organize membros com ferramentas de moderação.`,
-  LANDING_FEATURE_CONNECTIONS_TITLE: `Conexões e conversas`,
-  LANDING_FEATURE_CONNECTIONS_DESCRIPTION:
-    `Envie solicitações, gerencie suas conexões e deixe mensagens nos perfis.`,
-  LANDING_FOOTER_TEXT:
-    `Comece criando sua conta. Você pode configurar seus perfis depois.`,
-
   AUTH_SIGN_IN_TITLE: `Entrar`,
   AUTH_SIGN_IN_DESCRIPTION: `Informe os dados da sua conta para continuar.`,
   AUTH_SIGN_UP_TITLE: `Criar conta`,
@@ -173,7 +135,6 @@ export const ptBRTranslations = {
     `Acompanhe amizades, mensagens e atividades sem misturar seus contextos.`,
   AUTH_STORY_FOOTER:
     `Um espaço flexível, organizado pelos perfis e comunidades que você escolhe.`,
-  AUTH_BACK_TO_LANDING: `Voltar à página inicial`,
   ACTION_CANCEL: `Cancelar`,
   AUTH_SIGN_OUT: `Sair`,
   AUTH_PASSWORDS_MISMATCH: `As senhas não correspondem.`,
@@ -199,7 +160,6 @@ export const ptBRTranslations = {
   GETTING_STARTED_PROFILE_ABOUT: `Escreva uma breve descrição sobre você.`,
   GETTING_STARTED_CREATE_PROFILE: `Continuar para criar perfil`,
   PROFILE_EDIT: `Editar perfil`,
-  PROFILE_CHANGE_PICTURE: `Trocar a foto`,
   PROFILE_EDIT_DESCRIPTION: `Atualize as informações exibidas no seu perfil.`,
   PROFILE_UPDATE_ACTION: `Salvar alterações`,
   PROFILE_UPDATE_ERROR: `Não foi possível atualizar o perfil.`,
@@ -254,7 +214,6 @@ export const ptBRTranslations = {
   UPLOAD_FAILED: `Não foi possível enviar a imagem.`,
   UPLOAD_EMPTY: `Nenhuma imagem selecionada`,
   PROFILE_ABOUT_EMPTY: `Este perfil ainda não adicionou uma apresentação.`,
-  PROFILE_ABOUT_MAX_LENGTH: `Até 8.000 caracteres HTML.`,
   PROFILE_PICTURE_ALT: `Foto de perfil de {{name}}`,
   PROFILE_ERROR_URL_TAKEN: `Este endereço de perfil já está em uso.`,
   PROFILE_ERROR_INVALID:
@@ -266,20 +225,16 @@ export const ptBRTranslations = {
   PROFILE_ERROR_SESSION:
     `O perfil foi criado, mas a sessão não foi atualizada. Recarregue a página para sincronizar sua conta.`,
   HOME_TITLE: `Início`,
-  HOME_WELCOME: `Boas-vindas, {{name}}.`,
   HOME_PROFILES_TITLE: `Seus perfis`,
   MY_PROFILES_DESCRIPTION:
     `Gerencie os perfis vinculados à sua conta. Selecione, duplique ou exclua seus perfis.`,
   MY_PROFILES_NO_CURRENT_PROFILE:
     `Para aproveitar melhor o Nexus, selecione um perfil para acessar a página inicial e usar os recursos sociais.`,
   HOME_PROFILES_EMPTY: `Você ainda não criou nenhum perfil.`,
-  HOME_PROFILE_LINK: `Ver perfil`,
   HOME_CREATE_PROFILE: `Criar perfil`,
   HOME_CURRENT_PROFILE: `Perfil atual`,
   HOME_USE_PROFILE: `Usar este perfil`,
   PROFILE_TITLE: `Perfil`,
-  PROFILE_DESCRIPTION: `As informações públicas do seu perfil.`,
-  PROFILE_BACK_HOME: `Voltar ao início`,
   REQUEST_LOADING: `Carregando informações...`,
   REQUEST_FAILED: `Não foi possível carregar estas informações.`,
   REQUEST_RETRY: `Tentar novamente`,
@@ -294,12 +249,10 @@ export const ptBRTranslations = {
   RELATIONSHIP_REMOVE: `Remover da lista de amigos`,
   RELATIONSHIP_BLOCK: `Bloquear`,
   RELATIONSHIP_UNBLOCK: `Desbloquear`,
-  RELATIONSHIP_PENDING: `Solicitação pendente.`,
   RELATIONSHIP_FRIENDS_EMPTY: `Ainda não há conexões para exibir.`,
   RELATIONSHIP_FRIENDS_EMPTY_SEARCH: `Buscar perfis`,
   PROFILE_FRIENDS_TITLE: `Amigos`,
   PROFILE_FRIENDS_LINK: `Amigos`,
-  VIEW_ALL: `Ver todos`,
   COMMUNITY_EDIT: `Editar comunidade`,
   COMMUNITY_EDIT_DESCRIPTION:
     `Atualize as informações e a apresentação da comunidade.`,
@@ -329,13 +282,9 @@ export const ptBRTranslations = {
   COMMUNITY_PICTURE_LABEL: `Imagem da comunidade (opcional)`,
   COMMUNITY_ABOUT_LABEL: `Sobre a comunidade`,
   COMMUNITY_ABOUT_EMPTY: `Esta comunidade ainda não adicionou uma descrição.`,
-  COMMUNITY_ABOUT_MAX_LENGTH: `Até 8.000 caracteres HTML.`,
-  COMMUNITY_MEMBER_COUNT: `Membros`,
   COMMUNITY_ERROR_URL_TAKEN: `Este endereço de comunidade já está em uso.`,
   COMMUNITY_ERROR_INVALID:
     `Informe um nome e um endereço válido. A URL da imagem também deve ser válida quando preenchida.`,
-  COMMUNITY_ERROR_STORAGE:
-    `Não foi possível salvar a comunidade no armazenamento do navegador.`,
   COMMUNITY_ERROR_GENERIC: `Ocorreu um erro ao criar a comunidade.`,
   COMMUNITIES_TITLE: `Comunidades`,
   COMMUNITIES_CREATE: `Criar comunidade`,
@@ -345,20 +294,14 @@ export const ptBRTranslations = {
   COMMUNITY_MEMBERS_LINK: `Membros`,
   COMMUNITY_MEMBERS_TITLE: `Membros`,
   COMMUNITY_MEMBERS_EMPTY: `Esta comunidade ainda não tem conexões.`,
-  COMMUNITY_BACK_TO_PAGE: `Voltar à página`,
   COMMUNITY_JOIN: `Participar da comunidade`,
   COMMUNITY_ACCEPT: `Aceitar solicitação para participar`,
   COMMUNITY_LEAVE: `Sair da comunidade`,
-  COMMUNITY_BLOCK: `Bloquear comunidade`,
-  COMMUNITY_UNBLOCK: `Desbloquear comunidade`,
   RELATIONSHIP_CANCEL_REQUEST: `Cancelar solicitação`,
-  RELATIONSHIP_LEGACY_PENDING:
-    `Esta solicitação antiga não registra quem a enviou. Limpe-a para começar novamente.`,
   RELATIONSHIP_BLOCKED_BY_OTHER: `Este participante bloqueou você.`,
   RELATIONSHIP_LEGACY_BLOCKED:
     `Este bloqueio antigo não registra quem o aplicou. Limpe-o para começar novamente.`,
   RELATIONSHIP_CLEAR_LEGACY: `Limpar relacionamento`,
-  COMMUNITY_OWNER: `Proprietário da comunidade`,
   COMMUNITY_ERROR_OWNER_REQUIRED:
     `Selecione um dos seus perfis antes de criar uma comunidade.`,
   PROFILE_COMMUNITIES_LINK: `Comunidades`,
@@ -368,16 +311,11 @@ export const ptBRTranslations = {
     `Este perfil ainda não está conectado a nenhuma comunidade.`,
   COMMUNITY_ACCEPT_REQUEST: `Aceitar solicitação`,
   COMMUNITY_REJECT_REQUEST: `Recusar solicitação`,
-  COMMUNITY_REMOVE_MEMBER: `Remover membro`,
-  COMMUNITY_BLOCK_MEMBER: `Bloquear membro`,
-  COMMUNITY_UNBLOCK_MEMBER: `Desbloquear membro`,
   COMMUNITY_PENDING_REQUESTS: `Solicitações pendentes`,
   COMMUNITY_PENDING_COUNT: `{{count}} solicitações pendentes`,
   COMMUNITY_PENDING_ABOUT_NOTICE:
     `{{count}} solicitações pendentes de participação. Ver solicitações.`,
   COMMUNITY_MEMBERS_PENDING_EMPTY: `Não há solicitações pendentes.`,
-  COMMUNITY_BLOCKED_MEMBERS: `Perfis bloqueados`,
-  COMMUNITY_BLOCKED_MEMBERS_EMPTY: `Não há perfis bloqueados.`,
   COMMUNITY_MEMBERS_DESCRIPTION: `Membros e equipe da comunidade.`,
   COMMUNITY_TAB_ALL: `Todos os membros`,
   COMMUNITY_TAB_STAFF: `Equipe`,
@@ -401,7 +339,6 @@ export const ptBRTranslations = {
   PROFILE_MESSAGES_VISITOR_DESCRIPTION:
     `Você pode ver apenas as mensagens que enviou para este perfil.`,
   PROFILE_MESSAGES_COMPOSE_LABEL: `Escreva uma mensagem`,
-  PROFILE_MESSAGES_MAX_LENGTH: `Máximo de 8.000 caracteres HTML.`,
   PROFILE_MESSAGES_SEND: `Enviar mensagem`,
   PROFILE_MESSAGES_ERROR_INVALID:
     `Escreva uma mensagem com até 8.000 caracteres HTML.`,
@@ -423,9 +360,6 @@ export const ptBRTranslations = {
   PROFILE_MESSAGES_SIGN_IN: `Entre para enviar uma mensagem.`,
   PROFILE_MESSAGES_EMPTY: `Não há mensagens para exibir.`,
   PROFILE_MESSAGES_UNKNOWN_SENDER: `Perfil desconhecido`,
-  PROFILE_MESSAGES_SENDERS_ERROR:
-    `Não foi possível carregar os perfis de quem enviou as mensagens.`,
-
   TOAST_NOTIFICATIONS: `Notificações`,
   TOAST_ACTION_FAILED: `Não foi possível concluir a ação. Tente novamente.`,
   FORUM_PINNED: `Fixado`,
@@ -433,8 +367,6 @@ export const ptBRTranslations = {
     `Você só pode interagir com perfis e comunidades do mesmo tipo que o seu.`,
   TOAST_PROFILE_SWITCHED: `Perfil ativo alterado.`,
   TOAST_PROFILE_CREATED: `Perfil criado.`,
-  TOAST_PROFILE_CREATED_NOT_ACTIVE:
-    `Perfil criado, mas não foi possível ativá-lo. Atualize a sessão e tente novamente.`,
   TOAST_PROFILE_UPDATED: `Perfil atualizado.`,
   TOAST_COMMUNITY_CREATED: `Comunidade criada.`,
   TOAST_COMMUNITY_UPDATED: `Comunidade atualizada.`,
@@ -464,7 +396,6 @@ export const ptBRTranslations = {
   FORUM_PUBLISH_REPLY: `Publicar resposta`,
   FORUM_EMPTY: `Ainda não há discussões. Inicie o primeiro tópico.`,
   FORUM_REPLIES: `Respostas`,
-  FORUM_BACK: `Voltar ao fórum`,
   FORUM_PIN: `Fixar tópico`,
   FORUM_UNPIN: `Desafixar tópico`,
   FORUM_LOCK: `Bloquear respostas`,
@@ -484,7 +415,6 @@ export const ptBRTranslations = {
   LIST_SORT_ACTIVITY_ASC: `Atividade mais antiga`,
   LIST_SORT_NAME_ASC: `Nome (A–Z)`,
   LIST_SORT_NAME_DESC: `Nome (Z–A)`,
-  COMMUNITY_PENDING_EMPTY: `Não há solicitações pendentes.`,
   PAGINATION_LABEL: `Páginas da listagem`,
   PAGINATION_PREVIOUS: `Anterior`,
   PAGINATION_NEXT: `Próxima`,
