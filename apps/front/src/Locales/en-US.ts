@@ -225,8 +225,6 @@ export const enUSTranslations = {
   MY_PROFILES_DESCRIPTION: `Manage the profiles linked to your account. Create, edit, duplicate and delete your profiles.`,
   MY_PROFILES_OTHER_PROFILES: `Other profiles`,
   MY_PROFILES_CREATED_AT: `Created on {{date}}`,
-  MY_PROFILES_DESCRIPTION_UNUSED:
-    `Manage the profiles linked to your account. Select, duplicate, or delete your profiles.`,
   MY_PROFILES_NO_CURRENT_PROFILE:
     `For the best Nexus experience, select a profile to access your home page and social features.`,
   HOME_PROFILES_EMPTY: `You have not created any profiles yet.`,
