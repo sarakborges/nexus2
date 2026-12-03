@@ -36,6 +36,7 @@ export function ActionConfirmationModal({
         <div className="action-confirmation-modal__actions">
           <Button
             variation="secondary"
+            mobileFullWidth
             type="button"
             disabled={isConfirming}
             onClick={handleClose}
@@ -44,6 +45,7 @@ export function ActionConfirmationModal({
           </Button>
           <Button
             variation="cancel"
+            mobileFullWidth
             type="button"
             disabled={isConfirming}
             onClick={onConfirm}
