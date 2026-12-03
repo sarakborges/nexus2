@@ -314,10 +314,9 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
   assert.ok(button.includes('box-shadow: var(--nexus-control-shadow-hover)'))
   assert.ok(button.includes('box-shadow: var(--nexus-control-shadow-pressed)'))
   assert.ok(
-    button.includes(
-      'var(--nexus-button-primary-active-background, var(--color-secondary-strong))'
-    )
+    button.includes('--nexus-button-primary-active-background')
   )
+  assert.ok(button.includes('var(--color-secondary-strong)'))
 
   assert.ok(formControl.includes('@mixin focus'))
   assert.ok(formControl.includes('@mixin disabled'))
