@@ -3,6 +3,12 @@ const assert = require('node:assert/strict')
 const { test } = require('node:test')
 const { AuthController } = require('../dist/auth/auth.controller.js')
 
+function createAccessToken(payload) {
+  const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url')
+  return header + '.' + body + '.signature'
+}
+
 const user = {
   id: 'account-1',
   email: 'person@example.com',
@@ -47,6 +53,60 @@ function axiosFailure(status, message) {
     }
   })
 }
+
+
+test('session status reports a current access token without loading account information', () => {
+  const expiresAt = Date.now() + 60_000
+  const token = createAccessToken({
+    type: 'access',
+    exp: Math.floor(expiresAt / 1000)
+  })
+  const controller = createController(async () => {
+    throw new Error('Session status must not call the backend')
+  })
+
+  assert.deepEqual(
+    controller.getSessionStatus(
+      createRequest('nexus_access=' + encodeURIComponent(token))
+    ),
+    { valid: true, expiresAt: Math.floor(expiresAt / 1000) * 1000 }
+  )
+})
+
+test('session status rejects missing, malformed and expired access tokens', () => {
+  const controller = createController(async () => {
+    throw new Error('Session status must not call the backend')
+  })
+  const expiredToken = createAccessToken({
+    type: 'access',
+    exp: Math.floor(Date.now() / 1000) - 1
+  })
+  const wrongTokenType = createAccessToken({
+    type: 'refresh',
+    exp: Math.floor(Date.now() / 1000) + 60
+  })
+
+  assert.deepEqual(controller.getSessionStatus(createRequest('')), {
+    valid: false,
+    expiresAt: null
+  })
+  assert.deepEqual(
+    controller.getSessionStatus(createRequest('nexus_access=invalid')),
+    { valid: false, expiresAt: null }
+  )
+  assert.deepEqual(
+    controller.getSessionStatus(
+      createRequest('nexus_access=' + encodeURIComponent(expiredToken))
+    ),
+    { valid: false, expiresAt: null }
+  )
+  assert.deepEqual(
+    controller.getSessionStatus(
+      createRequest('nexus_access=' + encodeURIComponent(wrongTokenType))
+    ),
+    { valid: false, expiresAt: null }
+  )
+})
 
 test('refresh rotates cookies and returns the authenticated user', async () => {
   const controller = createController(async () => ({
