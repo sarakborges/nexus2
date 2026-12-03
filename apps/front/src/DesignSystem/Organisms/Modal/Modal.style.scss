@@ -37,34 +37,10 @@
     margin: 0;
   }
 
-  &__close.button {
+  &__close {
     position: absolute;
     top: 14px;
     right: 14px;
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    width: var(--nexus-icon-button-size, 40px);
-    height: var(--nexus-icon-button-size, 40px);
-    padding: 0;
-    border: 0;
-    border-radius: var(--nexus-control-radius);
-    background: transparent;
-    color: var(--color-neutral);
-    cursor: pointer;
-
-    &:hover {
-      background: var(--color-surface-raised);
-      color: var(--text-color);
-    }
-    &:focus-visible {
-      outline: 2px solid var(--color-primary-strong);
-      outline-offset: 2px;
-    }
-    svg {
-      width: var(--nexus-icon-size, 20px);
-      height: var(--nexus-icon-size, 20px);
-    }
   }
 }
 
@@ -82,7 +58,7 @@
       padding-right: var(--nexus-space-8, 40px);
     }
 
-    &__close.button {
+    &__close {
       top: 8px;
       right: 8px;
     }
