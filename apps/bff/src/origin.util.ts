@@ -3,6 +3,35 @@ import type { Request } from 'express'
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
 
+function configuredFrontendOrigins(): Set<string> {
+  const values = [
+    process.env.FRONTEND_ORIGINS,
+    process.env.FRONTEND_ORIGIN
+  ].filter((value): value is string => typeof value === 'string')
+    .flatMap(value => value.split(','))
+  const origins = new Set<string>()
+
+  for (const value of values) {
+    try {
+      const parsed = new URL(value.trim())
+      if (
+        ['http:', 'https:'].includes(parsed.protocol) &&
+        parsed.username.length === 0 &&
+        parsed.password.length === 0
+      ) origins.add(parsed.origin)
+    } catch {
+      // Invalid configured origins are not allow-list entries.
+    }
+  }
+
+  return origins
+}
+
+export function getAllowedFrontendOrigins(): string[] {
+  const configured = configuredFrontendOrigins()
+  return configured.size > 0 ? [...configured] : ['http://localhost:5173']
+}
+
 /**
  * SameSite=Lax does not block requests from a different origin on the same
  * site. Validate Origin for every unsafe browser-facing BFF request so a
@@ -32,14 +61,7 @@ export function assertSameOrigin(request: Request): void {
     throw new ForbiddenException('CSRF_ORIGIN_INVALID')
   }
 
-  const configuredOrigin = process.env.FRONTEND_ORIGIN?.trim()
-  if (configuredOrigin) {
-    try {
-      if (new URL(configuredOrigin).origin === origin.origin) return
-    } catch {
-      // An invalid configured origin is not an allow-list entry.
-    }
-  }
+  if (configuredFrontendOrigins().has(origin.origin)) return
 
   const host = request.headers.host
   const forwardedProtocol = request.headers['x-forwarded-proto']
