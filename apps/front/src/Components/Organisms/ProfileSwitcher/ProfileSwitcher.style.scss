@@ -5,19 +5,20 @@
     gap: var(--nexus-space-1);
   }
 
-  &__profile-toggle {
-    justify-content: flex-start;
-
-    > span {
-      flex: 1;
-    }
+  &__profile-toggle > span {
+    flex: 1;
   }
 
-  &__profile-toggle > svg,
   &__profile-chevron {
-    width: var(--nexus-icon-size, 20px);
-    height: var(--nexus-icon-size, 20px);
-    flex: 0 0 var(--nexus-icon-size, 20px);
+    margin-left: auto;
+  }
+
+  &__profile-current-check {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    margin-left: auto;
+    color: var(--color-primary-strong);
   }
 
   &__profile-chevron.is-open {
@@ -35,61 +36,6 @@
     border-left: var(--nexus-border-width, 2px) solid var(--color-border);
   }
 
-  &__profile-option.button {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: auto;
-    min-height: 42px;
-    gap: var(--nexus-space-2);
-    padding: var(--nexus-space-2);
-    border: 0;
-    border-radius: var(--nexus-card-radius);
-    background: transparent;
-    color: var(--text-color);
-    font: inherit;
-    font-size: 13px;
-    text-align: left;
-    cursor: pointer;
-
-    &:hover:not(:disabled) {
-      border: 0;
-      background: var(--color-background);
-    }
-
-    &:disabled {
-      cursor: wait;
-      opacity: 0.6;
-    }
-
-    > svg {
-      width: 15px;
-      height: 15px;
-      flex: 0 0 15px;
-      margin-left: auto;
-      color: var(--color-primary-strong);
-    }
-  }
-
-  &__profile-avatar {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    flex: 0 0 28px;
-    overflow: hidden;
-    border: var(--nexus-border-width, 2px) solid var(--color-border);
-    background: var(--avatar-background);
-    color: var(--avatar-fallback-color);
-    font-size: 12px;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
   &__profile-name {
     overflow: hidden;
     flex: 1;
@@ -102,26 +48,6 @@
     color: var(--color-neutral);
     font-size: 12px;
     line-height: 1.4;
-
-    .floating-navigation__profile-retry.button {
-      display: block;
-      width: fit-content;
-      height: auto;
-      min-height: 0;
-      padding: var(--nexus-space-1) 0;
-      border: 0;
-      background: transparent;
-      color: var(--color-primary-weak);
-      font: inherit;
-      text-decoration: underline;
-      cursor: pointer;
-
-      &:hover:not(:disabled) {
-        border: 0;
-        background: transparent;
-        text-decoration-thickness: 2px;
-      }
-    }
 
     &--error {
       color: var(--color-error, #b42318);
