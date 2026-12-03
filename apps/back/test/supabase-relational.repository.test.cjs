@@ -1694,6 +1694,7 @@ test('reads community member and pending lists through their targeted RPCs', asy
   const calls = []
   const page = {
     items: [],
+    currentProfile: null,
     page: 1,
     pageSize: 20,
     totalItems: 0,
