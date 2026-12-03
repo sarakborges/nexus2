@@ -20,7 +20,7 @@ export async function getProfiles(
 export async function getOwnedProfiles(
   params: PaginationParams = {}
 ): Promise<OwnedProfilesPage> {
-  const { data } = await api.get<PaginatedResult<Profile>>('/profiles/owned', {
+  const { data } = await api.get<OwnedProfilesPage>('/profiles/owned', {
     params
   })
   return data

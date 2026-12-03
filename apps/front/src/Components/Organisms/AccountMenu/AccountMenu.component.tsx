@@ -8,7 +8,6 @@ import {
   FiSliders,
   FiTrash2,
   FiUser,
-  FiUserPlus,
   FiUsers
 } from 'react-icons/fi'
 

@@ -741,13 +741,13 @@ test('community page and member directory styles use component-scoped BEM nestin
   )
 })
 
-test('Nexus card tokens are consumed by card components instead of global selector overrides', () => {
+test('Nexus card and appearance shadow tokens are consumed by card components', () => {
   const theme = readFileSync(
     path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'),
     'utf8'
   )
-  const mainTheme = readFileSync(
-    path.join(sourceRoot, 'Assets/Themes/main.theme.css'),
+  const lightTheme = readFileSync(
+    path.join(sourceRoot, 'Assets/Themes/light.theme.css'),
     'utf8'
   )
   const darkTheme = readFileSync(
@@ -762,12 +762,22 @@ test('Nexus card tokens are consumed by card components instead of global select
     'Components/Organisms/ProfileMessageComposer/ProfileMessageComposer.style.scss',
     'Components/Molecules/ProfileMessageItem/ProfileMessageItem.style.scss'
   ]
+  const appearanceTokens = [
+    '--nexus-card-shadow',
+    '--nexus-menu-shadow',
+    '--nexus-navigation-shadow',
+    '--nexus-control-shadow-hover',
+    '--nexus-control-shadow-pressed',
+    '--nexus-accent-glow'
+  ]
 
   assert.ok(theme.includes('--nexus-card-background:'))
-  assert.ok(
-    mainTheme.includes('--nexus-card-shadow: 0 8px 18px rgb(0 0 0 / 38%)')
-  )
-  assert.equal(darkTheme.includes('--nexus-card-shadow:'), false)
+
+  for (const token of appearanceTokens) {
+    assert.ok(theme.includes(token + ':'))
+    assert.ok(lightTheme.includes(token + ':'))
+    assert.ok(darkTheme.includes(token + ':'))
+  }
 
   for (const file of cardStyles) {
     const styles = readFileSync(path.join(sourceRoot, file), 'utf8')
