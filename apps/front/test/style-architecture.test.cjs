@@ -386,7 +386,7 @@ test('Nexus theme contains no unconsumed tokens or obsolete auth-card selectors'
 
 test('entity directory styles are nested under the owning AccountCard block', () => {
   const styles = readFileSync(
-    path.join(sourceRoot, 'Components/Organisms/EntityDirectoryGrid/EntityDirectoryGrid.style.scss'),
+    path.join(sourceRoot, 'Components/Atoms/AccountCard/AccountCard.style.scss'),
     'utf8'
   )
 
