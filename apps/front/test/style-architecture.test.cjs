@@ -168,21 +168,28 @@ test('application components are referenced outside their own files and barrels'
   assert.deepEqual(orphanedComponents, [])
 })
 
-test('component-owned style sheets are imported by their owning component', () => {
+test('every component and page style sheet is imported by its owner', () => {
   const unimportedStyles = styleFiles
     .filter((file) => file.endsWith('.style.scss'))
     .filter((file) => {
       const componentDirectory = path.dirname(file)
       const componentName = path.basename(componentDirectory)
-      const componentPath = path.join(
-        componentDirectory,
-        componentName + '.component.tsx'
+      const ownerCandidates = [
+        path.join(
+          componentDirectory,
+          componentName + '.component.tsx'
+        ),
+        path.join(componentDirectory, 'index.tsx'),
+        path.join(componentDirectory, componentName + '.tsx')
+      ]
+      const ownerPath = ownerCandidates.find((candidate) =>
+        existsSync(candidate)
       )
 
-      if (!existsSync(componentPath)) return false
+      if (!ownerPath) return true
 
-      const component = readFileSync(componentPath, 'utf8')
-      return !component.includes(path.basename(file))
+      const owner = readFileSync(ownerPath, 'utf8')
+      return !owner.includes(path.basename(file))
     })
     .map((file) => path.relative(sourceRoot, file))
 
