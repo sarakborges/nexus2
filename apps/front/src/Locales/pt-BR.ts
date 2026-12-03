@@ -75,7 +75,7 @@ export const ptBRTranslations = {
   THEME_DARK: 'Escuro',
   NAVIGATION_LABEL: 'Navegação principal',
   NAVIGATION_MY_PROFILES: 'Meus perfis',
-  SEARCH_PLACEHOLDER: 'Buscar perfis e comunidades',
+  SEARCH_PLACEHOLDER: 'Insira sua busca',
   SEARCH_SCOPE_LABEL: 'Buscar em',
   SEARCH_SCOPE_ALL: 'Tudo',
   SEARCH_SCOPE_PROFILES: 'Perfis',
