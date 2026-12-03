@@ -50,7 +50,7 @@ export function CommunitySidebar({
           Icon: FiMessageCircle,
           isActive: active === 'forum'
         }
-      ]}}
+      ]}
     />
   )
 }

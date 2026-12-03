@@ -56,7 +56,7 @@ export function ProfileSidebar({
           Icon: FiGlobe,
           isActive: active === 'communities'
         }
-      ]}}
+      ]}
     />
   )
 }
