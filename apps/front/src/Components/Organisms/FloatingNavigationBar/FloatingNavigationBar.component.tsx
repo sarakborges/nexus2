@@ -99,6 +99,7 @@ export function FloatingNavigationBar({
           <Button
             variation="transparent"
             className="floating-navigation__account-trigger"
+            variation="toolbar"
             type="button"
             aria-label={t('NAVIGATION_ACCOUNT_MENU')}
             aria-expanded={activePanel === 'account'}
@@ -128,6 +129,7 @@ export function FloatingNavigationBar({
         <Button
           variation="transparent"
           className="floating-navigation__sidebar-backdrop"
+          variation="backdrop"
           type="button"
           aria-label={t('SETTINGS_CLOSE')}
           onClick={() => {
@@ -152,6 +154,7 @@ export function FloatingNavigationBar({
         <Button
           variation="transparent"
           className="floating-navigation__sidebar-toggle"
+          variation="navigation"
           type="button"
           aria-label={
             isSidebarCollapsed
