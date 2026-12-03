@@ -134,7 +134,10 @@ export type AuthMeResponse = {
   activityCursor: ActivityFeedCursor | null
   hasMoreActivities: boolean
 }
-export type AuthSession = AuthMeResponse & { authenticatedAt: number }
+export type AuthSession = AuthMeResponse & {
+  authenticatedAt: number
+  accessTokenExpiresAt: number
+}
 export type SignInCredentials = { email: string; password: string }
 export type SignUpCredentials = SignInCredentials
 export type UserPreferences = {
