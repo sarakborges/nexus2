@@ -1,33 +1,4 @@
 .floating-navigation {
-  &__notification-trigger.button {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--nexus-card-radius);
-    background: transparent;
-    color: var(--text-color);
-    cursor: pointer;
-
-    &:hover {
-      background: var(--color-background);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary-strong);
-      outline-offset: 2px;
-    }
-
-    svg {
-      width: var(--nexus-icon-size, 20px);
-      height: var(--nexus-icon-size, 20px);
-    }
-  }
-
   &__notification-count {
     position: absolute;
     top: 1px;
