@@ -41,25 +41,10 @@ const legacyFontSizes: Record<string, string> = {
 }
 
 const allowedFontFamilies = new Map([
-  ['arial', 'Arial'],
-  ['verdana', 'Verdana'],
-  ['georgia', 'Georgia'],
-  ['times new roman', 'Times New Roman'],
-  ['courier new', 'Courier New'],
-  ['trebuchet ms', 'Trebuchet MS'],
   ['serif', 'serif'],
   ['sans-serif', 'sans-serif'],
   ['monospace', 'monospace'],
-  ['cursive', 'cursive'],
-  ['fantasy', 'fantasy'],
-  ['system-ui', 'system-ui'],
-  ['ui-serif', 'ui-serif'],
-  ['ui-sans-serif', 'ui-sans-serif'],
-  ['ui-monospace', 'ui-monospace'],
-  ['ui-rounded', 'ui-rounded'],
-  ['emoji', 'emoji'],
-  ['math', 'math'],
-  ['fangsong', 'fangsong']
+  ['cursive', 'cursive']
 ])
 
 const sanitizerOptions: sanitizeHtml.IOptions = {

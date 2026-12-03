@@ -53,7 +53,6 @@ export function AvatarUploadField({
           size="compact"
           mobileFullWidth
           type="button"
-          variation="secondary"
           disabled={busy}
           onClick={() => inputRef.current?.click()}
         >

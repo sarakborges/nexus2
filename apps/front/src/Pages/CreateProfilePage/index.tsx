@@ -7,6 +7,8 @@ import { PreferenceSelector } from '@/Components/Organisms/PreferenceSelector'
 import { EntityFormPageLayout } from '@/Components/Templates/EntityFormPageLayout'
 import { useTranslations } from '@/Hooks/Language'
 
+import './CreateProfilePage.style.scss'
+
 export function CreateProfilePage() {
   const { t } = useTranslations()
   const profileTypes = [
@@ -83,15 +85,17 @@ export function CreateProfilePage() {
         submitLabel={t('CREATE_PROFILE_ACTION')}
       >
         <PreferenceSelector title={t('PROFILE_TYPE_LABEL')}>
-          {profileTypes.map((option) => (
-            <PreferenceOption
-              key={option.value}
-              label={option.label}
-              description={option.description}
-              isSelected={type === option.value}
-              onSelect={() => setType(option.value)}
-            />
-          ))}
+          <main className="create-profile-page__preference-selector-main">
+            {profileTypes.map((option) => (
+              <PreferenceOption
+                key={option.value}
+                label={option.label}
+                description={option.description}
+                isSelected={type === option.value}
+                onSelect={() => setType(option.value)}
+              />
+            ))}
+          </main>
         </PreferenceSelector>
       </EntityEditorForm>
     </EntityFormPageLayout>

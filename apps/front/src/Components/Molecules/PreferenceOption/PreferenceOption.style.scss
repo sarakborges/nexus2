@@ -45,14 +45,13 @@
     width: 14px;
     height: 14px;
     flex: 0 0 14px;
-    color: var(--color-primary-weak);
   }
 
   &--selected {
     border-color: var(--color-primary-strong);
     background: color-mix(
       in srgb,
-      var(--color-primary) 12%,
+      var(--color-primary) 30%,
       var(--color-surface)
     );
   }

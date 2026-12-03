@@ -4,6 +4,8 @@ import { PreferenceOption } from '@/Components/Molecules/PreferenceOption'
 import { PreferenceSelector } from '@/Components/Organisms/PreferenceSelector'
 import { useTranslations } from '@/Hooks/Language'
 
+import './CommunityPrivacySelector.style.scss'
+
 export function CommunityPrivacySelector({
   value,
   onChange
@@ -30,15 +32,17 @@ export function CommunityPrivacySelector({
 
   return (
     <PreferenceSelector title={t('COMMUNITY_PRIVACY_LABEL')}>
-      {options.map((option) => (
-        <PreferenceOption
-          key={option.value}
-          label={option.label}
-          description={option.description}
-          isSelected={value === option.value}
-          onSelect={() => onChange(option.value)}
-        />
-      ))}
+      <main className="community-privacy-selector__main">
+        {options.map((option) => (
+          <PreferenceOption
+            key={option.value}
+            label={option.label}
+            description={option.description}
+            isSelected={value === option.value}
+            onSelect={() => onChange(option.value)}
+          />
+        ))}
+      </main>
     </PreferenceSelector>
   )
 }

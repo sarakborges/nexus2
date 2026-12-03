@@ -14,16 +14,7 @@ const CSS_GENERIC_FONT_FAMILIES = [
   'serif',
   'sans-serif',
   'monospace',
-  'cursive',
-  'fantasy',
-  'system-ui',
-  'ui-serif',
-  'ui-sans-serif',
-  'ui-monospace',
-  'ui-rounded',
-  'emoji',
-  'math',
-  'fangsong'
+  'cursive'
 ] as const
 
 export function RichTextToolbar({
