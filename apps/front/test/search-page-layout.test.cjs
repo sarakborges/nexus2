@@ -97,3 +97,42 @@ test('profile and community discovery links use readable segmented search URLs',
     assert.doesNotMatch(source, /ROUTES\.search\?scope=/, page.path)
   }
 })
+
+test('search item styles are owned by the item and not overridden by the results panel', () => {
+  const panelStyles = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Organisms/SearchResultsPanel/SearchResultsPanel.style.scss'
+    ),
+    'utf8'
+  )
+  const itemStyles = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Molecules/SearchResultItem/SearchResultItem.style.scss'
+    ),
+    'utf8'
+  )
+  const searchForm = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Molecules/FloatingNavigationSearch/FloatingNavigationSearch.component.tsx'
+    ),
+    'utf8'
+  )
+  const searchFormStyles = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Molecules/FloatingNavigationSearch/FloatingNavigationSearch.style.scss'
+    ),
+    'utf8'
+  )
+
+  assert.equal(panelStyles.includes('.search-result'), false)
+  assert.ok(itemStyles.includes('&__avatar'))
+  assert.ok(itemStyles.includes('object-fit: contain'))
+  assert.ok(itemStyles.includes('&__name'))
+  assert.ok(searchForm.includes("variant = 'navigation'"))
+  assert.ok(searchForm.includes('floating-navigation__search-form--page'))
+  assert.ok(searchFormStyles.includes('.floating-navigation__search-form--page'))
+})
