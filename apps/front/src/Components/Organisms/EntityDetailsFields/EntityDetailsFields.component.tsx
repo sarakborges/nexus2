@@ -4,10 +4,11 @@ import type {
   EntityDetailsFieldsProps
 } from './EntityDetailsFields.types'
 
+import { FiHelpCircle } from 'react-icons/fi'
+
 import { AvatarUploadField } from '@/Components/Molecules/AvatarUploadField'
-import { HelpTooltip } from '@/Components/Molecules/HelpTooltip'
 import { RichTextComposerField } from '@/Components/Organisms/RichTextComposerField'
-import { FormField } from '@/DesignSystem'
+import { FormField, Tooltip } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 
 const FIELD_CONFIG: Record<EntityDetailsEntity, EntityDetailsFieldConfig> = {
@@ -84,10 +85,12 @@ export function EntityDetailsFields({
           label={t(config.urlLabel)}
           labelAccessory={
             entity === 'profile' ? (
-              <HelpTooltip
+              <Tooltip
                 label={t('FIELD_HELP_LABEL')}
                 content={t(config.urlHelp)}
-              />
+              >
+                <FiHelpCircle aria-hidden="true" />
+              </Tooltip>
             ) : undefined
           }
           type="text"
