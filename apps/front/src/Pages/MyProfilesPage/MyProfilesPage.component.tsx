@@ -1,6 +1,5 @@
 import { useMyProfilesPage } from './useMyProfilesPage'
 
-import { AccountCard } from '@/Components/Atoms/AccountCard'
 import { ActionConfirmationModal } from '@/Components/Molecules/ActionConfirmationModal'
 import { ProfileListEntry } from '@/Components/Molecules/ProfileListEntry'
 import { Pagination } from '@/Components/Molecules/Pagination'
@@ -66,7 +65,7 @@ export function MyProfilesPage() {
           </ButtonLink>
         </header>
 
-        <AccountCard className="my-profiles-page">
+        <div className="my-profiles-page">
           {!currentProfileId && profiles.length > 0 && (
             <p className="my-profiles-page__notice" role="status">
               {t('MY_PROFILES_NO_CURRENT_PROFILE')}
@@ -127,7 +126,7 @@ export function MyProfilesPage() {
               onPageChange={setPage}
             />
           )}
-        </AccountCard>
+        </div>
       </div>
 
       <ActionConfirmationModal
