@@ -9,12 +9,11 @@ import { useAuthSession } from '@/Hooks/Auth'
 export function AuthenticatedRoute() {
   const authQuery = useAuthSession()
   const session = authQuery.data ?? null
-  const hasValidAccessToken = Boolean(session && !authQuery.isStale)
+  const hasAuthenticatedSession = Boolean(session)
   const isInitialized = authQuery.isFetched
-  const initializationError =
-    authQuery.isError && (!hasValidAccessToken || authQuery.isStale)
+  const initializationError = authQuery.isError && !hasAuthenticatedSession
 
-  if (!isInitialized || (authQuery.isFetching && authQuery.isStale)) {
+  if (!isInitialized && !hasAuthenticatedSession) {
     return <RouteLoadingState />
   }
 
@@ -22,5 +21,5 @@ export function AuthenticatedRoute() {
     return <RouteSessionErrorState onRetry={() => void authQuery.refetch()} />
   }
 
-  return hasValidAccessToken ? <Outlet /> : <Navigate to={ROUTES.signIn} replace />
+  return hasAuthenticatedSession ? <Outlet /> : <Navigate to={ROUTES.signIn} replace />
 }
