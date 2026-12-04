@@ -6,11 +6,12 @@
   background: var(--color-surface);
 
   &__link {
-    display: flex;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--nexus-space-4, 16px);
+    gap: var(--nexus-space-4);
     min-width: 0;
-    padding: var(--nexus-space-4, 16px);
+    padding: var(--nexus-space-4);
     color: inherit;
     text-decoration: none;
     transition: none;
@@ -32,7 +33,6 @@
     width: max-content;
     max-width: 76px;
     max-height: 76px;
-    flex: 0 0 76px;
     border: var(--nexus-border-width, 2px) solid var(--color-border);
     border-radius: var(--avatar-shape-radius);
     background: var(--avatar-background);
@@ -62,8 +62,7 @@
     display: grid;
     align-content: center;
     justify-items: start;
-    gap: var(--nexus-space-1, 4px);
-    flex: 1;
+    gap: var(--nexus-space-1);
     min-width: 0;
   }
 
@@ -75,8 +74,7 @@
     overflow-wrap: anywhere;
   }
 
-  &__address,
-  &__kind {
+  &__address {
     color: var(--color-neutral);
     font-size: 12px;
     overflow-wrap: anywhere;
@@ -94,15 +92,20 @@
   }
 
   &__kind {
-    flex: 0 0 auto;
     align-self: center;
+    color: var(--color-neutral);
+    font-size: 12px;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 1040px) {
+    &__link {
+      grid-template-columns: 68px minmax(0, 1fr) auto;
+    }
+
     &__avatar {
       max-width: 68px;
       max-height: 68px;
-      flex-basis: 68px;
 
       img {
         max-width: 68px;
@@ -118,15 +121,15 @@
 
   @media (max-width: 680px) {
     &__link {
-      align-items: flex-start;
-      gap: var(--nexus-space-3, 12px);
-      padding: var(--nexus-space-3, 12px);
+      grid-template-columns: 56px minmax(0, 1fr);
+      align-items: start;
+      gap: var(--nexus-space-3);
+      padding: var(--nexus-space-3);
     }
 
     &__avatar {
       max-width: 56px;
       max-height: 56px;
-      flex-basis: 56px;
 
       img {
         max-width: 56px;
