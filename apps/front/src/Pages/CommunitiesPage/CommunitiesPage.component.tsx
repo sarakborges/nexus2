@@ -90,7 +90,7 @@ export function CommunitiesPage() {
         isSuccess={communitiesPageQuery.isSuccess}
         emptyMessage={t('COMMUNITIES_EMPTY')}
         emptyAction={
-          <Link to={`${ROUTES.search}?scope=communities`}>
+          <Link to={`${ROUTES.search}/communities/1`}>
             {t('COMMUNITIES_EMPTY_SEARCH')}
           </Link>
         }
