@@ -222,6 +222,7 @@ export const enUSTranslations = {
   MY_PROFILES_OTHER_PROFILES: `Other profiles`,
   MY_PROFILES_SET_CURRENT: `Set as active`,
   MY_PROFILES_CREATED_AT: `Created on {{date}}`,
+  MY_PROFILES_LAST_ACTIVITY: `Last active on {{date}}`,
   MY_PROFILES_NO_CURRENT_PROFILE:
     `For the best Nexus experience, select a profile to access your home page and social features.`,
   HOME_PROFILES_EMPTY: `You have not created any profiles yet.`,
