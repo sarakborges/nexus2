@@ -1,5 +1,5 @@
 import type { UseSearchPageResult } from './useSearchPage.types'
-import type { SearchScope } from '@nexus/common'
+import type { ListSort, SearchScope } from '@nexus/common'
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '@nexus/common'
 import { useQuery } from '@tanstack/react-query'
 
