@@ -43,7 +43,7 @@ export function NotificationsMenu({
       isOpen={isOpen}
       trigger={
         <Button
-          variation="icon"
+          variation="icon-transparent"
           type="button"
           aria-label={t('NOTIFICATIONS_BUTTON')}
           aria-expanded={isOpen}
