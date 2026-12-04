@@ -45,6 +45,11 @@
     width: 14px;
     height: 14px;
     flex: 0 0 14px;
+    visibility: hidden;
+  }
+
+  &--selected &__selected-icon {
+    visibility: visible;
   }
 
   &--selected {
