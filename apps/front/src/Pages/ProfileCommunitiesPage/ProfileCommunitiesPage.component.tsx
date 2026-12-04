@@ -97,7 +97,7 @@ export function ProfileCommunitiesPage() {
         emptyMessage={t('PROFILE_COMMUNITIES_EMPTY')}
         emptyAction={
           isOwner ? (
-            <Link to={`${ROUTES.search}?scope=communities`}>
+            <Link to={`${ROUTES.search}/communities/1`}>
               {t('PROFILE_COMMUNITIES_DISCOVER')}
             </Link>
           ) : undefined
