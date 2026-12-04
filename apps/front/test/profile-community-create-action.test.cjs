@@ -9,7 +9,7 @@ function readSource(relativePath) {
   return fs.readFileSync(path.join(sourceRoot, relativePath), 'utf8')
 }
 
-test('community creation is only linked from an owned profile community list', () => {
+test('community creation is available from the account menu and owned profile community list', () => {
   const account = readSource(
     'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
   )
@@ -17,10 +17,10 @@ test('community creation is only linked from an owned profile community list', (
     'Pages/ProfileCommunitiesPage/ProfileCommunitiesPage.component.tsx'
   )
 
-  assert.doesNotMatch(
-    account,
-    /create-community|ROUTES\.createCommunity|COMMUNITIES_CREATE/
-  )
+  assert.ok(account.includes("key: 'create-community'"))
+  assert.ok(account.includes('to: ROUTES.createCommunity'))
+  assert.ok(account.includes('state: { ownerProfileId: currentProfile.id }'))
+  assert.ok(account.includes("label: t('COMMUNITIES_CREATE')"))
 
   const ownerActionStart = communities.indexOf('{isOwner && (')
   const ownerActionEnd = communities.indexOf('\n            )}', ownerActionStart)
