@@ -37,7 +37,6 @@ type AccountMenuActionItem = {
   Icon: IconType
   onSelect: () => void
   disabled?: boolean
-  isDanger?: boolean
 }
 
 type AccountMenuItem = AccountMenuLinkItem | AccountMenuActionItem
@@ -55,39 +54,38 @@ export function AccountMenu({
   onClose
 }: AccountMenuProps) {
   const { t } = useTranslations()
-  const sections: AccountMenuItem[][] = []
 
-  if (currentProfile) {
-    sections.push([
-      {
-        kind: 'link',
-        key: 'edit-profile',
-        to: ROUTES.profile + '/' + currentProfile.url + '/edit',
-        label: t('PROFILE_EDIT'),
-        Icon: FiEdit3
-      },
-      {
-        kind: 'link',
-        key: 'create-community',
-        to: ROUTES.createCommunity,
-        state: { ownerProfileId: currentProfile.id },
-        label: t('COMMUNITIES_CREATE'),
-        Icon: FiGlobe
-      },
-      {
-        kind: 'action',
-        key: 'profile-settings',
-        label: t('PROFILE_SETTINGS_TITLE'),
-        Icon: FiSliders,
-        onSelect: () => {
-          onClose()
-          onOpenProfileSettings()
+  const profileActions: AccountMenuItem[] = currentProfile
+    ? [
+        {
+          kind: 'link',
+          key: 'edit-profile',
+          to: ROUTES.profile + '/' + currentProfile.url + '/edit',
+          label: t('PROFILE_EDIT'),
+          Icon: FiEdit3
+        },
+        {
+          kind: 'link',
+          key: 'create-community',
+          to: ROUTES.createCommunity,
+          state: { ownerProfileId: currentProfile.id },
+          label: t('COMMUNITIES_CREATE'),
+          Icon: FiGlobe
+        },
+        {
+          kind: 'action',
+          key: 'profile-settings',
+          label: t('PROFILE_SETTINGS_TITLE'),
+          Icon: FiSliders,
+          onSelect: () => {
+            onClose()
+            onOpenProfileSettings()
+          }
         }
-      }
-    ])
-  }
+      ]
+    : []
 
-  sections.push([
+  const accountActions: AccountMenuItem[] = [
     {
       kind: 'link',
       key: 'my-profiles',
@@ -111,15 +109,20 @@ export function AccountMenu({
         onClose()
         onOpenSettings()
       }
-    },
+    }
+  ]
+
+  const dangerActions: AccountMenuActionItem[] = [
     {
       kind: 'action',
       key: 'delete-account',
       label: t('ACCOUNT_DELETE'),
       Icon: FiTrash2,
       disabled: isDeletingAccount,
-      isDanger: true,
-      onSelect: onRequestDeleteAccount
+      onSelect: () => {
+        onClose()
+        onRequestDeleteAccount()
+      }
     },
     {
       kind: 'action',
@@ -127,10 +130,50 @@ export function AccountMenu({
       label: isSigningOut ? t('NAVIGATION_SIGNING_OUT') : t('AUTH_SIGN_OUT'),
       Icon: FiLogOut,
       disabled: isSigningOut,
-      isDanger: true,
-      onSelect: onSignOut
+      onSelect: () => {
+        onClose()
+        onSignOut()
+      }
     }
-  ])
+  ]
+
+  const renderItems = (items: AccountMenuItem[], danger = false) =>
+    items.map((item) => {
+      const content = (
+        <>
+          <item.Icon aria-hidden="true" />
+          <span>{item.label}</span>
+        </>
+      )
+
+      if (item.kind === 'link') {
+        return (
+          <ButtonLink
+            key={item.key}
+            variation="menu"
+            to={item.to}
+            state={item.state}
+            role="menuitem"
+            onClick={onClose}
+          >
+            {content}
+          </ButtonLink>
+        )
+      }
+
+      return (
+        <Button
+          key={item.key}
+          variation={danger ? 'menu-danger' : 'menu'}
+          type="button"
+          role="menuitem"
+          disabled={item.disabled}
+          onClick={item.onSelect}
+        >
+          {content}
+        </Button>
+      )
+    })
 
   return (
     <FloatingNavigationMenu
@@ -172,49 +215,63 @@ export function AccountMenu({
         role="menu"
         aria-label={t('NAVIGATION_ACCOUNT_MENU')}
       >
-        {sections.map((section, sectionIndex) => (
-          <div
-            className="account-menu__section"
-            key={`section-${sectionIndex}`}
+        <div className="account-menu__categories">
+          {currentProfile && (
+            <section
+              className="account-menu__category account-menu__category--profile"
+              aria-labelledby="account-menu-profile-heading"
+            >
+              <h2
+                className="account-menu__category-title"
+                id="account-menu-profile-heading"
+              >
+                {t('ACCOUNT_MENU_PROFILE_ACTIONS')}
+              </h2>
+              <div className="account-menu__profile-content">
+                <div className="account-menu__profile-picture">
+                  <IdentityAvatar
+                    className="account-menu__profile-avatar"
+                    name={currentProfile.name}
+                    picture={currentProfile.picture}
+                  />
+                </div>
+                <div className="account-menu__profile-details">
+                  <div className="account-menu__profile-identity">
+                    <strong>{currentProfile.name}</strong>
+                    <span>@{currentProfile.url}</span>
+                  </div>
+                  <div className="account-menu__profile-actions">
+                    {renderItems(profileActions)}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          <section
+            className="account-menu__category account-menu__category--account"
+            aria-labelledby="account-menu-account-heading"
           >
-            {section.map((item) => {
-              const content = (
-                <>
-                  <item.Icon aria-hidden="true" />
-                  <span>{item.label}</span>
-                </>
-              )
+            <h2
+              className="account-menu__category-title"
+              id="account-menu-account-heading"
+            >
+              {t('ACCOUNT_MENU_ACCOUNT_ACTIONS')}
+            </h2>
+            <div className="account-menu__actions">
+              {renderItems(accountActions)}
+            </div>
+          </section>
 
-              if (item.kind === 'link') {
-                return (
-                  <ButtonLink
-                    key={item.key}
-                    variation="menu"
-                    to={item.to}
-                    state={item.state}
-                    role="menuitem"
-                    onClick={onClose}
-                  >
-                    {content}
-                  </ButtonLink>
-                )
-              }
-
-              return (
-                <Button
-                  key={item.key}
-                  variation={item.isDanger ? 'menu-danger' : 'menu'}
-                  type="button"
-                  role="menuitem"
-                  disabled={item.disabled}
-                  onClick={item.onSelect}
-                >
-                  {content}
-                </Button>
-              )
-            })}
-          </div>
-        ))}
+          <section
+            className="account-menu__category account-menu__category--danger"
+            aria-label={t('ACCOUNT_DELETE')}
+          >
+            <div className="account-menu__actions">
+              {renderItems(dangerActions, true)}
+            </div>
+          </section>
+        </div>
       </div>
     </FloatingNavigationMenu>
   )
