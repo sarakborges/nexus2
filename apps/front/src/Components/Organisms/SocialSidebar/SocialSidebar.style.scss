@@ -128,9 +128,10 @@
     }
 
     &:hover,
+    &:focus-visible,
     &[aria-current='page'] {
-      background: var(--color-background);
-      color: var(--color-primary-weak);
+      background: var(--color-primary);
+      color: #fff;
       text-decoration: none;
 
       svg {
