@@ -84,14 +84,14 @@ export function EntityDetailsFields({
           id={`${entity}-url`}
           label={t(config.urlLabel)}
           labelAccessory={
-            entity === 'profile' ? (
+            (
               <Tooltip
                 label={t('FIELD_HELP_LABEL')}
                 content={t(config.urlHelp)}
               >
                 <FiHelpCircle aria-hidden="true" />
               </Tooltip>
-            ) : undefined
+            )
           }
           type="text"
           placeholder={t(config.urlPlaceholder)}
