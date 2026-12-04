@@ -34,7 +34,7 @@ export function RichTextEditor({
   return (
     <div className="rich-text-editor" data-editor-id={id}>
       {isHtmlMode ? (
-        <div className="rich-text-editor__html-mode">
+        <div className="rich-text-editor__html-mode rich-text-editor__surface">
           <header className="rich-text-editor__html-toolbar">
             <span>
               <strong>{t('RICH_TEXT_HTML')}</strong>
@@ -72,7 +72,9 @@ export function RichTextEditor({
             value={value}
             onChange={(event) => handleChange(event.target.value)}
             placeholder={placeholder}
-            containerProps={{ className: 'rich-text-editor__container' }}
+            containerProps={{
+              className: 'rich-text-editor__container rich-text-editor__surface'
+            }}
           >
             <RichTextToolbar
               imageButtonLabel={imageButtonLabel}
