@@ -230,3 +230,33 @@ test('allows negative margins but rejects negative padding and executable CSS va
   )
   assert.match(clean, /Safe text/)
 })
+
+test('preserves grid shorthand and logical border variants', () => {
+  const clean = sanitizeRichText(
+    '<div style="' +
+      'grid:auto-flow / 1fr 1fr;' +
+      'grid-template:"header header" auto / 1fr 2fr;' +
+      'grid-column-start:1;grid-column-end:3;' +
+      'grid-row-start:span 2;grid-row-end:4;' +
+      'border-inline:1px solid #123;' +
+      'border-inline-start-width:2px;' +
+      'border-block-end-style:dashed;' +
+      'border-block-color:#456">' +
+      'Layout</div>'
+  )
+
+  for (const declaration of [
+    'grid:auto-flow / 1fr 1fr',
+    'grid-template:"header header" auto / 1fr 2fr',
+    'grid-column-start:1',
+    'grid-column-end:3',
+    'grid-row-start:span 2',
+    'grid-row-end:4',
+    'border-inline:1px solid #123',
+    'border-inline-start-width:2px',
+    'border-block-end-style:dashed',
+    'border-block-color:#456'
+  ]) {
+    assert.ok(clean.includes(declaration), declaration + ' should be preserved')
+  }
+})
