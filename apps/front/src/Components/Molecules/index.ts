@@ -1,8 +1,6 @@
 export { ComposerActions } from './ComposerActions'
 export type { ComposerActionsProps } from './ComposerActions'
 export { AvatarUploadField } from './AvatarUploadField'
-export { HelpTooltip } from './HelpTooltip'
-export type { HelpTooltipProps } from './HelpTooltip'
 export { ListSortSelect } from './ListSortSelect'
 export { PaginatedListControls } from './PaginatedListControls'
 export type { PaginatedListControlsProps } from './PaginatedListControls'
