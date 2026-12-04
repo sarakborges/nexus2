@@ -142,3 +142,26 @@ test('search item styles are owned by the item and not overridden by the results
   assert.ok(searchForm.includes('floating-navigation__search-form--page'))
   assert.ok(searchFormStyles.includes('.floating-navigation__search-form--page'))
 })
+
+
+test('floating navigation search uses a 40px form and keeps its border on the input', () => {
+  const component = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Molecules/FloatingNavigationSearch/FloatingNavigationSearch.component.tsx'
+    ),
+    'utf8'
+  )
+  const styles = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Molecules/FloatingNavigationSearch/FloatingNavigationSearch.style.scss'
+    ),
+    'utf8'
+  )
+
+  assert.match(styles, /&__search-form\\s*\\{[\\s\\S]*?height:\\s*40px/)
+  assert.match(styles, /&__search-form\\s*\\{[\\s\\S]*?border:\\s*0/)
+  assert.match(styles, /&__search-input\\s*\\{[\\s\\S]*?border:\\s*var\\(--nexus-border-width/)
+  assert.ok(component.includes('<Input'))
+})
