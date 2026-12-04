@@ -67,7 +67,7 @@ test('account menu renders separate profile and account sections without a profi
   assert.ok(source.includes('sections.push(['))
   assert.ok(source.includes('sections.map('))
   assert.equal(count(source, /<ButtonLink/g), 1)
-  assert.equal(count(source, /<Button/g), 2)
+  assert.equal(count(source, /<Button[\\s>]/g), 2)
   for (const key of [
     'edit-profile',
     'create-community',
@@ -520,18 +520,18 @@ test('global navigation remains mounted while an authenticated session refreshes
   const routes = [
     readSource('Routes/GuestRoute.component.tsx'),
     readSource('Routes/AuthenticatedRoute.component.tsx')
-  ].join('\\n')
+  ].join('\n')
 
   assert.match(app, /hasAuthenticatedSession && hasProfiles && shouldInitializeAuth/)
-  assert.match(
-    initialization,
-    /const hasAuthenticatedSession = authQuery\\.isFetched && Boolean\\(session\\)/
+  assert.ok(
+    initialization.includes(
+      'const hasAuthenticatedSession = authQuery.isFetched && Boolean(session)'
+    )
   )
-  assert.doesNotMatch(initialization, /authQuery\\.isStale/)
-  assert.match(routes, /const hasAuthenticatedSession = Boolean\\(session\\)/)
-  assert.doesNotMatch(routes, /authQuery\\.isStale/)
+  assert.equal(initialization.includes('authQuery.isStale'), false)
+  assert.ok(routes.includes('const hasAuthenticatedSession = Boolean(session)'))
+  assert.equal(routes.includes('authQuery.isStale'), false)
 })
-
 test('auth session query expires and revalidates at the access token expiry', () => {
   const source = readSource('Hooks/Auth/useAuthSession.hook.ts')
 
