@@ -30,5 +30,6 @@ test('community creation is only linked from an owned profile community list', (
   assert.notEqual(ownerActionEnd, -1)
   assert.ok(ownerAction.includes('<ButtonLink'))
   assert.ok(ownerAction.includes('to={ROUTES.createCommunity}'))
+  assert.ok(ownerAction.includes('state={{ ownerProfileId: profile.id }}'))
   assert.ok(ownerAction.includes('COMMUNITIES_CREATE'))
 })
