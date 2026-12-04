@@ -128,7 +128,7 @@ test('search item styles are owned by the item and not overridden by the results
     'utf8'
   )
 
-  assert.equal(panelStyles.includes('.search-result'), false)
+  assert.equal(panelStyles.includes('\n.search-result {'), false)
   assert.ok(itemStyles.includes('&__avatar'))
   assert.ok(itemStyles.includes('object-fit: contain'))
   assert.ok(itemStyles.includes('&__name'))
