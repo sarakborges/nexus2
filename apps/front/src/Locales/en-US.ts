@@ -29,10 +29,6 @@ export const enUSTranslations = {
   NOTIFICATIONS_RECENT: `Recent activity`,
   NOTIFICATIONS_EMPTY: `No recent activity.`,
   NOTIFICATIONS_VIEW_FEED: `View feed`,
-  NOTIFICATION_FRIEND_CONNECTED: `connected with`,
-  NOTIFICATION_PROFILE_POST: `published an update.`,
-  NOTIFICATION_COMMUNITY_CREATED: `created the community`,
-  NOTIFICATION_COMMUNITY_JOINED: `joined the community`,
   PROFILE_SETTINGS_TITLE: `Profile settings`,
   PROFILE_SETTINGS_DESCRIPTION:
     `Choose who can message you and customize feed updates.`,
