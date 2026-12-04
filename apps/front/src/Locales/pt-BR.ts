@@ -370,6 +370,8 @@ export const ptBRTranslations = {
   PROFILE_DELETE_CONFIRM_ACTION: `Excluir perfil`,
   PROFILE_DELETE_SUCCESS: `Perfil excluído.`,
   PROFILE_DELETE_ERROR: `Não foi possível excluir o perfil. Tente novamente.`,
+  ACCOUNT_MENU_PROFILE_ACTIONS: `Ações de perfil`,
+  ACCOUNT_MENU_ACCOUNT_ACTIONS: `Ações de conta`,
   ACCOUNT_DELETE: `Excluir conta`,
   ACCOUNT_DELETE_CONFIRM_TITLE: `Excluir sua conta?`,
   ACCOUNT_DELETE_CONFIRM_DESCRIPTION: `Esta ação exclui permanentemente sua conta, seus perfis, conteúdos e comunidades que pertencem exclusivamente a esses perfis. Os dados restantes da conta e as sessões ativas serão removidos. Não é possível desfazer.`,
