@@ -17,13 +17,13 @@ export function useAppInitialization(): UseAppInitializationResult {
   }, [language])
 
   const session = authQuery.data
-  const hasValidAccessToken = Boolean(session && !authQuery.isStale)
+  const hasAuthenticatedSession = authQuery.isFetched && Boolean(session)
 
   return {
-    hasAuthenticatedSession: authQuery.isFetched && hasValidAccessToken,
+    hasAuthenticatedSession,
     hasProfiles:
       authQuery.isFetched &&
-      hasValidAccessToken &&
+      hasAuthenticatedSession &&
       (session?.user.profiles.length ?? 0) > 0,
     shouldInitializeAuth: authQuery.isFetched
   }
