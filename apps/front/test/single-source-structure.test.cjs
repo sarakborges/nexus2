@@ -52,7 +52,7 @@ test('my profiles is accessed from the account menu, not the global sidebar', ()
   assert.match(account, /key: 'my-profiles'[\s\S]*?to: ROUTES\.myProfiles/)
 })
 
-test('account menu renders separate profile and account sections without a profile switcher', () => {
+test('account menu renders three action categories without a profile switcher', () => {
   const source = readSource(
     'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
   )
@@ -63,13 +63,12 @@ test('account menu renders separate profile and account sections without a profi
     'Components/Organisms/AccountMenu/AccountMenu.types.ts'
   )
 
-  assert.ok(source.includes('const sections: AccountMenuItem[][] = []'))
-  assert.ok(source.includes('sections.push(['))
-  assert.ok(source.includes('sections.map('))
-  assert.equal(count(source, /<ButtonLink/g), 1)
+  assert.ok(source.includes('account-menu__category--profile'))
+  assert.ok(source.includes('account-menu__category--account'))
+  assert.ok(source.includes('account-menu__category--danger'))
+  assert.equal(count(source, /<ButtonLink/g), 2)
   assert.equal(count(source, /<Button/g) - count(source, /<ButtonLink/g), 2)
   for (const key of [
-    'edit-profile',
     'create-community',
     'profile-settings',
     'my-profiles',
@@ -82,7 +81,7 @@ test('account menu renders separate profile and account sections without a profi
   }
   assert.ok(source.includes('<item.Icon'))
   assert.ok(source.includes('<span>{item.label}</span>'))
-  assert.ok(styles.includes('.account-menu__section + .account-menu__section'))
+  assert.ok(styles.includes('.account-menu__category + .account-menu__category'))
   assert.doesNotMatch(types, /ProfileSwitcher|profilesLoading|onSelectProfile/)
 })
 test('home sidebar renders previews from one configuration list', () => {
@@ -143,7 +142,8 @@ test('profile edit and account creation actions live in the account menu', () =>
   )
 
   assert.doesNotMatch(page, /PROFILE_EDIT|openEditProfile/)
-  assert.match(account, /key: 'edit-profile'/)
+  assert.match(account, /className="account-menu__edit-profile"/)
+  assert.match(account, /to=\{ROUTES\.profile \+ '\/' \+ currentProfile\.url \+ '\/edit'\}/)
   assert.match(account, /key: 'create-community'/)
   assert.match(account, /key: 'create-profile'/)
   assert.match(profileList, /PROFILE_DUPLICATE/)
