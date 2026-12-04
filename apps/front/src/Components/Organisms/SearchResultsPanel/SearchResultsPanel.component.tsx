@@ -30,14 +30,13 @@ export function SearchResultsPanel({
   return (
     <section className="search-results-panel">
       <header className="search-results-panel__header">
-        <div>
-          <h1>{t('SEARCH_TITLE')}</h1>
-          {query && <p>{t('SEARCH_QUERY_LABEL', { query })}</p>}
-        </div>
+        <h1>
+          {query ? t('SEARCH_QUERY_TITLE', { query }) : t('SEARCH_TITLE')}
+        </h1>
         {isSuccess && (
-          <span className="search-results-panel__count">
+          <p className="search-results-panel__count">
             {t('SEARCH_RESULTS_COUNT', { count: totalItems })}
-          </span>
+          </p>
         )}
       </header>
 
