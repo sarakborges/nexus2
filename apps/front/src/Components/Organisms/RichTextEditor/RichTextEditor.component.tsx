@@ -1,7 +1,7 @@
 import type { RichTextEditorProps } from './RichTextEditor.types'
 import { useRichTextEditor } from './useRichTextEditor'
 import Editor from 'react-simple-wysiwyg'
-import { FiCode, FiEye } from 'react-icons/fi'
+import { FiEye } from 'react-icons/fi'
 
 import { HtmlSourceEditor } from '@/Components/Organisms/HtmlSourceEditor'
 import { RichTextToolbar } from '@/Components/Organisms/RichTextToolbar'
