@@ -144,6 +144,8 @@ export const ptBRTranslations = {
   CREATE_PROFILE_ACTION: `Criar perfil`,
   PROFILE_NAME_LABEL: `Nome de exibição`,
   PROFILE_URL_LABEL: `Endereço do perfil`,
+  FIELD_HELP_LABEL: `Ajuda do campo`,
+
   PROFILE_URL_AUTO_PLACEHOLDER: `Gerado automaticamente pelo nome`,
   PROFILE_URL_AUTO_HELP: `Deixe em branco para gerar o endereço a partir do nome. Se o endereço escolhido já estiver em uso, um número será acrescentado automaticamente ao final.`,
   PROFILE_TYPE_LABEL: `Tipo de perfil`,
