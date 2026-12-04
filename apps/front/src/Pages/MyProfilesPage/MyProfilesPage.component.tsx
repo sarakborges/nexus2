@@ -53,7 +53,7 @@ export function MyProfilesPage() {
 
   return (
     <AuthenticatedPageTemplate>
-      <AccountCard className="my-profiles-page">
+      <div className="my-profiles-page__layout">
         <header className="account-card__header">
           <div>
             <h1 className="account-card__title">{t('HOME_PROFILES_TITLE')}</h1>
@@ -66,7 +66,8 @@ export function MyProfilesPage() {
           </ButtonLink>
         </header>
 
-        {!currentProfileId && profiles.length > 0 && (
+        <AccountCard className="my-profiles-page">
+          {!currentProfileId && profiles.length > 0 && (
           <p className="my-profiles-page__notice" role="status">
             {t('MY_PROFILES_NO_CURRENT_PROFILE')}
           </p>
@@ -124,7 +125,8 @@ export function MyProfilesPage() {
             onPageChange={setPage}
           />
         )}
-      </AccountCard>
+        </AccountCard>
+      </div>
 
       <ActionConfirmationModal
         open={Boolean(profileToDelete)}
