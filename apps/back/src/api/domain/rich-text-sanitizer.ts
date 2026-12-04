@@ -25,6 +25,12 @@ const cssSize =
   ')$'
 const cssTrackList =
   /^(?!.*(?:url|expression|attr)\s*\()[a-z0-9.%\s,()+-]+$/i
+const cssGridShorthand =
+  /^(?!.*(?:url|expression|attr)\s*\()[a-z0-9.%\s,()+\/-]+$/i
+const cssGridTemplate =
+  /^(?!.*(?:url|expression|attr)\s*\()[a-z0-9.%\s,()+\/-"_]+$/i
+const cssGridLine =
+  /^(?:auto|span\s+\d+|\d+|[a-z][a-z0-9_-]*)$/i
 const cssBorderStyle =
   /^(?:(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)\s*){1,4}$/i
 const cssBorderWidth =
@@ -140,6 +146,8 @@ const allowedStyles: NonNullable<sanitizeHtml.IOptions['allowedStyles']> = {
     'row-gap': [new RegExp('^' + cssLength + '$', 'i')],
     'column-gap': [new RegExp('^' + cssLength + '$', 'i')],
 
+    grid: [cssGridShorthand],
+    'grid-template': [cssGridTemplate],
     'grid-template-columns': [cssTrackList],
     'grid-template-rows': [cssTrackList],
     'grid-auto-columns': [cssTrackList],
@@ -149,9 +157,13 @@ const allowedStyles: NonNullable<sanitizeHtml.IOptions['allowedStyles']> = {
     'grid-column': [
       /^(?:auto|span\s+\d+|\d+(?:\s*\/\s*(?:span\s+)?\d+)?|[a-z][a-z0-9_-]*)$/i
     ],
+    'grid-column-start': [cssGridLine],
+    'grid-column-end': [cssGridLine],
     'grid-row': [
       /^(?:auto|span\s+\d+|\d+(?:\s*\/\s*(?:span\s+)?\d+)?|[a-z][a-z0-9_-]*)$/i
     ],
+    'grid-row-start': [cssGridLine],
+    'grid-row-end': [cssGridLine],
     'grid-area': [
       /^(?:auto|[a-z][a-z0-9_-]*|\d+(?:\s*\/\s*\d+){0,3})$/i
     ],
@@ -169,21 +181,45 @@ const allowedStyles: NonNullable<sanitizeHtml.IOptions['allowedStyles']> = {
     'border-right': [cssBorderShorthand],
     'border-bottom': [cssBorderShorthand],
     'border-left': [cssBorderShorthand],
+    'border-inline': [cssBorderShorthand],
+    'border-inline-start': [cssBorderShorthand],
+    'border-inline-end': [cssBorderShorthand],
+    'border-block': [cssBorderShorthand],
+    'border-block-start': [cssBorderShorthand],
+    'border-block-end': [cssBorderShorthand],
     'border-width': [cssBorderWidth],
     'border-top-width': [/^(?:thin|medium|thick|0|\d+(?:\.\d+)?(?:px|pt|em|rem))$/i],
     'border-right-width': [/^(?:thin|medium|thick|0|\d+(?:\.\d+)?(?:px|pt|em|rem))$/i],
     'border-bottom-width': [/^(?:thin|medium|thick|0|\d+(?:\.\d+)?(?:px|pt|em|rem))$/i],
     'border-left-width': [/^(?:thin|medium|thick|0|\d+(?:\.\d+)?(?:px|pt|em|rem))$/i],
+    'border-inline-width': [cssBorderWidth],
+    'border-inline-start-width': [/^(?:thin|medium|thick|0|\d+(?:\.\d+)?(?:px|pt|em|rem))$/i],
+    'border-inline-end-width': [/^(?:thin|medium|thick|0|\d+(?:\.\d+)?(?:px|pt|em|rem))$/i],
+    'border-block-width': [cssBorderWidth],
+    'border-block-start-width': [/^(?:thin|medium|thick|0|\d+(?:\.\d+)?(?:px|pt|em|rem))$/i],
+    'border-block-end-width': [/^(?:thin|medium|thick|0|\d+(?:\.\d+)?(?:px|pt|em|rem))$/i],
     'border-style': [cssBorderStyle],
     'border-top-style': [/^(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i],
     'border-right-style': [/^(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i],
     'border-bottom-style': [/^(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i],
     'border-left-style': [/^(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i],
+    'border-inline-style': [cssBorderStyle],
+    'border-inline-start-style': [/^(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i],
+    'border-inline-end-style': [/^(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i],
+    'border-block-style': [cssBorderStyle],
+    'border-block-start-style': [/^(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i],
+    'border-block-end-style': [/^(?:none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/i],
     'border-color': [cssColorList],
     'border-top-color': [colorValue],
     'border-right-color': [colorValue],
     'border-bottom-color': [colorValue],
     'border-left-color': [colorValue],
+    'border-inline-color': [cssColorList],
+    'border-inline-start-color': [colorValue],
+    'border-inline-end-color': [colorValue],
+    'border-block-color': [cssColorList],
+    'border-block-start-color': [colorValue],
+    'border-block-end-color': [colorValue],
     'border-radius': [
       new RegExp(
         '^' + cssLength + '(?:\\s+' + cssLength + '){0,3}(?:\\s*\\/\\s*' +
