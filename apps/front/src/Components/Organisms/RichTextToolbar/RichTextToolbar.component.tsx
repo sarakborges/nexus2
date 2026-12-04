@@ -1,5 +1,6 @@
 import type { RichTextToolbarProps } from './RichTextToolbar.types'
 import { Toolbar } from 'react-simple-wysiwyg'
+import { FiCode } from 'react-icons/fi'
 
 import { RichTextLinkButton } from '@/Components/Atoms/RichTextLinkButton'
 import { ToolbarCommandButton } from '@/Components/Atoms/ToolbarCommandButton'
@@ -115,7 +116,7 @@ export function RichTextToolbar({
         <span aria-hidden="true">T×</span>
       </ToolbarCommandButton>
       <Button
-        variation="transparent"
+        variation="icon-transparent"
         className="rsw-btn rich-text-editor__toolbar-button rich-text-editor__mode-button"
         type="button"
         title={t('RICH_TEXT_EDIT_HTML')}
@@ -123,7 +124,7 @@ export function RichTextToolbar({
         onMouseDown={onHtmlModeMouseDown}
         onClick={onOpenHtmlMode}
       >
-        <span aria-hidden="true">{'</>'}</span>
+        <FiCode aria-hidden="true" />
       </Button>
     </Toolbar>
   )
