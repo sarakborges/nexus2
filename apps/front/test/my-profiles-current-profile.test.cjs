@@ -29,3 +29,24 @@ test('active profiles are excluded from other profiles and can be activated ther
   assert.match(entry, /\{onSetCurrent && \(/)
   assert.match(entry, /disabled=\{isSettingCurrent \|\| isDeleting\}/)
 })
+
+test('active profile session changes only after the refreshed server session is validated', () => {
+  const mutation = readSource(
+    'Hooks/Auth/useSetCurrentProfileMutation.hook.ts'
+  )
+  const setProfileRequest = mutation.indexOf('await setCurrentProfile(profileId)')
+  const sessionRequest = mutation.indexOf('await getCurrentAuthSession()')
+  const sessionValidation = mutation.indexOf(
+    'refreshedSession.user.currentProfile !== profileId'
+  )
+  const sessionCacheWrite = mutation.indexOf(
+    'queryClient.setQueryData<AuthSession | null>'
+  )
+
+  assert.ok(setProfileRequest >= 0)
+  assert.ok(sessionRequest > setProfileRequest)
+  assert.ok(sessionValidation > sessionRequest)
+  assert.ok(sessionCacheWrite > sessionValidation)
+  assert.doesNotMatch(mutation, /refreshedSession === undefined/)
+  assert.doesNotMatch(mutation, /queryClient\.setQueryData\(queryKeys\.auth\.session, null\)/)
+})
