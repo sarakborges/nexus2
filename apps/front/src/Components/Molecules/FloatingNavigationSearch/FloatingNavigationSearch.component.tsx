@@ -7,7 +7,13 @@ import { useTranslations } from '@/Hooks/Language'
 
 import './FloatingNavigationSearch.style.scss'
 
-export function FloatingNavigationSearch() {
+export type FloatingNavigationSearchProps = {
+  variant?: 'navigation' | 'page'
+}
+
+export function FloatingNavigationSearch({
+  variant = 'navigation'
+}: FloatingNavigationSearchProps) {
   const { t } = useTranslations()
   const {
     searchText,
@@ -19,7 +25,9 @@ export function FloatingNavigationSearch() {
 
   return (
     <form
-      className="floating-navigation__search-form"
+      className={`floating-navigation__search-form${
+        variant === "page" ? " floating-navigation__search-form--page" : ""
+      }`}
       role="search"
       onSubmit={handleSearch}
     >
