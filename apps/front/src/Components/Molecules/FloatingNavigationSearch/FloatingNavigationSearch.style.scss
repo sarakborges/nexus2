@@ -56,3 +56,19 @@
     }
   }
 }
+
+.floating-navigation__search-form--page {
+  width: 100%;
+  max-width: none;
+  flex: 1 1 auto;
+  margin-left: 0;
+}
+
+@media (max-width: 680px) {
+  .floating-navigation__search-form--page {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 auto;
+    margin-left: 0;
+  }
+}
