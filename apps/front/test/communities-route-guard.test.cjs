@@ -104,7 +104,7 @@ test('the communities directory is behind authentication and an active-profile g
 })
 
 test('public community discovery remains available through search', () => {
-  const matches = findRoute('ROUTES.search')
+  const matches = findRoute('`${ROUTES.search}/:scope?/:page?`')
 
   assert.equal(
     matches.length,
