@@ -420,6 +420,8 @@ export const enUSTranslations = {
   PROFILE_DELETE_CONFIRM_ACTION: `Delete profile`,
   PROFILE_DELETE_SUCCESS: `Profile deleted.`,
   PROFILE_DELETE_ERROR: `Could not delete the profile. Try again.`,
+  ACCOUNT_MENU_PROFILE_ACTIONS: `Profile actions`,
+  ACCOUNT_MENU_ACCOUNT_ACTIONS: `Account actions`,
   ACCOUNT_DELETE: `Delete account`,
   ACCOUNT_DELETE_CONFIRM_TITLE: `Delete your account?`,
   ACCOUNT_DELETE_CONFIRM_DESCRIPTION:
