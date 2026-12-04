@@ -1,0 +1,6 @@
+.field-layout__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-space-1, 4px);
+  min-width: 0;
+}
