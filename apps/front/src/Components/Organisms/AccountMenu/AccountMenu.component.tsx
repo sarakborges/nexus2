@@ -60,13 +60,6 @@ export function AccountMenu({
     ? [
         {
           kind: 'link',
-          key: 'edit-profile',
-          to: ROUTES.profile + '/' + currentProfile.url + '/edit',
-          label: t('PROFILE_EDIT'),
-          Icon: FiEdit3
-        },
-        {
-          kind: 'link',
           key: 'create-community',
           to: ROUTES.createCommunity,
           state: { ownerProfileId: currentProfile.id },
@@ -246,9 +239,22 @@ export function AccountMenu({
                   />
                 </div>
                 <div className="account-menu__profile-details">
-                  <div className="account-menu__profile-identity">
-                    <strong>{currentProfile.name}</strong>
-                    <span>@{currentProfile.url}</span>
+                  <div className="account-menu__profile-identity-row">
+                    <div className="account-menu__profile-identity">
+                      <strong>{currentProfile.name}</strong>
+                      <span>@{currentProfile.url}</span>
+                    </div>
+                    <ButtonLink
+                      className="account-menu__edit-profile"
+                      variation="icon-transparent"
+                      to={ROUTES.profile + '/' + currentProfile.url + '/edit'}
+                      role="menuitem"
+                      title={t('PROFILE_EDIT')}
+                      aria-label={t('PROFILE_EDIT')}
+                      onClick={onClose}
+                    >
+                      <FiEdit3 aria-hidden="true" />
+                    </ButtonLink>
                   </div>
                   <div className="account-menu__profile-actions">
                     {renderItems(profileActions)}
