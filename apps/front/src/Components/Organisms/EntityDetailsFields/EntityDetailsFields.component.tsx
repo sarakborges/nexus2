@@ -5,6 +5,7 @@ import type {
 } from './EntityDetailsFields.types'
 
 import { AvatarUploadField } from '@/Components/Molecules/AvatarUploadField'
+import { HelpTooltip } from '@/Components/Molecules/HelpTooltip'
 import { RichTextComposerField } from '@/Components/Organisms/RichTextComposerField'
 import { FormField } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
@@ -81,7 +82,14 @@ export function EntityDetailsFields({
         <FormField
           id={`${entity}-url`}
           label={t(config.urlLabel)}
-          description={t(config.urlHelp)}
+          labelAccessory={
+            entity === 'profile' ? (
+              <HelpTooltip
+                label={t('FIELD_HELP_LABEL')}
+                content={t(config.urlHelp)}
+              />
+            ) : undefined
+          }
           type="text"
           placeholder={t(config.urlPlaceholder)}
           value={url}
