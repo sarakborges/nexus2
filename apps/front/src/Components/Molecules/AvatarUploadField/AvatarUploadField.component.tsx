@@ -5,6 +5,7 @@ import { FiImage } from 'react-icons/fi'
 import { useRef } from 'react'
 
 import { Button, Input } from '@/DesignSystem'
+import { Label } from '@/DesignSystem/Atoms/Label'
 
 import './AvatarUploadField.style.scss'
 
@@ -34,7 +35,7 @@ export function AvatarUploadField({
 
   return (
     <div className="avatar-upload-field" aria-busy={busy}>
-      <span className="avatar-upload-field__label">{label}</span>
+      <Label>{label}</Label>
       <div className="avatar-upload-field__preview">
         {value ? (
           <img src={value} alt="" />
