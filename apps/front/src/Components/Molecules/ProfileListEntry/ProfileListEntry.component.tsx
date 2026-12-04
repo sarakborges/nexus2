@@ -74,7 +74,9 @@ export function ProfileListEntry({
         </time>
         <time
           className="profile-list-entry__activity"
-          dateTime={new Date(profile.lastActivity || profile.createdAt).toISOString()}
+          dateTime={new Date(
+            profile.lastActivity || profile.createdAt
+          ).toISOString()}
         >
           {t('MY_PROFILES_LAST_ACTIVITY', { date: lastActivity })}
         </time>
