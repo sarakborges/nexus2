@@ -1,6 +1,6 @@
 import type { AvatarUploadFieldProps } from './AvatarUploadField.types'
 import { useAvatarUpload } from './useAvatarUpload'
-import { FiImage } from 'react-icons/fi'
+import { FiEdit3, FiImage, FiPlus, FiX } from 'react-icons/fi'
 
 import { useRef } from 'react'
 
@@ -49,29 +49,30 @@ export function AvatarUploadField({
           </span>
         )}
       </div>
-      <div className="avatar-upload-field__actions">
-        <Button
-          size="compact"
-          mobileFullWidth
-          type="button"
-          disabled={busy}
-          onClick={() => inputRef.current?.click()}
-        >
-          {busy ? uploadingLabel : value ? changeLabel : selectLabel}
-        </Button>
-        {value && (
+        <div className="avatar-upload-field__actions">
           <Button
-            size="compact"
-            mobileFullWidth
+            variation="icon-transparent"
             type="button"
-            variation="danger-ghost"
             disabled={busy}
-            onClick={() => void handleRemove()}
+            title={busy ? uploadingLabel : value ? changeLabel : selectLabel}
+            aria-label={busy ? uploadingLabel : value ? changeLabel : selectLabel}
+            onClick={() => inputRef.current?.click()}
           >
-            {busy ? uploadingLabel : removeLabel}
+            {value ? <FiEdit3 aria-hidden="true" /> : <FiPlus aria-hidden="true" />}
           </Button>
-        )}
-      </div>
+          {value && (
+            <Button
+              variation="icon-transparent"
+              type="button"
+              disabled={busy}
+              title={busy ? uploadingLabel : removeLabel}
+              aria-label={busy ? uploadingLabel : removeLabel}
+              onClick={() => void handleRemove()}
+            >
+              <FiX aria-hidden="true" />
+            </Button>
+          )}
+        </div>
       <Input
         ref={inputRef}
         hidden
