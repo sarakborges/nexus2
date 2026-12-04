@@ -74,3 +74,26 @@ test('search results render as one vertical list without result action controls'
   )
   assert.doesNotMatch(item, /<Button|<ButtonLink/)
 })
+
+test('profile and community discovery links use readable segmented search URLs', () => {
+  const pages = [
+    {
+      path: 'Pages/ProfileFriendsPage/ProfileFriendsPage.component.tsx',
+      href: '${ROUTES.search}/profiles/1'
+    },
+    {
+      path: 'Pages/CommunitiesPage/CommunitiesPage.component.tsx',
+      href: '${ROUTES.search}/communities/1'
+    },
+    {
+      path: 'Pages/ProfileCommunitiesPage/ProfileCommunitiesPage.component.tsx',
+      href: '${ROUTES.search}/communities/1'
+    }
+  ]
+
+  for (const page of pages) {
+    const source = fs.readFileSync(path.join(sourceRoot, page.path), 'utf8')
+    assert.ok(source.includes(page.href), page.path)
+    assert.doesNotMatch(source, /ROUTES\.search\?scope=/, page.path)
+  }
+})
