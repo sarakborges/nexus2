@@ -90,7 +90,7 @@ export function ProfileFriendsPage() {
         emptyMessage={t('RELATIONSHIP_FRIENDS_EMPTY')}
         emptyAction={
           isOwner ? (
-            <Link to={`${ROUTES.search}?scope=profiles`}>
+            <Link to={`${ROUTES.search}/profiles/1`}>
               {t('RELATIONSHIP_FRIENDS_EMPTY_SEARCH')}
             </Link>
           ) : undefined
