@@ -28,7 +28,7 @@ const cssTrackList =
 const cssGridShorthand =
   /^(?!.*(?:url|expression|attr)\s*\()[a-z0-9.%\s,()+\/-]+$/i
 const cssGridTemplate =
-  /^(?!.*(?:url|expression|attr)\s*\()[a-z0-9.%\s,()+\/-"_]+$/i
+  /^(?!.*(?:url|expression|attr)\s*\()[a-z0-9.%\s,()+\/"_\-]+$/i
 const cssGridLine =
   /^(?:auto|span\s+\d+|\d+|[a-z][a-z0-9_-]*)$/i
 const cssBorderStyle =
