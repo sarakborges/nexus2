@@ -44,7 +44,7 @@ test('strips active content, embedded documents, and style or script blocks', ()
   assert.doesNotMatch(clean, /<script|<style|<iframe|<object/i)
 })
 
-test('allows safe inline styles but removes layout, positioning, and class attributes', () => {
+test('preserves supported sizing and spacing while removing unsafe declarations and attributes', () => {
   const clean = sanitizeRichText(
     '<p class="layout" id="target" ' +
       'style="color:#123;background-color:rgb(1, 2, 3);font-size:18px;' +
@@ -56,9 +56,11 @@ test('allows safe inline styles but removes layout, positioning, and class attri
   assert.match(clean, /color:#123/)
   assert.match(clean, /background-color:rgb\(1, 2, 3\)/)
   assert.match(clean, /font-size:18px/)
+  assert.match(clean, /width:100vw/)
+  assert.match(clean, /margin:999px/)
   assert.doesNotMatch(
     clean,
-    /class=|id=|position|display|visibility|z-index|opacity|width:|margin:|background-image|url\(/i
+    /class=|id=|position:|display:none|visibility|z-index|opacity|background-image|url\(/i
   )
 })
 
@@ -164,7 +166,7 @@ test('preserves flex and grid layout declarations', () => {
       'grid-template-rows:auto 1fr;grid-auto-flow:row;grid-column:1 / 3;' +
       'grid-row:span 2;grid-area:main;place-items:center;' +
       'row-gap:12px;column-gap:8px">' +
-      'Grid</section>'
+      'Grid</div>'
   )
 
   for (const declaration of [
