@@ -67,7 +67,7 @@ test('account menu renders separate profile and account sections without a profi
   assert.ok(source.includes('sections.push(['))
   assert.ok(source.includes('sections.map('))
   assert.equal(count(source, /<ButtonLink/g), 1)
-  assert.equal(count(source, /<Button[\\s>]/g), 2)
+  assert.equal(count(source, /<Button/g) - count(source, /<ButtonLink/g), 2)
   for (const key of [
     'edit-profile',
     'create-community',
