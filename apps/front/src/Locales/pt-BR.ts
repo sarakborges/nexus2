@@ -200,6 +200,7 @@ export const ptBRTranslations = {
   MY_PROFILES_OTHER_PROFILES: `Outros perfis`,
   MY_PROFILES_SET_CURRENT: `Tornar ativo`,
   MY_PROFILES_CREATED_AT: `Criado em {{date}}`,
+  MY_PROFILES_LAST_ACTIVITY: `Última ação em {{date}}`,
   MY_PROFILES_NO_CURRENT_PROFILE: `Para aproveitar melhor o Nexus, selecione um perfil para acessar a página inicial e usar os recursos sociais.`,
   HOME_PROFILES_EMPTY: `Você ainda não criou nenhum perfil.`,
   HOME_CURRENT_PROFILE: `Perfil atual`,
