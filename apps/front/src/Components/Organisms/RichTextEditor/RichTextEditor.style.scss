@@ -26,6 +26,10 @@
   font-size: 14px;
 }
 
+.rich-text-editor .rsw-toolbar {
+  background: var(--color-control-background, var(--color-neutral-weak));
+}
+
 .rich-text-editor .rsw-ce {
   display: block;
   width: 100%;
