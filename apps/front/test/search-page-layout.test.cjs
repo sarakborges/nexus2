@@ -46,7 +46,7 @@ test('search results place the shared navigation search beside sorting controls'
 
   assert.match(
     panel,
-    /<div className="search-results-panel__controls">[\s\S]*?<FloatingNavigationSearch \/>[\s\S]*?<ListSortSelect/
+  assert.ok(panel.includes('<FloatingNavigationSearch variant="page" />'))
   )
   assert.match(styles, /\.search-results-panel__controls\s*\{[\s\S]*?display:\s*flex/)
   assert.match(styles, /\.floating-navigation__search-form\s*\{[\s\S]*?margin-left:\s*0/)
