@@ -41,7 +41,7 @@ export function SearchResultsPanel({
         )}
       </header>
 
-      <div className="search-results-panel__card">
+      <div className="search-results-panel__content">
         <div className="search-results-panel__controls">
           <FloatingNavigationSearch />
           <ListSortSelect value={sort} onChange={onSortChange} />
