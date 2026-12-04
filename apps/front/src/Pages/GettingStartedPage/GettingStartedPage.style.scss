@@ -1,0 +1,7 @@
+.getting-started-page {
+  display: grid;
+  gap: var(--nexus-space-4, 16px);
+  width: min(100%, var(--main-content-max-width));
+  min-width: 0;
+  margin-inline: auto;
+}
