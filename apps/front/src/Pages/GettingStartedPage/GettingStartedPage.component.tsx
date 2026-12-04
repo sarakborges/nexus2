@@ -7,13 +7,15 @@ import { ROUTES } from '@/Constants/routes'
 import { Button, ButtonLink } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 
+import './GettingStartedPage.style.scss'
+
 export function GettingStartedPage() {
   const { t } = useTranslations()
   const { isSigningOut, hasSignOutError, signOut } = useGettingStartedPage()
 
   return (
     <AuthenticatedPageTemplate>
-      <AccountCard>
+      <div className="getting-started-page">
         <header className="account-card__header">
           <div>
             <h1 className="account-card__title">
@@ -27,27 +29,29 @@ export function GettingStartedPage() {
             {isSigningOut ? t('AUTH_SUBMITTING') : t('AUTH_SIGN_OUT')}
           </Button>
         </header>
-        {hasSignOutError && (
-          <FormErrorMessage>{t('REQUEST_FAILED')}</FormErrorMessage>
-        )}
-        <div className="account-card__onboarding">
-          <h2>{t('GETTING_STARTED_PROFILE_TITLE')}</h2>
-          <p>{t('GETTING_STARTED_PROFILE_DESCRIPTION')}</p>
-          <ul>
-            <li>{t('GETTING_STARTED_PROFILE_NAME')}</li>
-            <li>{t('GETTING_STARTED_PROFILE_URL')}</li>
-            <li>{t('GETTING_STARTED_PROFILE_PICTURE')}</li>
-            <li>{t('GETTING_STARTED_PROFILE_ABOUT')}</li>
-          </ul>
-        </div>
-        <ButtonLink
-          className="account-card__action"
-          variation="primary"
-          to={ROUTES.createProfile}
-        >
-          {t('GETTING_STARTED_CREATE_PROFILE')}
-        </ButtonLink>
-      </AccountCard>
+        <AccountCard>
+          {hasSignOutError && (
+            <FormErrorMessage>{t('REQUEST_FAILED')}</FormErrorMessage>
+          )}
+          <div className="account-card__onboarding">
+            <h2>{t('GETTING_STARTED_PROFILE_TITLE')}</h2>
+            <p>{t('GETTING_STARTED_PROFILE_DESCRIPTION')}</p>
+            <ul>
+              <li>{t('GETTING_STARTED_PROFILE_NAME')}</li>
+              <li>{t('GETTING_STARTED_PROFILE_URL')}</li>
+              <li>{t('GETTING_STARTED_PROFILE_PICTURE')}</li>
+              <li>{t('GETTING_STARTED_PROFILE_ABOUT')}</li>
+            </ul>
+          </div>
+          <ButtonLink
+            className="account-card__action"
+            variation="primary"
+            to={ROUTES.createProfile}
+          >
+            {t('GETTING_STARTED_CREATE_PROFILE')}
+          </ButtonLink>
+        </AccountCard>
+      </div>
     </AuthenticatedPageTemplate>
   )
 }
