@@ -22,11 +22,7 @@
     border: 0;
     background: transparent;
 
-    .input {
-      height: 40px;
-      min-height: 40px;
-      border: var(--nexus-border-width, 2px) solid var(--color-border);
-    }
+
   }
 
   &__search-scope {
@@ -83,4 +79,10 @@
     flex: 1 1 auto;
     margin-left: 0;
   }
+}
+
+.floating-navigation__search-input-control {
+  height: 40px;
+  min-height: 40px;
+  border: var(--nexus-border-width, 2px) solid var(--color-border);
 }
