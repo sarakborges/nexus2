@@ -2,8 +2,6 @@
   &__html-mode {
     min-width: 0;
     overflow: hidden;
-    border: var(--nexus-border-width, 2px) solid var(--color-border);
-    background: var(--color-control-background, var(--color-neutral-weak));
   }
 
   &__html-toolbar {
@@ -11,8 +9,10 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--nexus-space-4);
-    min-height: 46px;
-    padding: var(--nexus-space-2);
+    box-sizing: border-box;
+    height: 48px;
+    min-height: 48px;
+    padding: var(--nexus-space-1, 4px) var(--nexus-space-2, 8px);
     background: var(--color-control-background, var(--color-neutral-weak));
     color: var(--text-color);
 
