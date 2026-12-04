@@ -42,6 +42,7 @@ export function useSearchPage(): UseSearchPageResult {
   const location = useLocation()
   const routeParams = useParams()
   const [searchParams] = useSearchParams()
+  const searchParamsString = searchParams.toString()
   const legacyScope = searchParams.get('scope') ?? undefined
   const requestedScope = routeParams.scope ?? legacyScope
   const scope: SearchScope = SEARCH_SCOPES.includes(requestedScope as SearchScope)
@@ -64,19 +65,25 @@ export function useSearchPage(): UseSearchPageResult {
 
   const setPage = useCallback(
     (nextPage: number) => {
-      navigate(buildSearchPath(scope, Math.max(1, Math.floor(nextPage)), searchParams))
+      navigate(
+        buildSearchPath(
+          scope,
+          Math.max(1, Math.floor(nextPage)),
+          new URLSearchParams(searchParamsString)
+        )
+      )
     },
-    [navigate, scope, searchParams]
+    [navigate, scope, searchParamsString]
   )
 
   const setSort = useCallback(
     (nextSort: ListSort) => {
-      const next = new URLSearchParams(searchParams)
+      const next = new URLSearchParams(searchParamsString)
       if (nextSort === 'activity-desc') next.delete('sort')
       else next.set('sort', nextSort)
       navigate(buildSearchPath(scope, 1, next))
     },
-    [navigate, scope, searchParams]
+    [navigate, scope, searchParamsString]
   )
 
   const searchQuery = useQuery({
