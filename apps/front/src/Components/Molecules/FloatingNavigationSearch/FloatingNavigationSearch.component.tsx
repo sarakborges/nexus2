@@ -33,6 +33,7 @@ export function FloatingNavigationSearch({
     >
       <div className="floating-navigation__search-input">
         <Input
+          className="floating-navigation__search-input-control"
           type="search"
           aria-label={t('SEARCH_PLACEHOLDER')}
           placeholder={t('SEARCH_PLACEHOLDER')}
