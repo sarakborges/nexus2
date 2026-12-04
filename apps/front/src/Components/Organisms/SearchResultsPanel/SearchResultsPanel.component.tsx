@@ -2,6 +2,7 @@ import type { SearchResultsPanelProps } from './SearchResultsPanel.types'
 import { getSearchResultDetails } from './searchResult.utils'
 import type { SearchResultItem as SearchEntityResult } from '@nexus/common'
 
+import { FloatingNavigationSearch } from '@/Components/Molecules/FloatingNavigationSearch'
 import { ListSortSelect } from '@/Components/Molecules/ListSortSelect'
 import { Pagination } from '@/Components/Molecules/Pagination'
 import { RequestState } from '@/Components/Molecules/RequestState'
@@ -41,9 +42,10 @@ export function SearchResultsPanel({
       </header>
 
       <div className="search-results-panel__card">
-        {totalItems > 0 && (
+        <div className="search-results-panel__controls">
+          <FloatingNavigationSearch />
           <ListSortSelect value={sort} onChange={onSortChange} />
-        )}
+        </div>
 
         <RequestState
           isLoading={isLoading}
