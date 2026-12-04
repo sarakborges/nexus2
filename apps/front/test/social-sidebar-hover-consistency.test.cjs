@@ -9,18 +9,22 @@ function readStyle(relativePath) {
   return fs.readFileSync(path.join(sourceRoot, relativePath), 'utf8')
 }
 
-test('profile and community sidebar links reuse the global sidebar hover palette', () => {
+test('sidebar links match account menu hover and focus colors', () => {
   const globalSidebar = readStyle(
     'Components/Organisms/FloatingNavigationLinks/FloatingNavigationLinks.style.scss'
   )
   const socialSidebar = readStyle(
     'Components/Organisms/SocialSidebar/SocialSidebar.style.scss'
   )
+  const accountMenuButton = readStyle('DesignSystem/Atoms/Button/Button.style.scss')
 
-  assert.ok(globalSidebar.includes('background: var(--color-background)'))
-  assert.ok(globalSidebar.includes('color: var(--color-primary-weak)'))
-  assert.ok(socialSidebar.includes('background: var(--color-background)'))
-  assert.ok(socialSidebar.includes('color: var(--color-primary-weak)'))
-  assert.ok(socialSidebar.includes('color: var(--color-neutral)'))
-  assert.ok(!socialSidebar.includes('color: #fff'))
+  for (const styles of [globalSidebar, socialSidebar]) {
+    assert.ok(styles.includes('background: var(--color-primary)'))
+    assert.ok(styles.includes('color: #fff'))
+    assert.ok(styles.includes('&:focus-visible'))
+    assert.ok(styles.includes('color: inherit'))
+  }
+
+  assert.ok(accountMenuButton.includes('background: var(--color-primary)'))
+  assert.ok(accountMenuButton.includes('color: #fff'))
 })
