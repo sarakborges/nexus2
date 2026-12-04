@@ -2,11 +2,14 @@ import type { AccountMenuProps } from './AccountMenu.types'
 import type { IconType } from 'react-icons'
 import {
   FiChevronDown,
+  FiEdit3,
+  FiGlobe,
   FiLogOut,
   FiSettings,
   FiSliders,
   FiTrash2,
   FiUser,
+  FiUserPlus,
   FiUsers
 } from 'react-icons/fi'
 
@@ -15,7 +18,6 @@ import { FloatingNavigationMenu } from '@/Components/Molecules/FloatingNavigatio
 import { ROUTES } from '@/Constants/routes'
 import { Button, ButtonLink } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
-import { getProfileDuplicationLocationState } from '@/Utils/profileDuplication.utils'
 
 import './AccountMenu.style.scss'
 
@@ -25,7 +27,7 @@ type AccountMenuLinkItem = {
   label: string
   Icon: IconType
   to: string
-  state?: ReturnType<typeof getProfileDuplicationLocationState>
+  state?: { ownerProfileId: string }
 }
 
 type AccountMenuActionItem = {
@@ -53,8 +55,39 @@ export function AccountMenu({
   onClose
 }: AccountMenuProps) {
   const { t } = useTranslations()
+  const sections: AccountMenuItem[][] = []
 
-  const items: AccountMenuItem[] = [
+  if (currentProfile) {
+    sections.push([
+      {
+        kind: 'link',
+        key: 'edit-profile',
+        to: ROUTES.profile + '/' + currentProfile.url + '/edit',
+        label: t('PROFILE_EDIT'),
+        Icon: FiEdit3
+      },
+      {
+        kind: 'link',
+        key: 'create-community',
+        to: ROUTES.createCommunity,
+        state: { ownerProfileId: currentProfile.id },
+        label: t('COMMUNITIES_CREATE'),
+        Icon: FiGlobe
+      },
+      {
+        kind: 'action',
+        key: 'profile-settings',
+        label: t('PROFILE_SETTINGS_TITLE'),
+        Icon: FiSliders,
+        onSelect: () => {
+          onClose()
+          onOpenProfileSettings()
+        }
+      }
+    ])
+  }
+
+  sections.push([
     {
       kind: 'link',
       key: 'my-profiles',
@@ -62,20 +95,13 @@ export function AccountMenu({
       label: t('NAVIGATION_MY_PROFILES'),
       Icon: FiUsers
     },
-    ...(currentProfile
-      ? [
-          {
-            kind: 'action' as const,
-            key: 'profile-settings',
-            label: t('PROFILE_SETTINGS_TITLE'),
-            Icon: FiSliders,
-            onSelect: () => {
-              onClose()
-              onOpenProfileSettings()
-            }
-          }
-        ]
-      : []),
+    {
+      kind: 'link',
+      key: 'create-profile',
+      to: ROUTES.createProfile,
+      label: t('CREATE_PROFILE_ACTION'),
+      Icon: FiUserPlus
+    },
     {
       kind: 'action',
       key: 'display-settings',
@@ -104,7 +130,7 @@ export function AccountMenu({
       isDanger: true,
       onSelect: onSignOut
     }
-  ]
+  ])
 
   return (
     <FloatingNavigationMenu
@@ -146,42 +172,49 @@ export function AccountMenu({
         role="menu"
         aria-label={t('NAVIGATION_ACCOUNT_MENU')}
       >
-        {items.map((item) => {
-          const content = (
-            <>
-              <item.Icon aria-hidden="true" />
-              <span>{item.label}</span>
-            </>
-          )
+        {sections.map((section, sectionIndex) => (
+          <div
+            className="account-menu__section"
+            key={`section-${sectionIndex}`}
+          >
+            {section.map((item) => {
+              const content = (
+                <>
+                  <item.Icon aria-hidden="true" />
+                  <span>{item.label}</span>
+                </>
+              )
 
-          if (item.kind === 'link') {
-            return (
-              <ButtonLink
-                key={item.key}
-                variation="menu"
-                to={item.to}
-                state={item.state}
-                role="menuitem"
-                onClick={onClose}
-              >
-                {content}
-              </ButtonLink>
-            )
-          }
+              if (item.kind === 'link') {
+                return (
+                  <ButtonLink
+                    key={item.key}
+                    variation="menu"
+                    to={item.to}
+                    state={item.state}
+                    role="menuitem"
+                    onClick={onClose}
+                  >
+                    {content}
+                  </ButtonLink>
+                )
+              }
 
-          return (
-            <Button
-              key={item.key}
-              variation={item.isDanger ? 'menu-danger' : 'menu'}
-              type="button"
-              role="menuitem"
-              disabled={item.disabled}
-              onClick={item.onSelect}
-            >
-              {content}
-            </Button>
-          )
-        })}
+              return (
+                <Button
+                  key={item.key}
+                  variation={item.isDanger ? 'menu-danger' : 'menu'}
+                  type="button"
+                  role="menuitem"
+                  disabled={item.disabled}
+                  onClick={item.onSelect}
+                >
+                  {content}
+                </Button>
+              )
+            })}
+          </div>
+        ))}
       </div>
     </FloatingNavigationMenu>
   )
