@@ -146,6 +146,7 @@ export function AccountMenu({
         return (
           <ButtonLink
             key={item.key}
+            className="account-menu__item"
             variation="menu"
             to={item.to}
             state={item.state}
@@ -160,6 +161,11 @@ export function AccountMenu({
       return (
         <Button
           key={item.key}
+          className={
+            item.isDanger
+              ? 'account-menu__item account-menu__item--danger'
+              : 'account-menu__item'
+          }
           variation={item.isDanger ? 'menu-danger' : 'menu'}
           type="button"
           role="menuitem"
