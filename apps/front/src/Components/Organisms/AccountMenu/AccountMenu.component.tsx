@@ -37,6 +37,7 @@ type AccountMenuActionItem = {
   Icon: IconType
   onSelect: () => void
   disabled?: boolean
+  isDanger?: boolean
 }
 
 type AccountMenuItem = AccountMenuLinkItem | AccountMenuActionItem
@@ -85,7 +86,7 @@ export function AccountMenu({
       ]
     : []
 
-  const accountActions: AccountMenuItem[] = [
+  const otherProfileActions: AccountMenuItem[] = [
     {
       kind: 'link',
       key: 'my-profiles',
@@ -99,7 +100,10 @@ export function AccountMenu({
       to: ROUTES.createProfile,
       label: t('CREATE_PROFILE_ACTION'),
       Icon: FiUserPlus
-    },
+    }
+  ]
+
+  const accountActions: AccountMenuItem[] = [
     {
       kind: 'action',
       key: 'display-settings',
@@ -109,16 +113,14 @@ export function AccountMenu({
         onClose()
         onOpenSettings()
       }
-    }
-  ]
-
-  const dangerActions: AccountMenuActionItem[] = [
+    },
     {
       kind: 'action',
       key: 'delete-account',
       label: t('ACCOUNT_DELETE'),
       Icon: FiTrash2,
       disabled: isDeletingAccount,
+      isDanger: true,
       onSelect: () => {
         onClose()
         onRequestDeleteAccount()
@@ -130,6 +132,7 @@ export function AccountMenu({
       label: isSigningOut ? t('NAVIGATION_SIGNING_OUT') : t('AUTH_SIGN_OUT'),
       Icon: FiLogOut,
       disabled: isSigningOut,
+      isDanger: true,
       onSelect: () => {
         onClose()
         onSignOut()
@@ -137,7 +140,7 @@ export function AccountMenu({
     }
   ]
 
-  const renderItems = (items: AccountMenuItem[], danger = false) =>
+  const renderItems = (items: AccountMenuItem[]) =>
     items.map((item) => {
       const content = (
         <>
@@ -164,7 +167,7 @@ export function AccountMenu({
       return (
         <Button
           key={item.key}
-          variation={danger ? 'menu-danger' : 'menu'}
+          variation={item.isDanger ? 'menu-danger' : 'menu'}
           type="button"
           role="menuitem"
           disabled={item.disabled}
@@ -215,7 +218,14 @@ export function AccountMenu({
         role="menu"
         aria-label={t('NAVIGATION_ACCOUNT_MENU')}
       >
-        <div className="account-menu__categories">
+        <div
+          className={[
+            'account-menu__categories',
+            !currentProfile ? 'account-menu__categories--without-profile' : null
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
           {currentProfile && (
             <section
               className="account-menu__category account-menu__category--profile"
@@ -225,7 +235,7 @@ export function AccountMenu({
                 className="account-menu__category-title"
                 id="account-menu-profile-heading"
               >
-                {t('ACCOUNT_MENU_PROFILE_ACTIONS')}
+                {t('ACCOUNT_MENU_CURRENT_PROFILE')}
               </h2>
               <div className="account-menu__profile-content">
                 <div className="account-menu__profile-picture">
@@ -250,25 +260,31 @@ export function AccountMenu({
 
           <section
             className="account-menu__category account-menu__category--account"
-            aria-labelledby="account-menu-account-heading"
+            aria-labelledby="account-menu-other-profiles-heading"
           >
             <h2
               className="account-menu__category-title"
-              id="account-menu-account-heading"
+              id="account-menu-other-profiles-heading"
             >
-              {t('ACCOUNT_MENU_ACCOUNT_ACTIONS')}
+              {t('ACCOUNT_MENU_OTHER_PROFILES')}
             </h2>
             <div className="account-menu__actions">
-              {renderItems(accountActions)}
+              {renderItems(otherProfileActions)}
             </div>
           </section>
 
           <section
             className="account-menu__category account-menu__category--danger"
-            aria-label={t('ACCOUNT_DELETE')}
+            aria-labelledby="account-menu-actions-heading"
           >
+            <h2
+              className="account-menu__category-title"
+              id="account-menu-actions-heading"
+            >
+              {t('ACCOUNT_MENU_ACCOUNT_ACTIONS')}
+            </h2>
             <div className="account-menu__actions">
-              {renderItems(dangerActions, true)}
+              {renderItems(accountActions)}
             </div>
           </section>
         </div>
