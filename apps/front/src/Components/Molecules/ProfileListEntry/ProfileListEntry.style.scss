@@ -87,11 +87,9 @@
   }
 
   &__stat {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
     align-items: center;
-    column-gap: var(--nexus-space-2);
-    row-gap: var(--nexus-space-1);
+    gap: var(--nexus-space-2);
     min-width: 0;
 
     dt {
