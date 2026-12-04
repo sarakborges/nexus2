@@ -65,7 +65,11 @@ export function ProfileCommunitiesPage() {
               {t('PROFILE_COMMUNITIES_TITLE')}
             </h1>
             {isOwner && (
-              <ButtonLink to={ROUTES.createCommunity} variation="primary">
+              <ButtonLink
+                to={ROUTES.createCommunity}
+                state={{ ownerProfileId: profile.id }}
+                variation="primary"
+              >
                 <FiPlusCircle aria-hidden="true" />
                 {t('COMMUNITIES_CREATE')}
               </ButtonLink>
