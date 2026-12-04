@@ -1,6 +1,12 @@
 .search-results-panel {
   display: grid;
   width: 100%;
+  gap: var(--nexus-space-3, 12px);
+  min-width: 0;
+}
+
+.search-results-panel__card {
+  display: grid;
   gap: var(--nexus-space-4, 16px);
   min-width: 0;
   padding: var(--nexus-space-6, 24px);
@@ -55,7 +61,7 @@
 }
 
 @media (max-width: 600px) {
-  .search-results-panel {
+  .search-results-panel__card {
     padding: var(--nexus-space-4, 16px);
   }
 }
