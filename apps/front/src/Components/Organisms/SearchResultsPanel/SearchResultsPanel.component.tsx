@@ -40,50 +40,52 @@ export function SearchResultsPanel({
         )}
       </header>
 
-      {totalItems > 0 && (
-        <ListSortSelect value={sort} onChange={onSortChange} />
-      )}
-
-      <RequestState
-        isLoading={isLoading}
-        isError={isError}
-        isEmpty={isSuccess && totalItems === 0}
-        loadingMessage={t('SEARCH_LOADING')}
-        errorMessage={t('SEARCH_FAILED')}
-        emptyMessage={t('SEARCH_NO_RESULTS')}
-        retryLabel={t('SEARCH_RETRY')}
-        onRetry={onRetry}
-      >
-        {results.length > 0 && (
-          <div className="search-results-panel__results">
-            {results.map((item: SearchEntityResult) => {
-              const result = getSearchResultDetails(item)
-              return (
-                <SearchResultItem
-                  key={`${result.kind}:${result.id}`}
-                  name={result.name}
-                  picture={result.picture}
-                  address={result.address}
-                  href={result.href}
-                  about={result.about}
-                  kindLabel={t(
-                    result.kind === 'profile'
-                      ? 'SEARCH_PROFILE'
-                      : 'SEARCH_COMMUNITY'
-                  )}
-                />
-              )
-            })}
-          </div>
+      <div className="search-results-panel__card">
+        {totalItems > 0 && (
+          <ListSortSelect value={sort} onChange={onSortChange} />
         )}
-      </RequestState>
 
-      <Pagination
-        page={page}
-        pageSize={pageSize}
-        totalItems={totalItems}
-        onPageChange={onPageChange}
-      />
+        <RequestState
+          isLoading={isLoading}
+          isError={isError}
+          isEmpty={isSuccess && totalItems === 0}
+          loadingMessage={t('SEARCH_LOADING')}
+          errorMessage={t('SEARCH_FAILED')}
+          emptyMessage={t('SEARCH_NO_RESULTS')}
+          retryLabel={t('SEARCH_RETRY')}
+          onRetry={onRetry}
+        >
+          {results.length > 0 && (
+            <div className="search-results-panel__results">
+              {results.map((item: SearchEntityResult) => {
+                const result = getSearchResultDetails(item)
+                return (
+                  <SearchResultItem
+                    key={`${result.kind}:${result.id}`}
+                    name={result.name}
+                    picture={result.picture}
+                    address={result.address}
+                    href={result.href}
+                    about={result.about}
+                    kindLabel={t(
+                      result.kind === 'profile'
+                        ? 'SEARCH_PROFILE'
+                        : 'SEARCH_COMMUNITY'
+                    )}
+                  />
+                )
+              })}
+            </div>
+          )}
+        </RequestState>
+
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          totalItems={totalItems}
+          onPageChange={onPageChange}
+        />
+      </div>
     </section>
   )
 }
