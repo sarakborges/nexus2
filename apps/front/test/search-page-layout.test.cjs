@@ -27,3 +27,50 @@ test('search page uses the shared social layout and retains its global sidebar o
   )
   assert.ok(globalSidebar.includes('.search-page'))
 })
+
+test('search results place the shared navigation search beside sorting controls', () => {
+  const panel = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Organisms/SearchResultsPanel/SearchResultsPanel.component.tsx'
+    ),
+    'utf8'
+  )
+  const styles = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Organisms/SearchResultsPanel/SearchResultsPanel.style.scss'
+    ),
+    'utf8'
+  )
+
+  assert.match(
+    panel,
+    /<div className="search-results-panel__controls">[\s\S]*?<FloatingNavigationSearch \/>[\s\S]*?<ListSortSelect/
+  )
+  assert.match(styles, /\.search-results-panel__controls\s*\{[\s\S]*?display:\s*flex/)
+  assert.match(styles, /\.floating-navigation__search-form\s*\{[\s\S]*?margin-left:\s*0/)
+})
+
+test('search results render as one vertical list without result action controls', () => {
+  const styles = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Organisms/SearchResultsPanel/SearchResultsPanel.style.scss'
+    ),
+    'utf8'
+  )
+  const item = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Molecules/SearchResultItem/SearchResultItem.component.tsx'
+    ),
+    'utf8'
+  )
+
+  assert.match(
+    styles,
+    /\.search-results-panel__results\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/
+  )
+  assert.doesNotMatch(item, /<Button|<ButtonLink/)
+})
