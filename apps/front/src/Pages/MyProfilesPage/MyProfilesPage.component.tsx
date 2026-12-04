@@ -68,63 +68,65 @@ export function MyProfilesPage() {
 
         <AccountCard className="my-profiles-page">
           {!currentProfileId && profiles.length > 0 && (
-          <p className="my-profiles-page__notice" role="status">
-            {t('MY_PROFILES_NO_CURRENT_PROFILE')}
-          </p>
-        )}
+            <p className="my-profiles-page__notice" role="status">
+              {t('MY_PROFILES_NO_CURRENT_PROFILE')}
+            </p>
+          )}
 
-        <RequestState
-          isEmpty={
-            profilesQuery.isSuccess && !currentProfile && profiles.length === 0
-          }
-          emptyMessage={t('HOME_PROFILES_EMPTY')}
-          onRetry={() => void profilesQuery.refetch()}
-        >
-          <div className="my-profiles-page__list">
-            {currentProfile && (
-              <section className="my-profiles-page__section my-profiles-page__section--current">
-                <h2 className="my-profiles-page__section-title">
-                  {t('HOME_CURRENT_PROFILE')}
-                </h2>
-                <ProfileListEntry
-                  profile={currentProfile}
-                  isCurrent
-                  isDeleting={isDeletingProfile}
-                  onDelete={requestDeleteProfile}
-                />
-              </section>
-            )}
+          <RequestState
+            isEmpty={
+              profilesQuery.isSuccess &&
+              !currentProfile &&
+              profiles.length === 0
+            }
+            emptyMessage={t('HOME_PROFILES_EMPTY')}
+            onRetry={() => void profilesQuery.refetch()}
+          >
+            <div className="my-profiles-page__list">
+              {currentProfile && (
+                <section className="my-profiles-page__section my-profiles-page__section--current">
+                  <h2 className="my-profiles-page__section-title">
+                    {t('HOME_CURRENT_PROFILE')}
+                  </h2>
+                  <ProfileListEntry
+                    profile={currentProfile}
+                    isCurrent
+                    isDeleting={isDeletingProfile}
+                    onDelete={requestDeleteProfile}
+                  />
+                </section>
+              )}
 
-            {otherProfiles.length > 0 && (
-              <section className="my-profiles-page__section">
-                <h2 className="my-profiles-page__section-title">
-                  {t('MY_PROFILES_OTHER_PROFILES')}
-                </h2>
-                <div className="my-profiles-page__entries">
-                  {otherProfiles.map((profile) => (
-                    <ProfileListEntry
-                      key={profile.id}
-                      profile={profile}
-                      isDeleting={isDeletingProfile}
-                      isSettingCurrent={isSettingCurrentProfile}
-                      onSetCurrent={() => setCurrentProfile(profile.id)}
-                      onDelete={requestDeleteProfile}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
-        </RequestState>
+              {otherProfiles.length > 0 && (
+                <section className="my-profiles-page__section">
+                  <h2 className="my-profiles-page__section-title">
+                    {t('MY_PROFILES_OTHER_PROFILES')}
+                  </h2>
+                  <div className="my-profiles-page__entries">
+                    {otherProfiles.map((profile) => (
+                      <ProfileListEntry
+                        key={profile.id}
+                        profile={profile}
+                        isDeleting={isDeletingProfile}
+                        isSettingCurrent={isSettingCurrentProfile}
+                        onSetCurrent={() => setCurrentProfile(profile.id)}
+                        onDelete={requestDeleteProfile}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+          </RequestState>
 
-        {totalItems > 0 && (
-          <Pagination
-            page={page}
-            pageSize={pageSize}
-            totalItems={totalItems}
-            onPageChange={setPage}
-          />
-        )}
+          {totalItems > 0 && (
+            <Pagination
+              page={page}
+              pageSize={pageSize}
+              totalItems={totalItems}
+              onPageChange={setPage}
+            />
+          )}
         </AccountCard>
       </div>
 
