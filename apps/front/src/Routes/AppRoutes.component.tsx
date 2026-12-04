@@ -156,7 +156,7 @@ export function AppRoutes() {
             <Route path={ROUTES.communities} element={<CommunitiesPage />} />
           </Route>
         </Route>
-        <Route path={ROUTES.search} element={<SearchPage />} />
+        <Route path={`${ROUTES.search}/:scope?/:page?`} element={<SearchPage />} />
         <Route
           path={`${ROUTES.community}/:url/forum/new`}
           element={<CreateCommunityForumTopicPage />}
