@@ -52,7 +52,7 @@ test('my profiles is accessed from the account menu, not the global sidebar', ()
   assert.match(account, /key: 'my-profiles'[\s\S]*?to: ROUTES\.myProfiles/)
 })
 
-test('account menu renders one flat list without a profile switcher', () => {
+test('account menu renders separate profile and account sections without a profile switcher', () => {
   const source = readSource(
     'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
   )
@@ -63,17 +63,26 @@ test('account menu renders one flat list without a profile switcher', () => {
     'Components/Organisms/AccountMenu/AccountMenu.types.ts'
   )
 
-  assert.match(source, /const items: AccountMenuItem\[\] = \[/)
-  assert.match(source, /items\.map\(/)
-  assert.doesNotMatch(source, /groups|groupIndex|account-menu__group|ProfileSwitcher/)
-  assert.equal(count(source, /<ButtonLink\b/g), 1)
-  assert.equal(count(source, /<Button\b/g), 2)
-  assert.ok(source.includes(`key: 'my-profiles'`))
-  assert.equal(count(source, /<item\.Icon\b/g), 1)
-  assert.equal(count(source, /<span>\{item\.label\}<\/span>/g), 1)
-  assert.ok(source.includes("key: 'display-settings'"))
-  assert.match(source, /onOpenSettings\(\)/)
-  assert.doesNotMatch(styles, /__group/)
+  assert.match(source, /const sections: AccountMenuItem\\[\\]\\[\\] = \\[\\]/)
+  assert.match(source, /sections\\.push\\(/)
+  assert.match(source, /sections\\.map\\(/)
+  assert.equal(count(source, /<ButtonLink\\b/g), 1)
+  assert.equal(count(source, /<Button\\b/g), 2)
+  for (const key of [
+    'edit-profile',
+    'create-community',
+    'profile-settings',
+    'my-profiles',
+    'create-profile',
+    'display-settings',
+    'delete-account',
+    'sign-out'
+  ]) {
+    assert.ok(source.includes("key: '" + key + "'"), key)
+  }
+  assert.equal(count(source, /<item\\.Icon\\b/g), 1)
+  assert.equal(count(source, /<span>\\{item\\.label\\}<\\/span>/g), 1)
+  assert.match(styles, /\\.account-menu__section \\+ \\.account-menu__section/)
   assert.doesNotMatch(types, /ProfileSwitcher|profilesLoading|onSelectProfile/)
 })
 
@@ -125,7 +134,7 @@ test('owned profiles render as vertical rows with four columns and the current p
   assert.match(styles, /object-fit: contain/)
 })
 
-test('profile edit, duplicate and create actions are confined to the owned profile list', () => {
+test('profile edit and account creation actions live in the account menu', () => {
   const page = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
   const account = readSource(
     'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
@@ -135,7 +144,9 @@ test('profile edit, duplicate and create actions are confined to the owned profi
   )
 
   assert.doesNotMatch(page, /PROFILE_EDIT|openEditProfile/)
-  assert.doesNotMatch(account, /key: '(?:create-profile|edit-profile|duplicate-profile)'/)
+  assert.match(account, /key: 'edit-profile'/)
+  assert.match(account, /key: 'create-community'/)
+  assert.match(account, /key: 'create-profile'/)
   assert.match(profileList, /PROFILE_DUPLICATE/)
   assert.match(profileList, /PROFILE_EDIT/)
   assert.match(profileList, /PROFILE_DELETE/)
@@ -504,18 +515,22 @@ test('account and notification menus share one trigger and container structure',
   assert.match(notifications, /trigger=\{[\s\S]*?<Button/)
 })
 
-test('global navigation remains hidden until the authenticated account has a profile', () => {
+test('global navigation remains mounted while an authenticated session refreshes', () => {
   const app = readSource('App.tsx')
   const initialization = readSource('useAppInitialization.ts')
   const routes = [
     readSource('Routes/GuestRoute.component.tsx'),
     readSource('Routes/AuthenticatedRoute.component.tsx')
-  ].join('\n')
+  ].join('\\n')
 
   assert.match(app, /hasAuthenticatedSession && hasProfiles && shouldInitializeAuth/)
-  assert.match(initialization, /session\?\.user\.profiles\.length/)
-  assert.match(initialization, /session && !authQuery\.isStale/)
-  assert.match(routes, /session && !authQuery\.isStale/)
+  assert.match(
+    initialization,
+    /const hasAuthenticatedSession = authQuery\\.isFetched && Boolean\\(session\\)/
+  )
+  assert.doesNotMatch(initialization, /authQuery\\.isStale/)
+  assert.match(routes, /const hasAuthenticatedSession = Boolean\\(session\\)/)
+  assert.doesNotMatch(routes, /authQuery\\.isStale/)
 })
 
 test('auth session query expires and revalidates at the access token expiry', () => {
@@ -571,7 +586,7 @@ test('rich text editing surface has contrast and uses CSS generic font families'
     'utf8'
   )
 
-  assert.match(editorStyles, /\.rsw-ce\s*\{[\s\S]*?background:\s*var\(--color-surface-inset/)
+  assert.match(editorStyles, /\.rsw-ce\s*\{[\s\S]*?background:\s*var\(--color-control-background/)
   for (const family of [
     'serif',
     'sans-serif',
