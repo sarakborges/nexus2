@@ -28,7 +28,7 @@ test('account menu groups profile actions separately from account actions', () =
     component.indexOf("sections.push([", component.indexOf("sections.push([") + 1)
   )
 
-  assert.ok(profileSection.indexOf("'edit-profile'") < profileSection.indexOf("'create-community''))
+  assert.ok(profileSection.indexOf("'edit-profile'") < profileSection.indexOf("'create-community'"))
   assert.ok(profileSection.indexOf("'create-community'") < profileSection.indexOf("'profile-settings'"))
   assert.ok(accountSection.indexOf("'my-profiles'") < accountSection.indexOf("'create-profile'"))
   assert.ok(accountSection.indexOf("'create-profile'") < accountSection.indexOf("'display-settings'"))
