@@ -48,7 +48,6 @@ export function AvatarUploadField({
             {fallbackName.trim().charAt(0).toUpperCase() || <FiImage />}
           </span>
         )}
-      </div>
         <div className="avatar-upload-field__actions">
           <Button
             variation="icon-transparent"
@@ -73,6 +72,7 @@ export function AvatarUploadField({
             </Button>
           )}
         </div>
+      </div>
       <Input
         ref={inputRef}
         hidden
