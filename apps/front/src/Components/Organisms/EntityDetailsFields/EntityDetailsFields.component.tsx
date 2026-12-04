@@ -67,7 +67,7 @@ export function EntityDetailsFields({
           emptyLabel={t('UPLOAD_EMPTY')}
         />
       </div>
-      <div className="entity-form-page__card">
+      <div className="entity-form-page__card entity-form-page__card--details">
         <FormField
           id={`${entity}-name`}
           label={t(config.nameLabel)}
