@@ -158,6 +158,8 @@ export const enUSTranslations = {
   CREATE_PROFILE_ACTION: `Create profile`,
   PROFILE_NAME_LABEL: `Display name`,
   PROFILE_URL_LABEL: `Profile address`,
+  FIELD_HELP_LABEL: `Field help`,
+
   PROFILE_URL_AUTO_PLACEHOLDER: `Generated from the name`,
   PROFILE_URL_AUTO_HELP:
     `Leave blank to generate the address from the name. If the chosen address is already in use, a number is automatically appended to the end.`,
