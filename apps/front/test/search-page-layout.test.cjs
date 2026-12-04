@@ -43,15 +43,21 @@ test('search results place the shared navigation search beside sorting controls'
     ),
     'utf8'
   )
-
-  assert.match(
-    panel,
-  assert.ok(panel.includes('<FloatingNavigationSearch variant="page" />'))
+  const searchFormStyles = fs.readFileSync(
+    path.join(
+      sourceRoot,
+      'Components/Molecules/FloatingNavigationSearch/FloatingNavigationSearch.style.scss'
+    ),
+    'utf8'
   )
-  assert.match(styles, /\.search-results-panel__controls\s*\{[\s\S]*?display:\s*flex/)
-  assert.match(styles, /\.floating-navigation__search-form\s*\{[\s\S]*?margin-left:\s*0/)
-})
 
+  assert.ok(panel.includes('<FloatingNavigationSearch variant="page" />'))
+  assert.match(styles, /\.search-results-panel__controls\s*\{[\s\S]*?display:\s*flex/)
+  assert.match(
+    searchFormStyles,
+    /\.floating-navigation__search-form--page\s*\{[\s\S]*?margin-left:\s*0/
+  )
+})
 test('search results render as one vertical list without result action controls', () => {
   const styles = fs.readFileSync(
     path.join(
