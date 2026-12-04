@@ -1,6 +1,5 @@
 import { useProfileCommunitiesPage } from './useProfileCommunitiesPage'
 
-import { FiPlusCircle } from 'react-icons/fi'
 import { Link } from 'react-router'
 
 import { ProfileTypeNotice } from '@/Components/Atoms/ProfileTypeNotice'
@@ -70,7 +69,6 @@ export function ProfileCommunitiesPage() {
                 state={{ ownerProfileId: profile.id }}
                 variation="primary"
               >
-                <FiPlusCircle aria-hidden="true" />
                 {t('COMMUNITIES_CREATE')}
               </ButtonLink>
             )}
