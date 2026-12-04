@@ -1,6 +1,7 @@
 import type { RichTextEditorProps } from './RichTextEditor.types'
 import { useRichTextEditor } from './useRichTextEditor'
 import Editor from 'react-simple-wysiwyg'
+import { FiCode, FiEye } from 'react-icons/fi'
 
 import { HtmlSourceEditor } from '@/Components/Organisms/HtmlSourceEditor'
 import { RichTextToolbar } from '@/Components/Organisms/RichTextToolbar'
@@ -40,12 +41,14 @@ export function RichTextEditor({
               <small>{t('RICH_TEXT_SOURCE_EDITOR')}</small>
             </span>
             <Button
-              className="rich-text-editor__visual-mode-button"
+              className="rich-text-editor__mode-button"
               type="button"
-              variation="secondary"
+              variation="icon-transparent"
+              title={t('RICH_TEXT_VISUAL_EDITOR')}
+              aria-label={t('RICH_TEXT_VISUAL_EDITOR')}
               onClick={closeHtmlMode}
             >
-              {t('RICH_TEXT_VISUAL_EDITOR')}
+              <FiEye aria-hidden="true" />
             </Button>
           </header>
           <HtmlSourceEditor
