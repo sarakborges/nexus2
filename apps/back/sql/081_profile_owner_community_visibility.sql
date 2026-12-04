@@ -186,19 +186,26 @@ begin
   from public.community_relationships membership
   join public.communities community
     on community.id = membership.community_id
+   and community.deleted_at_ms is null
   left join lateral (
     select owner_profile.type
     from public.community_relationships owner_relationship
     join public.profiles owner_profile
       on owner_profile.id = owner_relationship.profile_id
+     and owner_profile.deleted_at_ms is null
     where owner_relationship.community_id = community.id
       and owner_relationship.type = 'owner'
+      and owner_relationship.deleted_at_ms is null
     order by owner_relationship.updated_at_ms, owner_relationship.profile_id
     limit 1
   ) community_owner on true
   where membership.profile_id = v_profile.id
+    and membership.deleted_at_ms is null
     and membership.type in ('owner','moderator','connection')
-    and (community.privacy = 'public' or (membership.type = 'owner' and membership.profile_id = any(v_owned_profile_ids)))
+    and (
+      community.privacy in ('public','private')
+      or (membership.type = 'owner' and membership.profile_id = any(v_owned_profile_ids))
+    )
     and coalesce(community_owner.type,community.type) = v_profile.type
     and (
       v_search = ''
@@ -229,19 +236,26 @@ begin
     from public.community_relationships membership
     join public.communities community
       on community.id = membership.community_id
+     and community.deleted_at_ms is null
     left join lateral (
       select owner_profile.type
       from public.community_relationships owner_relationship
       join public.profiles owner_profile
         on owner_profile.id = owner_relationship.profile_id
+       and owner_profile.deleted_at_ms is null
       where owner_relationship.community_id = community.id
         and owner_relationship.type = 'owner'
+        and owner_relationship.deleted_at_ms is null
       order by owner_relationship.updated_at_ms, owner_relationship.profile_id
       limit 1
     ) community_owner on true
     where membership.profile_id = v_profile.id
+      and membership.deleted_at_ms is null
       and membership.type in ('owner','moderator','connection')
-      and (community.privacy = 'public' or (membership.type = 'owner' and membership.profile_id = any(v_owned_profile_ids)))
+      and (
+        community.privacy in ('public','private')
+        or (membership.type = 'owner' and membership.profile_id = any(v_owned_profile_ids))
+      )
       and coalesce(community_owner.type,community.type) = v_profile.type
       and (
         v_search = ''
