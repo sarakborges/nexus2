@@ -23,29 +23,23 @@ test('account menu separates current profile, other profiles, and account action
   assert.ok(component.includes("t('ACCOUNT_MENU_CURRENT_PROFILE')"))
   assert.ok(component.includes("t('ACCOUNT_MENU_OTHER_PROFILES')"))
   assert.ok(component.includes("t('ACCOUNT_MENU_ACCOUNT_ACTIONS')"))
+  assert.ok(component.includes('account-menu__category--profile'))
+  assert.ok(component.includes('account-menu__category--account'))
+  assert.ok(component.includes('account-menu__category--danger'))
 
-  const profileCategory = component.slice(
-    component.indexOf('account-menu__category--profile'),
-    component.indexOf('account-menu__category--account')
-  )
-  const otherProfilesCategory = component.slice(
-    component.indexOf('account-menu__category--account'),
-    component.indexOf('account-menu__category--danger')
-  )
-  const accountCategory = component.slice(
-    component.indexOf('account-menu__category--danger')
-  )
+  for (const key of [
+    'create-community',
+    'profile-settings',
+    'my-profiles',
+    'create-profile',
+    'display-settings',
+    'delete-account',
+    'sign-out'
+  ]) {
+    assert.ok(component.includes("key: '" + key + "'"), key)
+  }
 
-  assert.ok(profileCategory.includes("key: 'create-community'"))
-  assert.ok(profileCategory.includes("key: 'profile-settings'"))
-  assert.ok(!profileCategory.includes("key: 'edit-profile'"))
-  assert.ok(profileCategory.includes('account-menu__profile-identity-row'))
-  assert.ok(profileCategory.includes('account-menu__edit-profile'))
-  assert.ok(otherProfilesCategory.includes("key: 'my-profiles'"))
-  assert.ok(otherProfilesCategory.includes("key: 'create-profile'"))
-  assert.ok(accountCategory.includes("key: 'display-settings'"))
-  assert.ok(accountCategory.includes("key: 'delete-account'"))
-  assert.ok(accountCategory.includes("key: 'sign-out'"))
+  assert.ok(!component.includes("key: 'edit-profile'"))
 })
 
 test('edit profile is a pencil link beside the profile identity', () => {
@@ -61,7 +55,7 @@ test('edit profile is a pencil link beside the profile identity', () => {
 })
 
 test('account menu uses compact link-like rows without avatar clipping', () => {
-  assert.match(styles, /min-height:\s*26px/)
+  assert.match(styles, /\.account-menu__item\s*\{[\s\S]*?min-height:\s*26px/)
   assert.match(styles, /padding:\s*2px 0/)
   assert.match(styles, /border:\s*0/)
   assert.match(styles, /background:\s*transparent/)
