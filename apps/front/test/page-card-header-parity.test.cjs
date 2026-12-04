@@ -20,7 +20,7 @@ test('page headers are outside the content cards on search, profile list and onb
 
   assert.ok(
     search.indexOf('<header className="search-results-panel__header">') <
-      search.indexOf('<div className="search-results-panel__card">')
+      search.indexOf('<div className="search-results-panel__content">')
   )
   assert.ok(
     profiles.indexOf('<header className="account-card__header">') <
