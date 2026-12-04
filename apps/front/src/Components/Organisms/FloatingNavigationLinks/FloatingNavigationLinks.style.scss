@@ -39,7 +39,14 @@
 
 .floating-navigation-sidebar.is-collapsed &__sidebar-link {
     justify-content: center;
-    padding-inline: 0;
+    box-sizing: border-box;
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
+    min-height: 46px;
+    flex: 0 0 46px;
+    margin-inline: auto;
+    padding: 0;
   }
 
   .floating-navigation-sidebar.is-collapsed &__sidebar-link span {
