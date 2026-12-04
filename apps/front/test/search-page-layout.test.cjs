@@ -160,8 +160,8 @@ test('floating navigation search uses a 40px form and keeps its border on the in
     'utf8'
   )
 
-  assert.match(styles, /&__search-form\\s*\\{[\\s\\S]*?height:\\s*40px/)
-  assert.match(styles, /&__search-form\\s*\\{[\\s\\S]*?border:\\s*0/)
-  assert.match(styles, /&__search-input\\s*\\{[\\s\\S]*?border:\\s*var\\(--nexus-border-width/)
+  assert.match(styles, /&__search-form\s*\{[\s\\S]*?height:\s*40px/)
+  assert.match(styles, /&__search-form\s*\{[\s\\S]*?border:\s*0/)
+  assert.match(styles, /&__search-input\s*\{[\s\\S]*?border:\s*var\(--nexus-border-width/)
   assert.ok(component.includes('<Input'))
 })
