@@ -67,6 +67,7 @@ export const ptBRTranslations = {
   SEARCH_SCOPE_COMMUNITIES: `Comunidades`,
   SEARCH_SUBMIT: `Buscar`,
   SEARCH_TITLE: `Busca`,
+  SEARCH_QUERY_TITLE: `Busca por: {{query}}`,
   SEARCH_QUERY_LABEL: `Resultados para “{{query}}”`,
   SEARCH_LOADING: `Buscando...`,
   SEARCH_FAILED: `Não foi possível realizar a busca.`,
