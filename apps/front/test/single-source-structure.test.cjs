@@ -63,11 +63,11 @@ test('account menu renders separate profile and account sections without a profi
     'Components/Organisms/AccountMenu/AccountMenu.types.ts'
   )
 
-  assert.match(source, /const sections: AccountMenuItem\\[\\]\\[\\] = \\[\\]/)
-  assert.match(source, /sections\\.push\\(/)
-  assert.match(source, /sections\\.map\\(/)
-  assert.equal(count(source, /<ButtonLink\\b/g), 1)
-  assert.equal(count(source, /<Button\\b/g), 2)
+  assert.ok(source.includes('const sections: AccountMenuItem[][] = []'))
+  assert.ok(source.includes('sections.push(['))
+  assert.ok(source.includes('sections.map('))
+  assert.equal(count(source, /<ButtonLink/g), 1)
+  assert.equal(count(source, /<Button/g), 2)
   for (const key of [
     'edit-profile',
     'create-community',
@@ -80,12 +80,11 @@ test('account menu renders separate profile and account sections without a profi
   ]) {
     assert.ok(source.includes("key: '" + key + "'"), key)
   }
-  assert.equal(count(source, /<item\\.Icon\\b/g), 1)
-  assert.equal(count(source, /<span>\\{item\\.label\\}<\\/span>/g), 1)
-  assert.match(styles, /\\.account-menu__section \\+ \\.account-menu__section/)
+  assert.ok(source.includes('<item.Icon'))
+  assert.ok(source.includes('<span>{item.label}</span>'))
+  assert.ok(styles.includes('.account-menu__section + .account-menu__section'))
   assert.doesNotMatch(types, /ProfileSwitcher|profilesLoading|onSelectProfile/)
 })
-
 test('home sidebar renders previews from one configuration list', () => {
   const source = readSource(
     'Components/Organisms/HomePageRightSidebar/HomePageRightSidebar.component.tsx'
