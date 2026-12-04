@@ -32,6 +32,7 @@
 
   /* Default values are replaced by the selected appearance theme. */
   --color-neutral-weak: #252238;
+  --color-control-background: #302b45;
   --color-neutral: #aaa4bd;
   --color-neutral-strong: #f4f0ff;
   --text-color: #f5f2ff;
