@@ -2,7 +2,7 @@ import type { UseCreateCommunityPageResult } from './useCreateCommunityPage.type
 import type { CommunityPrivacy } from '@nexus/common'
 
 import { type FormEvent, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 
 import { ROUTES } from '@/Constants/routes'
 import { useAuthSessionState } from '@/Hooks/Auth'
@@ -15,9 +15,17 @@ import { useToastStore } from '@/Stores/Toast.store'
 
 export function useCreateCommunityPage(): UseCreateCommunityPageResult {
   const navigate = useNavigate()
+  const location = useLocation()
   const { t } = useTranslations()
   const session = useAuthSessionState((state) => state.session)
-  const ownerProfileId = session?.user.currentProfile ?? null
+  const locationState = location.state as { ownerProfileId?: unknown } | null
+  const requestedOwnerProfileId =
+    typeof locationState?.ownerProfileId === 'string' &&
+    session?.user.profiles.includes(locationState.ownerProfileId)
+      ? locationState.ownerProfileId
+      : null
+  const ownerProfileId =
+    requestedOwnerProfileId ?? session?.user.currentProfile ?? null
   const showToast = useToastStore((state) => state.showToast)
   const { name, setName, url, setUrl, picture, setPicture, about, setAbout } =
     useEntityDetailsDraft()

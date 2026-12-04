@@ -31,6 +31,7 @@ export type {
   CommunityRelationship,
   CommunityRelationshipType,
   ListSort,
+  OwnedProfilesPage,
   PaginatedResult,
   Profile,
   ProfileDirectoryPageData,

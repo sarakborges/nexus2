@@ -68,10 +68,6 @@ test('shared components are not restyled through parent component selectors', ()
       /\.button\b/
     ],
     [
-      'Components/Organisms/ProfileSwitcher/ProfileSwitcher.style.scss',
-      /\.button\b|\.identity-avatar\b/
-    ],
-    [
       'Components/Organisms/RichTextEditor/RichTextEditor.style.scss',
       /\.input\b/
     ],
@@ -215,6 +211,66 @@ test('frontend styles do not use !important', () => {
   })
 
   assert.deepEqual(violations, [])
+})
+
+test('transparent icon buttons and modern select options share accessible visual states', () => {
+  const buttonTypes = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.types.ts'),
+    'utf8'
+  )
+  const buttonStyles = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Button/Button.style.scss'),
+    'utf8'
+  )
+  const selectStyles = readFileSync(
+    path.join(sourceRoot, 'DesignSystem/Atoms/Select/Select.style.scss'),
+    'utf8'
+  )
+
+  assert.match(buttonTypes, /'icon-transparent'/)
+  assert.match(
+    buttonStyles,
+    /&--icon-transparent\s*\{[\s\S]*?background-color: transparent;/
+  )
+  assert.match(
+    buttonStyles,
+    /&--icon-transparent[\s\S]*?background-color: var\(--color-primary\);[\s\S]*?color: #fff;/
+  )
+  assert.ok(
+    selectStyles.includes(
+      '@supports (appearance: base-select) and selector(.select::picker(select))'
+    )
+  )
+  assert.ok(selectStyles.includes('&::picker(select)'))
+  assert.ok(selectStyles.includes('.select option:hover'))
+  assert.ok(selectStyles.includes('.select option:focus-visible'))
+  assert.ok(selectStyles.includes('.select option:checked'))
+  assert.ok(selectStyles.includes('.select option::checkmark'))
+})
+
+test('light and dark appearances define equivalent shadow and focus effect tokens', () => {
+  const sharedTokens = readFileSync(
+    path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'),
+    'utf8'
+  )
+  const appearances = ['light.theme.css', 'dark.theme.css'].map((file) =>
+    readFileSync(path.join(sourceRoot, 'Assets/Themes', file), 'utf8')
+  )
+  const tokens = [
+    '--nexus-card-shadow',
+    '--nexus-menu-shadow',
+    '--nexus-navigation-shadow',
+    '--nexus-control-shadow-hover',
+    '--nexus-control-shadow-pressed',
+    '--nexus-accent-glow'
+  ]
+
+  for (const token of tokens) {
+    assert.match(sharedTokens, new RegExp(token + ':'))
+    for (const appearance of appearances) {
+      assert.match(appearance, new RegExp(token + ':'))
+    }
+  }
 })
 
 test('brand and status palette tokens have one source of truth', () => {
@@ -386,7 +442,8 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
     assert.ok(styles.includes('@include formControl.base'), name)
     assert.ok(styles.includes('@include formControl.focus'), name)
     assert.ok(styles.includes('@include formControl.disabled'), name)
-    assert.doesNotMatch(styles, /:disabled|:focus-visible/, name)
+    const controlStyles = name === 'Select' ? styles.split('@supports')[0] : styles
+    assert.doesNotMatch(controlStyles, /:disabled|:focus-visible/, name)
   }
 
   for (const selector of [
@@ -406,11 +463,11 @@ test('Nexus theme tokens and shared form-control styles have a single owner', ()
 
 test('sign-in and sign-up share one auth form implementation', () => {
   const signIn = readFileSync(
-    path.join(sourceRoot, 'Pages/SignInPage/index.tsx'),
+    path.join(sourceRoot, 'Pages/SignInPage/SignInPage.component.tsx'),
     'utf8'
   )
   const signUp = readFileSync(
-    path.join(sourceRoot, 'Pages/SignUpPage/index.tsx'),
+    path.join(sourceRoot, 'Pages/SignUpPage/SignUpPage.component.tsx'),
     'utf8'
   )
   const authFormPanel = readFileSync(
@@ -477,10 +534,10 @@ test('auth story features are configured as data and rendered from one template'
 
 test('profile and community create/edit pages share one entity form structure', () => {
   const pagePaths = [
-    'Pages/CreateProfilePage/index.tsx',
-    'Pages/EditProfilePage/index.tsx',
-    'Pages/CreateCommunityPage/index.tsx',
-    'Pages/EditCommunityPage/index.tsx'
+    'Pages/CreateProfilePage/CreateProfilePage.component.tsx',
+    'Pages/EditProfilePage/EditProfilePage.component.tsx',
+    'Pages/CreateCommunityPage/CreateCommunityPage.component.tsx',
+    'Pages/EditCommunityPage/EditCommunityPage.component.tsx'
   ]
   const entityEditorForm = readFileSync(
     path.join(
@@ -509,9 +566,9 @@ test('profile and community create/edit pages share one entity form structure', 
 
 test('community and profile directories share one listing structure', () => {
   const pagePaths = [
-    'Pages/CommunitiesPage/index.tsx',
-    'Pages/ProfileCommunitiesPage/index.tsx',
-    'Pages/ProfileFriendsPage/index.tsx'
+    'Pages/CommunitiesPage/CommunitiesPage.component.tsx',
+    'Pages/ProfileCommunitiesPage/ProfileCommunitiesPage.component.tsx',
+    'Pages/ProfileFriendsPage/ProfileFriendsPage.component.tsx'
   ]
   const listing = readFileSync(
     path.join(
@@ -569,7 +626,7 @@ test('rich-text post composers share one form and action structure', () => {
 })
 
 test('sign-in and sign-up share the email and password field structure', () => {
-  const pagePaths = ['Pages/SignInPage/index.tsx', 'Pages/SignUpPage/index.tsx']
+  const pagePaths = ['Pages/SignInPage/SignInPage.component.tsx', 'Pages/SignUpPage/SignUpPage.component.tsx']
   const credentialsFields = readFileSync(
     path.join(
       sourceRoot,
@@ -692,13 +749,13 @@ test('community page and member directory styles use component-scoped BEM nestin
   )
 })
 
-test('Nexus card tokens are consumed by card components instead of global selector overrides', () => {
+test('Nexus card and appearance shadow tokens are consumed by card components', () => {
   const theme = readFileSync(
     path.join(sourceRoot, 'Assets/Themes/nexus.theme.css'),
     'utf8'
   )
-  const mainTheme = readFileSync(
-    path.join(sourceRoot, 'Assets/Themes/main.theme.css'),
+  const lightTheme = readFileSync(
+    path.join(sourceRoot, 'Assets/Themes/light.theme.css'),
     'utf8'
   )
   const darkTheme = readFileSync(
@@ -713,12 +770,22 @@ test('Nexus card tokens are consumed by card components instead of global select
     'Components/Organisms/ProfileMessageComposer/ProfileMessageComposer.style.scss',
     'Components/Molecules/ProfileMessageItem/ProfileMessageItem.style.scss'
   ]
+  const appearanceTokens = [
+    '--nexus-card-shadow',
+    '--nexus-menu-shadow',
+    '--nexus-navigation-shadow',
+    '--nexus-control-shadow-hover',
+    '--nexus-control-shadow-pressed',
+    '--nexus-accent-glow'
+  ]
 
   assert.ok(theme.includes('--nexus-card-background:'))
-  assert.ok(
-    mainTheme.includes('--nexus-card-shadow: 0 8px 18px rgb(0 0 0 / 38%)')
-  )
-  assert.equal(darkTheme.includes('--nexus-card-shadow:'), false)
+
+  for (const token of appearanceTokens) {
+    assert.ok(theme.includes(token + ':'))
+    assert.ok(lightTheme.includes(token + ':'))
+    assert.ok(darkTheme.includes(token + ':'))
+  }
 
   for (const file of cardStyles) {
     const styles = readFileSync(path.join(sourceRoot, file), 'utf8')

@@ -23,7 +23,6 @@ test('floating navigation renders all destinations through one Link template', (
   assert.match(source, /links\.map\(/)
   assert.equal(count(source, /<Link\b/g), 1)
   for (const key of [
-    'my-profiles',
     'home',
     'profile',
     'friends',
@@ -41,24 +40,50 @@ test('floating navigation renders all destinations through one Link template', (
   )
 })
 
-test('account menu renders link and action entries through shared templates', () => {
-  const source = readSource(
+test('my profiles is accessed from the account menu, not the global sidebar', () => {
+  const sidebar = readSource(
+    'Components/Organisms/FloatingNavigationLinks/FloatingNavigationLinks.component.tsx'
+  )
+  const account = readSource(
     'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
   )
 
-  assert.match(source, /const groups: AccountMenuItem\[\]\[\]/)
-  assert.match(source, /groups\.map\(/)
-  assert.match(source, /group\.map\(/)
-  assert.equal(count(source, /<Link\b/g), 1)
-  assert.equal(count(source, /<Button\b/g), 1)
-  assert.equal(count(source, /<item\.Icon\b/g), 1)
-  assert.equal(count(source, /<span>\{item\.label\}<\/span>/g), 1)
-  assert.match(source, /groupIndex === 0[\s\S]*?<ProfileSwitcher/)
-  assert.ok(source.includes("key: 'display-settings'"))
-  assert.match(source, /onOpenSettings\(\)/)
-  assert.doesNotMatch(source, /filter\(group => group\.length > 0\)/)
+  assert.doesNotMatch(sidebar, /my-profiles|ROUTES\.myProfiles/)
+  assert.match(account, /key: 'my-profiles'[\s\S]*?to: ROUTES\.myProfiles/)
 })
 
+test('account menu renders three action categories without a profile switcher', () => {
+  const source = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+  const styles = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.style.scss'
+  )
+  const types = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.types.ts'
+  )
+
+  assert.ok(source.includes('account-menu__category--profile'))
+  assert.ok(source.includes('account-menu__category--account'))
+  assert.ok(source.includes('account-menu__category--danger'))
+  assert.equal(count(source, /<ButtonLink/g), 2)
+  assert.equal(count(source, /<Button/g) - count(source, /<ButtonLink/g), 2)
+  for (const key of [
+    'create-community',
+    'profile-settings',
+    'my-profiles',
+    'create-profile',
+    'display-settings',
+    'delete-account',
+    'sign-out'
+  ]) {
+    assert.ok(source.includes("key: '" + key + "'"), key)
+  }
+  assert.ok(source.includes('<item.Icon'))
+  assert.ok(source.includes('<span>{item.label}</span>'))
+  assert.ok(styles.includes('.account-menu__category + .account-menu__category'))
+  assert.doesNotMatch(types, /ProfileSwitcher|profilesLoading|onSelectProfile/)
+})
 test('home sidebar renders previews from one configuration list', () => {
   const source = readSource(
     'Components/Organisms/HomePageRightSidebar/HomePageRightSidebar.component.tsx'
@@ -69,12 +94,93 @@ test('home sidebar renders previews from one configuration list', () => {
   assert.equal(count(source, /<EntityAvatarPreview\b/g), 1)
 })
 
+test('empty friend and community search actions are shown only to the profile owner', () => {
+  const friends = readSource(
+    'Pages/ProfileFriendsPage/ProfileFriendsPage.component.tsx'
+  )
+  const communities = readSource(
+    'Pages/ProfileCommunitiesPage/ProfileCommunitiesPage.component.tsx'
+  )
+
+  assert.match(friends, /isOwner \?[\s\S]*?RELATIONSHIP_FRIENDS_EMPTY_SEARCH/)
+  assert.match(communities, /isOwner \?[\s\S]*?PROFILE_COMMUNITIES_DISCOVER/)
+})
+
+test('owned profiles render as vertical rows with four columns and the current profile first', () => {
+  const page = readSource(
+    'Pages/MyProfilesPage/MyProfilesPage.component.tsx'
+  )
+  const entry = readSource(
+    'Components/Molecules/ProfileListEntry/ProfileListEntry.component.tsx'
+  )
+  const styles = readSource(
+    'Components/Molecules/ProfileListEntry/ProfileListEntry.style.scss'
+  )
+
+  assert.match(page, /profile=\{currentProfile\}[\s\S]*?isCurrent/)
+  assert.ok(
+    page.indexOf('profile={currentProfile}') < page.indexOf('otherProfiles.map')
+  )
+  assert.match(page, /otherProfiles\.map\(/)
+  assert.match(entry, /profile\.friendsCount/)
+  assert.match(entry, /profile\.communitiesCount/)
+  assert.match(entry, /profile\.notificationsCount/)
+  assert.equal(count(entry, /<ButtonLink\b/g), 2)
+  assert.equal(count(entry, /<Button\b/g), 2)
+  assert.match(entry, /variation="icon-transparent"/)
+  assert.match(styles, /grid-template-columns: 76px minmax\(150px, 1fr\) minmax\(240px, 1\.2fr\) auto/)
+  assert.match(styles, /object-fit: contain/)
+})
+
+test('profile edit and account creation actions live in the account menu', () => {
+  const page = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
+  const account = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+  const profileList = readSource(
+    'Components/Molecules/ProfileListEntry/ProfileListEntry.component.tsx'
+  )
+
+  assert.doesNotMatch(page, /PROFILE_EDIT|openEditProfile/)
+  assert.match(account, /className="account-menu__edit-profile"/)
+  assert.match(account, /to=\{ROUTES\.profile \+ '\/' \+ currentProfile\.url \+ '\/edit'\}/)
+  assert.match(account, /key: 'create-community'/)
+  assert.match(account, /key: 'create-profile'/)
+  assert.match(profileList, /PROFILE_DUPLICATE/)
+  assert.match(profileList, /PROFILE_EDIT/)
+  assert.match(profileList, /PROFILE_DELETE/)
+})
+
+test('profile and community home links return to their own entity root and reuse sidebar icons', () => {
+  const profile = readSource(
+    'Components/Organisms/ProfileSidebar/ProfileSidebar.component.tsx'
+  )
+  const community = readSource(
+    'Components/Organisms/CommunitySidebar/CommunitySidebar.component.tsx'
+  )
+
+  assert.match(profile, /href: ROUTES\.profile \+ '\/' \+ profile\.url,[\s\S]*?label: t\('HOME_TITLE'\)[\s\S]*?Icon: FiHome/)
+  assert.match(community, /href: ROUTES\.community \+ '\/' \+ community\.url,[\s\S]*?label: t\('HOME_TITLE'\)[\s\S]*?Icon: FiHome/)
+})
 test('profile sidebar renders friend and community previews from one configuration list', () => {
-  const source = readSource('Pages/ProfilePage/index.tsx')
+  const source = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
 
   assert.match(source, /const previews:/)
   assert.match(source, /previews\.map\(/)
   assert.equal(count(source, /<EntityAvatarPreview\b/g), 1)
+})
+
+test('social sidebar profile pictures preserve their natural aspect ratio', () => {
+  const styles = readSource(
+    'Components/Organisms/SocialSidebar/SocialSidebar.style.scss'
+  )
+
+  assert.doesNotMatch(styles, /aspect-ratio:\s*1\s*;/)
+  assert.match(
+    styles,
+    /&__picture[\s\S]*?img[\s\S]*?height:\s*auto;[\s\S]*?object-fit:\s*contain;/
+  )
+  assert.doesNotMatch(styles, /height:\s*104px/)
 })
 
 test('community member sections share their card, request, list and pagination structure', () => {
@@ -99,7 +205,7 @@ test('preference options use data-driven rendering', () => {
   const files = [
     'Components/Organisms/CommunityPrivacySelector/CommunityPrivacySelector.component.tsx',
     'Components/Organisms/ProfileSettingsMessageAudience/ProfileSettingsMessageAudience.component.tsx',
-    'Pages/CreateProfilePage/index.tsx'
+    'Pages/CreateProfilePage/CreateProfilePage.component.tsx'
   ]
 
   for (const file of files) {
@@ -107,7 +213,7 @@ test('preference options use data-driven rendering', () => {
   }
 
   assert.match(
-    readSource('Pages/CreateProfilePage/index.tsx'),
+    readSource('Pages/CreateProfilePage/CreateProfilePage.component.tsx'),
     /const profileTypes = \[[\s\S]*?\] as const/
   )
 })
@@ -116,7 +222,7 @@ test('profile and community about panels use one shared panel structure', () => 
   const shared = readSource(
     'Components/Organisms/SocialAboutPanel/SocialAboutPanel.component.tsx'
   )
-  const profile = readSource('Pages/ProfilePage/index.tsx')
+  const profile = readSource('Pages/ProfilePage/ProfilePage.component.tsx')
   const community = readSource(
     'Components/Organisms/CommunityPageAboutPreview/CommunityPageAboutPreview.component.tsx'
   )
@@ -129,8 +235,8 @@ test('profile and community about panels use one shared panel structure', () => 
 
 test('forum access notices share one structure while allowing contextual actions', () => {
   const consumers = [
-    'Pages/CommunityForumPage/index.tsx',
-    'Pages/CreateCommunityForumTopicPage/index.tsx',
+    'Pages/CommunityForumPage/CommunityForumPage.component.tsx',
+    'Pages/CreateCommunityForumTopicPage/CreateCommunityForumTopicPage.component.tsx',
     'Components/Organisms/CommunityForumReplyComposer/CommunityForumReplyComposer.component.tsx'
   ]
 
@@ -161,7 +267,7 @@ test('account identity links compose the shared avatar link instead of duplicati
   assert.equal(count(account, /<IdentityAvatar\b/g), 0)
 })
 
-test('forum entry and topic item share author avatar and unknown-author fallback', () => {
+test('forum topic list omits author avatars while forum entries retain them', () => {
   const entry = readSource(
     'Components/Molecules/CommunityForumEntry/CommunityForumEntry.component.tsx'
   )
@@ -171,30 +277,34 @@ test('forum entry and topic item share author avatar and unknown-author fallback
   const shared = readSource(
     'Components/Molecules/CommunityForumAuthorAvatar/CommunityForumAuthorAvatar.component.tsx'
   )
+  const topicStyles = readSource(
+    'Components/Molecules/CommunityForumTopicItem/CommunityForumTopicItem.style.scss'
+  )
 
   assert.equal(entry.split('<CommunityForumAuthorAvatar').length - 1, 1)
-  assert.equal(topic.split('<CommunityForumAuthorAvatar').length - 1, 1)
+  assert.equal(topic.split('<CommunityForumAuthorAvatar').length - 1, 0)
+  assert.ok(topic.includes('<CommunityForumAuthorName'))
   assert.ok(shared.includes('<IdentityAvatarLink'))
   assert.ok(shared.includes('<IdentityAvatar'))
   assert.ok(shared.includes("to={ROUTES.profile + '/' + author.url}"))
-  assert.ok(shared.includes('name="?"'))
+  assert.doesNotMatch(topicStyles, /__author|__avatar/)
 })
 
-test('floating navigation backdrop uses the Design System Button', () => {
+test('floating navigation sidebar backdrop uses the Design System Button', () => {
   const component = readSource(
-    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.component.tsx'
+    'Components/Organisms/FloatingNavigationSidebar/FloatingNavigationSidebar.component.tsx'
   )
   const styles = readSource(
-    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss'
+    'Components/Organisms/FloatingNavigationSidebar/FloatingNavigationSidebar.style.scss'
   )
   const buttonStyles = readSource('DesignSystem/Atoms/Button/Button.style.scss')
 
   assert.equal(component.includes('<button'), false)
   assert.ok(
-    component.includes('className="floating-navigation__sidebar-backdrop"')
+    component.includes('className="floating-navigation-sidebar__backdrop"')
   )
   assert.ok(component.includes('variation="backdrop"'))
-  assert.ok(styles.includes('&__sidebar-backdrop'))
+  assert.ok(styles.includes('&__backdrop'))
   assert.ok(buttonStyles.includes('&--backdrop'))
 })
 
@@ -373,13 +483,38 @@ test('account navigation is aligned beside notifications and contains display se
 
   assert.ok(actionsStart >= 0)
   assert.ok(headerEnd > actionsStart)
-  assert.ok(actions.indexOf('<NotificationsMenu') < actions.indexOf('floating-navigation__account-trigger'))
+  assert.ok(actions.indexOf('<NotificationsMenu') < actions.indexOf('<AccountMenu'))
+  assert.ok(actions.includes("isOpen={activePanel === 'account'}"))
+  assert.equal(source.includes('floating-navigation__account-trigger'), false)
   assert.equal(source.includes('FiSettings'), false)
   assert.match(source, /onOpenSettings=\{handleOpenSettings\}/)
   assert.match(source, /if \(!isAuthenticated \|\| !hasProfiles\) return null/)
 })
 
-test('global navigation remains hidden until the authenticated account has a profile', () => {
+test('account and notification menus share one trigger and container structure', () => {
+  const shared = readSource(
+    'Components/Molecules/FloatingNavigationMenu/FloatingNavigationMenu.component.tsx'
+  )
+  const account = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+  const notifications = readSource(
+    'Components/Organisms/NotificationsMenu/NotificationsMenu.component.tsx'
+  )
+
+  assert.ok(shared.includes('<div'))
+  assert.ok(shared.includes('floating-navigation-menu'))
+  assert.ok(shared.includes('{trigger}'))
+  assert.ok(shared.includes('{isOpen && children}'))
+  assert.ok(account.includes('<FloatingNavigationMenu'))
+  assert.ok(account.includes('variant="account"'))
+  assert.ok(notifications.includes('<FloatingNavigationMenu'))
+  assert.ok(notifications.includes('variant="notifications"'))
+  assert.match(account, /trigger=\{[\s\S]*?<Button/)
+  assert.match(notifications, /trigger=\{[\s\S]*?<Button/)
+})
+
+test('global navigation remains mounted while an authenticated session refreshes', () => {
   const app = readSource('App.tsx')
   const initialization = readSource('useAppInitialization.ts')
   const routes = [
@@ -388,11 +523,15 @@ test('global navigation remains hidden until the authenticated account has a pro
   ].join('\n')
 
   assert.match(app, /hasAuthenticatedSession && hasProfiles && shouldInitializeAuth/)
-  assert.match(initialization, /session\?\.user\.profiles\.length/)
-  assert.match(initialization, /session && !authQuery\.isStale/)
-  assert.match(routes, /session && !authQuery\.isStale/)
+  assert.ok(
+    initialization.includes(
+      'const hasAuthenticatedSession = authQuery.isFetched && Boolean(session)'
+    )
+  )
+  assert.equal(initialization.includes('authQuery.isStale'), false)
+  assert.ok(routes.includes('const hasAuthenticatedSession = Boolean(session)'))
+  assert.equal(routes.includes('authQuery.isStale'), false)
 })
-
 test('auth session query expires and revalidates at the access token expiry', () => {
   const source = readSource('Hooks/Auth/useAuthSession.hook.ts')
 
@@ -446,7 +585,7 @@ test('rich text editing surface has contrast and uses CSS generic font families'
     'utf8'
   )
 
-  assert.match(editorStyles, /\.rsw-ce\s*\{[\s\S]*?background:\s*var\(--color-surface-inset/)
+  assert.match(editorStyles, /\.rsw-ce\s*\{[\s\S]*?background:\s*var\(--color-control-background/)
   for (const family of [
     'serif',
     'sans-serif',
@@ -467,16 +606,31 @@ test('rich text editing surface has contrast and uses CSS generic font families'
   }
 })
 
-test('sidebar links and navigation buttons share the same hover treatment', () => {
-  const links = readSource(
-    'Components/Organisms/FloatingNavigationLinks/FloatingNavigationLinks.style.scss'
+test('floating navigation and sidebar render as independent sibling components', () => {
+  const navigation = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.component.tsx'
   )
-  const button = readSource('DesignSystem/Atoms/Button/Button.style.scss')
+  const sidebar = readSource(
+    'Components/Organisms/FloatingNavigationSidebar/FloatingNavigationSidebar.component.tsx'
+  )
 
-  assert.match(links, /&:hover,[\s\S]*?&\[aria-current='page'\]/)
-  assert.match(links, /background:\s*var\(--color-background\)/)
-  assert.match(button, /&--navigation\s*\{[\s\S]*?background:\s*var\(--color-background\)/)
-  assert.match(button, /&:not\(:disabled\):not\(\[aria-disabled='true'\]\):hover/)
+  assert.match(navigation, /<div className="floating-navigation"[\s\S]*?<\/div>[\s\S]*?<FloatingNavigationSidebar/)
+  assert.doesNotMatch(navigation, /<aside\b/)
+  assert.match(sidebar, /<aside/)
+  assert.match(sidebar, /<FloatingNavigationLinks/)
+})
+
+test('account menu actions use the shared menu button variants', () => {
+  const button = readSource('DesignSystem/Atoms/Button/Button.style.scss')
+  const account = readSource(
+    'Components/Organisms/AccountMenu/AccountMenu.component.tsx'
+  )
+
+  assert.match(button, /&--menu[\s\S]*?background: var\(--color-primary\);[\s\S]*?color: #fff;/)
+  assert.match(button, /&--menu-danger[\s\S]*?background: var\(--color-error-strong\);[\s\S]*?color: #fff;/)
+  assert.match(account, /<ButtonLink[\s\S]*?variation="menu"/)
+  assert.match(account, /variation=\{item\.isDanger \? 'menu-danger' : 'menu'\}/)
+  assert.doesNotMatch(account, /ProfileSwitcher/)
 })
 
 test('topbar search prompt is action-oriented in both supported languages', () => {
@@ -620,4 +774,22 @@ test('direct string constants use template strings', () => {
   }
 
   assert.deepEqual(violations, [])
+})
+
+
+test('global navigation renders inside the root before route content and remains sticky', () => {
+  const app = readSource('App.tsx')
+  const component = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.component.tsx'
+  )
+  const styles = readSource(
+    'Components/Organisms/FloatingNavigationBar/FloatingNavigationBar.style.scss'
+  )
+  const navigationPosition = app.indexOf('<FloatingNavigationBar')
+  const routesPosition = app.indexOf('<AppRoutes')
+
+  assert.ok(navigationPosition >= 0)
+  assert.ok(routesPosition > navigationPosition)
+  assert.doesNotMatch(component, /createPortal|react-dom/)
+  assert.match(styles, /\.floating-navigation\s*\{\s*position:\s*sticky;[\s\S]*?top:\s*0;/)
 })

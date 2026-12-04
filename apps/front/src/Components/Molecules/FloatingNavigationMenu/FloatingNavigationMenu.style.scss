@@ -1,0 +1,10 @@
+.floating-navigation-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+
+  &--notifications {
+    flex-basis: 40px;
+  }
+}

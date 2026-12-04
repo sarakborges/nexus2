@@ -21,7 +21,7 @@
 
     &:hover,
     &:active {
-      background-color: var(--color-primary-weak);
+      background-color: var(--color-primary);
     }
   }
 
@@ -55,7 +55,7 @@
 
   &--secondary {
     border-color: var(--color-border);
-    background-color: var(--color-surface-raised);
+    background-color: var(--color-surface);
     color: var(--text-color);
 
     svg {
@@ -64,7 +64,7 @@
     }
 
     &:not(:disabled):not([aria-disabled='true']):hover {
-      border-color: var(--color-primary-weak);
+      border-color: var(--color-primary);
       background-color: var(--color-surface);
     }
   }
@@ -84,11 +84,48 @@
 
     &:not(:disabled):not([aria-disabled='true']):hover {
       border-color: var(--color-border);
-      background-color: var(--color-surface-raised);
+      background-color: var(--color-surface);
     }
   }
 
   &--icon {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    width: var(--nexus-icon-button-size, 40px);
+    min-width: var(--nexus-icon-button-size, 40px);
+    height: var(--nexus-icon-button-size, 40px);
+    min-height: var(--nexus-icon-button-size, 40px);
+    flex: 0 0 var(--nexus-icon-button-size, 40px);
+    padding: 0;
+    border-color: transparent;
+    border-radius: var(--nexus-control-radius);
+    background-color: var(--color-primary-strong);
+    color: #fff;
+
+    &:not(:disabled):not([aria-disabled='true']):hover {
+      background-color: var(--color-primary);
+    }
+
+    &:not(:disabled):active {
+      background-color: var(
+        --nexus-button-primary-active-background,
+        var(--color-secondary-strong)
+      );
+    }
+
+    svg {
+      width: var(--nexus-icon-size, 20px);
+      height: var(--nexus-icon-size, 20px);
+    }
+
+    &:not(:disabled):not([aria-disabled='true']):hover {
+      border-color: transparent;
+      background-color: var(--color-primary);
+    }
+  }
+
+  &--icon-transparent {
     display: inline-grid;
     place-items: center;
     position: relative;
@@ -108,12 +145,33 @@
       height: var(--nexus-icon-size, 20px);
     }
 
-    &:not(:disabled):not([aria-disabled='true']):hover {
+    &:not(:disabled):not([aria-disabled='true']):hover,
+    &:not(:disabled):not([aria-disabled='true']):focus-visible {
       border-color: transparent;
-      background-color: var(--color-background);
+      background-color: var(--color-primary);
+      color: #fff;
+    }
+
+    &:not(:disabled):active {
+      background-color: var(--color-secondary-strong);
+      color: #fff;
     }
   }
 
+  &--primary,
+  &--secondary,
+  &--cancel,
+  &--transparent,
+  &--icon,
+  &--icon-transparent {
+    &:not(:disabled):not([aria-disabled='true']):hover {
+      box-shadow: var(--nexus-control-shadow-hover);
+    }
+
+    &:not(:disabled):active {
+      box-shadow: var(--nexus-control-shadow-pressed);
+    }
+  }
   &--menu,
   &--menu-danger {
     display: flex;
@@ -140,9 +198,19 @@
       flex: 0 0 18px;
     }
 
-    &:not(:disabled):not([aria-disabled='true']):hover {
+    color: var(--text-color);
+
+    svg {
+      color: inherit;
+    }
+
+    &:not(:disabled):not([aria-disabled='true']):hover,
+    &:not(:disabled):not([aria-disabled='true']):focus-visible,
+    &[aria-current='page'],
+    &[aria-checked='true'] {
       border-color: transparent;
-      background: var(--color-background);
+      background: var(--color-primary);
+      color: #fff;
     }
   }
 
@@ -151,6 +219,13 @@
 
     svg {
       color: inherit;
+    }
+
+    &:not(:disabled):not([aria-disabled='true']):hover,
+    &:not(:disabled):not([aria-disabled='true']):focus-visible {
+      border-color: transparent;
+      background: var(--color-error-strong);
+      color: #fff;
     }
   }
 
@@ -194,7 +269,7 @@
     &[aria-current='page'] {
       border-color: transparent;
       background: var(--color-background);
-      color: var(--color-primary-weak);
+      color: var(--color-primary);
     }
   }
 
@@ -214,7 +289,7 @@
 
     &:not(:disabled):not([aria-disabled='true']):hover {
       border-color: transparent;
-      background: var(--color-background);
+      background: var(--color-primary);
     }
   }
 
@@ -307,18 +382,6 @@
       flex: 0 0 40px;
       gap: 0;
       padding: var(--nexus-space-1);
-    }
-  }
-
-  &--primary,
-  &--secondary,
-  &--cancel {
-    &:not(:disabled):not([aria-disabled='true']):hover {
-      box-shadow: var(--nexus-control-shadow-hover);
-    }
-
-    &:not(:disabled):active {
-      box-shadow: var(--nexus-control-shadow-pressed);
     }
   }
 

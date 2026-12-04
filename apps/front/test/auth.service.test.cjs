@@ -257,3 +257,101 @@ test('getCurrentAuthSession rejects an access token whose expiry passed before u
   assert.deepEqual(requests, ['/auth/session-status'])
 })
 
+
+test('cached sessions survive a transient invalid access-token status while refresh is retried', async () => {
+  const requests = []
+  const expiresAt = Date.now() + 60_000
+  const meResponse = {
+    user: {
+      id: 'account-1',
+      email: 'person@example.com',
+      profiles: ['profile-1'],
+      currentProfile: 'profile-1'
+    },
+    currentProfile: null,
+    currentProfileSettings: null,
+    suggestedCommunities: [],
+    activities: [],
+    activityCursor: null,
+    hasMoreActivities: false
+  }
+  let statusChecks = 0
+  const auth = loadAuthService({
+    async get(endpoint) {
+      requests.push(`GET ${endpoint}`)
+      if (endpoint === '/auth/session-status') {
+        statusChecks += 1
+        return {
+          data:
+            statusChecks === 1
+              ? { valid: false, expiresAt: null }
+              : { valid: true, expiresAt }
+        }
+      }
+      return { data: meResponse }
+    },
+    async post(endpoint) {
+      requests.push(`POST ${endpoint}`)
+      assert.equal(endpoint, '/auth/refresh')
+      return {
+        data: {
+          user: meResponse.user,
+          authenticated: true
+        }
+      }
+    }
+  })
+
+  const session = await auth.getCurrentAuthSessionWithRefreshFallback({
+    user: meResponse.user,
+    accessTokenExpiresAt: Date.now() - 1
+  })
+
+  assert.deepEqual(requests, [
+    'GET /auth/session-status',
+    'POST /auth/refresh',
+    'GET /auth/session-status',
+    'GET /auth/me'
+  ])
+  assert.equal(session?.user.id, 'account-1')
+  assert.equal(session?.accessTokenExpiresAt, expiresAt)
+})
+
+test('session refresh fallback does not refresh anonymous sessions', async () => {
+  const requests = []
+  const auth = loadAuthService({
+    async get(endpoint) {
+      requests.push(`GET ${endpoint}`)
+      return { data: { valid: false, expiresAt: null } }
+    },
+    async post(endpoint) {
+      requests.push(`POST ${endpoint}`)
+      throw new Error('Unexpected refresh')
+    }
+  })
+
+  assert.equal(await auth.getCurrentAuthSessionWithRefreshFallback(null), null)
+  assert.deepEqual(requests, ['GET /auth/session-status'])
+})
+
+test('session refresh fallback drops a cached session only when refresh credentials are rejected', async () => {
+  const auth = loadAuthService({
+    async get() {
+      return { data: { valid: false, expiresAt: null } }
+    },
+    async post() {
+      throw Object.assign(new Error('INVALID_CREDENTIALS'), {
+        isAxiosError: true,
+        response: { status: 401, data: { code: 'INVALID_CREDENTIALS' } }
+      })
+    }
+  })
+
+  assert.equal(
+    await auth.getCurrentAuthSessionWithRefreshFallback({
+      user: { id: 'account-1' },
+      accessTokenExpiresAt: Date.now() - 1
+    }),
+    null
+  )
+})

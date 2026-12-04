@@ -32,8 +32,15 @@
     border: var(--nexus-border-width, 2px) solid var(--color-border);
     border-radius: var(--avatar-shape-radius);
     background: var(--avatar-background);
-    object-fit: cover;
-    aspect-ratio: 1;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      object-fit: contain;
+      object-position: center;
+    }
   }
 
   &__name {
@@ -74,8 +81,7 @@
 
     &__picture {
       width: 104px;
-      height: 104px;
-      aspect-ratio: 1;
+      height: auto;
     }
 
     &__name {
@@ -100,6 +106,7 @@
     display: flex;
     align-items: center;
     min-height: 44px;
+    gap: var(--nexus-space-3, 12px);
     padding: var(--nexus-space-2, 8px) var(--nexus-space-3, 12px);
     border: 0;
     border-radius: var(--nexus-control-radius);
@@ -107,11 +114,29 @@
     font-size: 14px;
     text-decoration: none;
 
+    svg {
+      display: block;
+      box-sizing: border-box;
+      width: var(--nexus-icon-size, 20px);
+      min-width: var(--nexus-icon-size, 20px);
+      max-width: var(--nexus-icon-size, 20px);
+      height: var(--nexus-icon-size, 20px);
+      min-height: var(--nexus-icon-size, 20px);
+      max-height: var(--nexus-icon-size, 20px);
+      flex: 0 0 var(--nexus-icon-size, 20px);
+      color: var(--color-neutral);
+    }
+
     &:hover,
+    &:focus-visible,
     &[aria-current='page'] {
-      background: var(--color-surface-raised);
-      color: var(--color-primary-weak);
+      background: var(--color-primary);
+      color: #fff;
       text-decoration: none;
+
+      svg {
+        color: inherit;
+      }
     }
 
     &:focus-visible {

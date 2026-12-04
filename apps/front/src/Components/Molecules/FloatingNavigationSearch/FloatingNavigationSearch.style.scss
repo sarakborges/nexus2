@@ -7,14 +7,22 @@
     width: min(100%, 420px);
     max-width: 420px;
     min-width: 0;
-    height: 44px;
+    height: 40px;
+    min-height: 40px;
     flex: 1 1 420px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
     margin-left: var(--nexus-space-4);
   }
 
   &__search-input {
     flex: 1 1 auto;
     min-width: 0;
+    border: 0;
+    background: transparent;
+
+
   }
 
   &__search-scope {
@@ -55,4 +63,26 @@
       display: none;
     }
   }
+}
+
+.floating-navigation__search-form--page {
+  width: 100%;
+  max-width: none;
+  flex: 1 1 auto;
+  margin-left: 0;
+}
+
+@media (max-width: 680px) {
+  .floating-navigation__search-form--page {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 auto;
+    margin-left: 0;
+  }
+}
+
+.floating-navigation__search-input-control {
+  height: 40px;
+  min-height: 40px;
+  border: var(--nexus-border-width, 2px) solid var(--color-border);
 }

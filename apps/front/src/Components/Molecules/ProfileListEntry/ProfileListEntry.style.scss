@@ -1,0 +1,203 @@
+.profile-list-entry {
+  display: grid;
+  grid-template-columns: 76px minmax(150px, 1fr) minmax(240px, 1.2fr) auto;
+  align-items: center;
+  gap: var(--nexus-space-4);
+  min-width: 0;
+  padding: var(--nexus-space-4);
+  border: var(--nexus-border-width, 2px) solid var(--color-border);
+  border-radius: var(--nexus-card-radius);
+  background: var(--color-surface);
+
+  &--current {
+    border-color: var(--color-primary-weak);
+    background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+    box-shadow: var(--nexus-card-shadow);
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 76px;
+    max-height: 76px;
+    border: var(--nexus-border-width, 2px) solid var(--color-border);
+    border-radius: var(--avatar-shape-radius);
+    background: var(--avatar-background);
+    color: var(--avatar-fallback-color);
+    font-size: 28px;
+    font-weight: var(--font-weight-bold);
+
+    img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 76px;
+      max-height: 76px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    > span {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+    }
+  }
+
+  &__identity {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--nexus-space-1);
+    min-width: 0;
+  }
+
+  &__name {
+    max-width: 100%;
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary-weak);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__handle,
+  &__created,
+  &__activity {
+    color: var(--color-neutral);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  &__statistics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nexus-space-3);
+    min-width: 0;
+    margin: 0;
+  }
+
+  &__stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--nexus-space-2);
+    min-width: 0;
+
+    dt {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: var(--nexus-space-1);
+      color: var(--color-neutral);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    dt svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--text-color);
+      font-size: 16px;
+      font-weight: var(--font-weight-bold);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--nexus-space-1);
+  }
+
+  &__delete.button--icon-transparent {
+    color: var(--color-error-text, var(--color-error-strong));
+
+    &:not(:disabled):hover,
+    &:not(:disabled):focus-visible {
+      background: var(--color-error-strong);
+      color: #fff;
+    }
+  }
+
+  @media (max-width: 1040px) {
+    grid-template-columns: 68px minmax(140px, 1fr) auto;
+
+    &__avatar {
+      max-width: 68px;
+      max-height: 68px;
+
+      img {
+        max-width: 68px;
+        max-height: 68px;
+      }
+
+      > span {
+        width: 68px;
+        height: 68px;
+      }
+    }
+
+    &__statistics {
+      grid-column: 2 / 4;
+      grid-row: 2;
+    }
+
+    &__actions {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  @media (max-width: 680px) {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: var(--nexus-space-3);
+    padding: var(--nexus-space-3);
+
+    &__avatar {
+      grid-row: 1;
+      max-width: 56px;
+      max-height: 56px;
+
+      img {
+        max-width: 56px;
+        max-height: 56px;
+      }
+
+      > span {
+        width: 56px;
+        height: 56px;
+      }
+    }
+
+    &__identity {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    &__statistics {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    &__actions {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-content: flex-end;
+    }
+  }
+}

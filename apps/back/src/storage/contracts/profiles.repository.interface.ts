@@ -1,6 +1,7 @@
 import type {
   AuthenticatedUser,
   ListSort,
+  OwnedProfilesPage,
   PaginatedResult,
   Profile,
   ProfileCreateWrite,
@@ -38,7 +39,7 @@ export interface ProfilesRepository {
   getOwnedProfiles(
     userId: string,
     page: number
-  ): Promise<PaginatedResult<Profile>>
+  ): Promise<OwnedProfilesPage>
   getProfileFriends(
     profileId: string,
     page: number

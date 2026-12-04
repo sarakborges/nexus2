@@ -4,7 +4,7 @@ const path = require('node:path')
 const { test } = require('node:test')
 const ts = require('typescript')
 
-const routesPath = path.resolve(__dirname, '../src/Routes/index.tsx')
+const routesPath = path.resolve(__dirname, '../src/Routes/AppRoutes.component.tsx')
 const source = fs.readFileSync(routesPath, 'utf8')
 const sourceFile = ts.createSourceFile(
   routesPath,
@@ -104,7 +104,7 @@ test('the communities directory is behind authentication and an active-profile g
 })
 
 test('public community discovery remains available through search', () => {
-  const matches = findRoute('ROUTES.search')
+  const matches = findRoute('`${ROUTES.search}/:scope?/:page?`')
 
   assert.equal(
     matches.length,

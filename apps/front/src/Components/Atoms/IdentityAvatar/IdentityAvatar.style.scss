@@ -1,7 +1,6 @@
 .identity-avatar {
   display: grid;
   place-items: center;
-  overflow: hidden;
   container-type: inline-size;
   container-name: identity-avatar;
   line-height: 1;
@@ -44,7 +43,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
   }
 }

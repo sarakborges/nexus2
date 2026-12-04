@@ -1,6 +1,7 @@
 import type { RichTextEditorProps } from './RichTextEditor.types'
 import { useRichTextEditor } from './useRichTextEditor'
 import Editor from 'react-simple-wysiwyg'
+import { FiEye } from 'react-icons/fi'
 
 import { HtmlSourceEditor } from '@/Components/Organisms/HtmlSourceEditor'
 import { RichTextToolbar } from '@/Components/Organisms/RichTextToolbar'
@@ -33,19 +34,21 @@ export function RichTextEditor({
   return (
     <div className="rich-text-editor" data-editor-id={id}>
       {isHtmlMode ? (
-        <div className="rich-text-editor__html-mode">
+        <div className="rich-text-editor__html-mode rich-text-editor__surface">
           <header className="rich-text-editor__html-toolbar">
             <span>
               <strong>{t('RICH_TEXT_HTML')}</strong>
               <small>{t('RICH_TEXT_SOURCE_EDITOR')}</small>
             </span>
             <Button
-              className="rich-text-editor__visual-mode-button"
+              className="rich-text-editor__mode-button"
               type="button"
-              variation="secondary"
+              variation="icon-transparent"
+              title={t('RICH_TEXT_VISUAL_EDITOR')}
+              aria-label={t('RICH_TEXT_VISUAL_EDITOR')}
               onClick={closeHtmlMode}
             >
-              {t('RICH_TEXT_VISUAL_EDITOR')}
+              <FiEye aria-hidden="true" />
             </Button>
           </header>
           <HtmlSourceEditor
@@ -69,7 +72,9 @@ export function RichTextEditor({
             value={value}
             onChange={(event) => handleChange(event.target.value)}
             placeholder={placeholder}
-            containerProps={{ className: 'rich-text-editor__container' }}
+            containerProps={{
+              className: 'rich-text-editor__container rich-text-editor__surface'
+            }}
           >
             <RichTextToolbar
               imageButtonLabel={imageButtonLabel}

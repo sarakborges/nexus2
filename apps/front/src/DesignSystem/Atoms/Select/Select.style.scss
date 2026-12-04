@@ -7,10 +7,89 @@
 
   appearance: auto;
   -webkit-appearance: menulist;
-}
-
-.select option {
-  background-color: var(--color-surface);
   color: var(--text-color);
   font: inherit;
+
+  option {
+    padding: var(--nexus-space-2) var(--nexus-space-3);
+    background-color: var(--color-neutral-weak);
+    color: var(--text-color);
+    font: inherit;
+    font-size: 14px;
+  }
+
+  @supports (appearance: base-select) and selector(.select::picker(select)) {
+    appearance: base-select;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nexus-space-3);
+    cursor: pointer;
+
+    &::picker-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--color-neutral);
+      transition: transform 160ms ease;
+    }
+
+    &:open::picker-icon {
+      transform: rotate(180deg);
+    }
+
+    &::picker(select) {
+      appearance: base-select;
+      margin-block: var(--nexus-space-1);
+      padding: var(--nexus-space-1);
+      border: var(--nexus-border-width, 2px) solid var(--color-border);
+      border-radius: var(--nexus-control-radius);
+      background: var(--color-surface);
+      box-shadow: var(--nexus-menu-shadow, var(--nexus-card-shadow));
+      color: var(--text-color);
+    }
+
+    option {
+      display: flex;
+      align-items: center;
+      min-height: var(--nexus-control-height, 40px);
+      gap: var(--nexus-space-3);
+      border: 0;
+      border-radius: var(--nexus-control-radius);
+      background: transparent;
+      cursor: pointer;
+    }
+  }
+
+  .select option:hover,
+  .select option:focus-visible {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .select option:checked {
+    background: var(--color-primary-strong);
+    color: #fff;
+    font-weight: var(--font-weight-semibold, 600);
+  }
+
+  .select option::checkmark {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin-inline-start: auto;
+    visibility: hidden;
+    color: currentColor;
+  }
+
+  .select option:checked::checkmark {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select::picker-icon {
+    transition: none;
+  }
 }

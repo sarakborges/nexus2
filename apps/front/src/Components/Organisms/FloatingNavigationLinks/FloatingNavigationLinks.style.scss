@@ -26,18 +26,30 @@
     }
 
     &:hover,
+    &:focus-visible,
     &[aria-current='page'] {
-      background: var(--color-background);
-      color: var(--color-primary-weak);
+      background: var(--color-primary);
+      color: #fff;
+
+      svg {
+        color: inherit;
+      }
     }
   }
 
-  &.is-collapsed &__sidebar-link {
+.floating-navigation-sidebar.is-collapsed &__sidebar-link {
     justify-content: center;
-    padding-inline: 0;
+    box-sizing: border-box;
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
+    min-height: 46px;
+    flex: 0 0 46px;
+    margin-inline: auto;
+    padding: 0;
   }
 
-  &.is-collapsed &__sidebar-link span {
+  .floating-navigation-sidebar.is-collapsed &__sidebar-link span {
     display: none;
   }
 }

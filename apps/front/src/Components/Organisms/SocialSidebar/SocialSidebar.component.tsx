@@ -1,5 +1,4 @@
 import type { SocialSidebarProps } from './SocialSidebar.types'
-
 import { Link } from 'react-router'
 
 import { IdentityAvatarLink } from '@/Components/Molecules/IdentityAvatarLink'
@@ -33,13 +32,14 @@ export function SocialSidebar({
         {relationshipActions}
       </section>
       <nav className="social-side-menu" aria-label={navigationLabel}>
-        {navigationItems.map((item) => (
+        {navigationItems.map(({ href, label, isActive, Icon }) => (
           <Link
-            key={item.href}
-            to={item.href}
-            aria-current={item.isActive ? 'page' : undefined}
+            key={href}
+            to={href}
+            aria-current={isActive ? 'page' : undefined}
           >
-            {item.label}
+            <Icon aria-hidden="true" />
+            <span>{label}</span>
           </Link>
         ))}
       </nav>

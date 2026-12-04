@@ -17,9 +17,7 @@ export type UseProfilePageResult = {
     isCompatible: boolean
     canInteract: boolean
   }
-  canInteract: boolean
   friends: Profile[]
   communities: Community[]
   isOwner: boolean
-  openEditProfile: () => void
 }

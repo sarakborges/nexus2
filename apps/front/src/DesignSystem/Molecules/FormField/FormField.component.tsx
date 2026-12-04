@@ -8,6 +8,7 @@ import './FormField.style.scss'
 export function FormField({
   id,
   label,
+  labelAccessory,
   description,
   name = id,
   'aria-describedby': ariaDescribedBy,
@@ -21,6 +22,7 @@ export function FormField({
     <FieldLayout
       id={id}
       label={label}
+      labelAccessory={labelAccessory}
       className="form-field"
       description={description}
       descriptionClassName="form-field__description"

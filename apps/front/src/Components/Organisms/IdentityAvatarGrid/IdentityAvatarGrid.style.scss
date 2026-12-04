@@ -16,7 +16,6 @@
     place-items: center;
     width: 100%;
     aspect-ratio: 1;
-    overflow: hidden;
     border: var(--nexus-border-width, 2px) solid var(--color-border);
     border-radius: var(--avatar-shape-radius);
     background: var(--avatar-background);
@@ -29,7 +28,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
   }
 }

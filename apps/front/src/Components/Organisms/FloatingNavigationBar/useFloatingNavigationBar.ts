@@ -4,21 +4,16 @@ import type {
   UseFloatingNavigationBarOptions,
   UseFloatingNavigationBarResult
 } from './useFloatingNavigationBar.types'
-import { useQuery } from '@tanstack/react-query'
-
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
 import { ROUTES } from '@/Constants/routes'
 import {
   useDeleteAccountMutation,
-  useSetCurrentProfileMutation,
   useSignOutMutation
 } from '@/Hooks/Auth'
 import { useAuthSessionState } from '@/Hooks/Auth'
 import { useTranslations } from '@/Hooks/Language'
-import { getProfilesByIds } from '@/Services/Profile'
-import { queryKeys } from '@/Services/Query/queryKeys'
 import { useToastStore } from '@/Stores/Toast.store'
 
 export function useFloatingNavigationBar({
@@ -29,7 +24,6 @@ export function useFloatingNavigationBar({
   const location = useLocation()
   const navigationRef = useRef<HTMLDivElement>(null)
   const [openPanel, setOpenPanel] = useState<OpenPanel>(null)
-  const [isProfileSwitcherOpen, setIsProfileSwitcherOpen] = useState(false)
   const [isDeleteAccountConfirmationOpen, setIsDeleteAccountConfirmationOpen] =
     useState(false)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
@@ -41,30 +35,8 @@ export function useFloatingNavigationBar({
     openPanel?.pathname === location.pathname ? openPanel.panel : null
   const session = useAuthSessionState((state) => state.session)
   const showToast = useToastStore((state) => state.showToast)
-  const profileIds = session?.user.profiles ?? []
-  const currentProfileId = session?.user.currentProfile ?? null
+  const hasProfiles = (session?.user.profiles.length ?? 0) > 0
   const currentProfile = session?.currentProfile ?? undefined
-
-  const otherProfileIds = profileIds.filter(
-    (profileId) => profileId !== currentProfileId
-  )
-  const profilesQuery = useQuery({
-    queryKey: queryKeys.profiles.byIds(otherProfileIds),
-    queryFn: () => getProfilesByIds(otherProfileIds),
-    enabled: otherProfileIds.length > 0 && isProfileSwitcherOpen,
-    staleTime: 5 * 60 * 1000
-  })
-
-  const otherProfilesById = new Map(
-    (profilesQuery.data ?? []).map((profile) => [profile.id, profile] as const)
-  )
-  const profiles = profileIds.flatMap((profileId) => {
-    const profile =
-      profileId === currentProfileId
-        ? currentProfile
-        : otherProfilesById.get(profileId)
-    return profile ? [profile] : []
-  })
   const profileRoute = currentProfile
     ? ROUTES.profile + '/' + currentProfile.url
     : null
@@ -78,13 +50,9 @@ export function useFloatingNavigationBar({
     ? ROUTES.profile + '/' + currentProfile.url + '/edit'
     : null
 
-  const closePanels = () => {
-    setOpenPanel(null)
-    setIsProfileSwitcherOpen(false)
-  }
+  const closePanels = () => setOpenPanel(null)
 
   const togglePanel = (panel: NavigationPanel) => {
-    setIsProfileSwitcherOpen(false)
     setOpenPanel((current) =>
       current?.pathname === location.pathname && current.panel === panel
         ? null
@@ -93,7 +61,6 @@ export function useFloatingNavigationBar({
   }
 
   const signOutMutation = useSignOutMutation()
-  const profileSelectionMutation = useSetCurrentProfileMutation()
   const deleteAccountMutation = useDeleteAccountMutation()
 
   useEffect(() => {
@@ -116,13 +83,11 @@ export function useFloatingNavigationBar({
         !navigationRef.current?.contains(target)
       ) {
         setOpenPanel(null)
-        setIsProfileSwitcherOpen(false)
       }
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpenPanel(null)
-        setIsProfileSwitcherOpen(false)
       }
     }
 
@@ -190,31 +155,10 @@ export function useFloatingNavigationBar({
     collapseSidebar: () => setIsSidebarCollapsed(true),
     toggleSidebar: () => setIsSidebarCollapsed((value) => !value),
     togglePanel,
-    toggleProfileSwitcher: () => setIsProfileSwitcherOpen((open) => !open),
-    profiles,
-    hasProfiles: profileIds.length > 0,
-    currentProfileId,
-    isProfileSwitcherOpen,
-    profilesLoading:
-      Boolean(currentProfileId && !currentProfile) ||
-      (isProfileSwitcherOpen &&
-        otherProfileIds.length > 0 &&
-        profilesQuery.isLoading),
-    profilesError: profilesQuery.isError,
-    profilesSuccess: Boolean(currentProfile) || profilesQuery.isSuccess,
-    isSelectionPending: profileSelectionMutation.isPending,
-    isSelectionError: profileSelectionMutation.isError,
+    hasProfiles,
     isSigningOut: signOutMutation.isPending,
     isDeletingAccount: deleteAccountMutation.isPending,
     isDeleteAccountConfirmationOpen,
-    retryProfiles: () => void profilesQuery.refetch(),
-    selectProfile: (profileId: string) =>
-      profileSelectionMutation.mutate(profileId, {
-        onSuccess: () => {
-          showToast(t('TOAST_PROFILE_SWITCHED'))
-          closePanels()
-        }
-      }),
     handleOpenSettings,
     handleSignOut,
     requestDeleteAccount,

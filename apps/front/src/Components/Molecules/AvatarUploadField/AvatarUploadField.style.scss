@@ -3,19 +3,13 @@
   gap: var(--nexus-space-2);
   min-width: 0;
 
-  &__label {
-    color: var(--text-color);
-    font-size: 13px;
-    font-weight: var(--font-weight-semibold);
-  }
-
   &__preview {
+    position: relative;
     display: grid;
     place-items: center;
     width: 88px;
     height: auto;
     max-height: 176px;
-    overflow: hidden;
     border: var(--nexus-border-width, 2px) solid var(--color-border);
     background: var(--avatar-background);
     color: var(--avatar-fallback-color);
@@ -24,10 +18,11 @@
 
     img {
       display: block;
-      width: 100%;
+      width: auto;
       height: auto;
-      max-height: inherit;
-      object-fit: cover;
+      max-width: 88px;
+      max-height: 176px;
+      object-fit: contain;
     }
   }
 
@@ -49,9 +44,15 @@
   }
 
   &__actions {
+    position: absolute;
+    right: var(--nexus-space-1, 4px);
+    bottom: var(--nexus-space-1, 4px);
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--nexus-space-2);
+    gap: var(--nexus-space-1, 4px);
+    padding: var(--nexus-space-1, 4px);
+    border-radius: var(--nexus-control-radius);
+    background: var(--color-surface);
+    box-shadow: var(--nexus-menu-shadow, var(--nexus-card-shadow));
   }
 
   &__error {

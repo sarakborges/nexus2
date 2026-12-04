@@ -2,13 +2,20 @@
   color-scheme: dark;
 
   --color-neutral-weak: #0a090d;
+  --color-control-background: #302b45;
   --color-neutral: #b3adc2;
   --color-neutral-strong: #f0f0f5;
   --text-color: #f0f0f5;
 
   --color-background: #0b0b0f;
-  --color-surface: #1d1b25;
-  --color-surface-raised: #282431;
+  --color-surface: #1e1b42;
   --color-border: rgb(140 128 168 / 62%);
   --color-error-text: #ff7777;
+
+  --nexus-card-shadow: 0 8px 18px rgb(0 0 0 / 38%);
+  --nexus-menu-shadow: 0 16px 34px rgb(0 0 0 / 48%);
+  --nexus-navigation-shadow: 0 2px 12px rgb(0 0 0 / 44%);
+  --nexus-control-shadow-hover: 0 2px 0 rgb(0 0 0 / 48%);
+  --nexus-control-shadow-pressed: 0 1px 0 rgb(0 0 0 / 48%);
+  --nexus-accent-glow: rgb(167 167 249 / 28%);
 }

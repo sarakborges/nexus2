@@ -34,12 +34,10 @@ export function PreferenceOption({
           <span className="preference-option__description">{description}</span>
         )}
       </span>
-      {isSelected && (
-        <FaCheck
-          className="preference-option__selected-icon"
-          aria-hidden="true"
-        />
-      )}
+      <FaCheck
+        className="preference-option__selected-icon"
+        aria-hidden="true"
+      />
     </Button>
   )
 }

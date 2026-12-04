@@ -50,6 +50,7 @@ export function useProfileDirectoryPage(
   })
 
   const profile = profileDirectoryQuery.data?.profile
+  const isOwner = Boolean(profile && session?.user.profiles.includes(profile.id))
   const viewerRelationship =
     profileDirectoryQuery.data?.viewerRelationship ?? null
   const currentProfileType =
@@ -92,6 +93,7 @@ export function useProfileDirectoryPage(
     profile,
     viewerRelationship,
     typeCompatibility,
-    currentProfileId
+    currentProfileId,
+    isOwner
   }
 }

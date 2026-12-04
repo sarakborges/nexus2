@@ -4,9 +4,11 @@ import type {
   EntityDetailsFieldsProps
 } from './EntityDetailsFields.types'
 
+import { FiHelpCircle } from 'react-icons/fi'
+
 import { AvatarUploadField } from '@/Components/Molecules/AvatarUploadField'
 import { RichTextComposerField } from '@/Components/Organisms/RichTextComposerField'
-import { FormField } from '@/DesignSystem'
+import { FormField, Tooltip } from '@/DesignSystem'
 import { useTranslations } from '@/Hooks/Language'
 
 const FIELD_CONFIG: Record<EntityDetailsEntity, EntityDetailsFieldConfig> = {
@@ -67,7 +69,7 @@ export function EntityDetailsFields({
           emptyLabel={t('UPLOAD_EMPTY')}
         />
       </div>
-      <div className="entity-form-page__card">
+      <div className="entity-form-page__card entity-form-page__card--details">
         <FormField
           id={`${entity}-name`}
           label={t(config.nameLabel)}
@@ -81,7 +83,16 @@ export function EntityDetailsFields({
         <FormField
           id={`${entity}-url`}
           label={t(config.urlLabel)}
-          description={t(config.urlHelp)}
+          labelAccessory={
+            (
+              <Tooltip
+                label={t('FIELD_HELP_LABEL')}
+                content={t(config.urlHelp)}
+              >
+                <FiHelpCircle aria-hidden="true" />
+              </Tooltip>
+            )
+          }
           type="text"
           placeholder={t(config.urlPlaceholder)}
           value={url}

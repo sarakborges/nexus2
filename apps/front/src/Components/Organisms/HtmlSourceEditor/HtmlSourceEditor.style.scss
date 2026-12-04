@@ -2,8 +2,6 @@
   &__html-mode {
     min-width: 0;
     overflow: hidden;
-    border: var(--nexus-border-width, 2px) solid var(--color-border);
-    background: var(--color-surface-inset, var(--color-surface));
   }
 
   &__html-toolbar {
@@ -11,9 +9,11 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--nexus-space-4);
-    min-height: 46px;
-    padding: var(--nexus-space-2);
-    background: var(--color-surface-raised);
+    box-sizing: border-box;
+    height: 48px;
+    min-height: 48px;
+    padding: var(--nexus-space-1, 4px) var(--nexus-space-2, 8px);
+    background: var(--color-control-background, var(--color-neutral-weak));
     color: var(--text-color);
 
     > span {
@@ -39,11 +39,12 @@
     grid-template-columns: 44px minmax(0, 1fr);
     min-width: 0;
     min-height: 180px;
-    background: var(--color-surface-inset, #0a090d);
+    background: var(--color-control-background, var(--color-neutral-weak));
   }
 
   &__code-surface {
     position: relative;
+    background: var(--color-control-background, var(--color-neutral-weak));
     min-width: 0;
     min-height: 180px;
   }

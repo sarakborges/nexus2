@@ -12,6 +12,7 @@ import type {
   CreateCommunityInput,
   CreateProfileInput,
   CreateProfileResult,
+  OwnedProfilesPage,
   PaginatedResult,
   Profile,
   ProfileMessage,
@@ -55,7 +56,7 @@ export class DomainService {
     return this.profiles.listProfiles(q)
   }
 
-  listOwnedProfiles(userId: string, q: PaginationDto): Promise<PaginatedResult<Profile>> {
+  listOwnedProfiles(userId: string, q: PaginationDto): Promise<OwnedProfilesPage> {
     return this.profiles.listOwnedProfiles(userId, q)
   }
 

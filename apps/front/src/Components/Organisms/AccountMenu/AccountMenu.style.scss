@@ -1,13 +1,197 @@
-.floating-navigation {
-  &__menu--account {
-    align-content: start;
-    gap: var(--nexus-space-3, 12px);
-    padding: var(--nexus-space-3, 12px);
+.account-menu {
+  position: absolute;
+  z-index: 121;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(900px, calc(100vw - 32px));
+  max-height: min(78vh, 600px);
+  overflow: auto;
+  padding: var(--nexus-space-3);
+  border: var(--nexus-border-width, 2px) solid var(--color-border);
+  border-radius: var(--nexus-card-radius);
+  background: var(--color-surface);
+  box-shadow: var(--nexus-menu-shadow, var(--nexus-card-shadow));
+  color: var(--text-color);
+
+}
+
+.account-menu__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: fit-content;
+  min-height: 26px;
+  height: auto;
+  gap: var(--nexus-space-2);
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-color);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
   }
 
-  &__menu-group {
-    display: grid;
-    min-width: 0;
-    gap: var(--nexus-space-1, 4px);
+  &:not(:disabled):hover,
+  &:not(:disabled):focus-visible {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-primary-weak);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.account-menu__item--danger {
+  color: var(--color-error-text, var(--color-error-strong));
+}
+
+.account-menu__categories {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.5fr) minmax(190px, 1fr) minmax(170px, 0.9fr);
+  align-items: start;
+  gap: var(--nexus-space-4);
+}
+
+.account-menu__categories--without-profile {
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+}
+
+.account-menu__category {
+  display: grid;
+  align-content: start;
+  gap: var(--nexus-space-2);
+  min-width: 0;
+
+  & + & {
+    padding-left: var(--nexus-space-4);
+    border-left: var(--nexus-border-width, 2px) solid var(--color-border);
+  }
+}
+
+.account-menu__category-title,
+.account-menu__category-title-spacer {
+  display: block;
+  min-height: 18px;
+  margin: 0;
+  line-height: 18px;
+}
+
+.account-menu__category-title {
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.015em;
+  opacity: 0.82;
+}
+
+.account-menu__profile-content {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--nexus-space-3);
+  min-width: 0;
+}
+
+.account-menu__profile-picture {
+  display: grid;
+  place-items: start center;
+  min-width: 0;
+}
+
+.account-menu__profile-avatar {
+  width: 88px;
+  min-height: 88px;
+  max-height: 128px;
+  border: var(--nexus-border-width, 2px) solid var(--color-border);
+  border-radius: var(--avatar-shape-radius);
+  background: var(--avatar-background);
+
+  .identity-avatar__image {
+    width: 100%;
+    height: auto;
+    max-height: 124px;
+    object-fit: contain;
+  }
+
+  .identity-avatar__initial {
+    min-height: 88px;
+  }
+}
+
+.account-menu__profile-details {
+  display: grid;
+  align-content: start;
+  gap: var(--nexus-space-2);
+  min-width: 0;
+}
+
+.account-menu__profile-identity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nexus-space-2);
+  min-width: 0;
+}
+
+.account-menu__profile-identity-row .account-menu__profile-identity {
+  flex: 1 1 auto;
+}
+
+.account-menu__edit-profile {
+  flex: 0 0 28px;
+}
+
+.account-menu__profile-identity {
+  display: grid;
+  gap: var(--nexus-space-1);
+  min-width: 0;
+
+  strong {
+    color: var(--text-color);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    color: var(--color-neutral);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.account-menu__profile-actions,
+.account-menu__actions {
+  display: grid;
+  align-content: start;
+  gap: var(--nexus-space-1);
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .account-menu {
+    width: min(560px, calc(100vw - 16px));
+  }
+
+  .account-menu__categories,
+  .account-menu__categories--without-profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nexus-space-3);
+  }
+
+  .account-menu__category + .account-menu__category {
+    padding-top: var(--nexus-space-3);
+    padding-left: 0;
+    border-top: var(--nexus-border-width, 2px) solid var(--color-border);
+    border-left: 0;
   }
 }

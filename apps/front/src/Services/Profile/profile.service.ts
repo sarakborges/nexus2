@@ -2,6 +2,7 @@ import { api } from '../Http/api'
 import type {
   CreateProfileInput,
   CreateProfileResult,
+  OwnedProfilesPage,
   PaginatedResult,
   PaginationParams,
   Profile
@@ -18,8 +19,8 @@ export async function getProfiles(
 }
 export async function getOwnedProfiles(
   params: PaginationParams = {}
-): Promise<PaginatedResult<Profile>> {
-  const { data } = await api.get<PaginatedResult<Profile>>('/profiles/owned', {
+): Promise<OwnedProfilesPage> {
+  const { data } = await api.get<OwnedProfilesPage>('/profiles/owned', {
     params
   })
   return data

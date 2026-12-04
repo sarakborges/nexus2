@@ -9,7 +9,7 @@
   padding: var(--nexus-space-3, 12px);
   border-color: var(--color-border);
   border-radius: var(--nexus-card-radius);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
   color: var(--text-color);
   text-align: left;
   white-space: normal;
@@ -45,6 +45,11 @@
     width: 14px;
     height: 14px;
     flex: 0 0 14px;
+    visibility: hidden;
+  }
+
+  &--selected &__selected-icon {
+    visibility: visible;
   }
 
   &--selected {

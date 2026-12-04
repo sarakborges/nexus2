@@ -68,7 +68,7 @@ function loadMutation(queryClient, services) {
   }
 }
 
-test('profile selection succeeds with the cached target profile while auth session refresh is unavailable', async () => {
+test('profile selection updates the session only after the server confirms the active profile', async () => {
   const profile = {
     id: 'profile-2',
     name: 'Second profile',
@@ -95,66 +95,66 @@ test('profile selection succeeds with the cached target profile while auth sessi
     activities: [{ id: 'activity-old' }],
     activityCursor: { id: 'activity-old', updatedAt: 100 },
     hasMoreActivities: true,
-    authenticatedAt: 100
+    authenticatedAt: 100,
+    accessTokenExpiresAt: 500
   }
   const user = {
     ...previousSession.user,
     currentProfile: 'profile-2'
   }
+  const refreshedSession = {
+    ...previousSession,
+    user,
+    currentProfile: profile,
+    currentProfileSettings: null,
+    suggestedCommunities: [{ id: 'community-new' }],
+    activities: [{ id: 'activity-new' }]
+  }
   const calls = []
   const queryClient = {
-    getQueryData: () => previousSession,
-    getQueriesData: () => [
-      [['profiles', 'owned', 'account-1', 1, 20], { items: [profile] }]
-    ],
-    setQueryData(key, updater) {
-      const value =
-        typeof updater === 'function' ? updater(previousSession) : updater
+    setQueryData(key, value) {
       calls.push({ type: 'setQueryData', key, value })
     },
     invalidateQueries: async ({ queryKey }) => {
       calls.push({ type: 'invalidateQueries', key: queryKey })
     }
   }
-  let refreshCalls = 0
   const { getOptions } = loadMutation(queryClient, {
     async setCurrentProfile(profileId) {
+      calls.push({ type: 'setCurrentProfile', profileId })
       assert.equal(profileId, 'profile-2')
       return user
     },
     async getCurrentAuthSession() {
-      refreshCalls += 1
-      throw new Error('temporary /auth/me outage')
+      calls.push({ type: 'getCurrentAuthSession' })
+      return refreshedSession
     }
   })
   const options = getOptions()
 
-  await assert.doesNotReject(options.mutationFn('profile-2'))
+  await options.mutationFn('profile-2')
 
-  assert.equal(refreshCalls, 1)
-  const sessionUpdate = calls.find(
-    (call) => call.type === 'setQueryData' && call.key[0] === 'auth'
+  assert.deepEqual(
+    calls.map((call) => call.type),
+    ['setCurrentProfile', 'getCurrentAuthSession', 'setQueryData']
   )
+  const sessionUpdate = calls.find((call) => call.type === 'setQueryData')
+  assert.deepEqual(sessionUpdate.value, refreshedSession)
   assert.equal(sessionUpdate.value.user.currentProfile, 'profile-2')
-  assert.deepEqual(sessionUpdate.value.currentProfile, profile)
-  assert.equal(sessionUpdate.value.currentProfileSettings, null)
-  assert.deepEqual(sessionUpdate.value.suggestedCommunities, [])
-  assert.deepEqual(sessionUpdate.value.activities, [])
-  assert.equal(sessionUpdate.value.activityCursor, null)
-  assert.equal(sessionUpdate.value.hasMoreActivities, false)
+  assert.equal(sessionUpdate.value.currentProfile.id, 'profile-2')
 
   await options.onSuccess()
   assert.ok(
     calls.some(
       (call) =>
         call.type === 'invalidateQueries' &&
-        call.key[0] === 'auth' &&
-        call.key[1] === 'session'
+        call.key[0] === 'profiles' &&
+        call.key[1] === 'owned'
     )
   )
 })
 
-test('profile selection does not report success without a cached target profile when auth refresh fails', async () => {
+test('profile selection keeps the previous session when the refreshed response does not confirm the target profile', async () => {
   const previousSession = {
     user: {
       id: 'account-1',
@@ -168,12 +168,54 @@ test('profile selection does not report success without a cached target profile 
     activities: [],
     activityCursor: null,
     hasMoreActivities: false,
-    authenticatedAt: 100
+    authenticatedAt: 100,
+    accessTokenExpiresAt: 500
   }
+  const calls = []
   const queryClient = {
-    getQueryData: () => previousSession,
-    getQueriesData: () => [],
-    setQueryData() {},
+    setQueryData(key, value) {
+      calls.push({ type: 'setQueryData', key, value })
+    },
+    invalidateQueries: async () => undefined
+  }
+  const { getOptions } = loadMutation(queryClient, {
+    async setCurrentProfile() {
+      return { ...previousSession.user, currentProfile: 'profile-2' }
+    },
+    async getCurrentAuthSession() {
+      return previousSession
+    }
+  })
+
+  await assert.rejects(
+    getOptions().mutationFn('profile-2'),
+    (error) => error.message === 'CURRENT_PROFILE_UPDATE_FAILED'
+  )
+  assert.deepEqual(calls, [])
+})
+
+test('profile selection keeps the previous session when auth session refresh fails', async () => {
+  const previousSession = {
+    user: {
+      id: 'account-1',
+      email: 'person@example.com',
+      profiles: ['profile-1', 'profile-2'],
+      currentProfile: 'profile-1'
+    },
+    currentProfile: { id: 'profile-1' },
+    currentProfileSettings: null,
+    suggestedCommunities: [],
+    activities: [],
+    activityCursor: null,
+    hasMoreActivities: false,
+    authenticatedAt: 100,
+    accessTokenExpiresAt: 500
+  }
+  const calls = []
+  const queryClient = {
+    setQueryData(key, value) {
+      calls.push({ type: 'setQueryData', key, value })
+    },
     invalidateQueries: async () => undefined
   }
   const { getOptions } = loadMutation(queryClient, {
@@ -189,4 +231,5 @@ test('profile selection does not report success without a cached target profile 
     getOptions().mutationFn('profile-2'),
     (error) => error.message === 'CURRENT_PROFILE_UPDATE_FAILED'
   )
+  assert.deepEqual(calls, [])
 })

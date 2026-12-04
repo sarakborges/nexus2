@@ -47,11 +47,31 @@
   box-shadow: var(--nexus-card-shadow);
 }
 
+
+.entity-form-page__card--details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+
+  > .form-field:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
 .entity-form-page__actions {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: var(--nexus-space-2, 8px);
+}
+
+@media (max-width: 680px) {
+  .entity-form-page__card--details {
+    grid-template-columns: minmax(0, 1fr);
+
+    > .form-field:nth-child(3) {
+      grid-column: 1;
+    }
+  }
 }
 
 @media (max-width: 560px) {

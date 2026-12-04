@@ -1,9 +1,10 @@
 import type { EntityAvatarPreviewProps } from './EntityAvatarPreview.types'
 
+import { Link } from 'react-router'
+
 import { RequestState } from '@/Components/Molecules/RequestState'
 import { SocialPreviewPanel } from '@/Components/Molecules/SocialPreviewPanel'
 import { IdentityAvatarGrid } from '@/Components/Organisms/IdentityAvatarGrid'
-import { ButtonLink } from '@/DesignSystem'
 
 export function EntityAvatarPreview({
   title,
@@ -24,13 +25,9 @@ export function EntityAvatarPreview({
       count={totalItems ?? '—'}
       headerActions={
         allHref && allLabel ? (
-          <ButtonLink
-            variation="transparent"
-            className="social-preview-panel__all"
-            to={allHref}
-          >
+          <Link className="social-preview-panel__all" to={allHref}>
             {allLabel}
-          </ButtonLink>
+          </Link>
         ) : null
       }
     >

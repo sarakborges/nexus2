@@ -11,7 +11,8 @@ import './HomePageActivityEntry.style.scss'
 
 export function HomePageActivityEntry({
   activity,
-  formatDate
+  formatDate,
+  onClick
 }: HomePageActivityEntryProps) {
   const { t } = useTranslations()
   const profileHref = `${ROUTES.profile}/${activity.profile.url}`
@@ -65,6 +66,7 @@ export function HomePageActivityEntry({
           secondaryClassName="home-page__activity-author-url"
           title={activity.profile.name}
           ariaLabel={activity.profile.name}
+          onClick={onClick}
         >
           <time dateTime={new Date(activity.updatedAt).toISOString()}>
             {formatDate(activity.updatedAt)}
@@ -80,7 +82,7 @@ export function HomePageActivityEntry({
         description && (
           <p className="home-page__activity-description">
             <span>{description.prefix} </span>
-            <Link to={description.href}>{description.label}</Link>
+            <Link to={description.href} onClick={onClick}>{description.label}</Link>
             {description.suffix}
           </p>
         )

@@ -2,6 +2,9 @@
   display: flex;
   align-items: center;
   align-content: center;
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
   flex-wrap: nowrap;
   min-width: 0;
   max-width: 100%;
@@ -9,9 +12,8 @@
   overflow-y: hidden;
   scrollbar-width: thin;
   gap: 2px;
-  min-height: 40px;
-  padding: var(--nexus-space-2, 8px);
-  background: var(--color-surface-inset, var(--color-background));
+  padding: var(--nexus-space-1, 4px) var(--nexus-space-2, 8px);
+  background: var(--color-control-background, var(--color-neutral-weak));
 }
 
 .rich-text-editor .rsw-btn {
@@ -37,7 +39,7 @@
 .rich-text-editor .rsw-btn:hover,
 .rich-text-editor .rsw-btn[data-active='true'] {
   border-color: var(--color-border);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
   color: var(--color-primary-weak);
 }
 

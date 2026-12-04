@@ -1694,6 +1694,7 @@ test('reads community member and pending lists through their targeted RPCs', asy
   const calls = []
   const page = {
     items: [],
+    currentProfile: null,
     page: 1,
     pageSize: 20,
     totalItems: 0,
@@ -1751,7 +1752,8 @@ test('reads owned profiles, profile communities, community by URL and entity sea
     url: 'community',
     privacy: 'public'
   }
-  const responses = [page, community, page, page]
+  const ownedProfilesPage = { ...page, currentProfile: null }
+  const responses = [ownedProfilesPage, community, page, page]
   withFetch(t, async (input, options) => {
     const url = new URL(String(input))
     calls.push({ path: url.pathname, body: JSON.parse(options.body) })

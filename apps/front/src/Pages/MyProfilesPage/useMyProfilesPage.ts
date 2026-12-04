@@ -1,12 +1,13 @@
 import type { UseMyProfilesPageResult } from './useMyProfilesPage.types'
-import type { Profile } from '@nexus/common'
+import type { OwnedProfileSummary } from '@nexus/common'
 import { useQuery } from '@tanstack/react-query'
 
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
 
-import { ROUTES } from '@/Constants/routes'
-import { useAuthSessionState, useSetCurrentProfileMutation } from '@/Hooks/Auth'
+import {
+  useAuthSessionState,
+  useSetCurrentProfileMutation
+} from '@/Hooks/Auth'
 import { useTranslations } from '@/Hooks/Language'
 import { useDeleteProfileMutation } from '@/Hooks/Profile'
 import { useUrlPagination } from '@/Hooks/useUrlPagination'
@@ -15,7 +16,6 @@ import { queryKeys } from '@/Services/Query/queryKeys'
 import { useToastStore } from '@/Stores/Toast.store'
 
 export function useMyProfilesPage(): UseMyProfilesPageResult {
-  const navigate = useNavigate()
   const { t } = useTranslations()
   const showToast = useToastStore((state) => state.showToast)
   const { session, isAuthInitialized } = useAuthSessionState((state) => ({
@@ -23,9 +23,9 @@ export function useMyProfilesPage(): UseMyProfilesPageResult {
     isAuthInitialized: state.isInitialized
   }))
   const userId = session?.user.id ?? null
-  const currentProfileId = session?.currentProfile?.id ?? null
+  const currentProfileId = session?.user.currentProfile ?? null
   const { page, pageSize, setPage } = useUrlPagination()
-  const [profileToDelete, setProfileToDelete] = useState<Profile | null>(null)
+  const [profileToDelete, setProfileToDelete] = useState<OwnedProfileSummary | null>(null)
 
   const profilesQuery = useQuery({
     queryKey: queryKeys.profiles.owned(userId ?? '', page, pageSize),
@@ -34,25 +34,27 @@ export function useMyProfilesPage(): UseMyProfilesPageResult {
     staleTime: 30_000
   })
   const deleteProfileMutation = useDeleteProfileMutation()
-  const selectProfileMutation = useSetCurrentProfileMutation()
+  const setCurrentProfileMutation = useSetCurrentProfileMutation()
   const profiles = profilesQuery.data?.items ?? []
+  const currentProfile =
+    profilesQuery.data?.currentProfile ??
+    profiles.find((profile) => profile.id === currentProfileId) ??
+    null
 
-  const selectProfile = (profileId: string) => {
-    if (selectProfileMutation.isPending || deleteProfileMutation.isPending)
+  const setCurrentProfile = (profileId: string) => {
+    if (setCurrentProfileMutation.isPending || profileId === currentProfileId) {
       return
-    selectProfileMutation.mutate(profileId, {
-      onSuccess: () => {
-        showToast(t('TOAST_PROFILE_SWITCHED'))
-        navigate(ROUTES.home, { replace: true })
-      },
-      onError: () => showToast(t('NAVIGATION_PROFILE_UPDATE_ERROR'), 'error')
+    }
+
+    setCurrentProfileMutation.mutate(profileId, {
+      onSuccess: () => showToast(t('TOAST_PROFILE_SWITCHED')),
+      onError: () =>
+        showToast(t('NAVIGATION_PROFILE_UPDATE_ERROR'), 'error')
     })
   }
 
-  const requestDeleteProfile = (profile: Profile) => {
-    if (!deleteProfileMutation.isPending && !selectProfileMutation.isPending) {
-      setProfileToDelete(profile)
-    }
+  const requestDeleteProfile = (profile: OwnedProfileSummary) => {
+    if (!deleteProfileMutation.isPending) setProfileToDelete(profile)
   }
 
   const cancelDeleteProfile = () => {
@@ -65,7 +67,9 @@ export function useMyProfilesPage(): UseMyProfilesPageResult {
       onSuccess: () => {
         setProfileToDelete(null)
         showToast(t('PROFILE_DELETE_SUCCESS'))
-        if (profiles.length === 1 && page > 1) setPage(page - 1)
+        if (profiles.filter((profile) => profile.id !== profileToDelete.id).length === 0 && page > 1) {
+          setPage(page - 1)
+        }
       },
       onError: () => showToast(t('PROFILE_DELETE_ERROR'), 'error')
     })
@@ -74,17 +78,18 @@ export function useMyProfilesPage(): UseMyProfilesPageResult {
   return {
     isAuthInitialized,
     currentProfileId,
+    currentProfile,
     profilesQuery,
     profiles,
     page,
     pageSize,
     setPage,
-    isSelectingProfile: selectProfileMutation.isPending,
     isDeletingProfile: deleteProfileMutation.isPending,
     profileToDelete,
-    selectProfile,
     requestDeleteProfile,
     cancelDeleteProfile,
-    confirmDeleteProfile
+    confirmDeleteProfile,
+    setCurrentProfile,
+    isSettingCurrentProfile: setCurrentProfileMutation.isPending
   }
 }

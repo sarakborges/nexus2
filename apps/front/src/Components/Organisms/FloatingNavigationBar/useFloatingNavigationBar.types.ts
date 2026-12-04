@@ -31,21 +31,10 @@ export type UseFloatingNavigationBarResult = {
   collapseSidebar: () => void
   toggleSidebar: () => void
   togglePanel: (panel: NavigationPanel) => void
-  toggleProfileSwitcher: () => void
-  profiles: Profile[]
   hasProfiles: boolean
-  currentProfileId: string | null
-  isProfileSwitcherOpen: boolean
-  profilesLoading: boolean
-  profilesError: boolean
-  profilesSuccess: boolean
-  isSelectionPending: boolean
-  isSelectionError: boolean
   isSigningOut: boolean
   isDeletingAccount: boolean
   isDeleteAccountConfirmationOpen: boolean
-  retryProfiles: () => void
-  selectProfile: (profileId: string) => void
   handleOpenSettings: () => void
   handleSignOut: () => void
   requestDeleteAccount: () => void
