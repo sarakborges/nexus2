@@ -36,7 +36,7 @@ test('owned profile rows include friend and community counts using the profile t
   assert.match(body, /friend\.type = profile\.type/i)
   assert.match(body, /as communities_count/i)
   assert.match(body, /membership_link\.type in \('owner', 'moderator', 'connection'\)/i)
-  assert.match(body, /community\.privacy = 'public'/i)
+  assert.doesNotMatch(body, /community\.privacy\s*=\s*'public'/i)
   assert.match(body, /\) = profile\.type/i)
 })
 
