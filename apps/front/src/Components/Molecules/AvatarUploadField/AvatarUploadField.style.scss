@@ -3,12 +3,6 @@
   gap: var(--nexus-space-2);
   min-width: 0;
 
-  &__label {
-    color: var(--text-color);
-    font-size: 13px;
-    font-weight: var(--font-weight-semibold);
-  }
-
   &__preview {
     display: grid;
     place-items: center;
