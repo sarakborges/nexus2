@@ -6,10 +6,9 @@
 }
 
 .search-results-panel__header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--nexus-space-4, 16px);
+  display: grid;
+  justify-items: start;
+  gap: var(--nexus-space-1, 4px);
 }
 
 .search-results-panel__header h1 {
@@ -27,6 +26,7 @@
 
 .search-results-panel__count,
 .search-results-panel__state {
+  margin: 0;
   color: var(--color-neutral);
   font-size: 13px;
 }
