@@ -120,3 +120,113 @@ test('preserves the generic CSS font family keywords offered by the editor', () 
     assert.ok(clean.includes('font-family:' + family), family)
   }
 })
+
+test('preserves layout, spacing, dimensions and border styles from the rich text editor', () => {
+  const clean = sanitizeRichText(
+    '<div style="' +
+      'padding:12px 8px 6px;padding-inline:10px;' +
+      'margin:-8px 0;margin-top:-12px;' +
+      'background:linear-gradient(90deg, #fff, #123);' +
+      'letter-spacing:-.02em;display:inline-block;' +
+      'aspect-ratio:16 / 9;width:100%;height:auto;' +
+      'border:1px solid #123;border-radius:8px;overflow:hidden">' +
+      'Styled content</div>'
+  )
+
+  for (const declaration of [
+    'padding:12px 8px 6px',
+    'padding-inline:10px',
+    'margin:-8px 0',
+    'margin-top:-12px',
+    'background:linear-gradient(90deg, #fff, #123)',
+    'letter-spacing:-.02em',
+    'display:inline-block',
+    'aspect-ratio:16 / 9',
+    'width:100%',
+    'height:auto',
+    'border:1px solid #123',
+    'border-radius:8px',
+    'overflow:hidden'
+  ]) {
+    assert.ok(clean.includes(declaration), declaration + ' should be preserved')
+  }
+})
+
+test('preserves flex and grid layout declarations', () => {
+  const clean = sanitizeRichText(
+    '<div style="' +
+      'display:flex;flex:1 1 auto;flex-direction:column;flex-wrap:wrap;' +
+      'flex-basis:0;flex-grow:1;flex-shrink:0;justify-content:space-between;' +
+      'align-items:center;gap:8px 12px;order:2">' +
+      'Flex</div>' +
+      '<section style="' +
+      'display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));' +
+      'grid-template-rows:auto 1fr;grid-auto-flow:row;grid-column:1 / 3;' +
+      'grid-row:span 2;grid-area:main;place-items:center;' +
+      'row-gap:12px;column-gap:8px">' +
+      'Grid</section>'
+  )
+
+  for (const declaration of [
+    'display:flex',
+    'flex:1 1 auto',
+    'flex-direction:column',
+    'flex-wrap:wrap',
+    'flex-basis:0',
+    'flex-grow:1',
+    'flex-shrink:0',
+    'justify-content:space-between',
+    'align-items:center',
+    'gap:8px 12px',
+    'order:2',
+    'display:grid',
+    'grid-template-columns:repeat(2, minmax(0, 1fr))',
+    'grid-template-rows:auto 1fr',
+    'grid-auto-flow:row',
+    'grid-column:1 / 3',
+    'grid-row:span 2',
+    'grid-area:main',
+    'place-items:center',
+    'row-gap:12px',
+    'column-gap:8px'
+  ]) {
+    assert.ok(clean.includes(declaration), declaration + ' should be preserved')
+  }
+})
+
+test('preserves semantic HTML tables and safe table layout styles', () => {
+  const clean = sanitizeRichText(
+    '<table style="width:100%;border-collapse:collapse;table-layout:fixed">' +
+      '<caption>Summary</caption>' +
+      '<thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead>' +
+      '<tbody><tr><td colspan="2" style="padding:8px;border:1px solid #123">Cell</td></tr></tbody>' +
+      '</table>'
+  )
+
+  assert.match(clean, /<table style="[^"]*width:100%/)
+  assert.match(clean, /border-collapse:collapse/)
+  assert.match(clean, /table-layout:fixed/)
+  assert.match(clean, /<caption>Summary<\/caption>/)
+  assert.match(clean, /<thead>/)
+  assert.match(clean, /<th scope="col">Name<\/th>/)
+  assert.match(clean, /<td colspan="2" style="[^"]*padding:8px/)
+  assert.match(clean, /<\/tbody><\/table>/)
+})
+
+test('allows negative margins but rejects negative padding and executable CSS values', () => {
+  const clean = sanitizeRichText(
+    '<div style="' +
+      'margin:-16px -8px;padding:-12px;' +
+      'background:url(https://evil.example/image.png);' +
+      'display:none;position:fixed;overflow:expression(alert(1));' +
+      'width:expression(alert(1))">' +
+      'Safe text</div>'
+  )
+
+  assert.match(clean, /margin:-16px -8px/)
+  assert.doesNotMatch(
+    clean,
+    /padding:-12px|background:url|display:none|position:fixed|expression|evil\.example/i
+  )
+  assert.match(clean, /Safe text/)
+})
