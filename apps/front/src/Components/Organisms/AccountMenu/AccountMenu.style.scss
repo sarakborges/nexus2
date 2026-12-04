@@ -16,7 +16,6 @@
   .button--menu,
   .button--menu-danger {
     box-sizing: border-box;
-    width: 100%;
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
@@ -131,6 +130,22 @@
   align-content: start;
   gap: var(--nexus-space-2);
   min-width: 0;
+}
+
+.account-menu__profile-identity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nexus-space-2);
+  min-width: 0;
+}
+
+.account-menu__profile-identity-row .account-menu__profile-identity {
+  flex: 1 1 auto;
+}
+
+.account-menu__edit-profile {
+  flex: 0 0 28px;
 }
 
 .account-menu__profile-identity {
