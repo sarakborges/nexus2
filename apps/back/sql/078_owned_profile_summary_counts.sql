@@ -78,7 +78,6 @@ begin
         where membership_link.profile_id = profile.id
           and membership_link.deleted_at_ms is null
           and membership_link.type in ('owner', 'moderator', 'connection')
-          and community.privacy = 'public'
           and coalesce((
             select owner_profile.type
             from public.community_relationships owner_relationship
