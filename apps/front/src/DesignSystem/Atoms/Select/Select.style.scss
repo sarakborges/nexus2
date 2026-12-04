@@ -73,8 +73,18 @@
   }
 
   .select option::checkmark {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
     margin-inline-start: auto;
+    visibility: hidden;
     color: currentColor;
+  }
+
+  .select option:checked::checkmark {
+    visibility: visible;
   }
 }
 
