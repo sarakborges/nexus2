@@ -11,7 +11,13 @@ export function useSetCurrentProfileMutation(): UseSetCurrentProfileMutationResu
   return useMutation<void, unknown, string>({
     mutationFn: async (profileId) => {
       const user = await setCurrentProfile(profileId)
-      const refreshedSession = await getCurrentAuthSession()
+      let refreshedSession: AuthSession | null
+
+      try {
+        refreshedSession = await getCurrentAuthSession()
+      } catch {
+        throw new Error('CURRENT_PROFILE_UPDATE_FAILED')
+      }
 
       if (
         !refreshedSession ||
