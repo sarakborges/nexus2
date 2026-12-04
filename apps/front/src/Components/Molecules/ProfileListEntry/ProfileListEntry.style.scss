@@ -71,7 +71,8 @@
   }
 
   &__handle,
-  &__created {
+  &__created,
+  &__activity {
     color: var(--color-neutral);
     font-size: 12px;
     overflow-wrap: anywhere;
@@ -79,7 +80,7 @@
 
   &__statistics {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--nexus-space-3);
     min-width: 0;
     margin: 0;
