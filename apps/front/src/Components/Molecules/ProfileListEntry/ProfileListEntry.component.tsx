@@ -5,6 +5,7 @@ import {
   FiEdit3,
   FiGlobe,
   FiTrash2,
+  FiUserCheck,
   FiUsers
 } from 'react-icons/fi'
 
@@ -26,9 +27,13 @@ export function ProfileListEntry({
   onDelete
 }: ProfileListEntryProps) {
   const { language, t } = useTranslations()
-  const createdAt = new Intl.DateTimeFormat(language, {
+  const dateFormatter = new Intl.DateTimeFormat(language, {
     dateStyle: 'medium'
-  }).format(new Date(profile.createdAt))
+  })
+  const createdAt = dateFormatter.format(new Date(profile.createdAt))
+  const lastActivity = dateFormatter.format(
+    new Date(profile.lastActivity || profile.createdAt)
+  )
 
   return (
     <article
@@ -67,6 +72,12 @@ export function ProfileListEntry({
         >
           {t('MY_PROFILES_CREATED_AT', { date: createdAt })}
         </time>
+        <time
+          className="profile-list-entry__activity"
+          dateTime={new Date(profile.lastActivity || profile.createdAt).toISOString()}
+        >
+          {t('MY_PROFILES_LAST_ACTIVITY', { date: lastActivity })}
+        </time>
       </div>
 
       <dl className="profile-list-entry__statistics">
@@ -75,34 +86,35 @@ export function ProfileListEntry({
             <FiUsers aria-hidden="true" />
             <span>{t('PROFILE_FRIENDS_TITLE')}</span>
           </dt>
-          <dd>{profile.friendsCount}</dd>
+          <dd>{profile.friendsCount ?? 0}</dd>
         </div>
         <div className="profile-list-entry__stat">
           <dt>
             <FiGlobe aria-hidden="true" />
             <span>{t('PROFILE_COMMUNITIES_TITLE')}</span>
           </dt>
-          <dd>{profile.communitiesCount}</dd>
+          <dd>{profile.communitiesCount ?? 0}</dd>
         </div>
         <div className="profile-list-entry__stat">
           <dt>
             <FiBell aria-hidden="true" />
             <span>{t('NOTIFICATIONS_TITLE')}</span>
           </dt>
-          <dd>{profile.notificationsCount}</dd>
+          <dd>{profile.notificationsCount ?? 0}</dd>
         </div>
       </dl>
 
       <div className="profile-list-entry__actions">
         {onSetCurrent && (
           <Button
-            variation="secondary"
-            size="compact"
+            variation="icon-transparent"
             type="button"
             disabled={isSettingCurrent || isDeleting}
+            title={t('MY_PROFILES_SET_CURRENT')}
+            aria-label={t('MY_PROFILES_SET_CURRENT')}
             onClick={onSetCurrent}
           >
-            {t('MY_PROFILES_SET_CURRENT')}
+            <FiUserCheck aria-hidden="true" />
           </Button>
         )}
         <ButtonLink
