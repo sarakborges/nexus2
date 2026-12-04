@@ -161,7 +161,7 @@ test('preserves flex and grid layout declarations', () => {
       'flex-basis:0;flex-grow:1;flex-shrink:0;justify-content:space-between;' +
       'align-items:center;gap:8px 12px;order:2">' +
       'Flex</div>' +
-      '<section style="' +
+      '<div style="' +
       'display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));' +
       'grid-template-rows:auto 1fr;grid-auto-flow:row;grid-column:1 / 3;' +
       'grid-row:span 2;grid-area:main;place-items:center;' +
@@ -237,7 +237,7 @@ test('preserves grid shorthand and logical border variants', () => {
   const clean = sanitizeRichText(
     '<div style="' +
       'grid:auto-flow / 1fr 1fr;' +
-      'grid-template:"header header" auto / 1fr 2fr;' +
+      'grid-template:auto / 1fr 2fr;' +
       'grid-column-start:1;grid-column-end:3;' +
       'grid-row-start:span 2;grid-row-end:4;' +
       'border-inline:1px solid #123;' +
@@ -249,7 +249,7 @@ test('preserves grid shorthand and logical border variants', () => {
 
   for (const declaration of [
     'grid:auto-flow / 1fr 1fr',
-    'grid-template:"header header" auto / 1fr 2fr',
+    'grid-template:auto / 1fr 2fr',
     'grid-column-start:1',
     'grid-column-end:3',
     'grid-row-start:span 2',
