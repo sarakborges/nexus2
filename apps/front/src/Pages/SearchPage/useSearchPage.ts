@@ -3,7 +3,7 @@ import type { ListSort, SearchScope } from '@nexus/common'
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '@nexus/common'
 import { useQuery } from '@tanstack/react-query'
 
-import { useCallback, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 
 import { ROUTES } from '@/Constants/routes'
@@ -63,28 +63,22 @@ export function useSearchPage(): UseSearchPageResult {
     }
   }, [canonicalPath, currentLocation, navigate])
 
-  const setPage = useCallback(
-    (nextPage: number) => {
-      navigate(
-        buildSearchPath(
-          scope,
-          Math.max(1, Math.floor(nextPage)),
-          new URLSearchParams(searchParamsString)
-        )
+  const setPage = (nextPage: number) => {
+    navigate(
+      buildSearchPath(
+        scope,
+        Math.max(1, Math.floor(nextPage)),
+        new URLSearchParams(searchParamsString)
       )
-    },
-    [navigate, scope, searchParamsString]
-  )
+    )
+  }
 
-  const setSort = useCallback(
-    (nextSort: ListSort) => {
-      const next = new URLSearchParams(searchParamsString)
-      if (nextSort === 'activity-desc') next.delete('sort')
-      else next.set('sort', nextSort)
-      navigate(buildSearchPath(scope, 1, next))
-    },
-    [navigate, scope, searchParamsString]
-  )
+  const setSort = (nextSort: ListSort) => {
+    const next = new URLSearchParams(searchParamsString)
+    if (nextSort === 'activity-desc') next.delete('sort')
+    else next.set('sort', nextSort)
+    navigate(buildSearchPath(scope, 1, next))
+  }
 
   const searchQuery = useQuery({
     queryKey: queryKeys.search(query, scope, sort, page, DEFAULT_PAGE_SIZE),
