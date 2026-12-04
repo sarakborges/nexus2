@@ -69,6 +69,7 @@ export const enUSTranslations = {
   SEARCH_SCOPE_COMMUNITIES: `Communities`,
   SEARCH_SUBMIT: `Search`,
   SEARCH_TITLE: `Search`,
+  SEARCH_QUERY_TITLE: `Search for: {{query}}`,
   SEARCH_QUERY_LABEL: `Results for “{{query}}”`,
   SEARCH_LOADING: `Searching...`,
   SEARCH_FAILED: `The search could not be completed.`,
