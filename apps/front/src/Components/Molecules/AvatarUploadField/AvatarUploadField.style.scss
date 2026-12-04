@@ -4,6 +4,7 @@
   min-width: 0;
 
   &__preview {
+    position: relative;
     display: grid;
     place-items: center;
     width: 88px;
@@ -43,9 +44,15 @@
   }
 
   &__actions {
+    position: absolute;
+    right: var(--nexus-space-1, 4px);
+    bottom: var(--nexus-space-1, 4px);
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--nexus-space-2);
+    gap: var(--nexus-space-1, 4px);
+    padding: var(--nexus-space-1, 4px);
+    border-radius: var(--nexus-control-radius);
+    background: var(--color-surface);
+    box-shadow: var(--nexus-menu-shadow, var(--nexus-card-shadow));
   }
 
   &__error {
